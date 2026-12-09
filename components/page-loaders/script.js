@@ -34,11 +34,11 @@ export default function mount(root) {
     async curtain(to) {
       const top = Object.assign(document.createElement("div"), { className: "mpl-panel mpl-panel-top" });
       const bot = Object.assign(document.createElement("div"), { className: "mpl-panel mpl-panel-bot" });
-      const mark = Object.assign(document.createElement("span"), { className: "mpl-mark", textContent: "Atlas" });
+      const mark = Object.assign(document.createElement("span"), { className: "mpl-mark", textContent: "atlas." });
       overlay.append(top, bot, mark);
       const h = D * 0.42;
       await Promise.all([play(top, [{ transform: "translateY(-100%)" }, { transform: "none" }], { duration: h, easing: INOUT }), play(bot, [{ transform: "translateY(100%)" }, { transform: "none" }], { duration: h, easing: INOUT }),
-        play(mark, [{ opacity: 0, letterSpacing: ".6em" }, { opacity: 1, letterSpacing: ".3em" }], { duration: h, delay: h * 0.5, easing: OUT })]);
+        play(mark, [{ opacity: 0, filter: "blur(9px)", transform: "translateY(14px)" }, { opacity: 1, filter: "blur(0)", transform: "none" }], { duration: h, delay: h * 0.5, easing: OUT })]);
       if (!alive) return; swap(to); await wait(D * 0.12);
       await Promise.all([play(top, [{ transform: "none" }, { transform: "translateY(-100%)" }], { duration: h, easing: OUT }), play(bot, [{ transform: "none" }, { transform: "translateY(100%)" }], { duration: h, easing: OUT }),
         play(mark, [{ opacity: 1 }, { opacity: 0 }], { duration: h * 0.4 })]);
@@ -59,7 +59,7 @@ export default function mount(root) {
       grid.style.gridTemplateColumns = `repeat(${cols}, 1fr)`; grid.style.gridTemplateRows = `repeat(${rows}, ${size}px)`;
       const cells = [];
       let s = 11; const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
-      for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) { const i = document.createElement("i"); i.style.background = `oklch(${0.6 + rnd() * 0.12} 0.19 ${262 + rnd() * 40})`; grid.append(i); cells.push({ i, d: (x / cols + y / rows) / 2 + rnd() * 0.18 }); }
+      for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) { const i = document.createElement("i"); i.style.opacity = (0.82 + rnd() * 0.18).toFixed(2); grid.append(i); cells.push({ i, d: (x / cols + y / rows) / 2 + rnd() * 0.18 }); }
       overlay.append(grid);
       const spread = D * 0.32, each = D * 0.16;
       await Promise.all(cells.map(({ i, d }) => play(i, [{ transform: "scale(0)", borderRadius: "50%" }, { transform: "scale(1.02)", borderRadius: "1px" }], { duration: each, delay: d * spread, easing: OUT })));

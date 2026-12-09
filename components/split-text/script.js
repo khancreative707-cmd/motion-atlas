@@ -20,16 +20,20 @@ export function split(el, mode, text) {
   el.setAttribute("aria-label", text);
   el.textContent = "";
   const words = text.split(/\s+/).filter(Boolean);
+  // optional editorial styling: data-italic / data-hl list words (punctuation ignored)
+  const list = (v) => (v || "").toLowerCase().split(",").map((x) => x.trim()).filter(Boolean);
+  const ital = list(el.dataset.italic), hl = list(el.dataset.hl);
+  const styleOf = (w) => { const k = w.toLowerCase().replace(/[^\p{L}\p{N}'’-]/gu, ""); return (ital.includes(k) ? " st-it" : "") + (hl.includes(k) ? " st-hl" : ""); };
   const frag = document.createDocumentFragment();
   const pieces = [];
   const wordEls = [];
   words.forEach((w, i) => {
     let wordEl;
     if (mode === "chars") {
-      wordEl = span("st-word st-mask");
+      wordEl = span("st-word st-mask" + styleOf(w));
       for (const ch of w) { const p = span("st-piece", ch); wordEl.append(p); pieces.push(p); }
     } else {
-      wordEl = span("st-word st-mask");
+      wordEl = span("st-word st-mask" + styleOf(w));
       const p = span("st-piece", w); wordEl.append(p); pieces.push(p);
     }
     wordEl.setAttribute("aria-hidden", "true");
@@ -52,7 +56,8 @@ export function split(el, mode, text) {
   lines.forEach((ws) => {
     const line = span("st-line st-mask");
     line.setAttribute("aria-hidden", "true");
-    const p = span("st-piece", ws.join(" "));
+    const p = span("st-piece");
+    ws.forEach((w, i) => { const c = styleOf(w); p.append(c ? span(c.trim(), w) : document.createTextNode(w)); if (i < ws.length - 1) p.append(" "); });
     line.append(p); el.append(line); out.push(p);
   });
   return out;

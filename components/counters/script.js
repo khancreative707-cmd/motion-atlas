@@ -31,7 +31,7 @@ function buildSpark(el) {
   if (el.dataset.hue) el.style.setProperty("--hue", el.dataset.hue);
   el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
     <defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" style="stop-color:oklch(0.75 0.16 var(--hue));stop-opacity:.32"/><stop offset="1" style="stop-color:oklch(0.75 0.16 var(--hue));stop-opacity:0"/>
+      <stop offset="0" style="stop-color:var(--ct-c);stop-opacity:.28"/><stop offset="1" style="stop-color:var(--ct-c);stop-opacity:0"/>
     </linearGradient></defs>
     <path class="ct-area" d="${line} L${W},${H} L0,${H} Z" fill="url(#${id})"/>
     <path class="ct-line" d="${line}" pathLength="1"/>

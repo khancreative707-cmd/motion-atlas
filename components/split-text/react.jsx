@@ -1,4 +1,4 @@
-// <SplitText text="Interfaces should move the way thoughts do." split="words" variant="slide" />
+// <SplitText text="Interfaces should move the way thoughts do — quietly, with intent." italic={["quietly","intent"]} hl={["thoughts"]} />
 // Uses the same class names as style.css (wrap it in <div className="ma-split-text" data-variant=...>).
 import { useLayoutEffect, useRef, useState } from "react";
 
@@ -10,7 +10,10 @@ const VARIANTS = {
   blur: { dur: 1050, frames: [{ transform: "translateY(0.3em)", filter: "blur(14px)", opacity: 0 }, { transform: "none", filter: "blur(0px)", opacity: 1 }] },
 };
 
-export function SplitText({ text, split = "words", variant = "slide", as: Tag = "h3", className = "st-headline" }) {
+// italic / hl: arrays of words (lowercase, punctuation ignored) set in italic or on the lime highlight.
+const key = (w) => w.toLowerCase().replace(/[^\p{L}\p{N}'’-]/gu, "");
+export function SplitText({ text, split = "words", variant = "slide", italic = [], hl = [], as: Tag = "h3", className = "st-headline" }) {
+  const cls = (w) => (italic.includes(key(w)) ? " st-it" : "") + (hl.includes(key(w)) ? " st-hl" : "");
   const ref = useRef(null);
   const [lines, setLines] = useState(null); // words grouped per line, measured after first paint
   const [replay, setReplay] = useState(0);
@@ -39,10 +42,10 @@ export function SplitText({ text, split = "words", variant = "slide", as: Tag = 
   }, [split, variant, lines, replay]);
 
   let body;
-  if (split === "lines" && lines) body = lines.map((ws, i) => <span key={i} className="st-line st-mask" aria-hidden="true"><span className="st-piece">{ws.join(" ")}</span></span>);
+  if (split === "lines" && lines) body = lines.map((ws, i) => <span key={i} className="st-line st-mask" aria-hidden="true"><span className="st-piece">{ws.map((w, j) => <span key={j} className={cls(w).trim() || undefined}>{w}{j < ws.length - 1 ? " " : ""}</span>)}</span></span>);
   else body = words.map((w, i) => (
     <span key={i}>
-      <span className="st-word st-mask" aria-hidden="true">
+      <span className={"st-word st-mask" + cls(w)} aria-hidden="true">
         {split === "chars" ? [...w].map((c, j) => <span key={j} className="st-piece">{c}</span>) : <span className="st-piece">{w}</span>}
       </span>{i < words.length - 1 ? " " : null}
     </span>

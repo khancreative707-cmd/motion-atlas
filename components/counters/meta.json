@@ -2,17 +2,45 @@
   "id": "counters",
   "title": "Animated Counters & KPIs",
   "section": "data",
-  "description": "KPI cards whose numbers count up on a real spring with tabular figures, a rolling-digit odometer that ticks live, and sparklines that draw themselves in. Everything waits until the cards are actually on screen.",
-  "tags": ["kpi", "counter", "odometer", "sparkline", "spring", "dashboard", "tabular-nums"],
+  "description": "A ruled KPI report: one hero figure in big serif numerals with a lime-filled sparkline, three mono rows beside it. Numbers count up on a real spring with tabular figures, the odometer rolls live, and lines draw in only once the report is on screen.",
+  "tags": [
+    "kpi",
+    "counter",
+    "odometer",
+    "sparkline",
+    "spring",
+    "dashboard",
+    "tabular-nums"
+  ],
   "heavy": false,
   "stageHeight": 440,
   "props": [
-    {"name": "data-to", "default": "—", "desc": "Final value on a .ct-card."},
-    {"name": "data-from", "default": "0", "desc": "Start value (count down by setting it above data-to)."},
-    {"name": "data-format", "default": "—", "desc": "currency | percent, or use data-suffix for units."},
-    {"name": "data-decimals", "default": "0", "desc": "Fixed decimal places while counting."},
-    {"name": "data-points", "default": "—", "desc": "Comma-separated sparkline values; data-hue tints it."}
+    {
+      "name": "data-to",
+      "default": "—",
+      "desc": "Final value on a .ct-card."
+    },
+    {
+      "name": "data-from",
+      "default": "0",
+      "desc": "Start value (count down by setting it above data-to)."
+    },
+    {
+      "name": "data-format",
+      "default": "—",
+      "desc": "currency | percent, or use data-suffix for units."
+    },
+    {
+      "name": "data-decimals",
+      "default": "0",
+      "desc": "Fixed decimal places while counting."
+    },
+    {
+      "name": "data-points",
+      "default": "—",
+      "desc": "Comma-separated sparkline values (the .ct-hero card gets the lime area fill)."
+    }
   ],
   "a11y": "The animating digits are aria-hidden; each value has a visually hidden final figure for screen readers, so nothing is announced mid-count. Replay is a real button. Reduced motion shows final values, drawn lines and static digits with no rolling.",
-  "usage": "Give each card a data-to (and optional format) and call mount(root). Counting is one spring from 0 to 1 that interpolates from→to, so overshoot is proportional at any magnitude. The odometer builds one 0–9 reel per digit and moves it with translateY on a spring-shaped CSS linear() curve, staggered left to right."
+  "usage": "Give each .ct-card a data-to (and optional format) and call mount(root); add .ct-hero to the card that should lead. Counting is one spring from 0 to 1 that interpolates from→to, so overshoot is proportional at any magnitude. The odometer builds one 0–9 reel per digit and moves it with translateY on a spring-shaped CSS linear() curve, staggered left to right."
 }

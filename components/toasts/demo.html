@@ -1,14 +1,26 @@
-<div class="ma-toasts">
+<div class="ma-toasts ma-scene">
+  <div class="ma-scene-meta tl"><span class="ma-label">stacking toasts</span></div>
+  <div class="ma-scene-meta tr"><span class="ma-label">hover to fan · swipe to bin</span></div>
+  <div class="ts-wrap">
   <div class="ts-panel">
-    <p class="ts-eyebrow">Feedback</p>
-    <h3 class="ts-title">Stacking toasts</h3>
+    <p class="ma-label ts-eyebrow">feedback · 4 flavours</p>
+    <h3 class="ts-title">news, <em>delivered gently.</em></h3>
     <p class="ts-sub">Fire a few. They stack into a deck, fan out when you hover or tab in, pause while you read, and swipe away sideways.</p>
     <div class="ts-buttons">
       <button type="button" class="ts-btn" data-type="success"><span class="ts-swatch" style="--c:var(--ma-success)"></span>Success</button>
       <button type="button" class="ts-btn" data-type="error"><span class="ts-swatch" style="--c:var(--ma-danger)"></span>Error</button>
-      <button type="button" class="ts-btn" data-type="info"><span class="ts-swatch" style="--c:var(--ma-info)"></span>Info</button>
-      <button type="button" class="ts-btn" data-type="promise"><span class="ts-swatch ts-swatch-spin" style="--c:var(--ma-brand)"></span>Promise</button>
+      <button type="button" class="ts-btn" data-type="info"><span class="ts-swatch" style="--c:var(--ma-fg-muted)"></span>Info</button>
+      <button type="button" class="ts-btn ts-btn-signal" data-type="promise"><span class="ts-swatch ts-swatch-spin" style="--c:#171714"></span>Promise</button>
     </div>
+  </div>
+  <div class="ts-page" aria-hidden="true">
+    <div class="ts-page-img"><img src="/assets/img/ocean.webp" alt="" width="1280" height="698" loading="lazy" decoding="async"><span class="ts-page-n">atlas-web</span></div>
+    <dl class="ts-page-rows">
+      <div><dt>status</dt><i></i><dd><b class="ts-live"></b>live</dd></div>
+      <div><dt>regions</dt><i></i><dd>003</dd></div>
+      <div><dt>last deploy</dt><i></i><dd>09.12.26</dd></div>
+    </dl>
+  </div>
   </div>
   <section class="ts-region" aria-label="Notifications">
     <ol class="ts-list"></ol>

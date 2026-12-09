@@ -3,12 +3,29 @@
   "title": "Dot Globe",
   "section": "spatial",
   "description": "A Canvas 2D dot-matrix globe: Fibonacci-sphere points with a noise-generated land mask, depth-shaded, great-circle arcs that draw themselves between cities, and drag-to-spin with inertia.",
-  "tags": ["globe", "canvas", "3d", "fibonacci", "arcs", "map", "drag", "inertia"],
+  "tags": [
+    "globe",
+    "canvas",
+    "3d",
+    "fibonacci",
+    "arcs",
+    "map",
+    "drag",
+    "inertia"
+  ],
   "heavy": true,
-  "stageHeight": 460,
+  "stageHeight": 480,
   "props": [
-    {"name": "CITIES / ROUTES", "default": "12 / 12", "desc": "Lat-lon pairs and index pairs for arcs."},
-    {"name": "N", "default": "2400 (1300 small)", "desc": "Dot count on the sphere."}
+    {
+      "name": "CITIES / ROUTES",
+      "default": "12 / 12",
+      "desc": "Lat-lon pairs and index pairs for arcs."
+    },
+    {
+      "name": "N",
+      "default": "2400 (1300 small)",
+      "desc": "Dot count on the sphere."
+    }
   ],
   "a11y": "Canvas has role=img with a description; copy stays real text; touch-action pan-y keeps page scroll; reduced motion renders a single still frame (drag still redraws).",
   "usage": "Replace CITIES and ROUTES with your own data. Dots are batched into five brightness buckets so each frame is five fills plus the arcs; DPR is capped at 1.5 and the loop pauses offscreen. Colours come from --ma-fg, --ma-brand and --ma-accent and refresh on theme change."

@@ -25,7 +25,7 @@ export default function mount(root) {
     el.style.setProperty("--ma-spacing-scale-active", `var(--ma-space-${t})`);
     token.textContent = `--ma-space-${t}`;
     px.textContent = `${v}px`;
-    units.textContent = ` · ${v / 4} × 4px grid unit${v === 4 ? "" : "s"}`;
+    units.textContent = `${v / 4} × 4px grid unit${v === 4 ? "" : "s"}`;
     if (focus) row.focus();
   };
 

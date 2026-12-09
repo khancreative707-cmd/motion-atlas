@@ -46,12 +46,15 @@ export default function mount(root) {
   const cards = [...el.querySelectorAll(".mbg-card")];
   const sw = el.querySelector(".mbg-switch");
   const btns = [...sw.querySelectorAll("button")];
+  const readout = el.querySelector(".mbg-readout");
+  const labels = { bento: "4 × 3 · dense", masonry: "3 cols · flow" };
 
   const set = (layout, focus) => {
     if (el.dataset.layout === layout) return;
     btns.forEach((b) => b.setAttribute("aria-checked", String(b.dataset.set === layout)));
     if (focus) btns.find((b) => b.dataset.set === layout)?.focus();
     flip(cards, () => { el.dataset.layout = layout; });
+    if (readout) readout.textContent = labels[layout] || layout;
   };
   const onClick = (e) => { const b = e.target.closest("button[data-set]"); if (b) set(b.dataset.set); };
   const onKey = (e) => {

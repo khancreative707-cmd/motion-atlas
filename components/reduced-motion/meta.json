@@ -2,13 +2,27 @@
   "id": "reduced-motion",
   "title": "Reduced Motion Strategy",
   "section": "physics",
-  "description": "The same entrance played two ways: full motion (rise, blur, spring pop, staggered list) and the reduced fallback, which keeps a quick opacity fade so state changes still read. A live timeline shows exactly what gets cut.",
-  "tags": ["accessibility", "prefers-reduced-motion", "a11y", "entrance", "strategy"],
+  "description": "The same entrance played two ways over a real photograph: full motion (rise, blur, spring pop, staggered list) and the reduced fallback, which keeps a quick opacity fade so state changes still read. A live timeline shows exactly what gets cut.",
+  "tags": [
+    "accessibility",
+    "prefers-reduced-motion",
+    "a11y",
+    "entrance",
+    "strategy"
+  ],
   "heavy": false,
-  "stageHeight": 480,
+  "stageHeight": 640,
   "props": [
-    {"name": ".is-reduced", "default": "off", "desc": "Scoped class that simulates the preference for this demo only (it never touches <html>)."},
-    {"name": "--mrm-total", "default": "1020", "desc": "Timeline length in ms used to scale the bars."}
+    {
+      "name": ".is-reduced",
+      "default": "off",
+      "desc": "Scoped class that simulates the preference for this demo only (it never touches <html>)."
+    },
+    {
+      "name": "--mrm-total",
+      "default": "1020",
+      "desc": "Timeline length in ms used to scale the bars."
+    }
   ],
   "a11y": "The toggle is a role=switch; when the OS already prefers reduced motion it is locked on and the real media query applies the same opacity-only animation.",
   "usage": "Write your full animation first, then add one override for @media (prefers-reduced-motion: reduce) (and html[data-motion=\"reduced\"] for an in-app setting) that swaps animation-name to a fade, shortens the duration to ~160ms and zeroes the delay. Keep fades, drop translate, scale, blur and parallax. In JS, check reduced() from core.js before starting springs or loops."

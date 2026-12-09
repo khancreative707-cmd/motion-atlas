@@ -23,13 +23,12 @@ export default function mount(root) {
   const name = (el, n) => { if (el) el.style.viewTransitionName = n || ""; };
   const clearNames = () => { demo.querySelectorAll(".mvt-cover, .mvt-title").forEach((el) => name(el)); name(demo); };
   const fill = (tile) => {
-    demo.style.setProperty("--a", tile.style.getPropertyValue("--a"));
-    demo.style.setProperty("--b", tile.style.getPropertyValue("--b"));
     dCover.innerHTML = tile.querySelector(".mvt-cover").innerHTML;
     dTitle.textContent = tile.querySelector(".mvt-title").textContent;
     dArtist.textContent = tile.dataset.artist;
   };
-  const swap = (toDetail) => { list.hidden = toDetail; detail.hidden = !toDetail; };
+  const shelf = demo.querySelector(".mvt-shelf") || list;
+  const swap = (toDetail) => { shelf.hidden = toDetail; detail.hidden = !toDetail; };
   const parts = (tile) => [tile.querySelector(".mvt-cover"), tile.querySelector(".mvt-title")];
 
   const tune = () => {
@@ -82,7 +81,7 @@ export default function mount(root) {
     if (busy || !current) return;
     busy = true;
     const tile = current; current = null;
-    go(() => swap(false), [dCover, dTitle], parts(tile), list).finally(() => { busy = false; });
+    go(() => swap(false), [dCover, dTitle], parts(tile), shelf).finally(() => { busy = false; });
     tile.focus({ preventScroll: true });
   };
 

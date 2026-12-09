@@ -2,15 +2,40 @@
   "id": "bento-grid",
   "title": "Bento Grid",
   "section": "foundations",
-  "description": "An asymmetric bento dashboard with gradient art, mini charts and stats, that re-flows into a masonry layout. Every card glides to its new home with a spring-sampled FLIP whose content is counter-scaled, so text never squashes mid-flight.",
-  "tags": ["layout", "bento", "masonry", "flip", "grid", "cards", "dashboard"],
+  "description": "An editorial bento spread — a full-bleed cover photo, a portrait plate, ink stats with one lime signal and a silk motion card — that re-flows into masonry. Every card glides home on a spring-sampled FLIP whose content is counter-scaled, so type never squashes mid-flight.",
+  "tags": [
+    "layout",
+    "bento",
+    "masonry",
+    "flip",
+    "grid",
+    "cards",
+    "dashboard"
+  ],
   "heavy": false,
-  "stageHeight": 560,
+  "stageHeight": 640,
   "props": [
-    {"name": "data-layout", "default": "bento", "desc": "bento | masonry. Switch it through flip() so cards animate."},
-    {"name": "--mh", "default": "160px", "desc": "Per-card height used in masonry mode."},
-    {"name": ".mbg-revenue / .mbg-aurora / .mbg-team", "default": "2×2 / 1×2 / 2×1", "desc": "Span classes; grid-auto-flow: dense backfills gaps."}
+    {
+      "name": "data-layout",
+      "default": "bento",
+      "desc": "bento | masonry. Switch it through flip() so cards animate."
+    },
+    {
+      "name": "--mh",
+      "default": "160px",
+      "desc": "Per-card height used in masonry mode."
+    },
+    {
+      "name": ".mbg-hero / .mbg-portrait / .mbg-silk",
+      "default": "2×2 / 1×2 / 2×1",
+      "desc": "Span classes; grid-auto-flow: dense backfills gaps."
+    },
+    {
+      "name": "--mbg-row",
+      "default": "clamp(118px,13vw,156px)",
+      "desc": "Bento row height."
+    }
   ],
   "a11y": "Layout switch is a radiogroup (arrow keys toggle); cards are articles in DOM order regardless of layout. Reduced motion swaps layouts instantly with no FLIP.",
-  "usage": "Use the .mbg-grid rules as a template: 4 columns, 132px rows and span classes, collapsing to 2 columns under 640px. To animate any layout change, call flip(cards, () => { /* change classes */ }) from script.js: it measures before and after, then plays translate+scale with a counter-scaled inner wrapper (the first child of each card)."
+  "usage": "Copy the .mbg-grid rules: 4 columns with span classes, collapsing to 2 columns via a container query under 640px. Photo cards are .mbg-card.mbg-photo with an <img class=\"mbg-img\"> + .mbg-scrim inside .mbg-in; stat cards use .ma-label headers and .mbg-big/.mbg-mid numerals. To animate any layout change call flip(cards, () => { /* change classes */ }) from script.js: it plays translate+scale with a counter-scaled inner wrapper (each card's first child)."
 }

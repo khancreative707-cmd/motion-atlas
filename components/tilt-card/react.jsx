@@ -1,4 +1,4 @@
-// React: <TiltCard max={14}>…your card content…</TiltCard>  (uses style.css class names)
+// React: <div className="ma-tilt-card"><TiltCard max={14}>…card content…</TiltCard></div>  (uses style.css class names; perspective lives on .mtc-figure)
 import { useEffect, useRef } from "react";
 import { spring, springs, reduced, clamp } from "./core"; // copy js/core.js into your project
 
@@ -26,11 +26,11 @@ export function TiltCard({ max = 14, glare = 0.55, children }) {
     return () => { card.removeEventListener("pointermove", move); card.removeEventListener("pointerleave", leave); sx.stop(); sy.stop(); sa.stop(); };
   }, [max, glare]);
   return (
-    <div className="ma-tilt-card">
+    <figure className="mtc-figure">
       <article ref={ref} className="mtc-card" tabIndex={0}>
-        {children}
+        {children /* e.g. <div className="mtc-art"><img src="/assets/img/stars.webp" alt="" /></div><div className="mtc-content">…</div> */}
         <div className="mtc-glare" aria-hidden="true" />
       </article>
-    </div>
+    </figure>
   );
 }

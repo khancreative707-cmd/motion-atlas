@@ -1,6 +1,6 @@
 import { loopWhileVisible, reduced, finePointer } from "../../js/core.js";
 
-const SIZES = { lens: 150, link: 64 };
+const SIZES = { lens: 150, image: 180, link: 64 };
 
 export default function mount(root) {
   const host = root.querySelector(".ma-blend-cursor");
@@ -13,8 +13,8 @@ export default function mount(root) {
   const on = (el, ev, fn) => { el.addEventListener(ev, fn); offs.push(() => el.removeEventListener(ev, fn)); };
   const setMode = (m) => {
     if (m === mode) return; mode = m;
-    const px = m === "lens" ? Math.min(SIZES.lens, host.clientWidth * 0.34) : SIZES[m] || rest; // smaller lens on phones
-    disc.style.setProperty("--s", (px / 150).toFixed(4));
+    const px = m === "lens" || m === "image" ? Math.min(SIZES[m], host.clientWidth * 0.34) : SIZES[m] || rest; // smaller lens on phones
+    disc.style.setProperty("--s", (px / 180).toFixed(4));
   };
   const place = () => { cursor.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`; };
   const local = (cx, cy) => { const r = host.getBoundingClientRect(); return [cx - r.left, cy - r.top]; };

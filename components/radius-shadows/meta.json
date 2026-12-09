@@ -2,14 +2,30 @@
   "id": "radius-shadows",
   "title": "Radius & Elevation",
   "section": "foundations",
-  "description": "The radius scale from sharp to pill, plus a true superellipse squircle generated as an SVG clip-path. Below it, the elevation ladder (sm to xl, brand glow, coloured ambient) re-projects every layered shadow when you move the light source.",
-  "tags": ["tokens", "radius", "squircle", "superellipse", "shadow", "elevation", "clip-path"],
+  "description": "The radius scale as a ruler of paper tiles plus a true superellipse squircle (an SVG clip-path over a photograph). Below, the elevation ladder — sm to xl, a lime signal card and a sea-tinted ambient card — re-projects every layered shadow when you move the light.",
+  "tags": [
+    "tokens",
+    "radius",
+    "squircle",
+    "superellipse",
+    "shadow",
+    "elevation",
+    "clip-path"
+  ],
   "heavy": false,
-  "stageHeight": 500,
+  "stageHeight": 700,
   "props": [
-    {"name": "data-light", "default": "top", "desc": "top-left | top | top-right | overhead. Sets --lx/--ly, the shadow offset direction."},
-    {"name": "squircle n", "default": "5", "desc": "Superellipse exponent: 2 is an ellipse, 4–5 is iOS-like, 10 approaches a square."}
+    {
+      "name": "data-light",
+      "default": "top",
+      "desc": "top-left | top | top-right | overhead. Sets --lx/--ly, the shadow offset direction."
+    },
+    {
+      "name": "squircle n",
+      "default": "5",
+      "desc": "Superellipse exponent: 2 is an ellipse, 4–5 is iOS-like, 10 approaches a square."
+    }
   ],
   "a11y": "Light picker is a radiogroup with arrow-key support; shapes are decorative figures with text captions. Reduced motion makes the shadow and lift transitions instant.",
-  "usage": "Use --ma-radius-* and --ma-shadow-* directly for everyday UI. For a real squircle, call squirclePath(n) from script.js and drop the path into a <clipPath clipPathUnits=\"objectBoundingBox\">, then clip-path: url(#id) on any element (it scales to any size). To light a scene from another angle, multiply each shadow layer's offset by --lx/--ly as style.css does."
+  "usage": "Use --ma-radius-* and --ma-shadow-* directly for everyday UI. For a real squircle, call squirclePath(n) from script.js and drop the path into a <clipPath clipPathUnits=\"objectBoundingBox\">, then clip-path: url(#id) on any element — here it crops /assets/img/sculpture-sm.webp. To light a scene from another angle, multiply each shadow layer's offset by --lx/--ly as style.css does; tint the ambient layers from the photo's own colour."
 }

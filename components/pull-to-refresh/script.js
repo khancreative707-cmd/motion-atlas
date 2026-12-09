@@ -1,8 +1,8 @@
 import { spring, springs, reduced, clamp } from "../../js/core.js";
 
 const NEW = [
-  ["Mira Chen", "Fresh from the server, just now", 268], ["Otto Lind", "Spring config: 320 / 14 / 1", 190],
-  ["Sade Okafor", "Shipped: the new tab bar", 30], ["Ivo Petrov", "Loved the rubber-band feel", 150], ["Kai Moreno", "Lunch at the usual place?", 330],
+  ["Silk, red gel", "Fresh from the darkroom, just now", "silk"], ["Liquid chrome", "Macro at 1/8000s, one warm light", "chrome"],
+  ["The hall", "A single shaft of light at noon", "hall"], ["Plinth no. 4", "Spotlit vase, 2,000-year-old clay", "sculpture"], ["Erg Chebbi, 06:40", "Second pass, the shadows went long", "dunes"],
 ];
 
 export default function mount(root) {
@@ -15,6 +15,9 @@ export default function mount(root) {
   const ring = demo.querySelector(".mpr-ring");
   const btn = demo.querySelector(".mpr-btn");
   const live = demo.querySelector(".mpr-live");
+  const stateEl = demo.querySelector(".mpr-state");
+  const distEl = demo.querySelector(".mpr-dist");
+  let lastDist = -1;
   const threshold = parseFloat(demo.dataset.threshold || 72);
   const duration = parseFloat(demo.dataset.duration || 1100);
   const HOLD = 52;
@@ -27,24 +30,25 @@ export default function mount(root) {
     const p = clamp(y / threshold, 0, 1);
     ind.style.opacity = clamp(y / 30, 0, 1);
     ind.style.transform = `translate(-50%, ${-48 + Math.min(y, HOLD + 10) * 0.75}px) scale(${0.6 + p * 0.4})`;
+    const d = Math.round(y);
+    if (distEl && d !== lastDist) { lastDist = d; distEl.firstChild.nodeValue = String(d); }
     if (state !== "loading") { ring.style.strokeDashoffset = 100 - p * 85; spin.style.transform = `rotate(${y * 2.4}deg)`; }
   };
   const sp = spring(0, { ...springs.snappy, damping: 30, onUpdate: (v) => { y = v; render(); } });
-  const setState = (s) => { state = s; demo.dataset.state = s; };
+  const setState = (s) => { state = s; demo.dataset.state = s; if (stateEl) stateEl.textContent = s.toUpperCase(); };
 
   const load = () => {
     setState("loading"); spin.style.transform = ""; sp.set(HOLD);
     const t = setTimeout(() => {
       timers.delete(t);
-      const [name, text, h] = NEW[n++ % NEW.length];
+      const [name, text, img] = NEW[n++ % NEW.length];
       const li = document.createElement("li");
       li.className = "mpr-item is-new";
-      const ini = name.split(" ").map((w) => w[0]).join("");
-      li.innerHTML = `<span class="mpr-av" style="--h:${h}">${ini}</span><div><div class="mpr-row"><strong></strong><time>now</time></div><p></p></div>`;
+      li.innerHTML = `<img class="mpr-thumb" src="/assets/img/${img}-sm.webp" width="44" height="44" alt="" decoding="async"><div><div class="mpr-row"><strong></strong><time>now</time></div><p></p></div>`;
       li.querySelector("strong").textContent = name; li.querySelector("p").textContent = text;
       list.querySelectorAll(".is-new").forEach((el) => el.classList.remove("is-new"));
       list.prepend(li);
-      live.textContent = `New message from ${name}`;
+      live.textContent = `New note: ${name}`;
       setState("done"); sp.set(0);
       if (!reduced()) {
         const hgt = li.offsetHeight;
@@ -107,6 +111,6 @@ export default function mount(root) {
     btn.removeEventListener("click", click);
     timers.forEach(clearTimeout); anims.forEach((a) => a.cancel()); sp.stop();
     scroller.style.transform = ""; ind.style.cssText = ""; spin.style.transform = ""; ring.style.strokeDashoffset = "";
-    delete demo.dataset.state;
+    delete demo.dataset.state; if (stateEl) stateEl.textContent = "IDLE"; if (distEl) distEl.firstChild.nodeValue = "0";
   };
 }

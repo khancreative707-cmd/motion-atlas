@@ -3,13 +3,29 @@
   "title": "Gooey Blobs",
   "section": "styles",
   "description": "Liquid morphism with an SVG feColorMatrix threshold: droplets you can tear off a mother blob and drop back in, and a menu button that splits into four bubbles and melts back together.",
-  "tags": ["gooey", "metaball", "svg-filter", "feColorMatrix", "liquid", "menu", "drag"],
+  "tags": [
+    "gooey",
+    "metaball",
+    "svg-filter",
+    "feColorMatrix",
+    "liquid",
+    "menu",
+    "drag"
+  ],
   "heavy": false,
-  "stageHeight": 440,
+  "stageHeight": 480,
   "props": [
-    {"name": "stdDeviation", "default": "10", "desc": "Blur radius in the filter: higher = stickier goo."},
-    {"name": "--goo-a / --goo-b", "default": "brand hues", "desc": "Gradient colours of the droplets."}
+    {
+      "name": "stdDeviation",
+      "default": "10",
+      "desc": "Blur radius in the filter: higher = stickier goo."
+    },
+    {
+      "name": "--goo-a / --goo-b",
+      "default": "--ma-fg tones",
+      "desc": "Fill of the mother blob and droplets (one droplet and the menu button carry the lime signal)."
+    }
   ],
   "a11y": "Droplets are decorative; the menu uses real buttons with aria-expanded, hidden items are removed from tab order, Escape closes; icons sit on an unfiltered layer so they stay crisp; reduced motion stops idle drift.",
-  "usage": "Apply filter:url(#ma-gooey-blobs-goo) to a container holding only solid shapes, and put text/icons in a sibling layer at the same positions. The alpha matrix row (22 −10) sets the threshold; feComposite atop keeps original colours. Drag uses pointer capture and the core spring for the wobble."
+  "usage": "Apply filter:url(#ma-gooey-blobs-goo) to a container holding only solid shapes, and put text/icons in a sibling layer at the same positions. The alpha matrix row (22 \u221210) sets the threshold; feComposite atop keeps original colours. Drag uses pointer capture and the core spring for the wobble."
 }

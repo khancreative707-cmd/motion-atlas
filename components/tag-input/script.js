@@ -1,10 +1,10 @@
 import { reduced } from "../../js/core.js";
 
 const SUGGESTIONS = [
-  ["React", "framework", 250], ["Vue", "framework", 160], ["Svelte", "framework", 35], ["Next.js", "framework", 280], ["Astro", "framework", 310],
-  ["TypeScript", "language", 235], ["Rust", "language", 45], ["Go", "language", 205], ["Python", "language", 95], ["Swift", "language", 25],
-  ["Figma", "design", 330], ["Framer", "design", 290], ["Tailwind", "css", 195], ["GSAP", "motion", 140], ["Three.js", "3d", 265],
-  ["WebGL", "3d", 175], ["Postgres", "data", 240], ["Redis", "data", 20], ["Docker", "ops", 220], ["Vercel", "ops", 300],
+  ["Night", "light", 0], ["Rain", "weather", 0], ["Neon", "light", 0], ["Blue hour", "light", 0], ["Street", "genre", 0],
+  ["Tokyo", "place", 0], ["35mm", "medium", 0], ["Film", "medium", 0], ["Analog", "medium", 0], ["Long exposure", "technique", 0],
+  ["Reflections", "subject", 0], ["Architecture", "genre", 0], ["Brutalism", "genre", 0], ["Minimal", "mood", 0], ["Cinematic", "mood", 0],
+  ["Monochrome", "mood", 0], ["Landscape", "genre", 0], ["Portrait", "genre", 0], ["Urban", "genre", 0], ["Travel", "genre", 0],
 ];
 const MAX = 8;
 const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -29,7 +29,7 @@ export default function mount(root) {
 
   const updateCount = () => {
     countEl.textContent = `${tags.length} / ${MAX}`;
-    input.placeholder = tags.length >= MAX ? "Limit reached" : tags.length ? "Add more…" : "Add a tool…";
+    input.placeholder = tags.length >= MAX ? "Limit reached" : tags.length ? "Add more…" : "Add a topic…";
   };
 
   // FLIP siblings so they glide into place when a chip leaves or arrives
@@ -51,7 +51,7 @@ export default function mount(root) {
   const makeChip = (name, animate) => {
     const li = document.createElement("li");
     li.className = "mti-chip" + (animate && !reduced() ? " is-new" : "");
-    li.style.setProperty("--c", `oklch(0.72 0.15 ${hueOf(name)})`);
+    li.style.setProperty("--c", "var(--ma-fg-subtle)");
     li.dataset.tag = name;
     li.innerHTML = `<span>${esc(name)}</span><button class="mti-x" type="button" aria-label="Remove ${esc(name)}"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>`;
     li.querySelector(".mti-x").addEventListener("click", (e) => { e.stopPropagation(); remove(name, true); });
@@ -104,7 +104,7 @@ export default function mount(root) {
     list.innerHTML = options.length
       ? options.map((o, i) => {
           const label = o.kind === "create" ? `Create “<mark>${esc(o.name)}</mark>”` : highlight(o.name, q);
-          return `<li class="mti-opt" role="option" id="mti-opt-${i}" aria-selected="${i === active}" data-i="${i}" style="--c:oklch(0.72 0.15 ${o.hue})"><i aria-hidden="true"></i><span>${label}</span><small>${o.kind === "create" ? "new" : o.kind}</small></li>`;
+          return `<li class="mti-opt" role="option" id="mti-opt-${i}" aria-selected="${i === active}" data-i="${i}" ><i aria-hidden="true"></i><span>${label}</span><small>${o.kind === "create" ? "new" : o.kind}</small></li>`;
         }).join("")
       : `<li class="mti-empty" role="option" aria-disabled="true" aria-selected="false">No more suggestions</li>`;
     syncActive();
@@ -171,7 +171,7 @@ export default function mount(root) {
   on(document, "pointerdown", (e) => { if (!field.contains(e.target)) close(); });
 
   // initial tags, staggered in
-  ["React", "TypeScript", "Figma"].forEach((t, i) => {
+  ["Night", "Rain", "35mm"].forEach((t, i) => {
     tags.push(t);
     const c = makeChip(t, true);
     if (!reduced()) c.style.animationDelay = `${120 + i * 70}ms`;

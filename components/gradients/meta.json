@@ -2,14 +2,30 @@
   "id": "gradients",
   "title": "Procedural Gradients",
   "section": "foundations",
-  "description": "Four gradient recipes with zero images: a drifting mesh, a conic border that orbits a card via a registered @property angle, a pointer spotlight that lights up a dot grid, and a multi-stop aurora.",
-  "tags": ["gradient", "mesh", "conic", "@property", "spotlight", "aurora", "background"],
-  "heavy": false,
-  "stageHeight": 440,
-  "props": [
-    {"name": "--ma-hue / --ma-hue-accent", "default": "268 / 190", "desc": "All four recipes are tinted from the brand and accent hues."},
-    {"name": "--mx / --my", "default": "50% / 45%", "desc": "Spotlight centre; set by the script, or by you for a static highlight."}
+  "description": "Four light studies in graphite, paper, ice and one lime filament: a drifting mesh, a conic edge that laps a card via a registered @property angle, a pointer spotlight that wakes a dot grid, and an ice aurora screened over a real night sky.",
+  "tags": [
+    "gradient",
+    "mesh",
+    "conic",
+    "@property",
+    "spotlight",
+    "aurora",
+    "background"
   ],
-  "a11y": "Purely decorative (aria-hidden art, text captions). Reduced motion freezes the mesh, aurora and conic ring and parks the spotlight in the centre.",
-  "usage": "Copy any tile's block from style.css. The mesh and aurora are only transforms on soft radial/linear layers, so they stay cheap on phones. The conic border needs the @property --ma-gradients-angle registration so the angle can animate. The spotlight just needs --mx/--my updated on pointermove."
+  "heavy": false,
+  "stageHeight": 600,
+  "props": [
+    {
+      "name": "--mgr-ice / --mgr-lime / --mgr-paper",
+      "default": "ice 215 / --ma-signal / paper",
+      "desc": "The three light colours every plate is mixed from."
+    },
+    {
+      "name": "--mx / --my",
+      "default": "50% / 45%",
+      "desc": "Spotlight centre; set by the script, or by you for a static highlight."
+    }
+  ],
+  "a11y": "Plates are decorative (aria-hidden art, text captions). Reduced motion freezes the mesh, aurora and conic ring and parks the spotlight in the centre.",
+  "usage": "Copy any plate's block from style.css. Mesh and aurora are only transforms on soft radial/linear layers, so they stay cheap on phones; the aurora screens its bands over /assets/img/stars-sm.webp (swap in any dark photo). The conic edge needs the @property --ma-gradients-angle registration so the angle can animate. The spotlight just needs --mx/--my updated on pointermove. In light theme the mesh turns into a paper study automatically."
 }

@@ -1,32 +1,54 @@
-.ma-path-morph { min-height: 420px; display: grid; place-items: center; padding: 24px clamp(14px, 4vw, 36px); box-sizing: border-box; color: var(--ma-fg); font-family: var(--ma-font-sans); }
-.ma-path-morph .pm-grid { width: 100%; max-width: 920px; display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 12px; }
-@media (max-width: 680px) { .ma-path-morph .pm-grid { grid-template-columns: 1fr 1fr; } .ma-path-morph .pm-wide { grid-column: 1 / -1; } }
-.ma-path-morph .pm-card { margin: 0; display: flex; flex-direction: column; border-radius: var(--ma-radius-lg); background: var(--ma-surface); box-shadow: inset 0 0 0 1px var(--ma-border), var(--ma-shadow-sm), var(--ma-highlight); overflow: hidden; transition: background var(--ma-dur-slower) var(--ma-ease-out); }
-.ma-path-morph .pm-stage { position: relative; flex: 1; min-height: 210px; display: grid; place-items: center; background: radial-gradient(60% 60% at 50% 50%, var(--ma-brand-soft), transparent 75%); transition: background var(--ma-dur-slower) var(--ma-ease-out); }
-.ma-path-morph .pm-card figcaption { display: flex; flex-direction: column; gap: 5px; padding: 12px 14px; border-top: 1px solid var(--ma-border); font-size: 13px; }
-.ma-path-morph .pm-card figcaption b { font-weight: 600; letter-spacing: -0.01em; }
-.ma-path-morph .pm-card figcaption span { font: 500 11px/1.3 var(--ma-font-mono); color: var(--ma-fg-subtle); }
-.ma-path-morph .pm-btn { appearance: none; border: 0; cursor: pointer; width: 92px; height: 92px; border-radius: 50%; display: grid; place-items: center; color: var(--ma-fg-on-brand); background: var(--ma-brand); box-shadow: var(--ma-shadow-glow), inset 0 1px 0 oklch(1 0 0 / 0.25), inset 0 -8px 20px oklch(0 0 0 / 0.15); transition: transform var(--ma-dur-slow) var(--ma-spring-bouncy); -webkit-tap-highlight-color: transparent; }
-.ma-path-morph .pm-btn:hover { transform: scale(1.04); }
-.ma-path-morph .pm-btn:active { transform: scale(0.93); transition-duration: var(--ma-dur-instant); }
+.ma-path-morph { --pm-ease: cubic-bezier(.23, 1, .32, 1); min-height: 480px; display: flex; flex-direction: column; justify-content: center; gap: 22px; padding: clamp(20px, 3.4vw, 34px) clamp(14px, 4vw, 40px); box-sizing: border-box; color: var(--ma-fg); font-family: var(--ma-font-sans); }
+.ma-path-morph .pm-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px 20px; flex-wrap: wrap; }
+.ma-path-morph .pm-title { margin: 0; font: 560 clamp(1.9rem, 1.1rem + 2.6vw, 3.4rem)/1 var(--ma-font-serif); font-variation-settings: 'opsz' 144; letter-spacing: -0.035em; }
+.ma-path-morph .pm-title em { font-style: italic; font-weight: 460; color: var(--ma-fg-muted); }
+.ma-path-morph .pm-meta { margin: 0 0 4px; }
+.ma-path-morph .pm-grid { width: 100%; display: grid; grid-template-columns: 1fr 1fr 1.25fr; gap: 14px; }
+@media (max-width: 680px) { .ma-path-morph .pm-grid { grid-template-columns: 1fr 1fr; } .ma-path-morph .pm-wide { grid-column: 1 / -1; } .ma-path-morph .pm-card:not(.pm-wide) figcaption em { display: none; } .ma-path-morph .pm-btn { width: 72px; height: 72px; } }
+.ma-path-morph .pm-card { margin: 0; display: flex; flex-direction: column; gap: 12px; padding: 8px 8px 12px; border-radius: 24px; background: var(--ma-surface); border: 1px solid var(--ma-border); box-shadow: var(--ma-shadow-sm);
+  transition: transform .3s var(--pm-ease), box-shadow .3s var(--pm-ease); }
+.ma-path-morph .pm-card:hover { transform: translateY(-3px); box-shadow: var(--ma-shadow-md); }
+.ma-path-morph .pm-stage { position: relative; flex: 1; min-height: 230px; display: grid; place-items: center; border-radius: 17px; overflow: hidden; isolation: isolate; background: var(--ma-canvas); }
+.ma-path-morph .pm-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; filter: saturate(0.85); transition: opacity .9s var(--pm-ease), transform 1.2s var(--pm-ease), filter .9s var(--pm-ease); }
+.ma-path-morph .pm-stage::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; box-shadow: inset 0 0 0 1px oklch(1 0 0 / 0.08); background: linear-gradient(180deg, transparent 55%, oklch(0 0 0 / 0.35)); pointer-events: none; }
+.ma-path-morph .pm-card figcaption { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 0 8px; }
+.ma-path-morph .pm-cap { min-width: 0; font: 500 12.5px/1.3 var(--ma-font-sans); color: var(--ma-fg-subtle); }
+.ma-path-morph .pm-cap b { font-weight: 600; color: var(--ma-fg); }
+.ma-path-morph .pm-cap i { font-family: var(--ma-font-serif); font-size: 13.5px; color: var(--ma-fg-muted); }
+.ma-path-morph .pm-card figcaption em { flex-shrink: 0; font: 500 10.5px/1 var(--ma-font-mono); font-style: normal; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+
+/* buttons: magnetic-round, lime is the one CTA */
+.ma-path-morph .pm-btn { appearance: none; border: 0; cursor: pointer; width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center; color: #171714; background: var(--ma-signal);
+  box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.5), inset 0 -2px 0 oklch(0 0 0 / 0.1), 0 10px 30px -10px oklch(0 0 0 / 0.55); transition: transform .3s var(--pm-ease); -webkit-tap-highlight-color: transparent; }
+.ma-path-morph .pm-btn:hover { transform: translateY(-3px); }
+.ma-path-morph .pm-btn:active { transform: scale(0.965); transition-duration: .14s; }
 .ma-path-morph :focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 4px; }
-.ma-path-morph .pm-btn svg { width: 40px; height: 40px; overflow: visible; }
+.ma-path-morph .pm-btn svg { width: 36px; height: 36px; overflow: visible; }
 .ma-path-morph .pm-play path { fill: currentColor; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
-/* sun / moon */
-.ma-path-morph .pm-theme { color: var(--ma-warning); background: var(--ma-elevated); box-shadow: inset 0 0 0 1px var(--ma-border-strong), var(--ma-shadow-md), 0 0 40px -6px oklch(0.86 0.16 80 / 0.45); transition: transform var(--ma-dur-slow) var(--ma-spring-bouncy), color var(--ma-dur-slower) var(--ma-ease-out), box-shadow var(--ma-dur-slower) var(--ma-ease-out); }
+.ma-path-morph .pm-tc { position: absolute; left: 14px; bottom: 12px; color: oklch(0.97 0.01 95 / 0.85); }
+.ma-path-morph .pm-film .pm-btn[aria-pressed="true"] ~ .pm-tc, .ma-path-morph .pm-film:has(.pm-btn[aria-pressed="true"]) .pm-photo { transform: scale(1.06); }
+.ma-path-morph .pm-film:has(.pm-btn[aria-pressed="false"]) .pm-photo { filter: saturate(0.4) brightness(0.8); }
+
+/* sun / moon: the sky itself swaps photographs */
+.ma-path-morph .pm-theme { color: #171714; background: #f2f1ea; }
 .ma-path-morph .pm-body { fill: currentColor; }
 .ma-path-morph .pm-rays line { stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
-.ma-path-morph .pm-sky[data-state="moon"] .pm-theme { color: color-mix(in oklch, var(--ma-info) 55%, var(--ma-fg)); box-shadow: inset 0 0 0 1px var(--ma-border-strong), var(--ma-shadow-md), 0 0 40px -6px oklch(0.8 0.1 250 / 0.45); }
-.ma-path-morph .pm-sky[data-state="moon"] .pm-stage { background: radial-gradient(70% 70% at 50% 50%, oklch(0.45 0.12 260 / 0.35), transparent 75%); }
-.ma-path-morph .pm-star { position: absolute; left: var(--x); top: var(--y); width: 3px; height: 3px; border-radius: 50%; background: var(--ma-fg); box-shadow: 0 0 8px var(--ma-fg); opacity: 0; transform: scale(0); transition: opacity var(--ma-dur-slower) var(--ma-ease-out), transform var(--ma-dur-slower) var(--ma-spring-bouncy); }
-.ma-path-morph .pm-sky[data-state="moon"] .pm-star { opacity: 0.8; transform: scale(1); }
+.ma-path-morph .pm-night { opacity: 0; transform: scale(1.08); }
+.ma-path-morph .pm-sky[data-state="moon"] .pm-night { opacity: 1; transform: scale(1); }
+.ma-path-morph .pm-sky[data-state="moon"] .pm-day { opacity: 0; transform: scale(0.96); }
+.ma-path-morph .pm-sky[data-state="moon"] .pm-theme { background: #171714; color: #f2f1ea; box-shadow: inset 0 0 0 1px oklch(1 0 0 / 0.16), 0 10px 30px -10px oklch(0 0 0 / 0.6); }
+.ma-path-morph .pm-star { position: absolute; left: var(--x); top: var(--y); width: 3px; height: 3px; border-radius: 50%; background: #f2f1ea; opacity: 0; transform: scale(0); transition: opacity .5s var(--pm-ease), transform .5s var(--pm-ease); }
+.ma-path-morph .pm-sky[data-state="moon"] .pm-star { opacity: 0.9; transform: scale(1); }
 .ma-path-morph .pm-sky[data-state="moon"] .pm-star:nth-of-type(2) { transition-delay: 90ms; }
 .ma-path-morph .pm-sky[data-state="moon"] .pm-star:nth-of-type(3) { transition-delay: 180ms; }
-/* blob */
-.ma-path-morph .pm-blob-btn { appearance: none; border: 0; padding: 0; background: none; cursor: pointer; width: min(220px, 70%); aspect-ratio: 1; position: relative; border-radius: 40%; -webkit-tap-highlight-color: transparent; }
-.ma-path-morph .pm-blob-btn::before { content: ""; position: absolute; inset: 12%; border-radius: 50%; background: var(--ma-gradient-brand); filter: blur(34px); opacity: 0.45; }
-.ma-path-morph .pm-blob-btn svg { position: relative; width: 100%; height: 100%; overflow: visible; }
-.ma-path-morph .pm-blob { fill: url(#ma-path-morph-blob); }
+
+/* blob: a photograph clipped by a morphing path */
+.ma-path-morph .pm-wide .pm-stage { background: var(--ma-elevated); }
+.ma-path-morph .pm-wide .pm-stage::after { background: none; }
+.ma-path-morph .pm-blob-btn { appearance: none; border: 0; padding: 0; background: none; cursor: pointer; width: min(230px, 78%); aspect-ratio: 1; position: relative; border-radius: 40%; -webkit-tap-highlight-color: transparent; transition: transform .3s var(--pm-ease); }
+.ma-path-morph .pm-blob-btn:active { transform: scale(0.965); }
+.ma-path-morph .pm-blob-btn svg { position: relative; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 18px 28px oklch(0 0 0 / 0.35)); }
+.ma-path-morph .pm-blob-base { fill: #171714; }
 .ma-path-morph .pm-blob-shine { fill: url(#ma-path-morph-shine); }
 @media (prefers-reduced-motion: reduce) { .ma-path-morph * { transition-duration: 1ms !important; } }
 html[data-motion="reduced"] .ma-path-morph * { transition-duration: 1ms !important; }

@@ -32,7 +32,7 @@ export default function mount(root) {
       const c = Math.max(0, Math.min(100, v));
       bar.style.strokeDasharray = `${c.toFixed(2)} 100`;
       const n = Math.round(c);
-      if (n !== shown) { shown = n; val.textContent = n; ring.setAttribute("aria-valuenow", String(n)); }
+      if (n !== shown) { shown = n; val.textContent = String(n).padStart(3, "0"); ring.setAttribute("aria-valuenow", String(n)); }
     },
   });
   const step = () => {

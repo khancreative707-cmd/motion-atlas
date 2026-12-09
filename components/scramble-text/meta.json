@@ -2,15 +2,34 @@
   "id": "scramble-text",
   "title": "Scramble / Decrypt Text",
   "section": "text",
-  "description": "Text that decrypts itself left to right through a cloud of random glyphs, on load and again on hover. Monospaced, tabular figures keep every line perfectly still while the characters churn.",
-  "tags": ["typography", "scramble", "decrypt", "hacker", "hover", "monospace"],
+  "description": "A cover headline that decrypts itself through a cloud of random glyphs — a Fraunces line and a lime-highlighted italic — beside a telemetry card whose mono values churn on hover. Tabular figures keep every data row perfectly still.",
+  "tags": [
+    "typography",
+    "scramble",
+    "decrypt",
+    "hacker",
+    "hover",
+    "monospace"
+  ],
   "heavy": false,
-  "stageHeight": 440,
+  "stageHeight": 480,
   "props": [
-    {"name": "data-scramble", "default": "", "desc": "Marks an element to decrypt on load and on hover/focus."},
-    {"name": "data-charset", "default": "alpha", "desc": "alpha | hex | binary | symbols — or any literal string of characters."},
-    {"name": "data-duration", "default": "900", "desc": "Total time in ms for the last character to resolve."}
+    {
+      "name": "data-scramble",
+      "default": "",
+      "desc": "Marks an element to decrypt on load and on hover/focus."
+    },
+    {
+      "name": "data-charset",
+      "default": "alpha",
+      "desc": "alpha | hex | binary | symbols — or any literal string of characters."
+    },
+    {
+      "name": "data-duration",
+      "default": "900",
+      "desc": "Total time in ms for the last character to resolve."
+    }
   ],
   "a11y": "Each scrambled element keeps its real text in a visually-hidden span while the churning glyphs are aria-hidden; reduced motion shows the final text immediately.",
-  "usage": "Add `data-scramble` to any short text element (labels, headings, values) and call `mount(container)`. One shared rAF loop drives every active scramble at ~30 fps and stops itself when idle. Swap the alphabet live with `data-charset`, or call the exported `scramble(el, text, opts)` yourself."
+  "usage": "Add `data-scramble` to any short text element (headlines, labels, values) and call `mount(container)`. One shared rAF loop drives every active scramble at ~30 fps and stops itself when idle. Swap the alphabet live with `data-charset` (the exported `CHARSETS` map has alpha, hex, binary and symbols) or pass any literal string; glyphs still churning get `.sc-dud` so you can tint them."
 }

@@ -2,13 +2,29 @@
   "id": "command-palette",
   "title": "Command Palette",
   "section": "navigation",
-  "description": "A ⌘K / Ctrl+K palette that scales in over a blurred backdrop, ranks commands with a fuzzy matcher that favours word starts and runs, highlights the matched letters, and glides a single selection pill between results on a spring.",
-  "tags": ["command", "cmdk", "search", "fuzzy", "keyboard", "dialog", "spotlight"],
+  "description": "A ⌘K palette over a photo-library app: the dialog springs in over a frosted backdrop, a lime-edged highlight glides between results, matches underline in signal, and the shortcut only listens while you're inside the demo.",
+  "tags": [
+    "command",
+    "cmdk",
+    "search",
+    "fuzzy",
+    "keyboard",
+    "dialog",
+    "spotlight"
+  ],
   "heavy": false,
-  "stageHeight": 480,
+  "stageHeight": 540,
   "props": [
-    {"name": "GROUPS", "default": "4 groups / 12 commands", "desc": "[group, [[label, icon, shortcut keys, keywords]]] — keywords also match, ranked lower."},
-    {"name": "data-mcp-open", "default": "-", "desc": "Put on any button to open the palette and get focus back to it on close."}
+    {
+      "name": "GROUPS",
+      "default": "4 groups / 12 commands",
+      "desc": "[group, [[label, icon, shortcut keys, keywords]]] — keywords also match, ranked lower."
+    },
+    {
+      "name": "data-mcp-open",
+      "default": "-",
+      "desc": "Put on any button to open the palette and get focus back to it on close."
+    }
   ],
   "a11y": "role=dialog aria-modal with a focus trap and focus restore; the search is a combobox over a grouped listbox using aria-activedescendant (↑/↓, Ctrl+Home/End, Enter); Esc, backdrop or the esc button close; the page behind is made inert; the shortcut only fires while pointer or focus is inside the demo; motion collapses to a fade under reduced motion.",
   "usage": "The palette renders inside its own root (absolutely over the stage), so it can live in any container; move .mcp-layer to a fixed position for full-page use. Replace GROUPS with your commands and run(i) with your router/actions. The fuzzy() helper is standalone if you only want the ranking."

@@ -1,4 +1,5 @@
-// <BeforeAfter before={<img src="raw.jpg" alt="" />} after={<img src="graded.jpg" alt="" />} labels={["Before","After"]} />
+// <BeforeAfter before={<img className="ba-img" src="/assets/img/dunes.webp" alt="" />} after={<img className="ba-img" src="/assets/img/dunes.webp" alt="" />} labels={["Raw · Log-C","Graded"]} />
+// The demo grades one photo two ways with CSS filters on .ba-before / .ba-after .ba-img; pass two different images to compare real edits.
 // Wrap in <div className="ma-before-after"> so style.css applies. Copy js/core.js as ./core.js
 import { useEffect, useRef, useState } from "react";
 import { spring, clamp } from "./core";
@@ -35,8 +36,8 @@ export function BeforeAfter({ before, after, labels = ["Before", "After"], initi
         onPointerUp={() => setDragging(false)} onPointerCancel={() => setDragging(false)}>
         <div className="ba-layer ba-before" aria-hidden="true">{before}</div>
         <div className="ba-layer ba-after" aria-hidden="true">{after}</div>
-        <span className={`ba-tag ba-tag-l${shown < 16 ? " is-hidden" : ""}`} aria-hidden="true">{labels[0]}</span>
-        <span className={`ba-tag ba-tag-r${shown > 84 ? " is-hidden" : ""}`} aria-hidden="true">{labels[1]}</span>
+        <span className={`ba-tag ba-tag-l${shown < 16 ? " is-hidden" : ""}`} aria-hidden="true"><i />{labels[0]}</span>
+        <span className={`ba-tag ba-tag-r${shown > 84 ? " is-hidden" : ""}`} aria-hidden="true"><i />{labels[1]}</span>
         <div className="ba-divider" aria-hidden="true" />
         <div className="ba-handle" role="slider" tabIndex={0} aria-label="Comparison position" aria-valuemin={0} aria-valuemax={100}
           aria-valuenow={r} aria-valuetext={`${r}% ${labels[0]}, ${100 - r}% ${labels[1]}`} onKeyDown={onKeyDown}>

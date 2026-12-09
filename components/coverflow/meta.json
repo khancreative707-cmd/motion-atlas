@@ -2,14 +2,30 @@
   "id": "coverflow",
   "title": "Coverflow Carousel",
   "section": "data",
-  "description": "A 3D coverflow driven by one spring: drag or swipe and it projects your flick velocity to the nearest cover, rubber-bands at the ends, and settles with a soft overshoot. Arrows, dots, keys and trackpad all steer the same value.",
-  "tags": ["carousel", "coverflow", "3d", "swipe", "spring", "momentum", "gallery"],
+  "description": "A 3D coverflow of real photographs driven by one spring: drag or swipe and it projects your flick velocity to the nearest frame, rubber-bands at the ends, and settles with a soft overshoot. A lime counter marks the current frame; arrows, ticks, keys and trackpad all steer the same value.",
+  "tags": [
+    "carousel",
+    "coverflow",
+    "3d",
+    "swipe",
+    "spring",
+    "momentum",
+    "gallery"
+  ],
   "heavy": false,
-  "stageHeight": 460,
+  "stageHeight": 520,
   "props": [
-    {"name": "--w", "default": "210px", "desc": "Cover size on .cf-carousel (150px under 560px)."},
-    {"name": "aria-current", "default": "slide 4", "desc": "Put it on a .cf-dot to choose the starting cover."}
+    {
+      "name": "--w",
+      "default": "210px",
+      "desc": "Cover width on .cf-carousel (covers are 3:4; 168px under 560px)."
+    },
+    {
+      "name": "aria-current",
+      "default": "slide 4",
+      "desc": "Put it on a .cf-dot to choose the starting cover."
+    }
   ],
   "a11y": "APG carousel pattern: section with aria-roledescription=carousel, slides as labelled groups ('3 of 7: …'), labelled prev/next buttons and dots with aria-current, a focusable stage for Arrow/Home/End, and a polite live region naming the current album. Reduced motion removes the 3D rotation and jumps between covers.",
-  "usage": "Put any content in .cf-cover and call mount(root). Every cover's transform is a pure function of one continuous position, so dragging writes the position directly and releasing hands the spring the drag velocity; tune spacing and rotation in layout()."
+  "usage": "Put an <img> (or any content) in each .cf-cover and call mount(root). Every cover's transform is a pure function of one continuous position, so dragging writes the position directly and releasing hands the spring the drag velocity; tune spacing and rotation in layout(). Caption text comes from each slide's data-title/data-sub."
 }

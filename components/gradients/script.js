@@ -4,9 +4,13 @@ import { loopWhileVisible, reduced, finePointer, relPointer, clamp } from "../..
 export default function mount(root) {
   const spot = root.querySelector(".ma-gradients .mgr-spot");
   if (!spot) return () => {};
+  const readout = root.querySelector(".ma-gradients .mgr-readout");
+  let lastTxt = "";
   const set = (x, y) => {
     spot.style.setProperty("--mx", `${(x * 100).toFixed(2)}%`);
     spot.style.setProperty("--my", `${(y * 100).toFixed(2)}%`);
+    const txt = `${Math.round(clamp(x, 0, 1) * 100)} · ${Math.round(clamp(y, 0, 1) * 100)}`;
+    if (readout && txt !== lastTxt) { readout.textContent = txt; lastTxt = txt; }
   };
   if (reduced()) { set(0.5, 0.42); return () => {}; }
 

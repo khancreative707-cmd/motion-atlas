@@ -1,18 +1,38 @@
-.ma-blend-cursor { position: relative; isolation: isolate; min-height: 440px; display: flex; flex-direction: column; justify-content: space-between; gap: 20px; padding: 22px clamp(18px, 5vw, 44px); box-sizing: border-box; overflow: hidden; color: var(--ma-fg); background: var(--ma-canvas); font-family: var(--ma-font-sans); }
+.ma-blend-cursor { --bc-ease: cubic-bezier(.23, 1, .32, 1); position: relative; isolation: isolate; min-height: 500px; display: flex; flex-direction: column; justify-content: space-between; gap: 20px; padding: 20px clamp(18px, 4vw, 40px) 18px; box-sizing: border-box; overflow: hidden; color: var(--ma-fg); font-family: var(--ma-font-sans); container-type: inline-size; }
 .ma-blend-cursor.is-active, .ma-blend-cursor.is-active * { cursor: none !important; }
 .ma-blend-cursor .bc-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-.ma-blend-cursor .bc-logo { font: 600 14px/1 var(--ma-font-mono); letter-spacing: -0.02em; }
+.ma-blend-cursor .bc-logo { font: 500 12px/1 var(--ma-font-mono); letter-spacing: 0.06em; text-transform: uppercase; }
+.ma-blend-cursor .bc-logo i { font: italic 400 14px/1 var(--ma-font-serif); text-transform: none; letter-spacing: 0; color: var(--ma-fg-subtle); margin-left: 6px; }
 .ma-blend-cursor .bc-links { display: flex; gap: clamp(14px, 3vw, 28px); }
 .ma-blend-cursor a { color: inherit; text-decoration: none; font-size: 14px; font-weight: 500; }
 .ma-blend-cursor a:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 4px; border-radius: 4px; }
-.ma-blend-cursor .bc-big { margin: 0; align-self: flex-start; display: flex; flex-direction: column; font: 700 clamp(3.2rem, 1.2rem + 9vw, 8.6rem)/0.9 var(--ma-font-display); letter-spacing: -0.06em; user-select: none; }
-.ma-blend-cursor .bc-big em { font-style: normal; color: transparent; -webkit-text-stroke: 1.5px var(--ma-fg); }
-.ma-blend-cursor .bc-foot { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; border-top: 1px solid var(--ma-border); padding-top: 16px; }
-.ma-blend-cursor .bc-foot p { margin: 0; font-size: 13px; color: var(--ma-fg-muted); }
-.ma-blend-cursor .bc-cta { display: inline-flex; gap: 6px; padding: 10px 16px; border-radius: var(--ma-radius-pill); box-shadow: inset 0 0 0 1px var(--ma-border-strong); }
-/* the disc: fixed 150px, scaled down; difference against white inverts what's beneath */
-.ma-blend-cursor .bc-cursor { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 10; pointer-events: none; mix-blend-mode: difference; opacity: 0; transition: opacity var(--ma-dur-base) var(--ma-ease-out); will-change: transform; }
+
+.ma-blend-cursor .bc-main { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) clamp(150px, 26cqi, 280px); gap: clamp(16px, 3cqi, 40px); align-items: end; }
+.ma-blend-cursor .bc-big { margin: 0; align-self: end; display: flex; flex-direction: column; font: 560 clamp(3.6rem, 15cqi, 10.5rem)/0.86 var(--ma-font-serif); font-variation-settings: 'opsz' 144; letter-spacing: -0.05em; user-select: none; }
+.ma-blend-cursor .bc-big em { font-style: italic; font-weight: 440; letter-spacing: -0.04em; }
+.ma-blend-cursor .bc-plate { margin: 0; display: flex; flex-direction: column; gap: 8px; align-self: stretch; justify-content: flex-end; }
+.ma-blend-cursor .bc-plate img { display: block; width: 100%; height: auto; min-height: 0; flex: none; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 24px; border: 1px solid var(--ma-border); filter: saturate(0.85); box-shadow: var(--ma-shadow-md); }
+.ma-blend-cursor .bc-plate figcaption { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 0 4px; font: 500 12px/1.3 var(--ma-font-sans); color: var(--ma-fg-subtle); }
+.ma-blend-cursor .bc-plate b, .ma-blend-cursor .bc-foot b { font-weight: 600; color: var(--ma-fg); }
+.ma-blend-cursor .bc-plate i, .ma-blend-cursor .bc-foot i { font-family: var(--ma-font-serif); font-size: 13.5px; color: var(--ma-fg-muted); }
+
+.ma-blend-cursor .bc-foot { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; border-top: 1px solid var(--ma-border); padding-top: 14px; }
+.ma-blend-cursor .bc-foot p { margin: 0; font-size: 13px; color: var(--ma-fg-subtle); }
+.ma-blend-cursor .bc-cta { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 18px; border-radius: 999px; color: var(--ma-canvas); background: var(--ma-fg); font-weight: 560; transition: transform .14s var(--bc-ease); }
+.ma-blend-cursor .bc-cta:hover { transform: translateY(-2px); }
+.ma-blend-cursor .bc-cta:active { transform: scale(0.965); }
+
+/* the disc: fixed 180px, scaled down; difference against white inverts what's beneath */
+.ma-blend-cursor .bc-cursor { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 10; pointer-events: none; mix-blend-mode: difference; opacity: 0; transition: opacity .26s var(--bc-ease); will-change: transform; }
 .ma-blend-cursor .bc-cursor.is-on { opacity: 1; }
-.ma-blend-cursor .bc-disc { position: absolute; left: -75px; top: -75px; width: 150px; height: 150px; border-radius: 50%; background: oklch(1 0 0); transform: scale(var(--s, 0.1467)); transition: transform 620ms var(--ma-spring-snappy); }
+.ma-blend-cursor .bc-disc { position: absolute; left: -90px; top: -90px; width: 180px; height: 180px; border-radius: 50%; background: oklch(1 0 0); transform: scale(var(--s, 0.1222)); transition: transform 700ms var(--ma-spring-snappy); }
+
+@container (max-width: 560px) {
+  .ma-blend-cursor .bc-main { grid-template-columns: minmax(0, 1fr); align-items: stretch; gap: 18px; }
+  .ma-blend-cursor .bc-plate { order: -1; }
+  .ma-blend-cursor .bc-plate img { aspect-ratio: 16 / 10; object-position: 50% 78%; }
+  .ma-blend-cursor .bc-plate i, .ma-blend-cursor .bc-sep, .ma-blend-cursor .bc-foot i, .ma-blend-cursor .bc-logo i { display: none; }
+  .ma-blend-cursor .bc-big { font-size: 19cqi; }
+}
 @media (prefers-reduced-motion: reduce) { .ma-blend-cursor .bc-disc { transition: none; } }
 html[data-motion="reduced"] .ma-blend-cursor .bc-disc { transition: none; }

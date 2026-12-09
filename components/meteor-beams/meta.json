@@ -14,11 +14,11 @@
   ],
   "heavy": false,
   "script": false,
-  "stageHeight": 440,
+  "stageHeight": 480,
   "props": [
     {
       "name": "--c",
-      "default": "var(--ma-brand)",
+      "default": "var(--ma-signal)",
       "desc": "Beam colour on .mmb-tail/.mmb-head."
     },
     {

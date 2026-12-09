@@ -71,7 +71,7 @@ export default function mount(root) {
   });
 
   // idle shimmer: a slow figure-eight on any card nobody is touching (the only motion on touch devices)
-  const host = root.querySelector(".ma-holo-card");
+  const host = root.matches?.(".ma-holo-card") ? root : root.querySelector(".ma-holo-card");
   const idleAmp = finePointer() ? 0.12 : 0.22;
   const stopLoop = loopWhileVisible(host, (t) => {
     rigs.forEach((R, i) => {

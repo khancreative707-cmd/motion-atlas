@@ -1,9 +1,22 @@
-<div class="ma-data-table">
+<div class="ma-data-table ma-scene">
+  <div class="ma-scene-meta tl"><span class="ma-label">data table</span></div>
+  <div class="ma-scene-meta tr"><span class="dt-live-dot" aria-hidden="true"></span><span class="ma-label">synced 12s ago</span></div>
+  <header class="dt-hero">
+    <div class="dt-hero-t">
+      <p class="ma-label dt-kicker">fleet · 10 services</p>
+      <h3 class="dt-title">ten services, <em>one of them sulking.</em></h3>
+    </div>
+    <dl class="dt-kpis">
+      <div><dt class="ma-label">requests · 24h</dt><dd>6.01<small>M</small></dd></div>
+      <div><dt class="ma-label">spend · mo</dt><dd>$29.1<small>k</small></dd></div>
+      <div class="is-hot"><dt class="ma-label">healthy</dt><dd>6<small>/10</small></dd></div>
+    </dl>
+  </header>
   <div class="dt-card">
     <div class="dt-toolbar">
       <div class="dt-search">
         <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-        <input type="search" class="dt-q" placeholder="Filter services…" aria-label="Filter services" autocomplete="off" spellcheck="false">
+        <input type="search" class="dt-q" placeholder="filter services…" aria-label="Filter services" autocomplete="off" spellcheck="false">
       </div>
       <div class="dt-chips" role="group" aria-label="Status filter">
         <button type="button" class="dt-chip" data-f="all" aria-pressed="true">All</button>
@@ -36,7 +49,7 @@
         <tbody>
         <tr data-name="atlas-api" data-status="healthy" data-region="iad1" data-requests="1284392" data-latency="82" data-cost="4210.5">
           <td class="dt-c-sel"><input type="checkbox" class="dt-check" aria-label="Select atlas-api"></td>
-          <th scope="row" class="dt-c-name"><span class="dt-av" style="--h:268" aria-hidden="true">A</span><span class="dt-nm">atlas-api</span></th>
+          <th scope="row" class="dt-c-name"><span class="dt-av" aria-hidden="true">001</span><span class="dt-nm">atlas-api</span></th>
           <td class="dt-c-status" data-label="Status"><span class="dt-pill" data-s="healthy">Healthy</span></td>
           <td class="dt-c-region" data-label="Region"><span class="dt-mono">iad1</span></td>
           <td class="dt-c-num" data-label="Requests"><span class="dt-full">1,284,392</span><span class="dt-compact" aria-hidden="true">1.28M</span></td>
@@ -45,7 +58,7 @@
         </tr>
         <tr data-name="edge-router" data-status="healthy" data-region="fra1" data-requests="942118" data-latency="41" data-cost="2890.2">
           <td class="dt-c-sel"><input type="checkbox" class="dt-check" aria-label="Select edge-router"></td>
-          <th scope="row" class="dt-c-name"><span class="dt-av" style="--h:190" aria-hidden="true">E</span><span class="dt-nm">edge-router</span></th>
+          <th scope="row" class="dt-c-name"><span class="dt-av" aria-hidden="true">002</span><span class="dt-nm">edge-router</span></th>
           <td class="dt-c-status" data-label="Status"><span class="dt-pill" data-s="healthy">Healthy</span></td>
           <td class="dt-c-region" data-label="Region"><span class="dt-mono">fra1</span></td>
           <td class="dt-c-num" data-label="Requests"><span class="dt-full">942,118</span><span class="dt-compact" aria-hidden="true">942.1k</span></td>
@@ -54,7 +67,7 @@
         </tr>
         <tr data-name="auth-service" data-status="degraded" data-region="sfo1" data-requests="388204" data-latency="236" data-cost="1120.0">
           <td class="dt-c-sel"><input type="checkbox" class="dt-check" aria-label="Select auth-service"></td>
-          <th scope="row" class="dt-c-name"><span class="dt-av" style="--h:30" aria-hidden="true">A</span><span class="dt-nm">auth-service</span></th>
+          <th scope="row" class="dt-c-name"><span class="dt-av" aria-hidden="true">003</span><span class="dt-nm">auth-service</span></th>
           <td class="dt-c-status" data-label="Status"><span class="dt-pill" data-s="degraded">Degraded</span></td>
           <td class="dt-c-region" data-label="Region"><span class="dt-mono">sfo1</span></td>
           <td class="dt-c-num" data-label="Requests"><span class="dt-full">388,204</span><span class="dt-compact" aria-hidden="true">388.2k</span></td>
@@ -63,7 +76,7 @@
         </tr>
         <tr data-name="billing-worker" data-status="healthy" data-region="iad1" data-requests="120993" data-latency="64" data-cost="980.4">
           <td class="dt-c-sel"><input type="checkbox" class="dt-check" aria-label="Select billing-worker"></td>
-          <th scope="row" class="dt-c-name"><span class="dt-av" style="--h:150" aria-hidden="true">B</span><span class="dt-nm">billing-worker</span></th>
+          <th scope="row" class="dt-c-name"><span class="dt-av" aria-hidden="true">004</span><span class="dt-nm">billing-worker</span></th>
           <td class="dt-c-status" data-label="Status"><span class="dt-pill" data-s="healthy">Healthy</span></td>
           <td class="dt-c-region" data-label="Region"><span class="dt-mono">iad1</span></td>
           <td class="dt-c-num" data-label="Requests"><span class="dt-full">120,993</span><span class="dt-compact" aria-hidden="true">121.0k</span></td>
@@ -72,7 +85,7 @@
         </tr>
         <tr data-name="search-index" data-status="down" data-region="sin1" data-requests="8421" data-latency="1210" data-cost="1460.0">
           <td class="dt-c-sel"><input type="checkbox" class="dt-check" aria-label="Select search-index"></td>
-          <th scope="row" class="dt-c-name"><span class="dt-av" style="--h:10" aria-hidden="true">S</span><span class="dt-nm">search-index</span></th>
+          <th scope="row" class="dt-c-name"><span class="dt-av" aria-hidden="true">005</span><span class="dt-nm">search-index</span></th>
           <td class="dt-c-status" data-label="Status"><span class="dt-pill" data-s="down">Down</span></td>
           <td class="dt-c-region" data-label="Region"><span class="dt-mono">sin1</span></td>
           <td class="dt-c-num" data-label="Requests"><span class="dt-full">8,421</span><span class="dt-compact" aria-hidden="true">8.4k</span></td>
@@ -81,7 +94,7 @@
         </tr>
         <tr data-name="media-cdn" data-status="healthy" data-region="gru1" data-requests="2210937" data-latency="28" data-cost="6120.9">
           <td class="dt-c-sel"><input type="checkbox" class="dt-check" aria-label="Select media-cdn"></td>
-          <th scope="row" class="dt-c-name"><span class="dt-av" style="--h:220" aria-hidden="true">M</span><span class="dt-nm">media-cdn</span></th>
+          <th scope="row" class="dt-c-name"><span class="dt-av" aria-hidden="true">006</span><span class="dt-nm">media-cdn</span></th>
           <td class="dt-c-status" data-label="Status"><span class="dt-pill" data-s="healthy">Healthy</span></td>
           <td class="dt-c-region" data-label="Region"><span class="dt-mono">gru1</span></td>
           <td class="dt-c-num" data-label="Requests"><span class="dt-full">2,210,937</span><span class="dt-compact" aria-hidden="true">2.21M</span></td>
@@ -90,7 +103,7 @@
         </tr>
         <tr data-name="notifications" data-status="paused" data-region="cdg1" data-requests="45230" data-latency="110" data-cost="210.0">
           <td class="dt-c-sel"><input type="checkbox" class="dt-check" aria-label="Select notifications"></td>
-          <th scope="row" class="dt-c-name"><span class="dt-av" style="--h:300" aria-hidden="true">N</span><span class="dt-nm">notifications</span></th>
+          <th scope="row" class="dt-c-name"><span class="dt-av" aria-hidden="true">007</span><span class="dt-nm">notifications</span></th>
           <td class="dt-c-status" data-label="Status"><span class="dt-pill" data-s="paused">Paused</span></td>
           <td class="dt-c-region" data-label="Region"><span class="dt-mono">cdg1</span></td>
           <td class="dt-c-num" data-label="Requests"><span class="dt-full">45,230</span><span class="dt-compact" aria-hidden="true">45.2k</span></td>
@@ -99,7 +112,7 @@
         </tr>
         <tr data-name="analytics-etl" data-status="degraded" data-region="hnd1" data-requests="612004" data-latency="512" data-cost="3310.7">
           <td class="dt-c-sel"><input type="checkbox" class="dt-check" aria-label="Select analytics-etl"></td>
-          <th scope="row" class="dt-c-name"><span class="dt-av" style="--h:80" aria-hidden="true">A</span><span class="dt-nm">analytics-etl</span></th>
+          <th scope="row" class="dt-c-name"><span class="dt-av" aria-hidden="true">008</span><span class="dt-nm">analytics-etl</span></th>
           <td class="dt-c-status" data-label="Status"><span class="dt-pill" data-s="degraded">Degraded</span></td>
           <td class="dt-c-region" data-label="Region"><span class="dt-mono">hnd1</span></td>
           <td class="dt-c-num" data-label="Requests"><span class="dt-full">612,004</span><span class="dt-compact" aria-hidden="true">612.0k</span></td>
@@ -108,7 +121,7 @@
         </tr>
         <tr data-name="ml-inference" data-status="healthy" data-region="sfo1" data-requests="302118" data-latency="148" data-cost="8420.3">
           <td class="dt-c-sel"><input type="checkbox" class="dt-check" aria-label="Select ml-inference"></td>
-          <th scope="row" class="dt-c-name"><span class="dt-av" style="--h:330" aria-hidden="true">M</span><span class="dt-nm">ml-inference</span></th>
+          <th scope="row" class="dt-c-name"><span class="dt-av" aria-hidden="true">009</span><span class="dt-nm">ml-inference</span></th>
           <td class="dt-c-status" data-label="Status"><span class="dt-pill" data-s="healthy">Healthy</span></td>
           <td class="dt-c-region" data-label="Region"><span class="dt-mono">sfo1</span></td>
           <td class="dt-c-num" data-label="Requests"><span class="dt-full">302,118</span><span class="dt-compact" aria-hidden="true">302.1k</span></td>
@@ -117,7 +130,7 @@
         </tr>
         <tr data-name="webhooks" data-status="healthy" data-region="fra1" data-requests="98321" data-latency="72" data-cost="340.6">
           <td class="dt-c-sel"><input type="checkbox" class="dt-check" aria-label="Select webhooks"></td>
-          <th scope="row" class="dt-c-name"><span class="dt-av" style="--h:250" aria-hidden="true">W</span><span class="dt-nm">webhooks</span></th>
+          <th scope="row" class="dt-c-name"><span class="dt-av" aria-hidden="true">010</span><span class="dt-nm">webhooks</span></th>
           <td class="dt-c-status" data-label="Status"><span class="dt-pill" data-s="healthy">Healthy</span></td>
           <td class="dt-c-region" data-label="Region"><span class="dt-mono">fra1</span></td>
           <td class="dt-c-num" data-label="Requests"><span class="dt-full">98,321</span><span class="dt-compact" aria-hidden="true">98.3k</span></td>

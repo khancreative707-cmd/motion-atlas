@@ -15,7 +15,7 @@ export function ScrollScrub({ children }) {
     return () => { el.removeEventListener("scroll", onScroll); cancelAnimationFrame(raf); };
   }, []);
   return (
-    <div className="ma-scroll-scrub">
+    <div className="ma-scroll-scrub ma-scene">
       <div className="mss-viewport" ref={vp}>
         <div className="mss-track">
           <div className="mss-panel" ref={panel}>

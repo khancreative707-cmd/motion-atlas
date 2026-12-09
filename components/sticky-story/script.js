@@ -14,7 +14,7 @@ LAYOUTS[3] = H.map((h, i) => [.1 + i * .089, .86 - h, .06, h, .25, 150 + i * 6])
 const pts = [[.24, .52], [.32, .6], [.4, .68], [.48, .58], [.56, .48], [.64, .38], [.72, .28], [.8, .18], [.44, .72]];
 LAYOUTS[4] = pts.map(([x, y], i) => { const s = i === 8 ? 0 : .1; return [x - s / 2, y - s / 2, s, s, 1, 155]; });
 LAYOUTS[4][8] = [.5, .5, 0, 0, 1, 155];
-const LABELS = { 1: "Capture", 2: "Organize", 3: "Measure", 4: "Ship" };
+const LABELS = { 1: ["capture", "a mess, on purpose"], 2: ["organize", "nine boxes, no notes"], 3: ["measure", "bars don’t lie, much"], 4: ["ship", "tick, done, lunch"] };
 
 export default function mount(root) {
   const demo = root.querySelector(".ma-sticky-story");
@@ -24,6 +24,7 @@ export default function mount(root) {
   const bits = [...demo.querySelectorAll(".mst-bit")];
   const steps = [...demo.querySelectorAll(".mst-step")];
   const label = demo.querySelector(".mst-label");
+  const aside = demo.querySelector(".mst-aside");
   const count = demo.querySelector(".mst-count b");
   let current = 0;
 
@@ -37,7 +38,7 @@ export default function mount(root) {
       b.style.transform = `translate(${x * size}px, ${y * size}px)`;
       b.style.width = pw + "px"; b.style.height = ph + "px";
       b.style.borderRadius = r * Math.min(pw, ph) / (r === 1 ? 2 : 1) + "px";
-      b.style.backgroundColor = n === 4 ? "var(--ma-success)" : `oklch(0.7 0.16 ${hue})`;
+      b.style.backgroundColor = n === 4 ? "var(--ma-signal)" : `rgb(242 241 234 / ${(0.62 + ((i * 37) % 9) / 24).toFixed(2)})`;
       b.style.opacity = w === 0 ? "0" : "1";
     });
   };
@@ -47,8 +48,9 @@ export default function mount(root) {
     demo.dataset.step = n;
     steps.forEach((s) => s.classList.toggle("is-active", +s.dataset.step === n));
     if (label) {
-      label.textContent = LABELS[n];
-      if (!reduced()) label.animate([{ opacity: 0, transform: "translateY(6px)", filter: "blur(4px)" }, { opacity: 1, transform: "none", filter: "blur(0)" }], { duration: 380, easing: "cubic-bezier(0.16,1,0.3,1)" });
+      label.textContent = LABELS[n][0];
+      if (aside) aside.textContent = LABELS[n][1];
+      if (!reduced()) [label, aside].filter(Boolean).forEach((el, k) => el.animate([{ opacity: 0, transform: "translateY(6px)", filter: "blur(4px)" }, { opacity: 1, transform: "none", filter: "blur(0)" }], { duration: 460, delay: k * 60, easing: "cubic-bezier(0.23,1,0.32,1)", fill: "backwards" }));
     }
     if (count) count.textContent = String(n).padStart(2, "0");
     apply(n);

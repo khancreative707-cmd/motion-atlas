@@ -1,22 +1,32 @@
-<div class="ma-page-loaders" data-duration="1000" data-cols="14">
-  <div class="mpl-bar" role="group" aria-label="Route transition">
-    <button class="mpl-btn" type="button" data-fx="curtain"><span class="mpl-ico mpl-ico-curtain"></span>Curtain</button>
-    <button class="mpl-btn" type="button" data-fx="wipe"><span class="mpl-ico mpl-ico-wipe"></span>Wipe</button>
-    <button class="mpl-btn" type="button" data-fx="pixelate"><span class="mpl-ico mpl-ico-pixel"></span>Pixelate</button>
-    <button class="mpl-btn" type="button" data-fx="circle"><span class="mpl-ico mpl-ico-circle"></span>Circle</button>
+<div class="ma-page-loaders ma-scene" data-duration="1000" data-cols="14">
+  <div class="mpl-side">
+    <span class="ma-label">page loaders · transitions</span>
+    <h3 class="mpl-title">leave the room <em>gracefully.</em></h3>
+    <div class="mpl-bar" role="group" aria-label="Route transition">
+      <button class="mpl-btn" type="button" data-fx="curtain"><span class="ma-index mpl-n">01</span>curtain<span class="mpl-lead" aria-hidden="true"></span><span class="mpl-tag">1.0s</span></button>
+      <button class="mpl-btn" type="button" data-fx="wipe"><span class="ma-index mpl-n">02</span>wipe<span class="mpl-lead" aria-hidden="true"></span><span class="mpl-tag">1.0s</span></button>
+      <button class="mpl-btn" type="button" data-fx="pixelate"><span class="ma-index mpl-n">03</span>pixelate<span class="mpl-lead" aria-hidden="true"></span><span class="mpl-tag">0.8s</span></button>
+      <button class="mpl-btn" type="button" data-fx="circle"><span class="ma-index mpl-n">04</span>circle<span class="mpl-lead" aria-hidden="true"></span><span class="mpl-tag">0.8s</span></button>
+    </div>
+    <p class="mpl-note">Pick one. It navigates the little site between <b>/</b> and <b>/work</b>, so you can judge them like a picky client.</p>
   </div>
   <div class="mpl-window">
-    <div class="mpl-chrome" aria-hidden="true"><span class="mpl-lights"><i></i><i></i><i></i></span><span class="mpl-url">atlas.design<b class="mpl-path">/</b></span><span class="mpl-spacer"></span></div>
+    <div class="mpl-chrome" aria-hidden="true"><span class="mpl-lights"><i></i><i></i><i></i></span><span class="mpl-url">atlas.studio<b class="mpl-path">/</b></span><span class="mpl-spacer"></span></div>
     <div class="mpl-view">
       <section class="mpl-page mpl-home" data-page="home" tabindex="-1" aria-label="Home page">
-        <span class="mpl-pill">New · Motion Atlas 2.0</span>
-        <h3>Make it move<span>.</span></h3>
-        <p>Springs, curves and transitions that feel inevitable.</p>
-        <div class="mpl-feats"><span></span><span></span><span></span></div>
+        <div class="mpl-home-copy">
+          <span class="ma-label"><span class="mpl-live-dot" aria-hidden="true"></span>available · 01.27</span>
+          <h3>make it <em>move.</em></h3>
+          <p>Springs, curves and transitions that feel inevitable, or at least intentional.</p>
+        </div>
+        <span class="mpl-hero" aria-hidden="true"></span>
       </section>
       <section class="mpl-page mpl-work" data-page="work" tabindex="-1" aria-label="Work page" hidden>
-        <div class="mpl-work-head"><h3>Selected work</h3><span>06 projects</span></div>
-        <div class="mpl-tiles"><span style="--a:268;--b:330"></span><span style="--a:190;--b:240"></span><span style="--a:30;--b:350"></span><span style="--a:150;--b:200"></span><span style="--a:300;--b:250"></span><span style="--a:70;--b:30"></span></div>
+        <div class="mpl-work-head"><h3>selected <em>work</em></h3><span class="ma-label">index · 6 builds</span></div>
+        <div class="mpl-tiles">
+          <span style="--img:url(/assets/img/dunes-sm.webp)"><b>dunes</b></span><span style="--img:url(/assets/img/glass-sm.webp)"><b>frosted</b></span><span style="--img:url(/assets/img/night-sm.webp)"><b>shinjuku</b></span>
+          <span style="--img:url(/assets/img/forest-sm.webp)"><b>pines</b></span><span style="--img:url(/assets/img/concrete-sm.webp)"><b>one window</b></span><span style="--img:url(/assets/img/stars-sm.webp)"><b>the core</b></span>
+        </div>
       </section>
       <div class="mpl-overlay" aria-hidden="true"></div>
     </div>

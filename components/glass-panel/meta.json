@@ -2,14 +2,29 @@
   "id": "glass-panel",
   "title": "Glass Panel 2.0",
   "section": "lighting",
-  "description": "Glassmorphism done properly: heavy blur with saturation boost over drifting colour, a specular gradient edge, a faint chromatic refraction rim, grain, and a highlight that tracks your pointer.",
-  "tags": ["glassmorphism", "backdrop-filter", "blur", "specular", "lighting", "frosted"],
-  "heavy": false,
-  "stageHeight": 440,
-  "props": [
-    {"name": "--mx / --my", "default": "20% / 0%", "desc": "Light position inside each panel (set by pointer)."},
-    {"name": "--hl", "default": "0.55", "desc": "Highlight strength."}
+  "description": "Frosted glass done properly, over a real rainy-street photograph: heavy blur with a saturation lift, a specular gradient edge, grain, and a highlight that tracks your pointer across every panel.",
+  "tags": [
+    "glassmorphism",
+    "backdrop-filter",
+    "blur",
+    "specular",
+    "lighting",
+    "frosted"
   ],
-  "a11y": "Real buttons and a labelled progressbar; text uses semantic tokens so contrast holds in light theme; blob drift and chip float stop under reduced motion.",
-  "usage": "Add .mgp-glass to any panel over a colourful background; the ::before draws the specular edge (masked ring) and ::after the sheen + grain. The script is optional and only writes pointer coordinates per panel, batched in one rAF."
+  "heavy": false,
+  "stageHeight": 480,
+  "props": [
+    {
+      "name": "--mx / --my",
+      "default": "20% / 0%",
+      "desc": "Light position inside each panel (set by pointer)."
+    },
+    {
+      "name": "--hl",
+      "default": "0.55",
+      "desc": "Highlight strength."
+    }
+  ],
+  "a11y": "Real buttons and a labelled progressbar; the photo is decorative; glass text stays paper over the dark photo in both themes; photo drift and chip float stop under reduced motion.",
+  "usage": "Put .mgp-glass panels over any photo (here .mgp-photo, an <img> with a soft scrim). The ::before draws the specular edge (masked ring), ::after the sheen + grain. The script is optional and only writes pointer coordinates per panel, batched in one rAF. Lime is reserved for the one live value (progress)."
 }

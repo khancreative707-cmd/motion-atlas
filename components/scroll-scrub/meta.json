@@ -2,13 +2,28 @@
   "id": "scroll-scrub",
   "title": "Scroll Scrub",
   "section": "scroll",
-  "description": "Scroll position scrubs an animation frame by frame: a progress ring fills, a path draws itself and a counter ticks from 0 to 100%. Runs entirely on CSS scroll-driven animations, with a tiny JS fallback.",
-  "tags": ["scroll-timeline", "animation-timeline", "scrub", "progress", "svg", "path"],
+  "description": "A sticky panel where scroll position is the playhead: a giant serif counter, a circular photo reveal, a ring and a path all scrub with the inner scroller via CSS animation-timeline, with a JS fallback driving the same custom property.",
+  "tags": [
+    "scroll-timeline",
+    "animation-timeline",
+    "scrub",
+    "progress",
+    "svg",
+    "path"
+  ],
   "heavy": false,
-  "stageHeight": 440,
+  "stageHeight": 500,
   "props": [
-    {"name": "--mss-p", "default": "0 → 1", "desc": "Registered number property animated by the scroll timeline; read it anywhere inside the panel."},
-    {"name": "scroll-timeline", "default": "--mss-t block", "desc": "Named timeline on the scroller; point any descendant's animation-timeline at it."}
+    {
+      "name": "--mss-p",
+      "default": "0 → 1",
+      "desc": "Registered number property animated by the scroll timeline; read it anywhere inside the panel."
+    },
+    {
+      "name": "scroll-timeline",
+      "default": "--mss-t block",
+      "desc": "Named timeline on the scroller; point any descendant's animation-timeline at it."
+    }
   ],
   "a11y": "No autoplay: motion only follows the user's own scroll; the counter is exposed as a progressbar with aria-valuenow (JS keeps it in sync).",
   "usage": "The scroller declares `scroll-timeline: --mss-t block` and the sticky panel animates the registered property `--mss-p` from 0 to 1 against it. Everything (ring dashoffset, path drawing, colours) is just `calc()` off `--mss-p`, so adding a new scrubbed effect is one line of CSS. Browsers without `animation-timeline` get the same variable set by a passive scroll listener."

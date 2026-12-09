@@ -16,7 +16,7 @@ export function ParallaxScene({ range = 260, children }) {
     return () => { el.removeEventListener("scroll", onScroll); cancelAnimationFrame(raf); };
   }, [range]);
   return (
-    <div className="ma-parallax-layers">
+    <div className="ma-parallax-layers ma-scene">
       <div className="mpa-viewport" ref={vp}><div className="mpa-track"><div className="mpa-scene" ref={scene}>{children}</div></div></div>
     </div>
   );

@@ -2,16 +2,40 @@
   "id": "buttons",
   "title": "Button Set",
   "section": "inputs",
-  "description": "A complete, quietly confident button system: primary, secondary, outline and ghost, a beam-bordered shimmer, liquid-fill hover, a split button with menu, icon buttons, sizes and a loading-to-success morph that collapses to a spinner and draws a check.",
-  "tags": ["button", "split-button", "menu", "loading", "success", "shimmer", "micro-interaction"],
+  "description": "An editorial specimen sheet for a complete button system: a lime signal primary with ink text, paper secondary, hairline outline and ghost, a conic-beam upgrade, liquid fill, a split action with menu, tactile icon buttons, a measured size scale, glass over a photograph and a loading-to-success morph that draws a check.",
+  "tags": [
+    "button",
+    "split-button",
+    "menu",
+    "loading",
+    "success",
+    "shimmer",
+    "micro-interaction"
+  ],
   "heavy": false,
-  "stageHeight": 480,
+  "stageHeight": 760,
   "props": [
-    {"name": "class mbt-primary | mbt-secondary | mbt-outline | mbt-ghost", "default": "mbt-primary", "desc": "Visual variant on any .mbt-btn."},
-    {"name": "class mbt-sm | mbt-lg | mbt-pill", "default": "medium", "desc": "Size and shape modifiers."},
-    {"name": "data-state (on .mbt-morph)", "default": "idle", "desc": "idle | loading | success — the script drives this, or set it yourself."},
-    {"name": "data-label (menu items)", "default": "-", "desc": "Text the split button's main action adopts when that item is chosen."}
+    {
+      "name": "class mbt-primary | mbt-secondary | mbt-outline | mbt-ghost | mbt-glass",
+      "default": "mbt-primary",
+      "desc": "Visual variant on any .mbt-btn (lime signal, paper, hairline, ghost, frosted glass for use over imagery)."
+    },
+    {
+      "name": "class mbt-sm | mbt-lg | mbt-square",
+      "default": "medium pill",
+      "desc": "Size (32 / 42 / 52px) and shape modifiers; buttons are pills unless mbt-square."
+    },
+    {
+      "name": "data-state (on .mbt-morph)",
+      "default": "idle",
+      "desc": "idle | loading | success — the script drives this, or set it yourself."
+    },
+    {
+      "name": "data-label (menu items)",
+      "default": "-",
+      "desc": "Text the split button's main action adopts when that item is chosen."
+    }
   ],
   "a11y": "Native buttons; split menu is role=menu with menuitemradio, arrow/Home/End/Esc and focus return; icon buttons are labelled, like is aria-pressed; morph sets aria-busy and announces via a live region; motion collapses under reduced motion.",
-  "usage": "Copy the markup for the variants you need — every style is a class on a plain <button>. Mount the script for the interactive pieces (liquid entry point, split menu, morph). To wire the morph to real work, set data-state to \"loading\" before your request and \"success\" when it resolves; tint everything with --ma-hue."
+  "usage": "Copy the markup for the variants you need — every style is a class on a plain <button> inside .ma-buttons. Keep the signal (mbt-primary) to one action per view; use mbt-glass only over photography. Mount the script for the interactive pieces (liquid entry point, split menu, morph). Wire the morph by setting data-state to \"loading\" before your request and \"success\" when it resolves."
 }

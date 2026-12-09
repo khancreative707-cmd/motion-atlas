@@ -34,8 +34,10 @@ export default function mount(root) {
 
   const group = el.querySelector(".mrs-light");
   const btns = [...group.querySelectorAll("button")];
+  const readout = el.querySelector(".mrs-readout");
   const setDir = (b) => {
     el.dataset.light = b.dataset.dir;
+    if (readout) readout.textContent = b.dataset.dir === "overhead" ? "overhead" : `from ${b.dataset.dir.replace("-", " ")}`;
     btns.forEach((x) => x.setAttribute("aria-checked", String(x === b)));
   };
   const onClick = (e) => { const b = e.target.closest("button"); if (b) setDir(b); };

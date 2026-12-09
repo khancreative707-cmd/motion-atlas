@@ -18,5 +18,8 @@ export function GlassPanel({ children, className = "", ...rest }) {
   return <section ref={ref} className={`mgp-glass ${className}`} {...rest}>{children}</section>;
 }
 
-// Usage: <div className="ma-glass-panel"><div className="mgp-blobs"><i className="mgp-b1"/><i className="mgp-b2"/><i className="mgp-b3"/></div>
-//          <div className="mgp-scene"><GlassPanel className="mgp-main">…</GlassPanel></div></div>
+// Usage:
+// <div className="ma-glass-panel">
+//   <div className="mgp-photo" aria-hidden="true"><img src="/assets/img/night.webp" alt="" /></div>
+//   <div className="mgp-scene"><GlassPanel className="mgp-main">…</GlassPanel></div>
+// </div>

@@ -2,13 +2,28 @@
   "id": "parallax-layers",
   "title": "Parallax Layers",
   "section": "scroll",
-  "description": "A night landscape built from stacked SVG and gradient layers (stars, moon, three mountain ranges, drifting fog), each moving at its own depth as you scroll the inner viewport.",
-  "tags": ["parallax", "scroll", "depth", "svg", "landscape", "layers"],
+  "description": "A real star-field photograph behind a giant serif title and three mountain ranges, each layer moving at its own depth as you scroll the inner viewport. The nearest ridge is painted in the page colour, so the scene dissolves into the canvas in both dark and light themes.",
+  "tags": [
+    "parallax",
+    "scroll",
+    "depth",
+    "svg",
+    "landscape",
+    "layers"
+  ],
   "heavy": false,
-  "stageHeight": 440,
+  "stageHeight": 480,
   "props": [
-    {"name": "data-depth", "default": "0–1 per layer", "desc": "How strongly a layer moves with scroll; 0 is fixed to the sky, 1 moves fastest."},
-    {"name": "data-range", "default": "300", "desc": "Pixels a depth-1 layer travels over the full scroll (on the scene)."}
+    {
+      "name": "data-depth",
+      "default": "0–1 per layer",
+      "desc": "How strongly a layer moves with scroll; 0 is fixed to the sky, 1 moves fastest."
+    },
+    {
+      "name": "data-range",
+      "default": "300",
+      "desc": "Pixels a depth-1 layer travels over the full scroll (on the scene)."
+    }
   ],
   "a11y": "Decorative scene marked aria-hidden; text stays real; reduced motion reduces travel to 25% and disables fog drift.",
   "usage": "Each `.mpa-layer` gets a `data-depth`; call `mount(container)` and the script maps the scroller's progress to translate3d on every layer inside one rAF per scroll. Swap the SVG paths for your own art; keep layers absolutely positioned and slightly oversized so edges never show."

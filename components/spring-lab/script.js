@@ -72,7 +72,7 @@ export default function mount(root) {
   const readColors = () => {
     const cs = getComputedStyle(el);
     const g = (n, f) => cs.getPropertyValue(n).trim() || f;
-    colors = { brand: g("--ma-brand", "#8b5cf6"), accent: g("--ma-accent", "#22d3ee"), grid: g("--ma-border", "rgba(255,255,255,.08)"), strong: g("--ma-border-strong", "rgba(255,255,255,.16)"), text: g("--ma-fg-subtle", "#888"), font: g("--ma-font-mono", "monospace") };
+    colors = { brand: g("--ma-fg", "#f2f1ea"), dot: g("--ma-signal", "#d0ff41"), accent: g("--ma-fg-subtle", "#8a877b"), grid: g("--ma-border", "rgba(255,255,255,.08)"), strong: g("--ma-border-strong", "rgba(255,255,255,.16)"), text: g("--ma-fg-subtle", "#888"), font: g("--ma-font-mono", "monospace") };
   };
   const size = () => {
     const dpr = Math.min(1.5, window.devicePixelRatio || 1);
@@ -120,13 +120,13 @@ export default function mount(root) {
     const grad = ctx.createLinearGradient(0, T, 0, h - B);
     ctx.save();
     ctx.lineTo(end[0], Y(0)); ctx.lineTo(pts[0][0], Y(0)); ctx.closePath();
-    try { grad.addColorStop(0, colors.brand); grad.addColorStop(1, "transparent"); } catch (_) { grad.addColorStop(0, "#8b5cf6"); grad.addColorStop(1, "rgba(0,0,0,0)"); }
-    ctx.globalAlpha = 0.16; ctx.fillStyle = grad; ctx.fill();
+    try { grad.addColorStop(0, colors.brand); grad.addColorStop(1, "transparent"); } catch (_) { grad.addColorStop(0, "#f2f1ea"); grad.addColorStop(1, "rgba(0,0,0,0)"); }
+    ctx.globalAlpha = 0.07; ctx.fillStyle = grad; ctx.fill();
     ctx.restore();
     ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
     pts.forEach(([px, py]) => ctx.lineTo(px, py));
     ctx.lineTo(end[0], end[1]);
-    ctx.strokeStyle = colors.brand; ctx.lineWidth = 2.25; ctx.lineJoin = "round"; ctx.stroke();
+    ctx.strokeStyle = colors.brand; ctx.lineWidth = 1.75; ctx.lineJoin = "round"; ctx.stroke();
     // settle marker
     const sx = X(Math.min(span, sim.settle));
     ctx.strokeStyle = colors.accent; ctx.globalAlpha = 0.6; ctx.setLineDash([2, 3]);
@@ -139,8 +139,8 @@ export default function mount(root) {
         const i = Math.min(sim.xs.length - 1, Math.round(e * 60));
         const px = X(e), py = Y(sim.xs[i] ?? 1);
         ctx.strokeStyle = colors.strong; ctx.beginPath(); ctx.moveTo(px, T - 8); ctx.lineTo(px, h - B); ctx.stroke();
-        ctx.fillStyle = colors.brand; ctx.beginPath(); ctx.arc(px, py, 5, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(px, py, 2, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = colors.dot; ctx.beginPath(); ctx.arc(px, py, 5.5, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = "#171714"; ctx.lineWidth = 1.25; ctx.stroke(); ctx.lineWidth = 1;
       }
     }
   }

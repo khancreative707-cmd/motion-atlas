@@ -2,13 +2,28 @@
   "id": "tilt-card",
   "title": "Tilt Card",
   "section": "gestures",
-  "description": "A card that leans toward the pointer in true 3D with a specular glare that slides across its surface, then springs back flat. On touch it idles with a slow, gyroscope-free sway.",
-  "tags": ["3d", "perspective", "spring", "glare", "hover", "card"],
+  "description": "A photo-backed member card that tilts toward the cursor on damped springs, with a moving glare and content floating 40px above the image. An editorial caption reads out the live rotation; on touch it sways on its own.",
+  "tags": [
+    "3d",
+    "perspective",
+    "spring",
+    "glare",
+    "hover",
+    "card"
+  ],
   "heavy": false,
-  "stageHeight": 440,
+  "stageHeight": 500,
   "props": [
-    {"name": "data-max", "default": "14", "desc": "Maximum tilt in degrees."},
-    {"name": "data-glare", "default": "0.55", "desc": "Glare opacity at full tilt (0–1)."}
+    {
+      "name": "data-max",
+      "default": "14",
+      "desc": "Maximum tilt in degrees."
+    },
+    {
+      "name": "data-glare",
+      "default": "0.55",
+      "desc": "Glare opacity at full tilt (0–1)."
+    }
   ],
   "a11y": "Purely decorative motion on a focusable article; focus tilts it slightly; reduced motion keeps it flat with a static glare.",
   "usage": "Wrap any content in `.mtc-card` inside `.ma-tilt-card` and call `mount(container)`. Rotation is driven by two damped springs from core.js, the glare by CSS variables (--mtc-gx/--mtc-gy/--mtc-ga), so you can restyle the highlight freely. Tune `data-max` on the card for subtler or wilder tilt."

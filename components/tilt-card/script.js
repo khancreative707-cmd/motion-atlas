@@ -4,6 +4,8 @@ export default function mount(root) {
   const card = root.querySelector(".mtc-card");
   if (!card) return () => {};
   if (reduced()) { card.style.transform = ""; return () => {}; }
+  const read = root.querySelector(".mtc-read");
+  let lastRead = "";
   const max = parseFloat(card.dataset.max || 14);
   const glare = parseFloat(card.dataset.glare || 0.55);
   let rx = 0, ry = 0, gx = 50, gy = 50, ga = 0;
@@ -12,6 +14,8 @@ export default function mount(root) {
     card.style.setProperty("--mtc-gx", gx + "%");
     card.style.setProperty("--mtc-gy", gy + "%");
     card.style.setProperty("--mtc-ga", ga.toFixed(3));
+    const t = `rx ${rx.toFixed(1)}° · ry ${ry.toFixed(1)}°`;
+    if (read && t !== lastRead) { lastRead = t; read.textContent = t; }
   };
   const cfg = { ...springs.bouncy, damping: 18 };
   const sx = spring(0, { ...cfg, onUpdate: (v) => { rx = v; render(); } });
@@ -43,5 +47,5 @@ export default function mount(root) {
     });
     offs.push(stop);
   }
-  return () => { offs.forEach((f) => f()); sx.stop(); sy.stop(); sa.stop(); card.style.transform = ""; ["--mtc-gx", "--mtc-gy", "--mtc-ga"].forEach((p) => card.style.removeProperty(p)); };
+  return () => { offs.forEach((f) => f()); sx.stop(); sy.stop(); sa.stop(); card.style.transform = ""; if (read) read.textContent = "rx 0.0° · ry 0.0°"; ["--mtc-gx", "--mtc-gy", "--mtc-ga"].forEach((p) => card.style.removeProperty(p)); };
 }

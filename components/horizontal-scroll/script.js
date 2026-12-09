@@ -25,7 +25,7 @@ export default function mount(root) {
     const p = dist ? local / dist : 0;
     track.style.transform = `translate3d(${-local}px, 0, 0)`;
     if (bar) bar.style.transform = `scaleX(${p})`;
-    if (count) count.textContent = String(Math.min(cards.length, Math.round(p * (cards.length - 1)) + 1)).padStart(2, "0");
+    if (count) count.textContent = String(Math.min(cards.length, Math.round(p * (cards.length - 1)) + 1)).padStart(3, "0");
     if (par) {
       const vw = vp.clientWidth;
       cards.forEach((c, i) => {

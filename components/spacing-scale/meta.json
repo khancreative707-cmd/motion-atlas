@@ -2,13 +2,27 @@
   "id": "spacing-scale",
   "title": "Spacing Scale",
   "section": "foundations",
-  "description": "The strict 4px spacing scale drawn as a real ruler: every token's name, px and rem side by side. Hover a step and a live card springs its padding and gap to that value.",
-  "tags": ["tokens", "spacing", "4px-grid", "layout", "ruler"],
+  "description": "The strict 4px spacing scale drawn as a real ruler beside a huge serif readout. Hover a step and a photo card springs its padding and a button pair springs its gap to that value — the active bar lights up in signal lime.",
+  "tags": [
+    "tokens",
+    "spacing",
+    "4px-grid",
+    "layout",
+    "ruler"
+  ],
   "heavy": false,
-  "stageHeight": 480,
+  "stageHeight": 640,
   "props": [
-    {"name": "--k", "default": "2.3", "desc": "Visual magnification of the ruler bars (bars are true token widths × k)."},
-    {"name": "--ma-spacing-scale-active", "default": "var(--ma-space-4)", "desc": "Registered <length> the preview reads, so padding and gap animate on a spring."}
+    {
+      "name": "--k",
+      "default": "2.3",
+      "desc": "Visual magnification of the ruler bars (bars are true token widths × k)."
+    },
+    {
+      "name": "--ma-spacing-scale-active",
+      "default": "var(--ma-space-4)",
+      "desc": "Registered <length> the preview reads, so padding and gap animate on a spring."
+    }
   ],
   "a11y": "The ruler is a listbox: arrow keys, Home/End move the selection, which the preview announces politely. Reduced motion removes the spring transitions.",
   "usage": "Use --ma-space-* for every padding, gap and margin so layouts land on the 4px grid. The preview trick is reusable: register a <length> custom property with @property, transition it, and drive padding/gap from it to animate spacing changes."

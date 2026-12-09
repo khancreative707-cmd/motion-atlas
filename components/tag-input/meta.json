@@ -2,13 +2,28 @@
   "id": "tag-input",
   "title": "Tag Input",
   "section": "inputs",
-  "description": "A chip input that feels alive: tags spring in with a blur, siblings glide into place when one leaves (FLIP), duplicates wiggle instead of erroring, and Backspace arms the last chip before removing it.",
-  "tags": ["tags", "chips", "combobox", "autocomplete", "flip", "form"],
+  "description": "A publish panel beside a photo-essay cover: topics become pills that spring in, FLIP siblings glide when one leaves, suggestions filter as you type, duplicates nudge, and Backspace twice lets the last one go.",
+  "tags": [
+    "tags",
+    "chips",
+    "combobox",
+    "autocomplete",
+    "flip",
+    "form"
+  ],
   "heavy": false,
-  "stageHeight": 460,
+  "stageHeight": 560,
   "props": [
-    {"name": "MAX", "default": "8", "desc": "Tag limit (top of script.js)."},
-    {"name": "SUGGESTIONS", "default": "20 tools", "desc": "[name, category, hue] triples; hue tints the chip dot. Unknown tags get a hashed hue."}
+    {
+      "name": "MAX",
+      "default": "8",
+      "desc": "Tag limit (top of script.js)."
+    },
+    {
+      "name": "SUGGESTIONS",
+      "default": "20 tools",
+      "desc": "[name, category, hue] triples; hue tints the chip dot. Unknown tags get a hashed hue."
+    }
   ],
   "a11y": "Input is a combobox (aria-expanded, aria-controls, aria-activedescendant) over a listbox; Arrow keys move, Enter adds, Esc closes; chips are a labelled list with named remove buttons; adds/removes/limits announced via aria-live; animations dropped under reduced motion.",
   "usage": "Drop in the markup and mount(). Enter or comma commits the typed text or the highlighted suggestion; pasting 'a, b, c' adds all three. Replace SUGGESTIONS with your data (or fetch in renderList) and read the current tags from the [data-tag] chips."

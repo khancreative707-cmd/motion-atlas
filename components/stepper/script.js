@@ -1,6 +1,6 @@
 import { clamp, reduced } from "../../js/core.js";
 
-const STEPS = ["Account", "Profile", "Plan", "Review"];
+const STEPS = ["Curator", "Cover", "City", "Review"];
 
 export default function mount(root) {
   const el = root.querySelector(".ma-stepper");
@@ -31,10 +31,10 @@ export default function mount(root) {
     const region = el.querySelector('input[name="mst-r"]:checked')?.value || "—";
     const cname = color?.parentElement.querySelector("b")?.textContent || "—";
     review.innerHTML = "";
-    [["Owner", name], ["Email", email], ["Colour", cname], ["Region", region]].forEach(([k, v]) => {
+    [["Owner", name], ["Email", email], ["Cover", cname], ["Opens in", region]].forEach(([k, v]) => {
       const dt = document.createElement("dt"); dt.textContent = k;
       const dd = document.createElement("dd");
-      if (k === "Colour" && color) { const i = document.createElement("i"); i.style.setProperty("--h", color.value); dd.append(i); }
+      if (k === "Cover" && color) { const i = document.createElement("i"); i.style.backgroundImage = `url(/assets/img/${color.value}-sm.webp)`; dd.append(i); }
       dd.append(document.createTextNode(v));
       review.append(dt, dd);
     });
@@ -55,7 +55,7 @@ export default function mount(root) {
     next.textContent = done ? "Start over" : cur === STEPS.length - 1 ? "Create project" : "Continue";
     count.textContent = done ? "Done" : `${cur + 1} / ${STEPS.length}`;
     const label = done ? "Created" : STEPS[cur];
-    crumb.textContent = `New project · ${label}`;
+    crumb.textContent = `New exhibition · ${label}`;
     if (!reduced()) { crumb.classList.remove("is-swap"); void crumb.offsetWidth; crumb.classList.add("is-swap"); }
   };
 

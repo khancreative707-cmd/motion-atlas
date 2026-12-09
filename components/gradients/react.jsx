@@ -1,7 +1,7 @@
 // React: <Spotlight> — the pointer-driven tile. The other three tiles are pure CSS; paste demo.html markup as JSX.
 import { useEffect, useRef } from "react";
 
-export function Spotlight({ children = "Spotlight" }) {
+export function Spotlight({ children = "look here." }) {
   const ref = useRef(null);
   useEffect(() => {
     const el = ref.current;

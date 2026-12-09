@@ -1,4 +1,4 @@
-// <Coverflow items={[{ title, sub, art: "cf-art-0" }]} start={3} />
+// <Coverflow items={[{ title: "The Hall", sub: "004 / 007 — Tokyo, 13:05", src: "/assets/img/hall-sm.webp", alt: "Figure in a light shaft" }]} start={3} />
 // Render inside <div className="ma-coverflow"> so style.css applies. Copy js/core.js as ./core.js
 import { useEffect, useRef, useState } from "react";
 import { spring, clamp } from "./core";
@@ -47,8 +47,8 @@ export function Coverflow({ items, start = 0 }) {
         onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerUp}>
         <div className="cf-track">
           {items.map((it, i) => (
-            <div key={i} ref={(el) => (slideRefs.current[i] = el)} className="cf-slide" role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${n}: ${it.title}`}>
-              <div className={`cf-cover ${it.art}`}><span className="cf-cover-t" aria-hidden="true">{it.title}</span></div>
+            <div key={i} ref={(el) => (slideRefs.current[i] = el)} className="cf-slide" role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${n}: ${it.title}`} aria-hidden={i !== index ? "true" : "false"}>
+              <div className="cf-cover"><img src={it.src} alt={it.alt || ""} loading="lazy" decoding="async" draggable="false" /><span className="cf-cover-n" aria-hidden="true">{String(i + 1).padStart(3, "0")}</span><span className="cf-cover-t" aria-hidden="true">{it.title}</span></div>
             </div>
           ))}
         </div>

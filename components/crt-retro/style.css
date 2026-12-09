@@ -1,12 +1,18 @@
 /* Deliberately stylistic: a CRT is always a dark tube in a beige-grey bezel, regardless of theme */
-.ma-crt-retro { --ph: oklch(0.86 0.2 145); --ph-dim: oklch(0.6 0.15 145); min-height: 440px; display: grid; place-items: center; padding: clamp(14px, 4vw, 36px); background: radial-gradient(80% 70% at 50% 40%, oklch(0.3 0.01 90), oklch(0.16 0.005 90)); font-family: var(--ma-font-mono); }
-.ma-crt-retro[data-phosphor="amber"] { --ph: oklch(0.84 0.16 70); --ph-dim: oklch(0.6 0.13 60); }
+.ma-crt-retro { --ph: oklch(0.93 0.21 128); --ph-dim: oklch(0.68 0.15 130); min-height: 500px; display: grid; grid-template-columns: minmax(0, 0.75fr) minmax(0, 620px); justify-content: center; align-items: center; align-content: center; gap: clamp(24px, 5vw, 64px); padding: 64px clamp(16px, 5vw, 56px) 40px; background: var(--ma-canvas); font-family: var(--ma-font-mono); }
+.ma-crt-retro .mcr-copy { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; font-family: var(--ma-font-sans); }
+.ma-crt-retro .mcr-h { margin: 0; font: 500 clamp(2.4rem, 1.3rem + 3.6vw, 4.2rem)/0.95 var(--ma-font-serif); font-variation-settings: 'opsz' 144; letter-spacing: -0.035em; color: var(--ma-fg); }
+.ma-crt-retro .mcr-h em { font-style: italic; font-weight: 400; color: var(--ma-fg-muted); }
+.ma-crt-retro .mcr-lede { margin: 0; font-size: var(--ma-text-sm); line-height: 1.6; color: var(--ma-fg-muted); max-width: 32ch; }
+.ma-crt-retro .mcr-cap { margin: 4px 0 0; padding-top: 12px; border-top: 1px solid var(--ma-border); width: 100%; font-size: 13px; color: var(--ma-fg-muted); }
+.ma-crt-retro .mcr-cap b { color: var(--ma-fg); font-weight: 600; } .ma-crt-retro .mcr-cap i { font-family: var(--ma-font-serif); }
+.ma-crt-retro[data-phosphor="ice"] { --ph: oklch(0.88 0.09 215); --ph-dim: oklch(0.64 0.07 215); }
 .ma-crt-retro[data-phosphor="white"] { --ph: oklch(0.94 0.03 240); --ph-dim: oklch(0.68 0.03 240); }
-.ma-crt-retro .mcr-bezel { width: min(100%, 640px); min-width: 0; box-sizing: border-box; padding: clamp(14px, 3vw, 26px) clamp(14px, 3vw, 26px) 14px; border-radius: 26px; background: linear-gradient(170deg, oklch(0.8 0.02 85), oklch(0.66 0.02 80)); box-shadow: inset 0 2px 0 oklch(1 0 0 / 0.5), inset 0 -3px 0 oklch(0 0 0 / 0.2), 0 30px 60px -20px oklch(0 0 0 / 0.7), 0 2px 4px oklch(0 0 0 / 0.4); }
+.ma-crt-retro .mcr-bezel { width: 100%; min-width: 0; padding: clamp(14px, 3vw, 26px) clamp(14px, 3vw, 26px) 14px; border-radius: 28px; background: linear-gradient(170deg, #ece9df, #cfcabb); box-shadow: inset 0 2px 0 oklch(1 0 0 / 0.7), inset 0 -3px 0 oklch(0 0 0 / 0.14), 0 0 0 1px oklch(0 0 0 / 0.12), 0 30px 60px -24px oklch(0 0 0 / 0.55), 0 2px 4px oklch(0 0 0 / 0.25); box-sizing: border-box; justify-self: center; }
 .ma-crt-retro .mcr-screen { position: relative; aspect-ratio: 4 / 3; max-height: 360px; width: 100%; overflow: hidden; outline: none; cursor: crosshair;
-  border-radius: 9% / 12%; background: radial-gradient(120% 110% at 50% 45%, oklch(0.2 0.03 160) 0%, oklch(0.1 0.01 160) 70%, oklch(0.05 0 0) 100%);
+  border-radius: 9% / 12%; background: radial-gradient(120% 110% at 50% 45%, oklch(0.2 0.03 130) 0%, oklch(0.1 0.01 130) 70%, oklch(0.05 0 0) 100%);
   box-shadow: inset 0 0 0 10px oklch(0.12 0.005 80), inset 0 0 70px 20px oklch(0 0 0 / 0.85), 0 0 0 2px oklch(0.45 0.01 80); }
-.ma-crt-retro[data-phosphor="amber"] .mcr-screen { background: radial-gradient(120% 110% at 50% 45%, oklch(0.2 0.03 60), oklch(0.1 0.01 60) 70%, oklch(0.05 0 0)); }
+.ma-crt-retro[data-phosphor="ice"] .mcr-screen { background: radial-gradient(120% 110% at 50% 45%, oklch(0.2 0.03 215), oklch(0.1 0.01 215) 70%, oklch(0.05 0 0)); }
 .ma-crt-retro[data-phosphor="white"] .mcr-screen { background: radial-gradient(120% 110% at 50% 45%, oklch(0.22 0.02 240), oklch(0.1 0.01 240) 70%, oklch(0.05 0 0)); }
 .ma-crt-retro .mcr-screen:focus-visible { box-shadow: inset 0 0 0 10px oklch(0.12 0.005 80), inset 0 0 70px 20px oklch(0 0 0 / 0.85), 0 0 0 3px var(--ma-border-focus); }
 .ma-crt-retro .mcr-content { position: absolute; inset: 9% 10%; min-width: 0; display: flex; flex-direction: column; gap: clamp(8px, 2vw, 14px); color: var(--ph); text-shadow: 0 0 2px var(--ph), 0 0 10px color-mix(in oklch, var(--ph) 60%, transparent), 0 0 22px color-mix(in oklch, var(--ph) 30%, transparent);
@@ -18,7 +24,7 @@
 .ma-crt-retro .mcr-prompt { color: var(--ph-dim); }
 .ma-crt-retro .mcr-cursor { animation: ma-crt-retro-blink 1s steps(1) infinite; }
 /* scanlines + aperture grille */
-.ma-crt-retro .mcr-scan { position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(180deg, oklch(0 0 0 / 0.38) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, oklch(0.6 0.2 25 / 0.05) 0 1px, oklch(0.6 0.2 145 / 0.05) 1px 2px, oklch(0.6 0.2 260 / 0.05) 2px 3px); mix-blend-mode: multiply; }
+.ma-crt-retro .mcr-scan { position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(180deg, oklch(0 0 0 / 0.38) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, oklch(0.6 0.2 25 / 0.05) 0 1px, oklch(0.6 0.2 145 / 0.05) 1px 2px, oklch(0.6 0.15 230 / 0.05) 2px 3px); mix-blend-mode: multiply; }
 .ma-crt-retro .mcr-roll { position: absolute; left: 0; right: 0; height: 30%; top: -30%; pointer-events: none; background: linear-gradient(180deg, transparent, color-mix(in oklch, var(--ph) 7%, transparent) 50%, transparent); animation: ma-crt-retro-roll 7s linear infinite; }
 .ma-crt-retro .mcr-glass { position: absolute; inset: 0; pointer-events: none; border-radius: inherit; background: radial-gradient(60% 40% at 30% 18%, oklch(1 0 0 / 0.09), transparent 70%), radial-gradient(130% 120% at 50% 50%, transparent 60%, oklch(0 0 0 / 0.6)); }
 /* glitch: brief, controlled, channel-split slices */
@@ -32,12 +38,14 @@
 @keyframes ma-crt-retro-blink { 50% { opacity: 0; } }
 @keyframes ma-crt-retro-roll { to { top: 100%; } }
 .ma-crt-retro .mcr-controls { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 6px 0; }
-.ma-crt-retro .mcr-badge { font: 700 11px/1 var(--ma-font-mono); letter-spacing: 0.2em; color: oklch(0.38 0.01 80); text-shadow: 0 1px 0 oklch(1 0 0 / 0.4); }
+.ma-crt-retro .mcr-badge { font: 700 11px/1 var(--ma-font-mono); letter-spacing: 0.2em; color: #3a3933; text-shadow: 0 1px 0 oklch(1 0 0 / 0.5); white-space: nowrap; }
+.ma-crt-retro .mcr-badge i { font: italic 400 13px/1 var(--ma-font-serif); letter-spacing: 0; color: #6f6d64; margin-left: 6px; }
 .ma-crt-retro .mcr-phos { display: inline-flex; gap: 6px; }
-.ma-crt-retro .mcr-phos button { width: 38px; height: 24px; border: 0; border-radius: 5px; cursor: pointer; font: 700 10px/1 var(--ma-font-mono); color: oklch(0.3 0.01 80); background: linear-gradient(180deg, oklch(0.86 0.02 85), oklch(0.72 0.02 80)); box-shadow: 0 2px 0 oklch(0.45 0.01 80), inset 0 1px 0 oklch(1 0 0 / 0.6); transition: transform 60ms, box-shadow 60ms; }
-.ma-crt-retro .mcr-phos button[aria-pressed="true"] { transform: translateY(2px); box-shadow: 0 0 0 oklch(0.45 0.01 80), inset 0 1px 3px oklch(0 0 0 / 0.3); color: oklch(0.2 0.01 80); }
+.ma-crt-retro .mcr-phos button { width: 38px; height: 24px; border: 0; border-radius: 5px; cursor: pointer; font: 700 10px/1 var(--ma-font-mono); color: #3a3933; background: linear-gradient(180deg, #f6f4ef, #d9d5c8); box-shadow: 0 2px 0 #8a877b, inset 0 1px 0 oklch(1 0 0 / 0.8); transition: transform 60ms, box-shadow 60ms; }
+.ma-crt-retro .mcr-phos button[aria-pressed="true"] { transform: translateY(2px); background: #d0ff41; box-shadow: 0 0 0 #8a877b, inset 0 1px 3px oklch(0 0 0 / 0.25); color: #171714; }
 .ma-crt-retro .mcr-phos button:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 2px; }
 .ma-crt-retro .mcr-power { width: 10px; height: 10px; border-radius: 50%; background: var(--ph); box-shadow: 0 0 8px var(--ph), inset 0 -1px 2px oklch(0 0 0 / 0.3); }
 @media (prefers-reduced-motion: reduce) { .ma-crt-retro .mcr-content, .ma-crt-retro .mcr-roll, .ma-crt-retro .mcr-cursor { animation: none; } .ma-crt-retro .mcr-roll { display: none; } }
 html[data-motion="reduced"] .ma-crt-retro .mcr-content, html[data-motion="reduced"] .ma-crt-retro .mcr-cursor { animation: none; }
 html[data-motion="reduced"] .ma-crt-retro .mcr-roll { display: none; }
+@media (max-width: 760px) { .ma-crt-retro { grid-template-columns: minmax(0, 1fr); } .ma-crt-retro .mcr-lede, .ma-crt-retro .mcr-cap, .ma-crt-retro .ma-scene-meta.tr { display: none; } .ma-crt-retro .mcr-h { font-size: 2.3rem; } .ma-crt-retro .mcr-badge i { display: none; } }

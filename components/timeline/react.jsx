@@ -41,7 +41,8 @@ export function Timeline({ items, title = "A year of shipping" }) {
               <time className="tl-date" dateTime={it.date}>{it.label}</time>
               <span className="tl-node" aria-hidden="true" />
               <div className="tl-card">
-                <div className="tl-card-top"><span className="tl-tag">{it.tag}</span></div>
+                {it.thumb && <img className="tl-thumb" src={it.thumb} alt="" loading="lazy" decoding="async" />}
+                <div className="tl-card-top"><span className="tl-n">{String(i + 1).padStart(3, "0")} / {String(items.length).padStart(3, "0")}</span><span className="tl-tag">{it.tag}</span></div>
                 <h4 className="tl-h">{it.title}</h4>
                 <p className="tl-p">{it.body}</p>
               </div>

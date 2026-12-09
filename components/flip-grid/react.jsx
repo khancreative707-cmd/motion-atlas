@@ -25,7 +25,7 @@ export function FlipGrid({ items, filters = ["all", "motion", "type", "color", "
   const snapshot = useFlip(gridRef, [key]);
   const shown = items.filter((i) => key === "all" || i.cat === key);
   return (
-    <div className="ma-flip-grid">
+    <div className="ma-flip-grid ma-scene">
       <div className="mfg-chips">
         {filters.map((f) => (
           <button key={f} className="mfg-chip" aria-pressed={f === key} onClick={() => { snapshot(); setKey(f); }}>{f}</button>
@@ -33,7 +33,7 @@ export function FlipGrid({ items, filters = ["all", "motion", "type", "color", "
       </div>
       <div className="mfg-grid" ref={gridRef}>
         {shown.map((i) => (
-          <button key={i.id} data-key={i.id} className="mfg-card" style={{ "--a": i.a, "--b": i.b }}>
+          <button key={i.id} data-key={i.id} className="mfg-card" style={{ "--img": `url(${i.src})`, "--img-lg": `url(${i.srcLarge || i.src})` }}>
             <span className="mfg-art" /><span className="mfg-info"><b>{i.title}</b><small>{i.cat}</small></span>
           </button>
         ))}

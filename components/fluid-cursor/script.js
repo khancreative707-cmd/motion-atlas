@@ -45,12 +45,13 @@ void main(){ float L = texture2D(uPressure, vL).x; float R = texture2D(uPressure
   vec2 v = texture2D(uVelocity, vUv).xy - vec2(R - L, T - B); gl_FragColor = vec4(v, 0.0, 1.0); }`,
   clear: HEAD + `uniform sampler2D uTexture; uniform float value;
 void main(){ gl_FragColor = value * texture2D(uTexture, vUv); }`,
-  display: HEAD + `uniform sampler2D uTexture; uniform vec3 bg; uniform float light;
-void main(){ vec3 c = texture2D(uTexture, vUv).rgb; float m = max(c.r, max(c.g, c.b));
+  display: HEAD + `uniform sampler2D uTexture; uniform vec3 bg; uniform vec3 fg; uniform float light;
+void main(){ vec3 c = texture2D(uTexture, vUv).rgb; float m = max(c.r, max(c.g, c.b)); float mn = min(c.r, min(c.g, c.b));
   float a = 1.0 - exp(-m * 2.6); vec3 hue = c / max(m, 0.0001);
-  vec3 ink = mix(hue, hue * 0.72, light);
-  vec3 col = mix(bg, ink, a * 0.95);
-  // soft vignette
+  // neutral dye renders as the theme's own ink/paper; saturated dye (the lime splats) keeps its colour
+  float sat = clamp((m - mn) / max(m, 0.0001) * 1.6, 0.0, 1.0);
+  vec3 ink = mix(fg, mix(hue, hue * 0.62, light), sat);
+  vec3 col = mix(bg, ink, a * mix(0.92, 0.85, light));
   vec2 q = vUv - 0.5; col *= 1.0 - (1.0 - light) * dot(q, q) * 0.55;
   gl_FragColor = vec4(col, 1.0); }`,
 };
@@ -62,10 +63,6 @@ function cssColor(str) {
     x.fillStyle = "#000"; x.fillStyle = str; x.fillRect(0, 0, 1, 1);
     const d = x.getImageData(0, 0, 1, 1).data; return [d[0] / 255, d[1] / 255, d[2] / 255];
   } catch { return [0.08, 0.08, 0.1]; }
-}
-function hsv(h, s, v) {
-  const i = Math.floor(h * 6), f = h * 6 - i, p = v * (1 - s), q = v * (1 - f * s), t = v * (1 - (1 - f) * s);
-  return [[v, t, p], [q, v, p], [p, v, t], [p, q, v], [t, p, v], [v, p, q]][i % 6];
 }
 
 export default function mount(root) {
@@ -143,7 +140,8 @@ export default function mount(root) {
   const styles = getComputedStyle(host);
   const bg = cssColor(styles.getPropertyValue("--ma-canvas").trim() || "#121218");
   const light = (bg[0] + bg[1] + bg[2]) / 3 > 0.5 ? 1 : 0;
-  const brandHue = (parseFloat(styles.getPropertyValue("--ma-hue")) || 268) / 360;
+  const fgc = cssColor(styles.getPropertyValue("--ma-fg").trim() || "#f2f1ea");
+  const lime = cssColor(styles.getPropertyValue("--ma-signal").trim() || "#d0ff41");
 
   const blit = (target, w, h) => {
     if (target) { gl.bindFramebuffer(gl.FRAMEBUFFER, target.f); gl.viewport(0, 0, target.w, target.h); }
@@ -152,13 +150,12 @@ export default function mount(root) {
   };
   const use = (k, texel) => { const P = progs[k]; gl.useProgram(P.p); if (P.u.texel) gl.uniform2f(P.u.texel, texel[0], texel[1]); return P.u; };
 
-  let hueShift = 0;
+  // ink / paper / lime: most splats are neutral (rendered as the theme's foreground), every fifth one is lime
+  let splatN = 0;
   const color = () => {
-    hueShift = (hueShift + 0.07) % 1;
-    // stay in a band around the brand hue for a cohesive palette
-    const h = (brandHue - 0.08 + Math.sin(hueShift * Math.PI * 2) * 0.2 + 1) % 1;
-    const c = hsv(h, 0.78, 1);
-    return [c[0] * 0.32, c[1] * 0.32, c[2] * 0.32];
+    splatN++;
+    const c = splatN % 5 === 0 ? lime : [1, 1, 1];
+    return [c[0] * 0.3, c[1] * 0.3, c[2] * 0.3];
   };
   const splat = (x, y, dx, dy, col, radius = 0.0028) => {
     const asp = canvas.width / canvas.height || 1.6;
@@ -190,7 +187,7 @@ export default function mount(root) {
   };
   const render = () => {
     const u = use("display", dye.read.tx);
-    gl.uniform1i(u.uTexture, dye.read.use(0)); gl.uniform3f(u.bg, bg[0], bg[1], bg[2]); gl.uniform1f(u.light, light);
+    gl.uniform1i(u.uTexture, dye.read.use(0)); gl.uniform3f(u.bg, bg[0], bg[1], bg[2]); gl.uniform3f(u.fg, fgc[0], fgc[1], fgc[2]); gl.uniform1f(u.light, light);
     blit(null, canvas.width, canvas.height);
   };
 

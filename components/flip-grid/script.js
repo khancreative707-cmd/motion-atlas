@@ -50,7 +50,7 @@ export default function mount(root) {
   const flipBetween = (fromRect, toEl, reverse) => {
     const to = toEl.getBoundingClientRect();
     const dx = fromRect.left - to.left, dy = fromRect.top - to.top, sx = fromRect.width / to.width, sy = fromRect.height / to.height;
-    const kf = [{ transform: `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})`, borderRadius: `${16 / sx}px / ${16 / sy}px` }, { transform: "none", borderRadius: "24px" }];
+    const kf = [{ transform: `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})`, borderRadius: `${22 / sx}px / ${22 / sy}px` }, { transform: "none", borderRadius: "24px" }];
     return track(toEl.animate(reverse ? kf.reverse() : kf, { duration: dur, easing: EASE, fill: reverse ? "forwards" : "none" }));
   };
   const open = (card) => {
@@ -58,8 +58,8 @@ export default function mount(root) {
     openCard = card;
     const art = card.querySelector(".mfg-art");
     const from = art.getBoundingClientRect();
-    detail.style.setProperty("--a", card.style.getPropertyValue("--a"));
-    detail.style.setProperty("--b", card.style.getPropertyValue("--b"));
+    detail.style.setProperty("--img", card.style.getPropertyValue("--img"));
+    detail.style.setProperty("--img-lg", card.style.getPropertyValue("--img-lg"));
     detail.querySelector(".mfg-d-title").textContent = card.querySelector("b").textContent;
     detail.querySelector(".mfg-d-cat").textContent = card.querySelector("small").textContent;
     detail.querySelector(".mfg-d-desc").textContent = card.dataset.desc || "";

@@ -2,14 +2,33 @@
   "id": "contextual-cursor",
   "title": "Contextual Cursor",
   "section": "cursors",
-  "description": "A custom cursor that quietly morphs into a View, Play or Drag badge depending on what it is over, easing between shapes with a spring. It only exists inside its stage, so the rest of the page keeps the native pointer.",
-  "tags": ["cursor", "hover", "badge", "portfolio", "drag", "morph"],
+  "description": "A cursor that reads the room over a photo portfolio: it grows into a VIEW pill over project photographs, a lime PLAY disc over the showreel still and a DRAG handle over the thumbnail archive, springing between shapes with labels that cross-fade in.",
+  "tags": [
+    "cursor",
+    "hover",
+    "badge",
+    "portfolio",
+    "drag",
+    "morph"
+  ],
   "heavy": false,
-  "stageHeight": 460,
+  "stageHeight": 500,
   "props": [
-    {"name": "data-cursor", "default": "", "desc": "view | play | drag on any element inside the root picks the badge shown over it."},
-    {"name": "data-cursor-label", "default": "", "desc": "Optional custom text for the badge on that element."},
-    {"name": "data-follow", "default": "22", "desc": "Follow stiffness of the cursor (higher = tighter)."}
+    {
+      "name": "data-cursor",
+      "default": "",
+      "desc": "view | play | drag on any element inside the root picks the badge shown over it."
+    },
+    {
+      "name": "data-cursor-label",
+      "default": "",
+      "desc": "Optional custom text for the badge on that element."
+    },
+    {
+      "name": "data-follow",
+      "default": "22",
+      "desc": "Follow stiffness of the cursor (higher = tighter)."
+    }
   ],
   "a11y": "Purely a pointer enhancement: targets stay real links/buttons with visible focus rings, the native cursor is hidden only while the pointer is inside the stage, touch devices get an auto-playing ghost preview, and reduced motion shows a static badge.",
   "usage": "Tag elements with `data-cursor=\"view|play|drag\"` and call `mount(container)`. The script appends nothing outside the root: one absolutely-positioned cursor is lerped toward the pointer in a visibility-paused rAF loop, and its shape is pure CSS keyed off `data-type`, so adding a new badge is one CSS rule."

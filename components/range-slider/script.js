@@ -70,6 +70,7 @@ export default function mount(root) {
       });
       const a = vals.length > 1 ? pct(vals[0]) : 0, b = pct(vals[vals.length - 1]);
       sl.style.setProperty("--a", a); sl.style.setProperty("--b", b);
+      el.style.setProperty(`--mrs-${name}`, b.toFixed(4)); // lets the scene (e.g. the print's exposure) follow any slider
       if (out) out.textContent = vals.length > 1 ? `${fmt(vals[0])} – ${fmt(vals[1])}` : fmt(vals[0]);
       bars.forEach((bar, i) => {
         const lo = i / bars.length, hi = (i + 1) / bars.length;

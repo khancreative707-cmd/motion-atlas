@@ -1,4 +1,4 @@
-// React: <HorizontalScroll>{cards as <a className="mhs-card">…</a>}</HorizontalScroll> — uses style.css.
+// React: <HorizontalScroll>{cards as <a className="mhs-card"><span className="mhs-frame"><span className="mhs-art"><img …/></span></span><span className="mhs-meta">…</span></a>}</HorizontalScroll> — uses style.css.
 import { useEffect, useRef } from "react";
 
 export function HorizontalScroll({ children }) {
@@ -21,7 +21,7 @@ export function HorizontalScroll({ children }) {
     return () => { ro.disconnect(); el.removeEventListener("scroll", onScroll); cancelAnimationFrame(raf); };
   }, []);
   return (
-    <div className="ma-horizontal-scroll">
+    <div className="ma-horizontal-scroll ma-scene">
       <div className="mhs-viewport" ref={vp}>
         <section className="mhs-section" ref={section}>
           <div className="mhs-sticky" ref={sticky}><div className="mhs-track" ref={track}>{children}</div></div>

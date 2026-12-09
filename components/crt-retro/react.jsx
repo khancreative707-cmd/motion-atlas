@@ -1,4 +1,4 @@
-// React: <CRT phosphor="amber" title="MOTION//ATLAS">{children}</CRT>
+// React: <CRT phosphor="ice" title="MOTION//ATLAS">{children}</CRT>
 import { useEffect, useRef, useState } from "react";
 
 export function CRT({ title = "MOTION//ATLAS", phosphor = "green", children }) {

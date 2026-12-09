@@ -17,7 +17,7 @@ export function RevealRoot({ once = false, children }) {
     return () => io.disconnect();
   }, [once]);
   return (
-    <div className="ma-scroll-reveal" ref={rootRef}>
+    <div className="ma-scroll-reveal ma-scene" ref={rootRef}>
       <div className="msr-viewport" ref={vpRef}>{children}</div>
     </div>
   );

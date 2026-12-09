@@ -2,14 +2,14 @@
   "id": "magnetic-button",
   "title": "Magnetic Button",
   "section": "gestures",
-  "description": "Buttons that pull toward the cursor within a radius, then spring home when it leaves. Inner label moves further than the shell for parallax depth.",
-  "tags": ["cursor", "spring", "button", "hover", "micro-interaction"],
+  "description": "An editorial hero where a large ember orb and its supporting buttons lean toward the cursor inside a visible field, then spring home with real damping. The label travels further than the shell for parallax depth, and the field rings tighten as you approach.",
+  "tags": ["cursor", "spring", "button", "hover", "micro-interaction", "hero"],
   "heavy": false,
-  "stageHeight": 360,
+  "stageHeight": 480,
   "props": [
-    {"name": "data-strength", "default": "0.35", "desc": "How far the button follows the cursor (0–1)."},
-    {"name": "data-radius", "default": "120", "desc": "Activation distance in px around the button."}
+    {"name": "data-strength", "default": "0.35", "desc": "How far the element follows the cursor (0–1)."},
+    {"name": "data-radius", "default": "80", "desc": "Activation distance in px around the element."}
   ],
-  "a11y": "Real <button>s; no-op on touch and with reduced motion; focus ring preserved.",
-  "usage": "Add `data-magnetic` to any element, then call `mount(container)`. The script uses the shared spring from core.js so the return is physically damped, not a CSS transition."
+  "a11y": "Real <button>s with labels; magnetism is a no-op on touch and with reduced motion (the rotating ring stops too); focus ring preserved.",
+  "usage": "Add `data-magnetic` (plus optional `data-strength` / `data-radius`) to any element and wrap its content in `.mmb-label`, then call `mount(container)`. The script uses the shared spring from core.js so the return is physically damped, and writes `--p` (0–1 proximity) onto `.mmb-field` so you can drive rings, glows or readouts from CSS."
 }

@@ -2,13 +2,28 @@
   "id": "otp-input",
   "title": "OTP Code Input",
   "section": "inputs",
-  "description": "Six tactile code boxes that auto-advance, step back on Backspace and swallow a pasted code in one go. Digits pop in, a wrong code shakes the row red, the right one rolls a green wave across it.",
-  "tags": ["otp", "pin", "verification", "2fa", "paste", "form"],
+  "description": "A one-time-code step inside a calm sign-in card over a full-bleed night-sky photograph: digits pop in, paste fills all six, a wrong code shakes, and a right one ripples into lime.",
+  "tags": [
+    "otp",
+    "pin",
+    "verification",
+    "2fa",
+    "paste",
+    "form"
+  ],
   "heavy": false,
-  "stageHeight": 420,
+  "stageHeight": 560,
   "props": [
-    {"name": "data-code", "default": "246810", "desc": "Demo: the code that verifies. Replace check() with your API call."},
-    {"name": "--s", "default": "clamp(38px, 11vw, 52px)", "desc": "Box width; height is 1.18×."}
+    {
+      "name": "data-code",
+      "default": "246810",
+      "desc": "Demo: the code that verifies. Replace check() with your API call."
+    },
+    {
+      "name": "--s",
+      "default": "clamp(38px, 11vw, 52px)",
+      "desc": "Box width; height is 1.18×."
+    }
   ],
   "a11y": "role=group labelled by the heading; each box is labelled 'Digit n of 6'; arrows/Home/End move, Backspace steps back; first box has autocomplete=one-time-code; result announced via aria-live; animations dropped under reduced motion.",
   "usage": "Drop in the markup and mount(). Pasting anywhere in the row fills from that box, SMS autofill on the first box is split across all six. Swap the timeout in check() for your verify request and set data-state to success or error from its result."

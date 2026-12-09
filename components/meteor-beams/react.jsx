@@ -1,4 +1,4 @@
-// React: <Meteors count={14} /> and <BorderBeam color="var(--ma-accent)" /> (pure CSS; uses style.css)
+// React: <Meteors count={14} /> and <BorderBeam color="var(--ma-fg)" /> (pure CSS; uses style.css)
 import { useMemo } from "react";
 
 export function Meteors({ count = 14 }) {
@@ -19,4 +19,4 @@ export function BorderBeam({ color }) {
     </svg>
   );
 }
-// <div className="ma-meteor-beams"><div className="mmb-grid"/><Meteors/><div className="mmb-cards"><article className="mmb-card"><BorderBeam/>…</article></div></div>
+// <div className="ma-meteor-beams ma-scene"><Meteors/><div className="mmb-cards"><article className="mmb-card"><BorderBeam/>…</article></div></div>

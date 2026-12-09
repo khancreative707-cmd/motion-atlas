@@ -2,13 +2,29 @@
   "id": "particle-field",
   "title": "Particle Field",
   "section": "spatial",
-  "description": "Thousands of particles sampled from a word: they shimmer in place, part around your cursor and spring back, burst on tap, or switch to a free-flowing noise field. Canvas 2D with typed arrays, batched fills.",
-  "tags": ["particles", "canvas", "cursor", "repel", "flow-field", "text", "generative"],
+  "description": "A few thousand canvas particles hold the word Atlas in the display serif, scatter from the cursor with real spring physics and drift home; flip to Flow mode for a curl-noise current. Ink or paper dots, with the tail of the word catching the lime signal.",
+  "tags": [
+    "particles",
+    "canvas",
+    "cursor",
+    "repel",
+    "flow-field",
+    "text",
+    "generative"
+  ],
   "heavy": true,
-  "stageHeight": 440,
+  "stageHeight": 480,
   "props": [
-    {"name": "target count", "default": "2600 (1000 small)", "desc": "Approximate particle count; the sampling step adapts to hit it."},
-    {"name": "R", "default": "90px", "desc": "Cursor repel radius."}
+    {
+      "name": "target count",
+      "default": "2600 (1000 small)",
+      "desc": "Approximate particle count; the sampling step adapts to hit it."
+    },
+    {
+      "name": "R",
+      "default": "90px",
+      "desc": "Cursor repel radius."
+    }
   ],
   "a11y": "Canvas has role=img with a description; mode toggle uses aria-pressed buttons; touch gets an automatic sweeping ghost cursor and tap bursts without blocking scroll; reduced motion draws the settled word (or a still scatter in Flow).",
   "usage": "Change the word in build() (any text or a drawn shape works, sampled from an offscreen canvas). State lives in Float32Arrays and particles are drawn as 6 colour-bucketed rect paths per frame, so even 2600 points stay cheap; DPR is capped at 1.5 and the loop pauses offscreen."

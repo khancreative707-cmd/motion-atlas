@@ -43,7 +43,7 @@ export default function mount(root) {
   const bars = [...el.querySelectorAll(".mfi-meter i")];
   const strengthOut = el.querySelector("[data-mfi-strength]");
   const names = ["—", "Weak", "Fair", "Good", "Strong"];
-  const colors = ["var(--ma-danger)", "var(--ma-danger)", "var(--ma-warning)", "var(--ma-info)", "var(--ma-success)"];
+  const colors = ["var(--ma-danger)", "var(--ma-danger)", "var(--ma-warning)", "var(--ma-fg)", "var(--ma-signal)"];
   if (eye && pass) {
     on(eye, "click", () => {
       const show = pass.type === "password";

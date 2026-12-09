@@ -2,15 +2,35 @@
   "id": "bottom-sheet",
   "title": "Bottom Sheet & Drawer",
   "section": "overlays",
-  "description": "A mobile bottom sheet with peek, half and full snap points that projects your release velocity to pick a snap or flick it closed, and a left navigation drawer you can drag shut. Both ride real springs, so a fast throw keeps its momentum.",
-  "tags": ["bottom-sheet", "drawer", "snap-points", "drag", "velocity", "spring", "mobile"],
+  "description": "A mobile bottom sheet over a real photo-led city guide, with peek, half and full snap points that project your release velocity to pick a snap or flick it closed, plus a left navigation drawer you can drag shut. Both ride real springs, so a fast throw keeps its momentum.",
+  "tags": [
+    "bottom-sheet",
+    "drawer",
+    "snap-points",
+    "drag",
+    "velocity",
+    "spring",
+    "mobile"
+  ],
   "heavy": false,
   "stageHeight": 520,
   "props": [
-    {"name": "SNAPS", "default": "0.3 / 0.56 / 1", "desc": "Snap heights as fractions of the container, in script.js."},
-    {"name": "dismiss velocity", "default": "1100 px/s", "desc": "Downward flick speed that closes the sheet from any snap."},
-    {"name": "width", "default": "min(290px, 84%)", "desc": "Drawer width on .bs-drawer."}
+    {
+      "name": "SNAPS",
+      "default": "0.3 / 0.56 / 1",
+      "desc": "Snap heights as fractions of the container, in script.js."
+    },
+    {
+      "name": "dismiss velocity",
+      "default": "1100 px/s",
+      "desc": "Downward flick speed that closes the sheet from any snap."
+    },
+    {
+      "name": "width",
+      "default": "min(290px, 84%)",
+      "desc": "Drawer width on .bs-drawer."
+    }
   ],
   "a11y": "Both panels are aria-modal dialogs rendered inside the demo, with the app behind made inert, Tab trapped, Esc to close and focus returned to the opener. The grab handle is a real button: Enter/Space cycles snap points, Arrow Up/Down resizes, and its label states the current height. Reduced motion snaps without animating.",
-  "usage": "Call mount(root). The sheet's translateY is one spring; dragging writes it directly (with rubber-banding past full), and release projects value + velocity × 160ms to the nearest snap, or closes below the peek. Swap the list for your content; only the header area starts a drag so inner scrolling keeps working."
+  "usage": "Call mount(root). The sheet's translateY is one spring; dragging writes it directly (with rubber-banding past full), and release projects value + velocity × 160ms to the nearest snap, or closes below the peek. Swap the photo, pins and list for your content; only the header area starts a drag so inner scrolling keeps working."
 }

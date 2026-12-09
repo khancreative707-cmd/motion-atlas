@@ -2,14 +2,33 @@
   "id": "variable-wave",
   "title": "Variable Weight Wave",
   "section": "text",
-  "description": "Letters swell from hairline to heavy as the pointer passes, with a smooth gaussian falloff so the weight ripples through the word like a lens. On touch it becomes a slow travelling wave.",
-  "tags": ["typography", "variable font", "font-weight", "hover", "wave", "proximity"],
+  "description": "Fraunces letters swell from hairline to heavy as the pointer passes, with a smooth gaussian falloff so the weight ripples through the word like a lens — a live wght readout tracks the peak. On touch it becomes a slow travelling wave.",
+  "tags": [
+    "typography",
+    "variable font",
+    "font-weight",
+    "hover",
+    "wave",
+    "proximity"
+  ],
   "heavy": false,
-  "stageHeight": 420,
+  "stageHeight": 460,
   "props": [
-    {"name": "data-min", "default": "200", "desc": "Resting weight (wght axis)."},
-    {"name": "data-max", "default": "900", "desc": "Peak weight under the pointer."},
-    {"name": "data-radius", "default": "150", "desc": "Falloff radius in px around the pointer."}
+    {
+      "name": "data-min",
+      "default": "200",
+      "desc": "Resting weight (wght axis)."
+    },
+    {
+      "name": "data-max",
+      "default": "900",
+      "desc": "Peak weight under the pointer."
+    },
+    {
+      "name": "data-radius",
+      "default": "150",
+      "desc": "Falloff radius in px around the pointer."
+    }
   ],
   "a11y": "The text element keeps an aria-label with the full phrase and each letter span is aria-hidden; reduced motion disables the wave and pointer tracking, leaving static text.",
   "usage": "Add `data-variable-wave` to a heading and call `mount(container)`. It sets both `font-variation-settings: 'wght'` and `font-weight` per letter, and adds a hair of `-webkit-text-stroke` so the swell stays smooth even on static (non-variable) fonts. Use a variable font such as Inter Variable for the best result; letters ease toward their targets in one rAF loop that sleeps off-screen."

@@ -24,15 +24,46 @@ export default function mount(root) {
   const probeC = document.createElement("canvas"); probeC.width = probeC.height = 1;
   const probe = probeC.getContext("2d", { willReadFrequently: true });
 
-  let W = 0, H = 0, dpr = 1, dots = [], palettes = null;
+  let W = 0, H = 0, dpr = 1, dots = [], palettes = null, inkOnPaper = false, cols = 0, rows = 0, alive = true;
+  // optional halftone: a photo sampled once into per-dot weights (dot size), never per frame
+  const img = host.dataset.image ? new Image() : null;
+  const sample = () => {
+    if (!img || !img.complete || !img.naturalWidth || !dots.length) return;
+    const c = document.createElement("canvas"); c.width = cols; c.height = rows;
+    const g = c.getContext("2d", { willReadFrequently: true });
+    // cover-fit the photo over the whole field; weights fade out under the copy on the left
+    const ar = img.naturalWidth / img.naturalHeight, fieldAr = W / H;
+    const bw = fieldAr > ar ? W : H * ar, bh = fieldAr > ar ? W / ar : H;
+    const bx = (W - bw) / 2, by = (H - bh) / 2;
+    const sx = cols / W, sy = rows / H;
+    g.fillStyle = "#000"; g.fillRect(0, 0, cols, rows);
+    g.drawImage(img, bx * sx, by * sy, bw * sx, bh * sy);
+    const px = g.getImageData(0, 0, cols, rows).data;
+    const lums = new Float32Array(dots.length);
+    let lo = 1, hi = 0;
+    for (let k = 0; k < dots.length; k++) {
+      const o = k * 4, lum = (px[o] * 0.299 + px[o + 1] * 0.587 + px[o + 2] * 0.114) / 255;
+      lums[k] = lum; if (lum < lo) lo = lum; if (lum > hi) hi = lum;
+    }
+    const span = Math.max(0.05, hi - lo);
+    for (let k = 0; k < dots.length; k++) {
+      const t = clamp((lums[k] - lo) / span, 0, 1), v = t * t * (3 - 2 * t); // stretch + soft contrast
+      const fx = W < 640 ? 1 : clamp((dots[k].bx / W - 0.3) / 0.25, 0, 1);
+      dots[k].l = v * fx * fx * (3 - 2 * fx) * (inkOnPaper ? 0.9 : 1);
+    }
+    dirty = true; if (calm) draw(1);
+  };
+  if (img) { img.decoding = "async"; img.onload = () => { if (alive) sample(); }; img.src = host.dataset.image; }
   const buildPalettes = () => {
-    const base = resolveColor(host, "--ma-fg-subtle", probe), brand = resolveColor(host, "--ma-brand", probe), accent = resolveColor(host, "--ma-accent", probe);
+    const base = resolveColor(host, "--ma-fg-muted", probe), brand = resolveColor(host, "--ma-brand", probe), accent = resolveColor(host, "--ma-fg", probe);
+    const cv = resolveColor(host, "--ma-canvas", probe);
+    inkOnPaper = (cv[0] + cv[1] + cv[2]) / 765 > 0.5; // light theme prints dark dots where the photo is dark
     const ramp = (hot) => Array.from({ length: BUCKETS }, (_, i) => {
       const t = i / (BUCKETS - 1);
       const c = base.map((v, k) => Math.round(v + (hot[k] - v) * t));
-      return `rgba(${c[0]},${c[1]},${c[2]},${(0.42 + 0.58 * t).toFixed(3)})`;
+      return `rgba(${c[0]},${c[1]},${c[2]},${(0.5 + 0.5 * t).toFixed(3)})`;
     });
-    const glow = (hot) => `rgba(${hot[0]},${hot[1]},${hot[2]},0.09)`;
+    const glow = (hot) => `rgba(${hot[0]},${hot[1]},${hot[2]},0.06)`;
     palettes = { brand: ramp(brand), accent: ramp(accent), glowB: glow(brand), glowA: glow(accent) };
   };
   const build = () => {
@@ -41,12 +72,13 @@ export default function mount(root) {
     dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const cols = Math.floor(W / GAP), rows = Math.floor(H / GAP);
+    cols = Math.floor(W / GAP); rows = Math.floor(H / GAP);
     const ox = (W - (cols - 1) * GAP) / 2, oy = (H - (rows - 1) * GAP) / 2;
     dots = [];
-    for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) dots.push({ bx: ox + x * GAP, by: oy + y * GAP, dx: 0, dy: 0, i: 0, rip: 0 });
+    for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) dots.push({ bx: ox + x * GAP, by: oy + y * GAP, dx: 0, dy: 0, i: 0, rip: 0, l: 0 });
     if (countEl) countEl.textContent = `${dots.length.toLocaleString("en-US")} dots`;
     dirty = true;
+    sample();
   };
 
   let px = -1e4, py = -1e4, inside = false, dirty = true, last = 0, nextIdle = 1.2, now = 0;
@@ -83,7 +115,7 @@ export default function mount(root) {
       d.i += (target - d.i) * k;
       d.rip += (clamp(rip, 0, 1) - d.rip) * k;
       if (Math.abs(tx - d.dx) > 0.05 || Math.abs(target - d.i) > 0.004) moving = true;
-      const x = d.bx + d.dx, y = d.by + d.dy, rad = 1.05 + d.i * 2.3;
+      const x = d.bx + d.dx, y = d.by + d.dy, rad = 0.8 + d.l * GAP * 0.21 + d.i * 2.3;
       const b = Math.min(BUCKETS - 1, Math.round(d.i * (BUCKETS - 1)));
       const useAccent = d.rip > d.i * 0.5;
       const p = (useAccent ? paths.accent : paths.brand)[b];
@@ -102,10 +134,10 @@ export default function mount(root) {
   buildPalettes(); build();
   const ro = new ResizeObserver(() => { build(); if (calm) draw(1); });
   ro.observe(host);
-  const mo = new MutationObserver(() => { buildPalettes(); dirty = true; if (calm) draw(1); });
+  const mo = new MutationObserver(() => { buildPalettes(); sample(); dirty = true; if (calm) draw(1); });
   mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
-  if (calm) { draw(1); return () => { ro.disconnect(); mo.disconnect(); }; }
+  if (calm) { draw(1); return () => { alive = false; ro.disconnect(); mo.disconnect(); }; }
 
   const local = (e) => { const r = host.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
   const onMove = (e) => { if (e.pointerType === "touch") return; [px, py] = local(e); inside = true; dirty = true; };
@@ -124,7 +156,7 @@ export default function mount(root) {
   });
 
   return () => {
-    stop(); ro.disconnect(); mo.disconnect();
+    alive = false; stop(); ro.disconnect(); mo.disconnect();
     host.removeEventListener("pointermove", onMove);
     host.removeEventListener("pointerleave", onLeave);
     host.removeEventListener("pointerdown", onDown);

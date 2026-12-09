@@ -1,32 +1,9 @@
-<div class="ma-pill-tabs">
-  <section class="mpt-block">
-    <p class="mpt-eyebrow" aria-hidden="true">Pill tabs</p>
-    <div class="mpt-pills" role="tablist" aria-label="Project views" data-mpt-tabs data-mode="pill">
-      <span class="mpt-ind" aria-hidden="true"></span>
-      <button class="mpt-tab" role="tab" id="mpt-t1" aria-controls="mpt-p1" aria-selected="true" tabindex="0">Overview</button>
-      <button class="mpt-tab" role="tab" id="mpt-t2" aria-controls="mpt-p2" aria-selected="false" tabindex="-1">Usage</button>
-      <button class="mpt-tab" role="tab" id="mpt-t3" aria-controls="mpt-p3" aria-selected="false" tabindex="-1">Logs</button>
-      <button class="mpt-tab" role="tab" id="mpt-t4" aria-controls="mpt-p4" aria-selected="false" tabindex="-1">Team</button>
-    </div>
-    <div class="mpt-panels">
-      <div class="mpt-panel" role="tabpanel" id="mpt-p1" aria-labelledby="mpt-t1" tabindex="0">
-        <div class="mpt-stat"><b>99.98%</b><span>uptime, 30 days</span></div><div class="mpt-stat"><b>42 ms</b><span>median latency</span></div><div class="mpt-stat"><b>1.2M</b><span>requests today</span></div>
-      </div>
-      <div class="mpt-panel" role="tabpanel" id="mpt-p2" aria-labelledby="mpt-t2" tabindex="0" hidden>
-        <div class="mpt-bars" aria-label="Usage this week, rising toward Friday" role="img"><i style="--h:.42"></i><i style="--h:.55"></i><i style="--h:.48"></i><i style="--h:.7"></i><i style="--h:.92"></i><i style="--h:.6"></i><i style="--h:.38"></i></div>
-      </div>
-      <div class="mpt-panel" role="tabpanel" id="mpt-p3" aria-labelledby="mpt-t3" tabindex="0" hidden>
-        <ul class="mpt-logs"><li><i class="ok"></i><code>200</code> GET /api/projects<span>12ms</span></li><li><i class="ok"></i><code>201</code> POST /api/deploys<span>184ms</span></li><li><i class="warn"></i><code>429</code> GET /api/search<span>3ms</span></li></ul>
-      </div>
-      <div class="mpt-panel" role="tabpanel" id="mpt-p4" aria-labelledby="mpt-t4" tabindex="0" hidden>
-        <div class="mpt-team"><span style="--h:268">AK</span><span style="--h:190">MR</span><span style="--h:20">JS</span><span style="--h:150">LP</span><em>4 members · 1 pending invite</em></div>
-      </div>
-    </div>
-  </section>
-
+<div class="ma-pill-tabs ma-scene">
+  <div class="ma-scene-meta tr"><span class="ma-label">←  → to move</span></div>
   <div class="mpt-row">
+    <header class="mpt-head"><p class="ma-label mpt-kicker"><span class="mpt-kdot" aria-hidden="true"></span>012 / 013 · Tabs · Navigation</p><h2 class="mpt-title">Four views, <em>one glide.</em></h2><p class="mpt-lede">The indicator measures its next home and slides there on a spring — edges first, then the rest catches up.</p></header>
     <section class="mpt-block">
-      <p class="mpt-eyebrow" aria-hidden="true">Underline</p>
+      <p class="mpt-eyebrow" aria-hidden="true">Underline · editor</p>
       <div class="mpt-under" role="tablist" aria-label="Editor" data-mpt-tabs data-mode="line">
         <span class="mpt-ind" aria-hidden="true"></span>
         <button class="mpt-tab" role="tab" id="mpt-u1" aria-controls="mpt-up" aria-selected="true" tabindex="0">Code</button>
@@ -41,7 +18,7 @@
     </section>
 
     <section class="mpt-block">
-      <p class="mpt-eyebrow" id="mpt-seg-label">Segmented control</p>
+      <p class="mpt-eyebrow" id="mpt-seg-label">Segmented · range</p>
       <div class="mpt-seg" role="radiogroup" aria-labelledby="mpt-seg-label" data-mpt-seg>
         <span class="mpt-ind" aria-hidden="true"></span>
         <button class="mpt-opt" role="radio" aria-checked="false" tabindex="-1">Day</button>
@@ -52,4 +29,29 @@
       <p class="mpt-seg-out" aria-live="polite" data-mpt-seg-out>Showing this week</p>
     </section>
   </div>
+  <section class="mpt-block mpt-main">
+    <div class="mpt-cover" aria-hidden="true"><img src="/assets/img/ocean-sm.webp" alt="" width="479" height="261" loading="lazy" decoding="async"><span class="mpt-cover-t">Project · <em>Tidal</em></span><span class="ma-label">updated 09.12.26</span></div>
+    <div class="mpt-pills" role="tablist" aria-label="Project views" data-mpt-tabs data-mode="pill">
+      <span class="mpt-ind" aria-hidden="true"></span>
+      <button class="mpt-tab" role="tab" id="mpt-t1" aria-controls="mpt-p1" aria-selected="true" tabindex="0">Overview</button>
+      <button class="mpt-tab" role="tab" id="mpt-t2" aria-controls="mpt-p2" aria-selected="false" tabindex="-1">Views</button>
+      <button class="mpt-tab" role="tab" id="mpt-t3" aria-controls="mpt-p3" aria-selected="false" tabindex="-1">Logs</button>
+      <button class="mpt-tab" role="tab" id="mpt-t4" aria-controls="mpt-p4" aria-selected="false" tabindex="-1">Crew</button>
+    </div>
+    <div class="mpt-panels">
+      <div class="mpt-panel" role="tabpanel" id="mpt-p1" aria-labelledby="mpt-t1" tabindex="0">
+        <div class="mpt-stat"><b>248</b><span>frames shot</span></div><div class="mpt-stat"><b>12</b><span>kept, honestly</span></div><div class="mpt-stat"><b>3.0</b><span>coffees per frame</span></div>
+      </div>
+      <div class="mpt-panel" role="tabpanel" id="mpt-p2" aria-labelledby="mpt-t2" tabindex="0" hidden>
+        <div class="mpt-bars" aria-label="Views this week, rising toward Friday" role="img"><i style="--h:.42"></i><i style="--h:.55"></i><i style="--h:.48"></i><i style="--h:.7"></i><i style="--h:.92"></i><i style="--h:.6"></i><i style="--h:.38"></i></div>
+      </div>
+      <div class="mpt-panel" role="tabpanel" id="mpt-p3" aria-labelledby="mpt-t3" tabindex="0" hidden>
+        <ul class="mpt-logs"><li><i class="ok"></i><code>09:12</code> exported tidal-04.webp<span>4.1 MB</span></li><li><i class="ok"></i><code>09:40</code> sent proofs to print lab<span>12 files</span></li><li><i class="warn"></i><code>10:02</code> deleted 236 frames<span>bold</span></li></ul>
+      </div>
+      <div class="mpt-panel" role="tabpanel" id="mpt-p4" aria-labelledby="mpt-t4" tabindex="0" hidden>
+        <div class="mpt-team"><span>KF</span><span>MR</span><span>JS</span><span>LP</span><em>4 crew · 1 still on the boat</em></div>
+      </div>
+    </div>
+  </section>
+
 </div>

@@ -2,17 +2,17 @@
 import { useEffect, useRef } from "react";
 import mountFluid from "./fluid.js";
 
-export function FluidCursor({ title = "Ink, in motion." }) {
+export function FluidCursor({ title = "Ink,", aside = "in motion." }) {
   const ref = useRef(null);
   useEffect(() => mountFluid(ref.current), []);
   return (
     <div ref={ref}>
-      <div className="ma-fluid-cursor">
+      <div className="ma-fluid-cursor ma-scene">
         <canvas className="mfc-canvas" role="img" aria-label="Interactive ink simulation" />
         <div className="mfc-overlay" aria-hidden="true">
-          <span className="mfc-kicker">Stable fluids · WebGL</span>
-          <h3 className="mfc-title">{title}</h3>
-          <span className="mfc-hint"><span className="mfc-dot" />Move to stir · tap to splash</span>
+          <span className="mfc-kicker ma-label"><span className="mfc-dot" />Move to stir · tap to splash</span>
+          <h3 className="mfc-title">{title} <em>{aside}</em></h3>
+          <p className="mfc-cap"><span><b>Fluid</b> · <i>a very expensive way to spill</i></span></p>
         </div>
       </div>
     </div>

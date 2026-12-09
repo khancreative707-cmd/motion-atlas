@@ -13,7 +13,8 @@ export default function mount(root) {
   if (!rows.length) return () => {};
   host.classList.add("is-enhanced");
 
-  let dir = 1, paused = false, raf = 0, last = 0;
+  const rateEl = host.querySelector("[data-mq-rate]");
+  let dir = 1, paused = false, raf = 0, last = 0, shown = "";
   const step = (t) => {
     const dt = Math.min(0.05, (t - last) / 1000 || 0.016); last = t;
     const k = 1 - Math.exp(-dt * 4.5);
@@ -24,6 +25,7 @@ export default function mount(root) {
       if (Math.abs(target - r.rate) < 0.002) r.rate = target; else moving = true;
       r.anim.playbackRate = r.rate;
     }
+    if (rateEl) { const v = `${rows[0].rate < -0.005 ? "−" : ""}${Math.abs(rows[0].rate).toFixed(2)}×`; if (v !== shown) { rateEl.textContent = v; shown = v; } }
     raf = moving ? requestAnimationFrame(step) : 0;
   };
   const kick = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } };
@@ -48,5 +50,6 @@ export default function mount(root) {
     offs.forEach((f) => f()); cancelAnimationFrame(raf); raf = 0;
     rows.forEach((r) => { r.anim.playbackRate = 1; });
     host.classList.remove("is-enhanced");
+    if (rateEl) rateEl.textContent = "1.00×";
   };
 }

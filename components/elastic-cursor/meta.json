@@ -2,14 +2,33 @@
   "id": "elastic-cursor",
   "title": "Elastic Cursor",
   "section": "cursors",
-  "description": "A lagging ring that stretches and rotates along its own velocity like a drop of liquid, with a precise dot at the true pointer. Over buttons it lets go of the pointer and snaps around the control, which leans magnetically toward you.",
-  "tags": ["cursor", "follower", "velocity", "stretch", "magnetic", "snap"],
+  "description": "A two-part cursor — a crisp dot and a lagging ring that stretches along its velocity like a drop of liquid — over an editorial page with a silk photograph. Near a button the ring lets go of the pointer, wraps the target in lime and pulls it a few pixels toward you.",
+  "tags": [
+    "cursor",
+    "follower",
+    "velocity",
+    "stretch",
+    "magnetic",
+    "snap"
+  ],
   "heavy": false,
-  "stageHeight": 420,
+  "stageHeight": 480,
   "props": [
-    {"name": "data-snap", "default": "", "desc": "On a button/link: the ring wraps it on hover and the element is pulled toward the pointer."},
-    {"name": "data-stretch", "default": "0.55", "desc": "Maximum squash-and-stretch amount from velocity."},
-    {"name": "data-lag", "default": "10", "desc": "Ring follow stiffness (lower = more lag and more stretch)."}
+    {
+      "name": "data-snap",
+      "default": "",
+      "desc": "On a button/link: the ring wraps it on hover and the element is pulled toward the pointer."
+    },
+    {
+      "name": "data-stretch",
+      "default": "0.55",
+      "desc": "Maximum squash-and-stretch amount from velocity."
+    },
+    {
+      "name": "data-lag",
+      "default": "10",
+      "desc": "Ring follow stiffness (lower = more lag and more stretch)."
+    }
   ],
   "a11y": "Decorative aria-hidden cursor; real buttons keep focus rings; native cursor hidden only inside the stage; touch devices see a ghost demo tracing a figure-eight and snapping to buttons; reduced motion removes lag, stretch and magnetic pull.",
   "usage": "Add `data-snap` to any interactive element inside the root and call `mount(container)`. One rAF loop (paused off-screen) lerps the ring, derives velocity from its own movement, and writes a single transform: translate, rotate to the heading, then scaleX/scaleY for the stretch. Snap size and radius come from the element's own box, so it adapts to any button."

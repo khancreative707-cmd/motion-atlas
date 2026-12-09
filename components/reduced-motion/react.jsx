@@ -22,8 +22,8 @@ export function DeployCard({ simulateReduced = false }) {
       <div className="mrm-stage" onClick={() => setRun((n) => n + 1)}>
         <div className="mrm-card mrm-anim mrm-rise">
           <div className="mrm-card-top">
-            <span className="mrm-app" />
-            <div className="mrm-card-title"><b>Deploy complete</b><span>production</span></div>
+            <img className="mrm-app" src="/assets/img/night-sm.webp" width="479" height="261" alt="" loading="lazy" decoding="async" />
+            <div className="mrm-card-title"><b>Shipped</b><span>on a friday, bravely</span></div>
             <span className="mrm-badge mrm-anim mrm-pop">Live</span>
           </div>
           <ul className="mrm-list">

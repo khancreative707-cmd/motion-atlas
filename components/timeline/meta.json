@@ -2,14 +2,29 @@
   "id": "timeline",
   "title": "Scroll Timeline",
   "section": "data",
-  "description": "A changelog timeline inside its own scroller: the rail fills on a spring as you read, each release lights up as it crosses the midline, and cards blur-rise into place the first time they appear.",
-  "tags": ["timeline", "scroll", "progress", "reveal", "changelog", "intersection-observer"],
+  "description": "A changelog timeline inside its own scroller: an ink rail fills on a spring as you read, each release lights up with a lime node as it crosses the midline, and photo-led cards blur-rise into place the first time they appear.",
+  "tags": [
+    "timeline",
+    "scroll",
+    "progress",
+    "reveal",
+    "changelog",
+    "intersection-observer"
+  ],
   "heavy": false,
-  "stageHeight": 460,
+  "stageHeight": 500,
   "props": [
-    {"name": "--rail-x", "default": "132px", "desc": "Horizontal position of the rail (date column width + gutter). Switches to 12px under 560px."},
-    {"name": "reading line", "default": "55%", "desc": "Where in the scroller an item counts as reached (edit 0.55 in script.js)."}
+    {
+      "name": "--rail-x",
+      "default": "132px",
+      "desc": "Horizontal position of the rail (date column width + gutter). Switches to 12px under 560px."
+    },
+    {
+      "name": "reading line",
+      "default": "55%",
+      "desc": "Where in the scroller an item counts as reached (edit 0.55 in script.js)."
+    }
   ],
   "a11y": "An ordered list of <time>-stamped entries in a focusable, labelled scroll region, so arrow/Page keys scroll it. All content is in the DOM and readable before it is revealed. Reduced motion shows every card immediately and drops the blur and smooth scrolling.",
-  "usage": "Fill the <ol> with your entries and call mount(root). Progress is computed from the inner scroller, never the window, so it works inside docs pages, modals and panels. Change the gradient on .tl-fill and the node styles to re-theme it."
+  "usage": "Fill the <ol> with your entries (an optional .tl-thumb image per card) and call mount(root). Progress is computed from the inner scroller, never the window, so it works inside docs pages, modals and panels. The read meter shows a zero-padded percentage."
 }

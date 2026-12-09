@@ -20,12 +20,21 @@ export default function mount(root) {
   };
   restack();
 
-  const setX = (c, x) => { c.style.transform = `translateX(${x}px) rotate(${x * 0.04}deg)`; };
+  let armed = 0;
+  const setX = (c, x) => {
+    c.style.transform = `translateX(${x}px) rotate(${x * 0.04}deg)`;
+    const p = clamp(x / (c.offsetWidth * distF || 1), -1, 1);
+    demo.style.setProperty("--sx", p.toFixed(3));
+    const a = Math.abs(p) >= 1 ? Math.sign(p) : 0;
+    if (a !== armed) { armed = a; if (a) demo.dataset.armed = a; else delete demo.dataset.armed; }
+  };
+  const clearArm = () => { demo.style.setProperty("--sx", "0"); armed = 0; delete demo.dataset.armed; };
 
   const dismiss = (c, dir, v = 0) => {
     const w = demo.clientWidth;
     const from = c._x || 0;
     live.textContent = `Dismissed ${c.querySelector("strong")?.textContent || "notification"}`;
+    clearArm();
     const finish = () => { c.setAttribute("data-gone", ""); c.classList.remove("is-drag"); c.style.transform = ""; c.style.opacity = ""; c._x = 0; restack(); visible()[0]?.focus({ preventScroll: true }); };
     if (reduced()) { finish(); return; }
     const to = dir * (w * 0.6 + 260);
@@ -63,7 +72,7 @@ export default function mount(root) {
     const x = c._x || 0, w = c.offsetWidth;
     const fast = Math.abs(v) > velT && Math.sign(v) === Math.sign(x || v);
     if (Math.abs(x) > w * distF || fast) { dismiss(c, Math.sign(fast ? v : x), v); return; }
-    active = spring(x, { ...springs.snappy, damping: 24, onUpdate: (val) => { c._x = val; setX(c, val); }, onRest: () => { c.classList.remove("is-drag"); c.style.transform = ""; } });
+    active = spring(x, { ...springs.snappy, damping: 24, onUpdate: (val) => { c._x = val; setX(c, val); }, onRest: () => { c.classList.remove("is-drag"); c.style.transform = ""; clearArm(); } });
     active.set(0, { velocity: v });
   };
   const key = (e) => {
@@ -92,6 +101,7 @@ export default function mount(root) {
     evs.forEach(([t, f]) => stack.removeEventListener(t, f));
     reset.removeEventListener("click", onReset);
     timers.forEach(clearTimeout); anims.forEach((a) => a.cancel()); active?.stop();
+    clearArm(); demo.style.removeProperty("--sx");
     cards.forEach((c) => { c.removeAttribute("data-gone"); c.classList.remove("is-drag"); c.style.transform = ""; c._x = 0; });
   };
 }

@@ -2,15 +2,39 @@
   "id": "floating-dock",
   "title": "Magnifying Dock",
   "section": "navigation",
-  "description": "A macOS-style dock where icons swell by their distance to the pointer on a cosine falloff, each on its own spring, so the wave rolls smoothly as you sweep across. Clicking bounces the app, lights its running dot and springs its window open.",
-  "tags": ["dock", "macos", "magnify", "spring", "toolbar", "navigation", "glass"],
+  "description": "A macOS-style dock over a photographic desktop: icons swell by distance to the pointer on a cosine falloff, each on its own spring, so the wave rolls as you sweep. A quiet ink/paper icon set with one signal app; clicking bounces it, lights its running dot and springs its window open.",
+  "tags": [
+    "dock",
+    "macos",
+    "magnify",
+    "spring",
+    "toolbar",
+    "navigation",
+    "glass"
+  ],
   "heavy": false,
-  "stageHeight": 440,
+  "stageHeight": 520,
   "props": [
-    {"name": "--mfd-base", "default": "clamp(30px, 7.6vw, 50px)", "desc": "Resting icon size; everything in the dock scales from it."},
-    {"name": "MAX", "default": "1.85", "desc": "Peak magnification under the pointer (script.js)."},
-    {"name": "REACH", "default": "3.2", "desc": "How many icon-widths the magnification wave spreads."},
-    {"name": "data-running", "default": "-", "desc": "Shows the running dot under an app."}
+    {
+      "name": "--mfd-base",
+      "default": "clamp(30px, 7.6vw, 50px)",
+      "desc": "Resting icon size; everything in the dock scales from it."
+    },
+    {
+      "name": "MAX",
+      "default": "1.85",
+      "desc": "Peak magnification under the pointer (script.js)."
+    },
+    {
+      "name": "REACH",
+      "default": "3.2",
+      "desc": "How many icon-widths the magnification wave spreads."
+    },
+    {
+      "name": "data-running",
+      "default": "-",
+      "desc": "Shows the running dot under an app."
+    }
   ],
   "a11y": "role=toolbar with roving tabindex (Arrow keys, Home/End); every icon is a named button whose label notes when it is open; tooltips also show on keyboard focus and keyboard focus magnifies like the pointer; magnification is off on touch (tap bounces instead) and both effects are off under reduced motion.",
   "usage": "Each .mfd-item sets its size from --s, which the script springs per icon from the pointer's distance. Swap the icon art by changing --g (any gradient) and the inline SVG glyph. On touch devices the dock stays at rest size and taps bounce; wire open() to your router."

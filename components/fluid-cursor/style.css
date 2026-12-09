@@ -1,17 +1,20 @@
-.ma-fluid-cursor { position: relative; min-height: 440px; height: 100%; overflow: hidden; isolation: isolate; background: var(--ma-canvas); }
+.ma-fluid-cursor { position: relative; min-height: 480px; height: 100%; overflow: hidden; isolation: isolate; background: var(--ma-canvas); }
 .ma-fluid-cursor .mfc-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; cursor: crosshair; }
-.ma-fluid-cursor .mfc-overlay { position: absolute; inset: auto 0 0 0; padding: clamp(20px, 4vw, 36px); display: flex; flex-direction: column; gap: 8px; pointer-events: none; z-index: 1; }
-.ma-fluid-cursor .mfc-kicker { font: 600 var(--ma-text-xs)/1 var(--ma-font-mono); letter-spacing: var(--ma-tracking-wide); text-transform: uppercase; color: var(--ma-fg-subtle); }
-.ma-fluid-cursor .mfc-title { margin: 0; font: 620 var(--ma-text-h2)/1.05 var(--ma-font-display); letter-spacing: var(--ma-tracking-tight); color: var(--ma-fg); text-shadow: 0 2px 24px var(--ma-canvas); }
-.ma-fluid-cursor .mfc-hint { align-self: flex-start; display: inline-flex; gap: 8px; align-items: center; margin-top: 6px; padding: 7px 12px; border-radius: var(--ma-radius-pill); font: 500 var(--ma-text-xs)/1 var(--ma-font-sans); color: var(--ma-fg-muted); background: color-mix(in oklch, var(--ma-surface) 70%, transparent); border: 1px solid var(--ma-border); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); transition: opacity var(--ma-dur-slow) var(--ma-ease-out); }
-.ma-fluid-cursor .mfc-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ma-brand); box-shadow: 0 0 10px var(--ma-brand); animation: ma-fluid-cursor-pulse 2s var(--ma-ease-in-out) infinite; }
-.ma-fluid-cursor.is-active .mfc-hint { opacity: 0.55; }
+.ma-fluid-cursor .mfc-overlay { position: absolute; inset: auto 0 0 0; padding: 0 clamp(20px, 5vw, 56px); display: flex; flex-direction: column; align-items: flex-start; gap: 14px; pointer-events: none; z-index: 1; }
+.ma-fluid-cursor .mfc-kicker { display: inline-flex; align-items: center; gap: 9px; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--ma-border-strong); background: color-mix(in oklch, var(--ma-canvas) 60%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); transition: opacity .46s cubic-bezier(.23, 1, .32, 1); }
+.ma-fluid-cursor .mfc-title { margin: 0; font: 500 clamp(2.8rem, 1.3rem + 5.6vw, 6rem)/0.92 var(--ma-font-serif); font-variation-settings: 'opsz' 144; letter-spacing: -0.04em; color: var(--ma-fg); mix-blend-mode: difference; }
+[data-theme="light"] .ma-fluid-cursor .mfc-title { mix-blend-mode: normal; }
+.ma-fluid-cursor .mfc-title em { font-style: italic; font-weight: 400; }
+.ma-fluid-cursor .mfc-cap { align-self: stretch; margin: 4px 0 0; padding: 12px 0 16px; border-top: 1px solid var(--ma-border); display: flex; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--ma-fg-muted); }
+.ma-fluid-cursor .mfc-cap b { color: var(--ma-fg); font-weight: 600; } .ma-fluid-cursor .mfc-cap i { font-family: var(--ma-font-serif); }
+.ma-fluid-cursor .mfc-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ma-signal); box-shadow: 0 0 0 1px oklch(0.2 0.01 95 / 0.25); animation: ma-fluid-cursor-pulse 2s ease-in-out infinite; }
+.ma-fluid-cursor.is-active .mfc-kicker { opacity: 0.5; }
 .ma-fluid-cursor.is-fallback .mfc-canvas { display: none; }
 .ma-fluid-cursor.is-fallback { background:
-  radial-gradient(40% 50% at 30% 45%, oklch(0.7 0.2 var(--ma-hue) / 0.55), transparent 70%),
-  radial-gradient(35% 45% at 72% 55%, oklch(0.78 0.15 var(--ma-hue-accent) / 0.45), transparent 70%),
-  radial-gradient(30% 40% at 55% 20%, oklch(0.72 0.18 340 / 0.35), transparent 70%), var(--ma-canvas); background-size: 140% 140%; animation: ma-fluid-cursor-drift 14s var(--ma-ease-in-out) infinite alternate; }
+  radial-gradient(40% 50% at 30% 45%, color-mix(in oklch, var(--ma-fg) 18%, transparent), transparent 70%),
+  radial-gradient(18% 24% at 70% 40%, color-mix(in oklch, var(--ma-signal) 35%, transparent), transparent 70%), var(--ma-canvas); background-size: 140% 140%; animation: ma-fluid-cursor-drift 14s ease-in-out infinite alternate; }
 @keyframes ma-fluid-cursor-pulse { 50% { opacity: 0.35; transform: scale(0.8); } }
 @keyframes ma-fluid-cursor-drift { to { background-position: 100% 60%; } }
+@media (max-width: 560px) { .ma-fluid-cursor .ma-scene-meta.tr, .ma-fluid-cursor .mfc-cap .ma-label { display: none; } }
 @media (prefers-reduced-motion: reduce) { .ma-fluid-cursor .mfc-dot, .ma-fluid-cursor.is-fallback { animation: none; } }
 html[data-motion="reduced"] .ma-fluid-cursor .mfc-dot, html[data-motion="reduced"] .ma-fluid-cursor.is-fallback { animation: none; }

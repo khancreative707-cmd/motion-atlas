@@ -2,14 +2,29 @@
   "id": "file-upload",
   "title": "Drag & Drop Uploader",
   "section": "inputs",
-  "description": "A drop zone whose stacked sheets fan out on hover and whose border ignites into a rotating conic glow while you drag files over it. Each file gets a real image thumbnail, a bursty progress bar with a sheen, and a check that draws itself on completion.",
-  "tags": ["upload", "drag-and-drop", "dropzone", "progress", "file", "thumbnail"],
+  "description": "An editorial uploader: photo prints fan out of the drop zone on hover, a lime beam circles the edge while you drag, thumbnails develop from grey to colour as each bursty upload lands, and a self-drawn tick signs it off.",
+  "tags": [
+    "upload",
+    "drag-and-drop",
+    "dropzone",
+    "progress",
+    "file",
+    "thumbnail"
+  ],
   "heavy": false,
-  "stageHeight": 480,
+  "stageHeight": 560,
   "props": [
-    {"name": "accept / multiple (on input)", "default": "image/*,application/pdf,.zip,.fig", "desc": "Standard file input attributes; the picker and drop share one pipeline."},
-    {"name": "it.speed", "default": "random", "desc": "Fake upload speed. Replace tick() with XHR/fetch progress events for real uploads."}
+    {
+      "name": "accept / multiple (on input)",
+      "default": "image/*,application/pdf,.zip,.fig",
+      "desc": "Standard file input attributes; the picker and drop share one pipeline."
+    },
+    {
+      "name": "it.speed",
+      "default": "random",
+      "desc": "Fake upload speed. Replace tick() with XHR/fetch progress events for real uploads."
+    }
   ],
   "a11y": "The picker is reachable via a real 'browse' button (the zone also opens it on click); each row has a labelled role=progressbar and a remove/cancel button whose label reflects state; focus moves to the next row on removal; add/complete/remove announced via aria-live; glow and sheen stop under reduced motion.",
-  "usage": "Mount the script on the markup. Thumbnails use URL.createObjectURL and every URL is revoked on remove and on cleanup. To upload for real, swap the fake tick for your request's progress events and call finish(it) when it resolves. Sample files are generated on a canvas, so the demo needs no network."
+  "usage": "Mount the script on the markup. Thumbnails use URL.createObjectURL and every URL is revoked on remove and on cleanup. To upload for real, swap the fake tick for your request's progress events and call finish(it) when it resolves. The sample files are real photographs fetched from /assets/img (same origin), so swap SAMPLES for your own assets."
 }

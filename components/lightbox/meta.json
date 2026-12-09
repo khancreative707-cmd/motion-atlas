@@ -2,14 +2,30 @@
   "id": "lightbox",
   "title": "Gallery Lightbox",
   "section": "data",
-  "description": "A gallery grid whose thumbnails zoom into a lightbox with a FLIP transform from their exact spot, then swipe sideways to browse or drag down to dismiss back into the grid.",
-  "tags": ["gallery", "lightbox", "flip", "zoom", "swipe", "dismiss", "dialog"],
+  "description": "An archive grid of real photographs whose thumbnails zoom into a lightbox with a FLIP transform from their exact spot, upgrading to the full-size image once open, then swipe sideways to browse or drag down to dismiss back into the grid.",
+  "tags": [
+    "gallery",
+    "lightbox",
+    "flip",
+    "zoom",
+    "swipe",
+    "dismiss",
+    "dialog"
+  ],
   "heavy": false,
-  "stageHeight": 460,
+  "stageHeight": 520,
   "props": [
-    {"name": "data-title / data-sub", "default": "—", "desc": "Caption shown in the viewer, set on each .lb-thumb."},
-    {"name": "aspect-ratio", "default": "4 / 3", "desc": "Thumbs and viewer share one ratio so the FLIP is a uniform scale; change both together."}
+    {
+      "name": "data-title / data-sub",
+      "default": "—",
+      "desc": "Caption shown in the viewer, set on each .lb-thumb."
+    },
+    {
+      "name": "aspect-ratio",
+      "default": "4 / 3",
+      "desc": "Thumbs and viewer share one ratio so the FLIP is a uniform scale; change both together."
+    }
   ],
   "a11y": "Thumbs are labelled buttons. The viewer is an aria-modal dialog rendered inside the demo, with the grid made inert, Tab trapped, Esc to close, Arrow keys to browse, a polite live caption with position (3 / 8), and focus returned to the thumbnail of the image you ended on. Reduced motion swaps instantly.",
-  "usage": "Swap the .lb-art spans for <img> elements and call mount(root). Opening measures the thumbnail and the final frame, then plays the frame from the thumbnail's transform with a spring-shaped linear() easing; closing does the same in reverse to whichever image is current."
+  "usage": "Give each .lb-art-N a background image (small for thumbs, full size on .lb-img.lb-art-N) or swap the spans for <img> elements, then call mount(root). Opening measures the thumbnail and the final frame, then plays the frame from the thumbnail's transform with a spring-shaped linear() easing; closing does the same in reverse to whichever image is current."
 }

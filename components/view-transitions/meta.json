@@ -2,12 +2,23 @@
   "id": "view-transitions",
   "title": "View Transitions",
   "section": "transitions",
-  "description": "Album tiles that morph into a detail layout: the cover and title fly to their new positions as shared elements using the View Transitions API, with a FLIP fallback where it isn't supported.",
-  "tags": ["view-transitions", "shared-element", "morph", "startViewTransition", "flip", "detail"],
+  "description": "A record shelf of photo sleeves where tapping one morphs its cover and title into a full album page using document.startViewTransition() with per-instance view-transition names, falling back to FLIP. The detail page carries a dotted-leader track list and a lime play pill.",
+  "tags": [
+    "view-transitions",
+    "shared-element",
+    "morph",
+    "startViewTransition",
+    "flip",
+    "detail"
+  ],
   "heavy": false,
-  "stageHeight": 480,
+  "stageHeight": 520,
   "props": [
-    {"name": "data-duration", "default": "520", "desc": "Morph duration in ms (applied to the transition's pseudo-element animations)."}
+    {
+      "name": "data-duration",
+      "default": "520",
+      "desc": "Morph duration in ms (applied to the transition's pseudo-element animations)."
+    }
   ],
   "a11y": "Tiles are buttons; focus moves to Back on open and returns to the tile on close; Esc goes back; reduced motion swaps views instantly.",
   "usage": "Call `mount(container)`. On click the script gives the tile's cover and title unique `view-transition-name`s, calls `document.startViewTransition()` to swap views, and hands the names to the detail elements inside the update callback so the browser morphs them. Names are generated per mount and cleared afterwards, so several instances never collide. Without the API it measures both layouts and runs a WAAPI FLIP instead."

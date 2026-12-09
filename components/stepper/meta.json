@@ -2,14 +2,34 @@
   "id": "stepper",
   "title": "Stepper, Breadcrumbs & Scroll Progress",
   "section": "navigation",
-  "description": "A four-step wizard whose progress line fills on a gentle spring, completed steps draw their checks, panes slide in from the direction you're heading while the card eases to the new height, and the breadcrumb tracks the current step. Beside it, a reading card with a glowing progress bar tied to its own scroller.",
-  "tags": ["stepper", "wizard", "breadcrumbs", "progress", "scroll-progress", "form", "navigation"],
+  "description": "A four-step exhibition wizard with a spring-filled track, lime completed steps, photograph cover picker and sliding panes, beside a reading card whose scroll progress bar fills in signal.",
+  "tags": [
+    "stepper",
+    "wizard",
+    "breadcrumbs",
+    "progress",
+    "scroll-progress",
+    "form",
+    "navigation"
+  ],
   "heavy": false,
-  "stageHeight": 480,
+  "stageHeight": 560,
   "props": [
-    {"name": "STEPS", "default": "Account, Profile, Plan, Review", "desc": "Step labels (script.js); add a matching .mst-pane per step plus the final done pane."},
-    {"name": "--f", "default": "0..1", "desc": "Progress line fill on .mst-fill, set by the script."},
-    {"name": "--sp", "default": "0..1", "desc": "Scroll progress on the reading bar; works with any scroll container."}
+    {
+      "name": "STEPS",
+      "default": "Account, Profile, Plan, Review",
+      "desc": "Step labels (script.js); add a matching .mst-pane per step plus the final done pane."
+    },
+    {
+      "name": "--f",
+      "default": "0..1",
+      "desc": "Progress line fill on .mst-fill, set by the script."
+    },
+    {
+      "name": "--sp",
+      "default": "0..1",
+      "desc": "Scroll progress on the reading bar; works with any scroll container."
+    }
   ],
   "a11y": "Breadcrumb is a labelled nav/ol with aria-current=page; steps are buttons with aria-current=step and a hidden completed/current/not-started suffix, upcoming steps disabled and completed ones navigable; step changes are announced politely and focus never lands on a disabled button; reading progress is a role=progressbar on a focusable, labelled scroll region; slides and height easing are removed under reduced motion.",
   "usage": "Mount on the markup; Continue/Back and completed step dots drive go(i). Put validation before go() if a step must be complete. For page-level reading progress, point the scroll listener at window and compute scrollY / (scrollHeight - innerHeight)."

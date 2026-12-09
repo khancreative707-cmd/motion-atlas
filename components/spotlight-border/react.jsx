@@ -18,10 +18,11 @@ export function SpotlightGrid({ items }) {
     return () => { cancelAnimationFrame(raf); grid.removeEventListener("pointermove", move); grid.removeEventListener("pointerleave", leave); };
   }, []);
   return (
-    <div className="ma-spotlight-border">
+    <div className="ma-spotlight-border ma-scene">
       <div ref={ref} className="msb-grid">
-        {items.map((it) => (
+        {items.map((it, i) => (
           <article key={it.title} className="msb-card">
+            <span className="msb-n">{String(i + 1).padStart(2, "0")}</span>
             <span className="msb-icon" aria-hidden="true">{it.icon}</span>
             <h4 className="msb-title">{it.title}</h4>
             <p className="msb-text">{it.text}</p>

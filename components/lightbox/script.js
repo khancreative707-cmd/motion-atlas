@@ -37,12 +37,12 @@ export default function mount(root) {
   const thumbTransform = (i) => {
     const L = layer.getBoundingClientRect(), t = thumbs[i].getBoundingClientRect();
     const s = t.width / box.w;
-    return { t: `translate(${t.left - L.left - box.left}px, ${t.top - L.top - box.top}px) scale(${s})`, r: `${12 / s}px` };
+    return { t: `translate(${t.left - L.left - box.left}px, ${t.top - L.top - box.top}px) scale(${s})`, r: `${16 / s}px` };
   };
   const setCaption = () => {
     const t = thumbs[index];
     capT.textContent = t.dataset.title; capS.textContent = t.dataset.sub;
-    count.textContent = `${index + 1} / ${n}`;
+    count.textContent = `${String(index + 1).padStart(3, "0")} / ${String(n).padStart(3, "0")}`;
     img.className = `lb-img lb-art lb-art-${index}`;
   };
   const fadeScrim = (to, dur = 320) => {

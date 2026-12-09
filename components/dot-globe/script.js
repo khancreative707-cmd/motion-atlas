@@ -43,7 +43,7 @@ export default function mount(root) {
   let colors;
   const readColors = () => {
     const cs = getComputedStyle(host);
-    colors = { fg: cssColor(cs.getPropertyValue("--ma-fg").trim(), [240, 240, 250]), brand: cssColor(cs.getPropertyValue("--ma-brand").trim(), [150, 110, 255]), accent: cssColor(cs.getPropertyValue("--ma-accent").trim(), [100, 220, 240]) };
+    colors = { fg: cssColor(cs.getPropertyValue("--ma-fg").trim(), [240, 240, 250]), brand: cssColor(cs.getPropertyValue("--ma-brand").trim(), [208, 255, 65]), accent: cssColor(cs.getPropertyValue("--ma-fg").trim(), [242, 241, 234]) }; // ink/paper + one lime signal
   };
   readColors();
   const mo = new MutationObserver(() => { readColors(); if (still) draw(0); });
@@ -75,12 +75,12 @@ export default function mount(root) {
     ctx.clearRect(0, 0, W, H);
     // atmosphere
     const halo = ctx.createRadialGradient(cx, cy, R * 0.85, cx, cy, R * 1.45);
-    halo.addColorStop(0, rgba(colors.brand, 0.16)); halo.addColorStop(0.4, rgba(colors.accent, 0.05)); halo.addColorStop(1, rgba(colors.brand, 0));
+    halo.addColorStop(0, rgba(colors.fg, 0.06)); halo.addColorStop(0.4, rgba(colors.fg, 0.02)); halo.addColorStop(1, rgba(colors.fg, 0));
     ctx.fillStyle = halo; ctx.fillRect(cx - R * 1.5, cy - R * 1.5, R * 3, R * 3);
     // rim
     ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2);
     const g = ctx.createRadialGradient(cx - R * 0.3, cy - R * 0.35, R * 0.1, cx, cy, R);
-    g.addColorStop(0, rgba(colors.brand, 0.10)); g.addColorStop(1, rgba(colors.brand, 0.02));
+    g.addColorStop(0, rgba(colors.fg, 0.05)); g.addColorStop(1, rgba(colors.fg, 0.01));
     ctx.fillStyle = g; ctx.fill(); ctx.strokeStyle = rgba(colors.fg, 0.08); ctx.lineWidth = 1 * dpr; ctx.stroke();
     // dots, bucketed by brightness to keep fills cheap
     const buckets = [[], [], [], [], []];
@@ -112,7 +112,7 @@ export default function mount(root) {
         const pt = proj(q);
         if (prev && vis) {
           const fade = Math.sin(Math.PI * (i / steps)) * 0.9 + 0.1;
-          ctx.strokeStyle = rgba(k % 2 ? colors.accent : colors.brand, (still ? 0.8 : 0.95) * fade);
+          ctx.strokeStyle = rgba(k % 3 ? colors.accent : colors.brand, (k % 3 ? 0.6 : 0.95) * (still ? 0.85 : 1) * fade);
           ctx.beginPath(); ctx.moveTo(prev[0], prev[1]); ctx.lineTo(pt[0], pt[1]); ctx.stroke();
         }
         prev = vis ? pt : null;
@@ -123,7 +123,7 @@ export default function mount(root) {
       const q = rot(c); if (q[2] < 0) return; const [x, y] = proj(q);
       const pulse = still ? 0.5 : (t * 0.6 + i * 0.13) % 1;
       ctx.beginPath(); ctx.arc(x, y, (3 + pulse * 9) * dpr, 0, Math.PI * 2); ctx.strokeStyle = rgba(colors.accent, (1 - pulse) * 0.5 * q[2]); ctx.lineWidth = 1 * dpr; ctx.stroke();
-      ctx.beginPath(); ctx.arc(x, y, 2.4 * dpr, 0, Math.PI * 2); ctx.fillStyle = rgba(colors.accent, 0.4 + q[2] * 0.6); ctx.fill();
+      ctx.beginPath(); ctx.arc(x, y, 2.4 * dpr, 0, Math.PI * 2); ctx.fillStyle = rgba(colors.brand, 0.4 + q[2] * 0.6); ctx.fill();
     });
   }
 

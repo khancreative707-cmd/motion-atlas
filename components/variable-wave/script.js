@@ -42,7 +42,7 @@ export default function mount(root) {
 
   const fine = finePointer();
   let px = null, py = null, lastMove = -10, now = 0, waveMix = fine ? 0 : 1;
-  if (modeEl) modeEl.textContent = fine ? "Hover the words" : "Auto wave · drag to steer";
+  if (modeEl) modeEl.textContent = fine ? "Hover the words" : "Auto wave · drag";
   const onMove = (e) => {
     const r = host.getBoundingClientRect();
     px = e.clientX - r.left; py = e.clientY - r.top; lastMove = now;
@@ -78,7 +78,7 @@ export default function mount(root) {
       s.fontVariationSettings = `"wght" ${w}`;
       s.webkitTextStroke = `${(n * 0.022).toFixed(4)}em currentColor`;
       s.transform = `translateY(${(-n * 0.035).toFixed(4)}em)`;
-      s.color = `color-mix(in oklch, var(--ma-fg) ${Math.round(55 + n * 45)}%, var(--ma-fg-subtle))`;
+      s.color = `color-mix(in srgb, var(--ma-fg) ${Math.round(55 + n * 45)}%, var(--ma-fg-subtle))`;
     }
     if (peakEl) peakEl.textContent = Math.round(peak);
   });

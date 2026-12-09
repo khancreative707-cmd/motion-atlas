@@ -2,14 +2,29 @@
   "id": "color-system",
   "title": "Color System",
   "section": "foundations",
-  "description": "The whole OKLCH token palette as live swatches. Drag one hue slider and every surface, border and brand tone re-tints in perceptually even steps; flip between dark, light, dim and high-contrast themes.",
-  "tags": ["tokens", "oklch", "theme", "palette", "design-system", "copy"],
+  "description": "The OKLCH token palette printed as a swatch book: ink and paper neutrals, one lime signal. Drag the hue and the signal plate, focus rings and brand chips re-tint live; flip between dark, light, dim and high-contrast themes.",
+  "tags": [
+    "tokens",
+    "oklch",
+    "theme",
+    "palette",
+    "design-system",
+    "copy"
+  ],
   "heavy": false,
   "stageHeight": 520,
   "props": [
-    {"name": "--ma-hue", "default": "268", "desc": "Brand hue in degrees; every semantic token derives from it."},
-    {"name": "data-theme", "default": "dark", "desc": "dark | light | dim | contrast. Set on any element to theme just that subtree."}
+    {
+      "name": "--ma-hue",
+      "default": "125",
+      "desc": "Signal hue in degrees (125 ≈ #d0ff41). The demo re-derives --ma-signal/--ma-brand from it."
+    },
+    {
+      "name": "data-theme",
+      "default": "dark",
+      "desc": "dark | light | dim | contrast. Set on any element to theme just that subtree."
+    }
   ],
   "a11y": "Theme picker is a radiogroup (arrow keys switch), swatches are buttons that copy their var name and announce it through a polite live region; transitions drop to ~1ms with reduced motion.",
-  "usage": "Every colour is a semantic token (--ma-canvas, --ma-fg-muted, --ma-brand…) computed in OKLCH from --ma-hue. Put data-theme=\"light\" (or dim/contrast) on any wrapper and set --ma-hue on that same element to re-tint only that subtree, which is exactly what this demo does. Click a swatch to copy var(--ma-token)."
+  "usage": "Every colour is a semantic token (--ma-canvas, --ma-fg-muted, --ma-signal…). Put data-theme=\"light\" (or dim/contrast) on any wrapper to theme only that subtree. The demo shows how to make the signal hue-driven: re-declare --ma-signal: oklch(0.94 0.2 var(--ma-hue)) on the wrapper, then set --ma-hue. Lime is always a fill with ink (#171714) text; in light theme use --ma-brand (olive) for text. Click a chip to copy var(--ma-token)."
 }

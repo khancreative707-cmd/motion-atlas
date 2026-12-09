@@ -63,6 +63,7 @@ export default function mount(root) {
   const copy = root.querySelector(".cb-copy");
   const toast = root.querySelector(".cb-toast");
   const toastT = root.querySelector(".cb-toast-t");
+  const meta = root.querySelector(".cb-meta");
   const sources = new Map();
   const timers = new Set();
   const later = (fn, ms) => { const t = setTimeout(() => { timers.delete(t); fn(); }, ms); timers.add(t); return t; };
@@ -79,12 +80,19 @@ export default function mount(root) {
     ind.style.width = t.offsetWidth + "px";
     ind.style.transform = `translateX(${t.offsetLeft}px)`;
   };
+  const setMeta = (i) => {
+    if (!meta) return;
+    const code = panels[i]?.querySelector(".cb-code");
+    const n = code ? code.querySelectorAll(".cb-ln").length || code.textContent.split("\n").length : 0;
+    meta.textContent = `${tabs[i].textContent.trim()} · ${n} lines`;
+  };
   const select = (i, focus = true) => {
     if (i === current) { if (focus) tabs[i].focus(); return; }
     tabs.forEach((t, k) => { t.setAttribute("aria-selected", String(k === i)); t.tabIndex = k === i ? 0 : -1; });
     panels.forEach((p, k) => { p.hidden = k !== i; p.classList.toggle("is-entering", k === i); });
     current = i;
     file.textContent = tabs[i].dataset.file;
+    setMeta(i);
     copy.setAttribute("aria-label", `Copy ${tabs[i].textContent.trim()} code`);
     moveInd();
     if (focus) tabs[i].focus();
@@ -148,6 +156,7 @@ export default function mount(root) {
 
   const ro = new ResizeObserver(moveInd);
   ro.observe(tabs[0].parentElement);
+  setMeta(current);
   ind.style.transition = "none"; moveInd(); void ind.offsetWidth; ind.style.transition = "";
 
   return () => {

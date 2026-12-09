@@ -119,9 +119,10 @@ window.addEventListener("hashchange", () => route());
 /* ---------------- cards ---------------- */
 function card(c) {
   const badge = c.heavy ? `<span class="badge gl">GL</span>` : "";
+  const n = String(REG.indexOf(c) + 1).padStart(3, "0");
   return `<a class="c-card" href="#/c/${c.id}" data-id="${c.id}">
     <div class="c-thumb">${c.thumb ? `<img src="${c.thumb}" alt="" loading="lazy" decoding="async" width="640" height="400" onload="this.classList.add('loaded')">` : ""}</div>
-    <div class="c-body"><div class="c-title">${esc(c.title)} ${badge}</div><div class="c-desc">${esc(c.description)}</div></div></a>`;
+    <div class="c-body"><div class="c-sec"><span>${n}</span>${esc((SEC[c.section] || {}).title || c.section)}</div><div class="c-title">${esc(c.title)} ${badge}</div><div class="c-desc">${esc(c.description)}</div></div></a>`;
 }
 function spotlight(root) {
   if (!matchMedia("(pointer: fine)").matches) return;
@@ -130,20 +131,21 @@ function spotlight(root) {
 }
 
 /* ---------------- pages ---------------- */
-function footer() { return `<footer class="footer"><span>Motion Atlas · MIT · built for people who care about the last 10%.</span><span>${REG.length} components · zero dependencies</span></footer>`; }
+function footer() { return `<footer class="footer"><span>© 2026 Khan · built with AI agents and stubbornness.</span><span>${REG.length} components · zero dependencies</span></footer>`; }
 
 function pageHome() {
   markNav("home", null);
   document.title = "Motion Atlas — a design & motion library";
-  const words = "The motion layer your interface was missing.".split(" ");
+  const words = ["motion,", "engineered", "for", "<em>feeling.</em>"];
   const stats = [[REG.length, "components & effects"], [SECTIONS.filter((s) => count(s.id)).length, "categories"], [REG.filter((c) => c.react).length, "React snippets"], [0, "dependencies"]];
-  const featured = ["fluid-cursor", "holo-card", "spotlight-border", "spring-lab", "command-palette", "split-text", "dot-globe", "floating-dock"].map((id) => REG.find((c) => c.id === id)).filter(Boolean);
+  const featured = ["fluid-cursor", "holo-card", "image-distortion", "spring-lab", "glass-panel", "split-text", "dot-globe", "floating-dock"].map((id) => REG.find((c) => c.id === id)).filter(Boolean);
   main.innerHTML = `
   <section class="hero">
-    <div class="hero-bg"></div><div class="hero-grid"></div>
+    <figure class="hero-fig" aria-hidden="true"><div class="hf-img"><img src="assets/img/sculpture-sm.webp" alt="" fetchpriority="high" width="268" height="480"></div><figcaption><span><b>Fig. 01</b> · <em>it does nothing, beautifully</em></span><span class="m">${REG.length} / ${REG.length}</span></figcaption></figure><div class="hero-grid"></div>
+    <div class="hero-meta tl"><span>Motion Atlas</span><span>Vol. 02</span></div><div class="hero-meta tr"><span>${REG.length} pieces</span><span>MMXXVI</span></div>
     <div class="hero-inner">
-      <span class="eyebrow fade-up"><b>v1.0</b> ${REG.length} live demos · HTML/CSS/JS + React</span>
-      <h1 aria-label="${words.join(" ")}">${words.map((w, i) => `<span class="reveal-word" aria-hidden="true"><span style="--i:${i}" class="${i >= 3 ? "grad" : ""}">${w}</span></span>`).join(" ")}</h1>
+      <span class="eyebrow fade-up"><i></i> Index · ${REG.length} live demos · updated 10.12.26</span>
+      <h1 aria-label="Motion, engineered for feeling.">${words.map((w, i) => `<span class="reveal-word" aria-hidden="true"><span style="--i:${i}">${w}</span></span>`).join(" ")}</h1>
       <p class="lede fade-up" style="--d:420ms">Motion Atlas is a code-first design and motion system: OKLCH tokens, real spring physics, scroll-driven choreography, kinetic type, shaders and accessible components. Every piece is a live demo you can copy straight into your project.</p>
       <div class="hero-cta fade-up" style="--d:540ms">
         <a class="btn btn-primary" href="#/all">Browse the library <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -160,10 +162,10 @@ function pageHome() {
          ["Fast on a budget phone", "Demos mount only when visible, loops pause offscreen, WebGL is capped and opt-in on mobile, and reduced motion is honoured everywhere.", "M13 2 3 14h9l-1 8 10-12h-9z"]]
         .map(([t, d, p]) => `<div class="feature"><div class="ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${p}"/></svg></div><h3>${t}</h3><p>${d}</p></div>`).join("")}
     </div>
-    <div class="sec-head"><div><h2>Featured</h2><p>A few pieces that show what the system can do.</p></div><a class="btn btn-ghost btn-sm" href="#/all">See all ${REG.length}</a></div>
+    <div class="sec-head"><div><span class="kicker">Fig. 01 — Selected</span><h2>Featured <em>work</em></h2><p>A few pieces that show what the system can do.</p></div><a class="btn btn-ghost btn-sm" href="#/all">See all ${REG.length}</a></div>
     <div class="grid" id="feat">${featured.map(card).join("")}</div>
-    <div class="sec-head"><div><h2>Explore by category</h2><p>From the token layer up to shaders and sound.</p></div></div>
-    <div class="sec-tiles">${SECTIONS.filter((s) => count(s.id)).map((s, i) => `<a class="sec-tile" href="#/s/${s.id}" style="--h:${s.h}"><span class="n">${String(i + 1).padStart(2, "0")} · ${count(s.id)}</span><strong>${s.title}</strong><span class="d">${s.d}</span><i class="glyph"></i></a>`).join("")}</div>
+    <div class="sec-head"><div><span class="kicker">Fig. 02 — Index</span><h2>Explore by <em>category</em></h2><p>From the token layer up to shaders and sound.</p></div></div>
+    <div class="sec-tiles">${SECTIONS.filter((s) => count(s.id)).map((s, i) => { const t = REG.find((c) => c.section === s.id && c.thumb); return `<a class="sec-tile" href="#/s/${s.id}">${t ? `<img class="st-img" src="${t.thumb}" alt="" loading="lazy" decoding="async">` : ""}<span class="n">${String(i + 1).padStart(2, "0")} — ${count(s.id)} pieces</span><strong>${s.title}</strong><span class="d">${s.d}</span></a>`; }).join("")}</div>
     ${footer()}
   </div>`;
   spotlight(main);

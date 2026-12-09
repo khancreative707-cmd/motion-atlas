@@ -2,14 +2,30 @@
   "id": "code-block",
   "title": "Code Block",
   "section": "data",
-  "description": "A tabbed code window with a tiny syntax tokenizer, a sliding tab indicator, and a copy button whose icon morphs into a drawn check while a toast springs up. Clipboard failures fall back gracefully instead of silently.",
-  "tags": ["code", "syntax", "tabs", "clipboard", "copy", "toast", "docs"],
+  "description": "A tabbed code window on an editorial page: ink editor, a lime pill that glides between tabs, a tiny tokenizer with a restrained ink/paper/lime palette, and a copy button that answers back with a toast. A status bar counts the lines of the active file.",
+  "tags": [
+    "code",
+    "syntax",
+    "tabs",
+    "clipboard",
+    "copy",
+    "toast",
+    "docs"
+  ],
   "heavy": false,
   "stageHeight": 440,
   "props": [
-    {"name": "data-lang", "default": "html", "desc": "Tokenizer for a .cb-code block: html | css | js."},
-    {"name": "data-file", "default": "—", "desc": "Filename shown in the bar when that tab is active."}
+    {
+      "name": "data-lang",
+      "default": "html",
+      "desc": "Tokenizer for a .cb-code block: html | css | js."
+    },
+    {
+      "name": "data-file",
+      "default": "—",
+      "desc": "Filename shown in the bar when that tab is active."
+    }
   ],
   "a11y": "APG tabs: role=tablist/tab/tabpanel with roving tabindex, Arrow/Home/End keys and automatic activation; panels are focusable so code can be scrolled by keyboard. The copy button is labelled per language and announces 'Copied' through a role=status toast. Reduced motion removes the panel and toast motion.",
-  "usage": "Put raw, HTML-escaped source in each <code data-lang>, then mount(root). Highlighting runs once at mount from textContent, and copying uses that original text, never the decorated HTML. Clipboard order: navigator.clipboard → execCommand('copy') → select the code and tell the user to press ⌘C/Ctrl+C."
+  "usage": "Put raw, HTML-escaped source in each <code data-lang>, then mount(root). Highlighting runs once at mount from textContent, and copying uses that original text, never the decorated HTML. .cb-meta in the footer is updated with the active language and line count. Clipboard order: navigator.clipboard → execCommand('copy') → select the code and tell the user to press ⌘C/Ctrl+C."
 }

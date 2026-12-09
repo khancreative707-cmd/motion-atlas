@@ -67,9 +67,9 @@ export function DataTable({ rows }) {
           </tr></thead>
           <tbody>
             {view.map((r) => (
-              <tr key={r.name} ref={ref(r.name)} className={sel.has(r.name) ? "is-selected" : ""}>
+              <tr key={r.name} ref={ref(r.name)} data-status={r.status} className={sel.has(r.name) ? "is-selected" : ""}>
                 <td className="dt-c-sel"><input type="checkbox" className="dt-check" aria-label={`Select ${r.name}`} checked={sel.has(r.name)} onChange={() => toggle(r.name)} /></td>
-                <th scope="row" className="dt-c-name"><span className="dt-nm">{r.name}</span></th>
+                <th scope="row" className="dt-c-name"><span className="dt-av" aria-hidden="true">{String(rows.indexOf(r) + 1).padStart(3, "0")}</span><span className="dt-nm">{r.name}</span></th>
                 <td className="dt-c-status" data-label="Status"><span className="dt-pill" data-s={r.status}>{r.status}</span></td>
                 <td className="dt-c-region" data-label="Region"><span className="dt-mono">{r.region}</span></td>
                 <td className="dt-c-num" data-label="Requests">{r.requests.toLocaleString()}</td>

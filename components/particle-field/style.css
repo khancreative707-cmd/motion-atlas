@@ -1,10 +1,14 @@
-.ma-particle-field { position: relative; min-height: 440px; overflow: hidden; isolation: isolate; background: radial-gradient(70% 60% at 50% 50%, color-mix(in oklch, var(--ma-brand) 8%, transparent), transparent 70%), var(--ma-canvas); }
+.ma-particle-field { --ease: cubic-bezier(.23, 1, .32, 1); position: relative; min-height: 480px; overflow: hidden; isolation: isolate; background: var(--ma-canvas); }
 .ma-particle-field .mpf-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; }
-.ma-particle-field .mpf-ui { position: absolute; left: 16px; right: 16px; bottom: 14px; display: flex; justify-content: space-between; align-items: center; pointer-events: none; }
-.ma-particle-field .mpf-seg { display: inline-flex; padding: 3px; gap: 2px; border-radius: var(--ma-radius-pill); background: color-mix(in oklch, var(--ma-surface) 80%, transparent); border: 1px solid var(--ma-border); box-shadow: var(--ma-highlight); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); pointer-events: auto; }
-.ma-particle-field .mpf-seg button { border: 0; cursor: pointer; padding: 7px 14px; border-radius: var(--ma-radius-pill); font: 500 var(--ma-text-xs)/1 var(--ma-font-sans); color: var(--ma-fg-muted); background: transparent; transition: background var(--ma-dur-base) var(--ma-ease-out), color var(--ma-dur-base) var(--ma-ease-out); }
-.ma-particle-field .mpf-seg button[aria-pressed="true"] { background: var(--ma-elevated); color: var(--ma-fg); box-shadow: var(--ma-shadow-sm), var(--ma-highlight); }
+.ma-particle-field .mpf-ui { position: absolute; left: clamp(20px, 4vw, 44px); right: clamp(20px, 4vw, 44px); bottom: 0; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0 16px; border-top: 1px solid var(--ma-border); pointer-events: none; z-index: 2; }
+.ma-particle-field .mpf-cap { margin: 0; font-size: 13px; color: var(--ma-fg-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.ma-particle-field .mpf-cap b { color: var(--ma-fg); font-weight: 600; } .ma-particle-field .mpf-cap i { font-family: var(--ma-font-serif); }
+.ma-particle-field .mpf-seg { flex: none; display: inline-flex; padding: 3px; gap: 2px; border-radius: 999px; border: 1px solid var(--ma-border-strong); background: color-mix(in oklch, var(--ma-canvas) 70%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); pointer-events: auto; }
+.ma-particle-field .mpf-seg button { border: 0; cursor: pointer; padding: 8px 14px; border-radius: 999px; font: 520 13px/1 var(--ma-font-sans); color: var(--ma-fg-muted); background: transparent; transition: background .2s var(--ease), color .2s var(--ease), transform .14s var(--ease); }
+.ma-particle-field .mpf-seg button:active { transform: scale(.965); }
+.ma-particle-field .mpf-seg button[aria-pressed="true"] { background: var(--ma-signal); color: #171714; }
 .ma-particle-field .mpf-seg button:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 1px; }
-.ma-particle-field .mpf-count { font: 500 var(--ma-text-xs)/1 var(--ma-font-mono); color: var(--ma-fg-subtle); font-variant-numeric: tabular-nums; }
+.ma-particle-field .mpf-count { font-variant-numeric: tabular-nums; }
 .ma-particle-field.is-fallback .mpf-canvas { display: none; }
-.ma-particle-field.is-fallback::before { content: "ATLAS"; position: absolute; inset: 0; display: grid; place-items: center; font: 800 clamp(3rem, 14vw, 9rem)/1 var(--ma-font-display); letter-spacing: -0.04em; color: transparent; background: radial-gradient(var(--ma-brand) 1.2px, transparent 1.6px) 0 0 / 6px 6px; -webkit-background-clip: text; background-clip: text; }
+.ma-particle-field.is-fallback::before { content: "Atlas"; position: absolute; inset: 0; display: grid; place-items: center; font: italic 500 clamp(4rem, 18vw, 11rem)/1 var(--ma-font-serif); color: transparent; background: radial-gradient(var(--ma-fg) 1.2px, transparent 1.6px) 0 0 / 6px 6px; -webkit-background-clip: text; background-clip: text; }
+@media (max-width: 480px) { .ma-particle-field .mpf-cap i, .ma-particle-field .ma-scene-meta.tr { display: none; } }

@@ -2,15 +2,35 @@
   "id": "stagger-system",
   "title": "Stagger System",
   "section": "physics",
-  "description": "Entrance choreography for grids and lists: stagger from the start, centre, end or at random, by true 2D distance, so a grid ripples outward instead of reading like a typewriter. Every tile shows its own delay.",
-  "tags": ["stagger", "choreography", "entrance", "grid", "list", "waapi", "spring"],
+  "description": "Entrance choreography for grids and lists: stagger from the start, centre, end or at random, by true 2D distance, so a grid ripples outward instead of reading like a typewriter. Each tile carries its slice of one photograph, so the picture reassembles as the wave lands, and shows its own delay.",
+  "tags": [
+    "stagger",
+    "choreography",
+    "entrance",
+    "grid",
+    "list",
+    "waapi",
+    "spring"
+  ],
   "heavy": false,
-  "stageHeight": 500,
+  "stageHeight": 660,
   "props": [
-    {"name": "from", "default": "center", "desc": "start | center | end | random: where the wave begins."},
-    {"name": "step", "default": "45ms", "desc": "Delay per unit of distance from the origin."},
-    {"name": "dir", "default": "up", "desc": "up | down | left | right | scale: the entrance offset."}
+    {
+      "name": "from",
+      "default": "center",
+      "desc": "start | center | end | random: where the wave begins."
+    },
+    {
+      "name": "step",
+      "default": "45ms",
+      "desc": "Delay per unit of distance from the origin."
+    },
+    {
+      "name": "dir",
+      "default": "up",
+      "desc": "up | down | left | right | scale: the entrance offset."
+    }
   ],
   "a11y": "All controls are native buttons/range with radiogroup semantics and arrow keys. With reduced motion every item fades in together over 160ms with no travel and no stagger.",
-  "usage": "staggerDelays(positions, { from, step }) from script.js turns [row, col] pairs into per-item delays; feed them to element.animate() (or set --delay on each child for CSS). Rows and columns are read from the rendered layout, so the wave stays correct as the grid reflows. Easing is a spring sampled with springToLinear()."
+  "usage": "staggerDelays(positions, { from, step }) from script.js turns [row, col] pairs into per-item delays; feed them to element.animate() (or set --delay on each child for CSS). Rows and columns are read from the rendered layout, so the wave stays correct as the grid reflows. Easing is a spring sampled with springToLinear(). The mosaic sets each tile's background-size to the grid's size and background-position to minus its offset (recomputed on resize)."
 }

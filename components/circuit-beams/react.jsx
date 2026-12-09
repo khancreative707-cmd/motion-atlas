@@ -8,11 +8,11 @@ export function CircuitBeams({ nodes, hub, title = "Integrations" }) {
   useEffect(() => mount(ref.current), [nodes]);
   return (
     <div ref={ref}>
-      <div className="ma-circuit-beams">
+      <div className="ma-circuit-beams ma-scene">
         <svg className="cb-svg" aria-hidden="true">
           <defs>
             <linearGradient id="ma-circuit-beams-grad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1000" y2="0">
-              <stop offset="0" stopColor="var(--ma-accent)" /><stop offset="0.5" stopColor="var(--ma-brand)" /><stop offset="1" stopColor="var(--ma-accent)" />
+              <stop className="cb-s1" offset="0" /><stop className="cb-s2" offset="0.5" /><stop className="cb-s1" offset="1" />
             </linearGradient>
           </defs>
           <g className="cb-traces" /><g className="cb-pads" /><g className="cb-pulses" />

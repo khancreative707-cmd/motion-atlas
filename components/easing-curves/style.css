@@ -1,96 +1,99 @@
+/* Easing Curves — v2 ink/paper + lime signal */
 .ma-easing-curves {
-  display: flex; flex-direction: column; gap: 14px;
-  min-height: 480px;
-  padding: clamp(14px, 2.6vw, 24px);
-  box-sizing: border-box;
-  font-family: var(--ma-font-sans);
-  color: var(--ma-fg);
+  --mec-ease: cubic-bezier(.23, 1, .32, 1);
+  display: flex; flex-direction: column; gap: clamp(20px, 3vw, 30px);
+  min-height: 680px; box-sizing: border-box;
+  padding: clamp(60px, 7vw, 76px) clamp(18px, 4.5vw, 52px) clamp(56px, 6vw, 64px);
+  font-family: var(--ma-font-sans); color: var(--ma-fg);
 }
 .ma-easing-curves *, .ma-easing-curves *::before, .ma-easing-curves *::after { box-sizing: border-box; }
+.ma-easing-curves .mec-readout { color: var(--ma-fg); }
 
-.ma-easing-curves .mec-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+/* ---- header ---- */
+.ma-easing-curves .mec-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 18px 32px; flex-wrap: wrap; }
+.ma-easing-curves .mec-intro { display: grid; gap: 12px; }
+.ma-easing-curves .mec-kicker { margin: 0; }
+.ma-easing-curves .mec-title { margin: 0; font: 520 clamp(40px, 6vw, 72px)/1 var(--ma-font-serif); font-variation-settings: 'opsz' 144; letter-spacing: -0.035em; }
+.ma-easing-curves .mec-title em { font-style: italic; font-weight: 420; color: var(--ma-fg-muted); }
+.ma-easing-curves .mec-title .ma-hl { border-radius: 6px; padding: 0 .08em; }
+
+.ma-easing-curves .mec-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .ma-easing-curves .mec-play {
-  display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px 9px 13px; border: 0; border-radius: var(--ma-radius-pill); cursor: pointer;
-  font: 600 13px/1 var(--ma-font-sans); color: var(--ma-fg-on-brand); background: var(--ma-brand);
-  box-shadow: var(--ma-shadow-glow), inset 0 1px 0 oklch(1 0 0 / 0.25);
-  transition: transform var(--ma-dur-base) var(--ma-spring-bouncy), background-color var(--ma-dur-base) var(--ma-ease-out);
+  display: inline-flex; align-items: center; gap: 9px; height: 44px; padding: 0 20px 0 17px; border: 0; border-radius: 999px; cursor: pointer;
+  font: 600 14px/1 var(--ma-font-sans); color: #171714; background: var(--ma-signal);
+  box-shadow: inset 0 1px 0 oklch(1 0 0 / .45), inset 0 -1px 0 oklch(0 0 0 / .1), 0 1px 2px oklch(0 0 0 / .2);
+  transition: translate 300ms var(--mec-ease), scale 140ms var(--mec-ease);
 }
-.ma-easing-curves .mec-play:hover { background: var(--ma-brand-hover); }
-.ma-easing-curves .mec-play:active { transform: scale(0.96); transition-duration: var(--ma-dur-instant); }
-.ma-easing-curves .mec-dur { display: inline-flex; gap: 2px; padding: 3px; border-radius: var(--ma-radius-pill); background: var(--ma-surface); border: 1px solid var(--ma-border); box-shadow: var(--ma-highlight); }
-.ma-easing-curves .mec-dur button {
-  padding: 6px 11px; border: 0; border-radius: var(--ma-radius-pill); background: transparent; cursor: pointer;
-  font: 500 12px/1 var(--ma-font-mono); color: var(--ma-fg-muted);
-  transition: background-color var(--ma-dur-base) var(--ma-ease-out), color var(--ma-dur-base) var(--ma-ease-out);
-}
-.ma-easing-curves .mec-dur button[aria-checked="true"] { background: var(--ma-elevated); color: var(--ma-fg); box-shadow: var(--ma-shadow-sm), inset 0 0 0 1px var(--ma-border); }
+.ma-easing-curves .mec-play:hover { translate: 0 -2px; }
+.ma-easing-curves .mec-play:active { scale: .965; }
+.ma-easing-curves .mec-dur { display: inline-flex; gap: 2px; padding: 4px; border-radius: 999px; background: var(--ma-surface); border: 1px solid var(--ma-border); }
+.ma-easing-curves .mec-dur button { height: 34px; padding: 0 13px; border: 0; border-radius: 999px; background: transparent; cursor: pointer;
+  font: 500 12px/1 var(--ma-font-mono); color: var(--ma-fg-muted); transition: background-color 220ms var(--mec-ease), color 200ms var(--mec-ease); }
+.ma-easing-curves .mec-dur button:hover { color: var(--ma-fg); }
+.ma-easing-curves .mec-dur button[aria-checked="true"] { background: var(--ma-fg); color: var(--ma-canvas); }
 .ma-easing-curves button:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 2px; }
 
-.ma-easing-curves .mec-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+/* ---- cards ---- */
+.ma-easing-curves .mec-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 18px); }
 .ma-easing-curves .mec-card {
-  display: flex; flex-direction: column; gap: 8px; min-width: 0;
-  padding: 12px 12px 12px; border-radius: var(--ma-radius-lg);
-  background: var(--ma-surface); border: 1px solid var(--ma-border); box-shadow: var(--ma-shadow-sm), var(--ma-highlight);
-  transition: border-color var(--ma-dur-base) var(--ma-ease-out);
+  display: flex; flex-direction: column; gap: 12px; min-width: 0; padding: 18px; border-radius: 24px;
+  background: var(--ma-surface); border: 1px solid var(--ma-border);
+  box-shadow: 0 1px 2px hsl(var(--ma-shadow-color) / .1), 0 18px 34px -30px hsl(var(--ma-shadow-color) / .5);
+  transition: border-color 300ms var(--mec-ease), translate 400ms var(--mec-ease);
 }
-.ma-easing-curves .mec-card:hover { border-color: var(--ma-border-strong); }
-.ma-easing-curves .mec-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
-.ma-easing-curves .mec-name { display: grid; gap: 3px; min-width: 0; }
-.ma-easing-curves .mec-name b { font: 600 13.5px/1.1 var(--ma-font-sans); letter-spacing: -0.01em; }
-.ma-easing-curves .mec-name code { font: 400 10.5px/1.2 var(--ma-font-mono); color: var(--ma-fg-subtle); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ma-easing-curves .mec-card:hover { border-color: var(--ma-border-strong); translate: 0 -3px; }
+.ma-easing-curves .mec-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.ma-easing-curves .mec-name { display: grid; gap: 5px; min-width: 0; }
+.ma-easing-curves .mec-name b { font: 520 28px/1 var(--ma-font-serif); font-variation-settings: 'opsz' 144; letter-spacing: -0.03em; }
+.ma-easing-curves .mec-name code { font: 500 10px/1.2 var(--ma-font-mono); letter-spacing: .04em; color: var(--ma-fg-subtle); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ma-easing-curves .mec-copy {
-  flex: none; padding: 5px 9px; border-radius: var(--ma-radius-sm); cursor: pointer;
-  font: 500 11px/1 var(--ma-font-sans); color: var(--ma-fg-muted);
-  background: var(--ma-elevated); border: 1px solid var(--ma-border);
-  transition: color var(--ma-dur-base) var(--ma-ease-out), border-color var(--ma-dur-base) var(--ma-ease-out), transform var(--ma-dur-base) var(--ma-spring-bouncy);
+  flex: none; height: 28px; padding: 0 12px; border-radius: 999px; cursor: pointer;
+  font: 500 10px/1 var(--ma-font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ma-fg-muted);
+  background: transparent; border: 1px solid var(--ma-border-strong);
+  transition: color 200ms var(--mec-ease), background-color 200ms var(--mec-ease), border-color 200ms var(--mec-ease), scale 140ms var(--mec-ease);
 }
-.ma-easing-curves .mec-copy:hover { color: var(--ma-fg); border-color: var(--ma-border-strong); }
-.ma-easing-curves .mec-copy:active { transform: scale(0.94); transition-duration: var(--ma-dur-instant); }
-.ma-easing-curves .mec-copy.is-done { color: var(--ma-success); border-color: color-mix(in oklch, var(--ma-success) 45%, transparent); }
+.ma-easing-curves .mec-copy:hover { color: var(--ma-fg); border-color: var(--ma-fg-subtle); }
+.ma-easing-curves .mec-copy:active { scale: .965; }
+.ma-easing-curves .mec-copy.is-done { color: #171714; background: var(--ma-signal); border-color: transparent; }
 
-.ma-easing-curves .mec-plot { display: block; width: 100%; height: auto; max-height: 150px; overflow: hidden; border-radius: var(--ma-radius-md); background: var(--ma-canvas); }
-.ma-easing-curves .mec-box { fill: none; stroke: var(--ma-border); stroke-width: 0.6; stroke-dasharray: 1.5 1.5; }
-.ma-easing-curves .mec-handle { stroke: var(--ma-fg-subtle); stroke-width: 0.6; opacity: 0.7; }
-.ma-easing-curves .mec-cp { fill: var(--ma-canvas); stroke: var(--ma-fg-subtle); stroke-width: 0.8; }
-.ma-easing-curves .mec-curve { fill: none; stroke: var(--ma-brand); stroke-width: 1.8; stroke-linecap: round; filter: drop-shadow(0 0 2px oklch(0.66 0.2 var(--ma-hue) / 0.5)); }
-.ma-easing-curves .mec-guide { stroke: var(--ma-accent); stroke-width: 0.5; opacity: 0; }
-.ma-easing-curves .mec-dot { fill: var(--ma-fg); stroke: var(--ma-brand); stroke-width: 1.4; }
-.ma-easing-curves .is-playing .mec-guide { opacity: 0.6; }
+.ma-easing-curves .mec-plot { display: block; width: 100%; height: auto; max-height: 170px; overflow: hidden; border-radius: 14px; background: var(--ma-canvas); border: 1px solid var(--ma-border); }
+.ma-easing-curves .mec-box { fill: none; stroke: var(--ma-border-strong); stroke-width: 0.5; stroke-dasharray: 1.5 1.5; }
+.ma-easing-curves .mec-handle { stroke: var(--ma-fg-subtle); stroke-width: 0.5; }
+.ma-easing-curves .mec-cp { fill: var(--ma-canvas); stroke: var(--ma-fg-muted); stroke-width: 0.7; }
+.ma-easing-curves .mec-curve { fill: none; stroke: var(--ma-fg); stroke-width: 1.5; stroke-linecap: round; }
+.ma-easing-curves .mec-guide { stroke: var(--ma-fg-subtle); stroke-width: 0.4; stroke-dasharray: 1 1.5; opacity: 0; transition: opacity 200ms var(--mec-ease); }
+.ma-easing-curves .mec-dot { fill: var(--ma-signal); stroke: #171714; stroke-width: 1; }
+.ma-easing-curves .is-playing .mec-guide { opacity: 1; }
 
-.ma-easing-curves .mec-lane {
-  --dot: 14px;
-  position: relative; height: 22px; border-radius: var(--ma-radius-pill);
-  background: var(--ma-canvas); border: 1px solid var(--ma-border);
-}
-.ma-easing-curves .mec-lane::before,
-.ma-easing-curves .mec-lane::after { content: ""; position: absolute; top: 5px; bottom: 5px; width: 1px; background: var(--ma-border-strong); }
-.ma-easing-curves .mec-lane::before { left: calc(3px + var(--dot) / 2); }
-.ma-easing-curves .mec-lane::after { right: calc(3px + var(--dot) / 2); }
-.ma-easing-curves .mec-runner {
-  position: absolute; top: 3px; left: 3px; width: var(--dot); height: var(--dot); border-radius: 50%;
-  background: linear-gradient(150deg, oklch(0.82 0.13 var(--ma-hue)), var(--ma-brand));
-  box-shadow: 0 0 10px oklch(0.66 0.2 var(--ma-hue) / 0.6), inset 0 1px 0 oklch(1 0 0 / 0.4);
-  will-change: transform;
-}
-.ma-easing-curves .mec-desc { margin: 0; display: grid; gap: 3px; font: 400 12px/1.4 var(--ma-font-sans); color: var(--ma-fg-muted); }
-.ma-easing-curves .mec-val { font: 400 10.5px/1.2 var(--ma-font-mono); color: var(--ma-accent); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ma-easing-curves .mec-lane { --dot: 16px; position: relative; height: 26px; border-radius: 999px; background: var(--ma-canvas); border: 1px solid var(--ma-border); }
+.ma-easing-curves .mec-lane::before, .ma-easing-curves .mec-lane::after { content: ""; position: absolute; top: 6px; bottom: 6px; width: 1px; background: var(--ma-border-strong); }
+.ma-easing-curves .mec-lane::before { left: calc(4px + var(--dot) / 2); }
+.ma-easing-curves .mec-lane::after { right: calc(4px + var(--dot) / 2); }
+.ma-easing-curves .mec-runner { position: absolute; top: 4px; left: 4px; width: var(--dot); height: var(--dot); border-radius: 50%;
+  background: var(--ma-signal); box-shadow: inset 0 0 0 1px oklch(0 0 0 / .25), 0 1px 3px oklch(0 0 0 / .3); will-change: transform; }
+.ma-easing-curves .mec-desc { margin: 0; display: grid; gap: 4px; font: 400 13px/1.35 var(--ma-font-sans); color: var(--ma-fg-muted); }
+.ma-easing-curves .mec-desc i { font: italic 400 14.5px/1.3 var(--ma-font-serif); }
+.ma-easing-curves .mec-val { font: 500 10px/1.2 var(--ma-font-mono); letter-spacing: .02em; color: var(--ma-fg-subtle); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-@media (max-width: 860px) {
-  .ma-easing-curves .mec-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
+@media (max-width: 860px) { .ma-easing-curves .mec-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 480px) {
-  .ma-easing-curves .mec-grid { gap: 8px; }
-  .ma-easing-curves .mec-card { padding: 9px; gap: 7px; }
-  .ma-easing-curves .mec-name b { font-size: 12.5px; }
-  .ma-easing-curves .mec-name code { font-size: 9px; }
-  .ma-easing-curves .mec-head { flex-direction: column; gap: 6px; }
-  .ma-easing-curves .mec-copy { padding: 4px 7px; font-size: 10.5px; align-self: flex-start; }
-  .ma-easing-curves .mec-desc { font-size: 11px; }
-  .ma-easing-curves .mec-val { font-size: 9px; }
+  .ma-easing-curves .ma-scene-meta.tr, .ma-easing-curves .ma-scene-meta.br { display: none; }
+  .ma-easing-curves .mec-title { font-size: clamp(38px, 12vw, 50px); }
+  .ma-easing-curves .mec-grid { gap: 10px; }
+  .ma-easing-curves .mec-card { padding: 12px; gap: 9px; border-radius: 18px; }
+  .ma-easing-curves .mec-name b { font-size: 21px; }
+  .ma-easing-curves .mec-name code { font-size: 8.5px; letter-spacing: 0; }
+  .ma-easing-curves .mec-head { flex-direction: column; gap: 8px; }
+  .ma-easing-curves .mec-copy { height: 24px; padding: 0 9px; align-self: flex-start; }
+  .ma-easing-curves .mec-desc i { font-size: 12.5px; }
+  .ma-easing-curves .mec-val { font-size: 8.5px; letter-spacing: 0; }
+  .ma-easing-curves .mec-lane { --dot: 12px; height: 20px; }
+  .ma-easing-curves .mec-runner { top: 3px; left: 3px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ma-easing-curves .mec-play, .ma-easing-curves .mec-copy { transition-duration: 1ms; }
+  .ma-easing-curves .mec-play, .ma-easing-curves .mec-copy, .ma-easing-curves .mec-card { transition-duration: 1ms; }
+  .ma-easing-curves .mec-card:hover, .ma-easing-curves .mec-play:hover { translate: none; }
 }
-html[data-motion="reduced"] .ma-easing-curves .mec-play,
-html[data-motion="reduced"] .ma-easing-curves .mec-copy { transition-duration: 1ms; }
+html[data-motion="reduced"] .ma-easing-curves .mec-play, html[data-motion="reduced"] .ma-easing-curves .mec-copy, html[data-motion="reduced"] .ma-easing-curves .mec-card { transition-duration: 1ms; }
+html[data-motion="reduced"] .ma-easing-curves .mec-card:hover, html[data-motion="reduced"] .ma-easing-curves .mec-play:hover { translate: none; }

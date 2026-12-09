@@ -51,7 +51,7 @@ export function Lightbox({ images }) {
               <button ref={closeRef} className="lb-btn lb-close" aria-label="Close viewer" onClick={close}>×</button>
               <button className="lb-btn lb-prev" aria-label="Previous image" onClick={() => go(-1)}>‹</button>
               <button className="lb-btn lb-next" aria-label="Next image" onClick={() => go(1)}>›</button>
-              <div className="lb-cap" aria-live="polite"><span className="lb-cap-title">{images[open].title}</span><span className="lb-count">{open + 1} / {images.length}</span></div>
+              <div className="lb-cap" aria-live="polite"><span className="lb-cap-title">{images[open].title}</span><span className="lb-count">{String(open + 1).padStart(3, "0")} / {String(images.length).padStart(3, "0")}</span></div>
             </div>
           </div>
         </div>

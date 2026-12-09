@@ -2,13 +2,28 @@
   "id": "pull-to-refresh",
   "title": "Pull to Refresh",
   "section": "gestures",
-  "description": "A phone-style feed you can drag down past its top. The pull rubber-bands with growing resistance, the spinner winds up with distance, and on release a new item slides into the list.",
-  "tags": ["pull-to-refresh", "rubber-band", "overscroll", "spinner", "touch", "list"],
+  "description": "A photo-journal feed in a phone frame, set beside an editorial spec sheet. Drag it down past its top: the pull rubber-bands with growing resistance, a hairline ring winds up to the threshold, live readouts show distance and state, and on release a new note slides into the list.",
+  "tags": [
+    "pull-to-refresh",
+    "rubber-band",
+    "overscroll",
+    "spinner",
+    "touch",
+    "list"
+  ],
   "heavy": false,
-  "stageHeight": 520,
+  "stageHeight": 540,
   "props": [
-    {"name": "data-threshold", "default": "72", "desc": "Pull distance in px (after resistance) that triggers a refresh."},
-    {"name": "data-duration", "default": "1100", "desc": "Fake network time in ms."}
+    {
+      "name": "data-threshold",
+      "default": "72",
+      "desc": "Pull distance in px (after resistance) that triggers a refresh."
+    },
+    {
+      "name": "data-duration",
+      "default": "1100",
+      "desc": "Fake network time in ms."
+    }
   ],
   "a11y": "A real Refresh button sits in the header for keyboard and screen readers; a live region announces new items; reduced motion drops the rubber-band and slide.",
   "usage": "The feed is a normal inner scroller (`.mpr-scroller`). Call `mount(container)`; when it is scrolled to the top, touch-drag, mouse-drag or trackpad-overscroll pulls the content down. Replace the fake `load()` in script.js with your fetch and return the new item's HTML."

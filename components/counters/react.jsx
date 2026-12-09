@@ -53,12 +53,13 @@ export function Odometer({ value }) {
   );
 }
 
-export function Sparkline({ points, hue = 268 }) {
+/** Sparkline: ink line; the hero card (.ct-hero) also gets the lime area fill from style.css. */
+export function Sparkline({ points }) {
   const min = Math.min(...points), max = Math.max(...points);
   const pts = points.map((v, i) => [(i / (points.length - 1)) * 100, 36 - ((v - min) / (max - min || 1)) * 32]);
   const d = "M" + pts.map((p) => p.join(",")).join(" L");
   return (
-    <div className="ct-spark" style={{ "--hue": hue }} aria-hidden="true">
+    <div className="ct-spark" aria-hidden="true">
       <svg viewBox="0 0 100 40" preserveAspectRatio="none"><path className="ct-line" d={d} pathLength="1" /></svg>
     </div>
   );

@@ -7,6 +7,11 @@ export default function mount(root) {
   const hue = demo.querySelector(".mcs-hue input");
   const hueOut = demo.querySelector(".mcs-hue-out");
   const toast = demo.querySelector(".mcs-toast");
+  const hueOuts = [...demo.querySelectorAll("[data-hue-out]")];
+  const hueName = demo.querySelector("[data-hue-name]");
+  // Nearest named hue for the plate caption (a small editorial touch).
+  const NAMES = [[0, "Rose"], [25, "Vermilion"], [50, "Clay"], [75, "Amber"], [100, "Citron"], [125, "Lime"], [148, "Moss"], [165, "Jade"], [195, "Lagoon"], [215, "Ice"], [245, "Cobalt"], [285, "Iris"], [320, "Orchid"], [345, "Rose"], [360, "Rose"]];
+  const nameFor = (h) => NAMES.reduce((a, b) => (Math.abs(b[0] - h) < Math.abs(a[0] - h) ? b : a))[1];
   let toastTimer = 0, flashTimer = 0, raf = 0;
 
   // start on the page theme so the demo matches its surroundings
@@ -51,6 +56,8 @@ export default function mount(root) {
   const onHue = () => {
     demo.style.setProperty("--ma-hue", hue.value);
     hueOut.textContent = `${hue.value}°`;
+    hueOuts.forEach((o) => (o.textContent = `${hue.value}°`));
+    if (hueName) hueName.textContent = nameFor(+hue.value);
     schedule();
   };
   hue.addEventListener("input", onHue);

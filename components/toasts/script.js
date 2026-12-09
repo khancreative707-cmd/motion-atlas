@@ -8,11 +8,11 @@ const ICONS = {
 };
 const SPIN = '<circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-opacity=".2" stroke-width="2"/><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="14 60" stroke-linecap="round"/>';
 const COPY = {
-  success: ["Changes saved", "Your profile is up to date."],
-  error: ["Payment failed", "The card was declined. Try another method."],
-  info: ["New version available", "Refresh to get Atlas 2.1."],
-  loading: ["Deploying atlas-web…", "Building for 3 regions"],
-  resolved: ["Deployed to production", "atlas-web is live in 3 regions."],
+  success: ["Changes saved", "Your profile is up to date. It was always fine."],
+  error: ["Payment failed", "The card said no. Politely, but firmly."],
+  info: ["New version available", "Refresh for Atlas 2.1. Or don't, we're not your boss."],
+  loading: ["Deploying atlas-web…", "Building for 003 regions"],
+  resolved: ["Deployed to production", "atlas-web is live in 003 regions. Go outside."],
 };
 
 export default function mount(root) {

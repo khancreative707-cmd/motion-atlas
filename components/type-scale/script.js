@@ -40,35 +40,34 @@ export default function mount(root) {
   const vals = {};
   const applyAxes = () => {
     axes.forEach(({ name, input, out }) => { vals[name] = +input.value; word.style.setProperty(`--${name}`, input.value); out.textContent = input.value; fill(input); });
-    code.textContent = `font-variation-settings: ${axes.map(({ name }) => `"${name}" ${vals[name]}`).join(", ")};`;
+    const fv = axes.filter(({ a }) => !a.dataset.css).map(({ name }) => `"${name}" ${vals[name]}`).join(", ");
+    code.textContent = `font-variation-settings: ${fv}; font-style: ${vals.ital ? "italic" : "normal"}; letter-spacing: ${(vals.trak / 1000).toFixed(3)}em; font-size: ${vals.size}cqi;`;
+    word.style.fontStyle = vals.ital ? "italic" : "normal";
   };
   axes.forEach(({ input }) => on(input, "input", applyAxes));
   applyAxes();
 
-  // Detect which axes the resolved system font really has by measuring advance-width changes.
+  // Detect which axes the loaded font really has by measuring advance-width changes at each axis' extremes.
   const probe = document.createElement("span");
-  probe.textContent = "Aa Motion Wwgy 0123";
+  probe.textContent = "Wonky Aa Motion Wwgy 0123";
   probe.setAttribute("aria-hidden", "true");
   probe.style.cssText = `position:absolute;left:-9999px;top:0;visibility:hidden;white-space:nowrap;font-size:40px;font-weight:400;font-family:${getComputedStyle(word).fontFamily}`;
   el.append(probe);
   offs.push(() => probe.remove());
   const w = (fvs) => { probe.style.fontVariationSettings = fvs; return probe.getBoundingClientRect().width; };
-  const live = {
-    wght: Math.abs(w('"wght" 100') - w('"wght" 900')) > 1,
-    wdth: Math.abs(w('"wdth" 75') - w('"wdth" 125')) > 1,
-    opsz: Math.abs(w('"opsz" 8') - w('"opsz" 72')) > 0.5,
-  };
-  const fallbackLabel = { wght: "stepped", wdth: "n/a", opsz: "n/a", slnt: "oblique" };
-  axes.forEach(({ a, name, input, chip }) => {
-    const yes = !!live[name];
+  const check = () => axes.forEach(({ a, name, input, chip }) => {
+    if (a.dataset.css) { a.dataset.live = "css"; return; }
+    const yes = Math.abs(w(`"${name}" ${input.min}`) - w(`"${name}" ${input.max}`)) > 0.5;
     a.dataset.live = yes ? "yes" : "no";
-    chip.textContent = yes ? "live" : fallbackLabel[name];
-    chip.title = yes ? `The system font has a real ${name} axis`
-      : name === "slnt" ? "Rendered with font-style: oblique (real slnt axis is used when the font has one)"
-      : name === "wght" ? "Static font: weight snaps to the nearest available face"
-      : `This system font has no ${name} axis; the setting is harmless and applies on fonts that do`;
-    if (!yes && name !== "slnt" && name !== "wght") input.setAttribute("aria-description", "Not supported by the current system font");
+    chip.textContent = yes ? "live" : name === "wght" ? "stepped" : "n/a";
+    chip.title = yes ? `The font has a real ${name} axis` : `This font has no ${name} axis here; the setting is harmless and applies on fonts that do`;
+    if (yes) input.removeAttribute("aria-description"); else input.setAttribute("aria-description", "Not supported by the current font");
   });
+  check();
+  // re-check once webfonts finish loading (Fraunces may arrive after mount)
+  let alive = true;
+  offs.push(() => { alive = false; });
+  document.fonts?.ready?.then(() => { if (alive) { check(); readout(); } });
 
   // ---- tabular counter ----
   const tab = el.querySelector(".mts-tab"), prop = el.querySelector(".mts-prop");

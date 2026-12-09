@@ -2,14 +2,33 @@
   "id": "wave-dividers",
   "title": "Living Section Dividers",
   "section": "backgrounds",
-  "description": "Section dividers that never sit still: layered sine swells, drifting blob drips and slow-shifting peaks, each generated as an SVG path every frame and filled with the next section's colour so the seam disappears.",
-  "tags": ["svg", "divider", "wave", "blob", "section", "background"],
+  "description": "Animated SVG section dividers on an editorial long page: a layered swell rolls out of an ocean photograph, blob drips and drifting peaks hand each band to the next, ending on an ink footer. Each edge is a live path whose fill is the next section's colour, so seams never show.",
+  "tags": [
+    "svg",
+    "divider",
+    "wave",
+    "blob",
+    "section",
+    "background"
+  ],
   "heavy": false,
-  "stageHeight": 480,
+  "stageHeight": 500,
   "props": [
-    {"name": "data-divider", "default": "layers", "desc": "layers | drips | peaks — the generator used for that <svg>."},
-    {"name": "data-speed", "default": "1", "desc": "Time multiplier for a divider (0.5 = lazier swell)."},
-    {"name": "--wd-next", "default": "var(--ma-surface)", "desc": "Fill colour; set it to the background of the section below."}
+    {
+      "name": "data-divider",
+      "default": "layers",
+      "desc": "layers | drips | peaks — the generator used for that <svg>."
+    },
+    {
+      "name": "data-speed",
+      "default": "1",
+      "desc": "Time multiplier for a divider (0.5 = lazier swell)."
+    },
+    {
+      "name": "--wd-next",
+      "default": "var(--ma-surface)",
+      "desc": "Fill colour; set it to the background of the section below."
+    }
   ],
   "a11y": "Dividers are decorative SVGs (aria-hidden); a Pause toggle stops the motion; reduced motion renders a single still frame; the loop stops whenever the stage is off-screen.",
   "usage": "Put an `<svg class=\"wd-div\" data-divider=\"layers\" viewBox=\"0 0 1000 100\" preserveAspectRatio=\"none\">` at the bottom of a section and set `--wd-next` to the colour of the section that follows. `mount(container)` regenerates each path from a few summed sines or gaussian bumps per frame — no SMIL, no path libraries, and the shapes stay smooth at any width."

@@ -1,4 +1,5 @@
 // React: <BrutalButton color="yellow">Go</BrutalButton>, <BrutalSwitch label="Dark mode" />
+// Colour names are kept for compatibility: yellow/green = lime signal, white/blue = paper, pink = ink (inverted).
 import { useState } from "react";
 
 export function BrutalButton({ color = "yellow", small, className = "", ...props }) {

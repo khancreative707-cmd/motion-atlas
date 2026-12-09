@@ -2,14 +2,33 @@
   "id": "tactile-press",
   "title": "Tactile Press",
   "section": "gestures",
-  "description": "Press states that feel physical: targets compress to 96% in 80ms, then rebound on a spring when released. Four variants (button, card, icon, list row) each tuned with a different spring.",
-  "tags": ["press", "active", "spring", "micro-interaction", "keyboard", "button"],
+  "description": "Press states that feel physical, laid out as a spec sheet of four hairline cards: targets compress in 80–140ms, then rebound on a spring when released. Button, photo card, icon and list row each carry a different weight, and a corner counter tallies every press.",
+  "tags": [
+    "press",
+    "active",
+    "spring",
+    "micro-interaction",
+    "keyboard",
+    "button"
+  ],
   "heavy": false,
-  "stageHeight": 440,
+  "stageHeight": 520,
   "props": [
-    {"name": "data-press", "default": "(present)", "desc": "Marks an element as a press target; the script adds data-pressed while held."},
-    {"name": "--mtp-scale", "default": "0.96", "desc": "CSS variable for the pressed scale on any target."},
-    {"name": "--mtp-spring", "default": "var(--ma-spring-bouncy)", "desc": "Release easing for the rebound."}
+    {
+      "name": "data-press",
+      "default": "(present)",
+      "desc": "Marks an element as a press target; the script adds data-pressed while held."
+    },
+    {
+      "name": "--mtp-scale",
+      "default": "0.96",
+      "desc": "CSS variable for the pressed scale on any target."
+    },
+    {
+      "name": "--mtp-spring",
+      "default": "var(--ma-spring-bouncy)",
+      "desc": "Release easing for the rebound."
+    }
   ],
   "a11y": "Real buttons; Space and Enter show the same press state as pointer; reduced motion swaps the scale for a quick tint.",
   "usage": "Add `data-press` to any button, link or row inside `.ma-tactile-press` and call `mount(container)`. Pressing is instant (fast ease-out); releasing uses a linear() spring so the element overshoots back to 1. Override `--mtp-scale` or `--mtp-spring` per element to tune feel."

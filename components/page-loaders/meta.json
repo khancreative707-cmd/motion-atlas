@@ -2,13 +2,29 @@
   "id": "page-loaders",
   "title": "Page Loaders",
   "section": "transitions",
-  "description": "Four route transitions previewed between two mock pages: a closing curtain, a skewed colour wipe, a pixelating grid and a circular reveal that grows from the button you pressed.",
-  "tags": ["route-transition", "page-transition", "curtain", "wipe", "pixelate", "clip-path", "loader"],
+  "description": "Four route transitions — a lime curtain, an ink wipe with a lime leading edge, a pixel dissolve and a circular clip reveal — demonstrated on a tiny portfolio site in a browser frame. Pick one from the editorial index and it navigates between / and /work.",
+  "tags": [
+    "route-transition",
+    "page-transition",
+    "curtain",
+    "wipe",
+    "pixelate",
+    "clip-path",
+    "loader"
+  ],
   "heavy": false,
-  "stageHeight": 480,
+  "stageHeight": 520,
   "props": [
-    {"name": "data-duration", "default": "1000", "desc": "Total time for a full cover + reveal, in ms."},
-    {"name": "data-cols", "default": "14", "desc": "Pixelate grid columns (rows follow the aspect ratio)."}
+    {
+      "name": "data-duration",
+      "default": "1000",
+      "desc": "Total time for a full cover + reveal, in ms."
+    },
+    {
+      "name": "data-cols",
+      "default": "14",
+      "desc": "Pixelate grid columns (rows follow the aspect ratio)."
+    }
   ],
   "a11y": "Buttons announce the destination; the new page receives focus and a live region names it; reduced motion replaces every effect with a 150ms crossfade.",
   "usage": "Call `mount(container)`, then press any effect. Each one is a small async function that covers the view, swaps the page at the midpoint, and uncovers it, all with the Web Animations API, so you can lift `curtain()`, `wipe()`, `pixelate()` or `circle()` straight into a router's navigate hook and await it."

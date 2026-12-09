@@ -16,6 +16,8 @@ export default function mount(root) {
     }
   }, { root: vp, threshold: 0, rootMargin: "0px 0px -18% 0px" });
   demo.setAttribute("data-ready", "");
+  const onScroll = () => { if (vp.scrollTop > 24) demo.setAttribute("data-scrolled", ""); else demo.removeAttribute("data-scrolled"); };
+  vp.addEventListener("scroll", onScroll, { passive: true });
   [...groups, ...solo].forEach((el) => io.observe(el));
-  return () => { io.disconnect(); demo.removeAttribute("data-ready"); items.forEach((el) => el.classList.remove("is-in")); };
+  return () => { io.disconnect(); vp.removeEventListener("scroll", onScroll); demo.removeAttribute("data-scrolled"); demo.removeAttribute("data-ready"); items.forEach((el) => el.classList.remove("is-in")); };
 }

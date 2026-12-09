@@ -1,35 +1,49 @@
-<div class="ma-tactile-press">
+<div class="ma-tactile-press ma-scene">
+  <div class="ma-scene-meta tl"><span class="ma-index">05</span><span class="ma-label">tactile press · feedback</span></div>
+  <div class="ma-scene-meta br"><span class="ma-label">presses</span><span class="ma-index mtp-count" aria-hidden="true">000</span></div>
+  <div class="mtp-copy">
+    <h3 class="mtp-title">press <em>harder.</em></h3>
+    <p class="mtp-sub">80ms down, a spring back up. Every control here has a different weight, like a good keyboard or a passive-aggressive elevator.</p>
+    <p class="mtp-hint ma-label">hold · or tab + <kbd>space</kbd> / <kbd>enter</kbd></p>
+  </div>
   <div class="mtp-grid">
     <section class="mtp-cell">
-      <span class="mtp-tag">Button · snappy</span>
-      <div class="mtp-row-btns">
-        <button class="mtp-btn mtp-primary" data-press style="--mtp-spring: var(--ma-spring-snappy)">Continue</button>
-        <button class="mtp-btn mtp-secondary" data-press style="--mtp-spring: var(--ma-spring-snappy)">Cancel</button>
+      <div class="mtp-stage">
+        <div class="mtp-row-btns">
+          <button class="mtp-btn mtp-primary" data-press style="--mtp-spring: var(--ma-spring-snappy)">continue</button>
+          <button class="mtp-btn mtp-secondary" data-press style="--mtp-spring: var(--ma-spring-snappy)">cancel</button>
+        </div>
       </div>
+      <p class="mtp-cap"><span><b>buttons</b> · <i>snappy, no drama</i></span><span class="ma-label">0.96</span></p>
     </section>
     <section class="mtp-cell">
-      <span class="mtp-tag">Card · gentle · 0.97</span>
-      <button class="mtp-card" data-press style="--mtp-scale:.97; --mtp-spring: var(--ma-spring-gentle)">
-        <span class="mtp-card-art" aria-hidden="true"></span>
-        <span class="mtp-card-text"><strong>Northern Lights</strong><small>Collection · 24 items</small></span>
-      </button>
-    </section>
-    <section class="mtp-cell">
-      <span class="mtp-tag">Icon · bouncy · 0.88</span>
-      <div class="mtp-icons">
-        <button class="mtp-icon" data-press aria-label="Like" style="--mtp-scale:.88"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></button>
-        <button class="mtp-icon" data-press aria-label="Share" style="--mtp-scale:.88"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v14"/></svg></button>
-        <button class="mtp-icon" data-press aria-label="Bookmark" style="--mtp-scale:.88"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
+      <div class="mtp-stage">
+        <button class="mtp-card" data-press style="--mtp-scale:.97; --mtp-spring: var(--ma-spring-gentle)">
+          <img class="mtp-card-art" src="/assets/img/forest-sm.webp" width="480" height="267" alt="" loading="lazy" decoding="async">
+          <span class="mtp-card-text"><strong>northern pines</strong><small>24 frames · 09.12.26</small></span>
+        </button>
       </div>
+      <p class="mtp-cap"><span><b>card</b> · <i>gentle, it’s heavy</i></span><span class="ma-label">0.97</span></p>
     </section>
     <section class="mtp-cell">
-      <span class="mtp-tag">List row · 0.985</span>
-      <ul class="mtp-list" role="list">
-        <li><button class="mtp-rowitem" data-press style="--mtp-scale:.985"><span class="mtp-dot" style="--c: var(--ma-success)"></span>Deployments<span class="mtp-chev">›</span></button></li>
-        <li><button class="mtp-rowitem" data-press style="--mtp-scale:.985"><span class="mtp-dot" style="--c: var(--ma-info)"></span>Analytics<span class="mtp-chev">›</span></button></li>
-        <li><button class="mtp-rowitem" data-press style="--mtp-scale:.985"><span class="mtp-dot" style="--c: var(--ma-warning)"></span>Settings<span class="mtp-chev">›</span></button></li>
-      </ul>
+      <div class="mtp-stage">
+        <div class="mtp-icons">
+          <button class="mtp-icon" data-press aria-label="Like" style="--mtp-scale:.88"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></button>
+          <button class="mtp-icon" data-press aria-label="Share" style="--mtp-scale:.88"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v14"/></svg></button>
+          <button class="mtp-icon" data-press aria-label="Bookmark" style="--mtp-scale:.88"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
+        </div>
+      </div>
+      <p class="mtp-cap"><span><b>icons</b> · <i>bouncy, attention-seeking</i></span><span class="ma-label">0.88</span></p>
+    </section>
+    <section class="mtp-cell">
+      <div class="mtp-stage">
+        <ul class="mtp-list" role="list">
+          <li><button class="mtp-rowitem" data-press style="--mtp-scale:.985"><span class="mtp-dot is-live" aria-hidden="true"></span>deployments<span class="mtp-lead" aria-hidden="true"></span><span class="mtp-tag">4 live</span></button></li>
+          <li><button class="mtp-rowitem" data-press style="--mtp-scale:.985"><span class="mtp-dot" aria-hidden="true"></span>analytics<span class="mtp-lead" aria-hidden="true"></span><span class="mtp-tag">+12%</span></button></li>
+          <li><button class="mtp-rowitem" data-press style="--mtp-scale:.985"><span class="mtp-dot" aria-hidden="true"></span>settings<span class="mtp-lead" aria-hidden="true"></span><span class="mtp-tag">soon</span></button></li>
+        </ul>
+      </div>
+      <p class="mtp-cap"><span><b>rows</b> · <i>barely there</i></span><span class="ma-label">0.985</span></p>
     </section>
   </div>
-  <p class="mtp-hint">Press and hold · or Tab and use <kbd>Space</kbd> / <kbd>Enter</kbd></p>
 </div>

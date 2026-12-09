@@ -1,8 +1,8 @@
-// React versions of the interactive buttons. Uses the same class names, so style.css applies (wrap in <div className="ma-buttons">).
+// React versions of the buttons. Same class names, so style.css applies (wrap in <div className="ma-buttons">). variant: primary | secondary | outline | ghost | glass
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
-export function Button({ variant = "primary", size, pill, className = "", ...props }) {
-  const cls = ["mbt-btn", `mbt-${variant}`, size && `mbt-${size}`, pill && "mbt-pill", className].filter(Boolean).join(" ");
+export function Button({ variant = "primary", size, square, className = "", ...props }) {
+  const cls = ["mbt-btn", `mbt-${variant}`, size && `mbt-${size}`, square && "mbt-square", className].filter(Boolean).join(" ");
   return <button type="button" className={cls} {...props} />;
 }
 

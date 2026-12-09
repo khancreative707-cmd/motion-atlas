@@ -2,16 +2,40 @@
   "id": "tooltip-popover",
   "title": "Tooltips & Popover",
   "section": "overlays",
-  "description": "Tooltips that wait a beat on first hover, then glide instantly between neighbours as a warm group; they spring out from the side of their anchor and flip to stay inside the stage. Plus a click popover with an arrow that tracks its trigger.",
-  "tags": ["tooltip", "popover", "positioning", "flip", "delay-group", "spring", "toolbar"],
+  "description": "Inverted pill tooltips with lime key caps that wait a beat on first hover, then glide instantly between neighbours as a warm group; they spring out from the side of their anchor and flip to stay inside the stage. Plus a click popover with an arrow that tracks its trigger, over a real editorial draft.",
+  "tags": [
+    "tooltip",
+    "popover",
+    "positioning",
+    "flip",
+    "delay-group",
+    "spring",
+    "toolbar"
+  ],
   "heavy": false,
   "stageHeight": 440,
   "props": [
-    {"name": "data-tip", "default": "—", "desc": "Tooltip text on any anchor."},
-    {"name": "data-kbd", "default": "—", "desc": "Optional shortcut shown in a key cap."},
-    {"name": "data-side", "default": "top", "desc": "Preferred side; flips to the opposite, then the cross axis, if it would leave the stage."},
-    {"name": "OPEN_DELAY / WARM_MS", "default": "500 / 400 ms", "desc": "First-show delay and how long the group stays warm after hiding."}
+    {
+      "name": "data-tip",
+      "default": "—",
+      "desc": "Tooltip text on any anchor."
+    },
+    {
+      "name": "data-kbd",
+      "default": "—",
+      "desc": "Optional shortcut shown in a key cap."
+    },
+    {
+      "name": "data-side",
+      "default": "top",
+      "desc": "Preferred side; flips to the opposite, then the cross axis, if it would leave the stage."
+    },
+    {
+      "name": "OPEN_DELAY / WARM_MS",
+      "default": "500 / 400 ms",
+      "desc": "First-show delay and how long the group stays warm after hiding."
+    }
   ],
   "a11y": "role=tooltip linked by aria-describedby while visible; shown on hover and on keyboard focus (focus-visible), hidden on blur and Esc. The toolbar uses roving tabindex with Arrow/Home/End. The popover is a labelled non-modal dialog with aria-expanded/aria-controls on its trigger; focus moves into it, Esc or outside click closes it, and Esc returns focus. Reduced motion uses a short fade and no glide.",
-  "usage": "Add data-tip to anything and call mount(root). Floating elements are positioned inside the component root with one place() function (preferred side → opposite → cross axis, then clamped), which also returns the arrow offset and a transform-origin so the spring grows out of the anchor."
+  "usage": "Add data-tip (and optional data-kbd) to anything and call mount(root). Floating elements are positioned inside the component root with one place() function (preferred side → opposite → cross axis, then clamped), which also returns the arrow offset and a transform-origin so the spring grows out of the anchor."
 }

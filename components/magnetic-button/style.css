@@ -1,7 +1,64 @@
-.ma-magnetic-button { display:flex; gap:44px; align-items:center; justify-content:center; flex-wrap:wrap; min-height:360px; padding:40px; }
-.ma-magnetic-button .mmb-btn, .ma-magnetic-button .mmb-icon { position:relative; border:0; cursor:pointer; font:600 15px/1 var(--ma-font-sans); will-change:transform; }
-.ma-magnetic-button .mmb-label { display:inline-flex; align-items:center; gap:8px; will-change:transform; }
-.ma-magnetic-button .mmb-primary { padding:16px 28px; border-radius:var(--ma-radius-pill); color:var(--ma-fg-on-brand); background:var(--ma-brand); box-shadow:var(--ma-shadow-glow), inset 0 1px 0 oklch(1 0 0 / .25); }
-.ma-magnetic-button .mmb-ghost { padding:16px 24px; border-radius:var(--ma-radius-pill); color:var(--ma-fg); background:transparent; box-shadow:inset 0 0 0 1px var(--ma-border-strong); }
-.ma-magnetic-button .mmb-icon { width:64px; height:64px; border-radius:50%; display:grid; place-items:center; color:var(--ma-fg); background:var(--ma-elevated); box-shadow:var(--ma-shadow-md), var(--ma-highlight); }
-.ma-magnetic-button :focus-visible { outline:2px solid var(--ma-border-focus); outline-offset:3px; }
+.ma-magnetic-button { --mmb-orb: clamp(150px, 22vw, 256px); display:grid; grid-template-columns: minmax(0,1.15fr) minmax(0,.85fr); align-items:center; gap: clamp(24px, 4vw, 56px);
+  min-height:480px; padding: clamp(64px, 8vw, 84px) clamp(22px, 5.5vw, 64px); box-sizing:border-box; color: var(--ma-fg); }
+.ma-magnetic-button .mmb-copy { display:flex; flex-direction:column; gap:18px; max-width:520px; position:relative; z-index:2; }
+.ma-magnetic-button .mmb-kicker { display:inline-flex; align-items:center; gap:10px; margin:0; }
+.ma-magnetic-button .mmb-dot { width:7px; height:7px; border-radius:50%; background: #35c26e; box-shadow: 0 0 0 4px rgb(53 194 110 / .18); animation: ma-magnetic-button-blink 2.4s var(--ma-ease-in-out) infinite; }
+.ma-magnetic-button .mmb-title { margin:0; font: 560 clamp(52px, 8vw, 104px)/.92 var(--ma-font-serif); font-variation-settings:'opsz' 144; letter-spacing:-.035em; color: var(--ma-fg); text-wrap: balance; }
+.ma-magnetic-button .mmb-title em { font-style:italic; font-weight:460; letter-spacing:-.02em; padding-right:.04em; }
+.ma-magnetic-button .mmb-sub { margin:0; max-width:38ch; font-size: 15px; line-height:1.55; color: var(--ma-fg-muted); text-wrap: pretty; }
+.ma-magnetic-button .mmb-row { display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-top:10px; }
+
+.ma-magnetic-button .mmb-btn, .ma-magnetic-button .mmb-icon, .ma-magnetic-button .mmb-orb { position:relative; border:0; cursor:pointer; will-change:transform; -webkit-tap-highlight-color: transparent; }
+.ma-magnetic-button .mmb-label { display:inline-flex; align-items:center; gap:10px; will-change:transform; pointer-events:none; }
+.ma-magnetic-button .mmb-btn { height:48px; padding:0 22px; border-radius: var(--ma-radius-pill); font: 560 14.5px/1 var(--ma-font-sans); letter-spacing:-.01em; transition: background-color 160ms var(--ma-ease-out), box-shadow 220ms var(--ma-ease-out); }
+.ma-magnetic-button .mmb-btn:active .mmb-label, .ma-magnetic-button .mmb-icon:active .mmb-label { scale:.965; transition: scale 140ms cubic-bezier(.23,1,.32,1); }
+.ma-magnetic-button .mmb-bone { color: var(--ma-canvas); background: var(--ma-fg); box-shadow: inset 0 -1px 0 oklch(0 0 0 / .18), 0 14px 34px -14px oklch(0 0 0 / .7); }
+.ma-magnetic-button .mmb-bone svg { transition: transform 300ms var(--ma-ease-out); }
+.ma-magnetic-button .mmb-bone:hover svg { transform: translateX(3px); }
+.ma-magnetic-button .mmb-quiet { color: var(--ma-fg); background: oklch(1 0 0 / .025); box-shadow: inset 0 0 0 1px var(--ma-border-strong); }
+.ma-magnetic-button .mmb-quiet:hover { box-shadow: inset 0 0 0 1px var(--ma-fg-subtle); }
+.ma-magnetic-button .mmb-icon { width:48px; height:48px; border-radius:50%; display:grid; place-items:center; color: var(--ma-fg); background: var(--ma-elevated); box-shadow: inset 0 0 0 1px var(--ma-border), var(--ma-highlight), var(--ma-shadow-md); }
+
+.ma-magnetic-button .mmb-hero { position:relative; display:grid; place-items:center; min-height: calc(var(--mmb-orb) * 1.75); }
+.ma-magnetic-button .mmb-field { --p: 0; position:absolute; inset:0; display:grid; place-items:center; pointer-events:none; }
+.ma-magnetic-button .mmb-field i { position:absolute; width: calc(var(--mmb-orb) * var(--s)); aspect-ratio:1; border-radius:50%; border:1px solid var(--ma-border-strong);
+  opacity: calc(.35 + var(--p) * .65); transform: scale(calc(1 - var(--p) * var(--k))); transition: opacity 400ms var(--ma-ease-out); }
+.ma-magnetic-button .mmb-field i:nth-child(1) { --s:1.28; --k:.05; border-color: color-mix(in oklch, var(--ma-fg) calc(14% + var(--p) * 50%), transparent); }
+.ma-magnetic-button .mmb-field i:nth-child(2) { --s:1.56; --k:.08; border-style:dashed; }
+.ma-magnetic-button .mmb-field i:nth-child(3) { --s:1.86; --k:.11; opacity: calc(.18 + var(--p) * .5); }
+
+.ma-magnetic-button .mmb-orb { --mx:50%; --my:30%; width: var(--mmb-orb); height: var(--mmb-orb); border-radius:50%; display:grid; place-items:center; color: var(--ma-fg-on-brand);
+  color:#171714; background: radial-gradient(60% 60% at var(--mx) var(--my), rgb(255 255 255 / .35), transparent 65%), var(--ma-signal);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .5), inset 0 -2px 0 rgb(0 0 0 / .08), 0 1px 2px rgb(0 0 0 / .25), 0 24px 50px -24px rgb(0 0 0 / .55);
+  transition: box-shadow 260ms cubic-bezier(.23,1,.32,1); }
+.ma-magnetic-button .mmb-orb::after { content:""; position:absolute; inset:-14px; border-radius:50%; border:1px solid transparent; transition: border-color 300ms var(--ma-ease-out), inset 500ms var(--ma-ease-out); pointer-events:none; }
+.ma-magnetic-button .mmb-orb:hover::after { inset:-8px; border-color: var(--ma-border-strong); }
+.ma-magnetic-button .mmb-orb:active .mmb-orb-label { scale:.94; transition: scale 120ms var(--ma-ease-out); }
+.ma-magnetic-button .mmb-orb-label { flex-direction:column; gap:8px; transition: scale 500ms var(--ma-spring-bouncy); }
+.ma-magnetic-button .mmb-orb-txt { display:flex; flex-direction:column; align-items:center; font: 600 clamp(15px, 1.7vw, 19px)/1 var(--ma-font-sans); letter-spacing:-.02em; }
+.ma-magnetic-button .mmb-orb-txt em { font: italic 500 clamp(28px, 3.2vw, 38px)/1 var(--ma-font-serif); font-variation-settings:'opsz' 144; letter-spacing:-.02em; margin-top:2px; }
+.ma-magnetic-button .mmb-ring { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; animation: ma-magnetic-button-spin 22s linear infinite; }
+.ma-magnetic-button .mmb-ring text { font: 600 8.6px/1 var(--ma-font-mono); letter-spacing:.2em; fill: rgb(23 23 20 / .7); }
+.ma-magnetic-button .mmb-caption { position:absolute; bottom:0; left:50%; translate:-50% 0; margin:0; white-space:nowrap; font-size:13px; color: var(--ma-fg-muted); }
+.ma-magnetic-button .mmb-caption b { font-weight:600; color: var(--ma-fg); }
+.ma-magnetic-button .mmb-caption i { font: italic 460 14px/1 var(--ma-font-serif); }
+
+.ma-magnetic-button :focus-visible { outline:2px solid var(--ma-border-focus); outline-offset:4px; }
+.ma-magnetic-button .mmb-readout { color: var(--ma-fg); min-width:4ch; }
+
+@keyframes ma-magnetic-button-spin { to { transform: rotate(360deg); } }
+@keyframes ma-magnetic-button-blink { 50% { opacity:.35; } }
+
+[data-theme="light"] .ma-magnetic-button .mmb-quiet { background: transparent; }
+
+@media (max-width: 720px) {
+  .ma-magnetic-button { grid-template-columns: 1fr; padding: 64px 22px 56px; gap: 8px; }
+  .ma-magnetic-button .mmb-hero { order:-1; min-height: calc(var(--mmb-orb) * 1.9); }
+  .ma-magnetic-button .mmb-title { font-size: clamp(48px, 15vw, 64px); }
+  .ma-magnetic-button .mmb-sub { font-size:14px; }
+  .ma-magnetic-button > .ma-scene-meta.tr, .ma-magnetic-button .mmb-caption, .ma-magnetic-button > .ma-crosshair { display:none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ma-magnetic-button .mmb-ring, .ma-magnetic-button .mmb-dot { animation:none; }
+}
+html[data-motion="reduced"] .ma-magnetic-button .mmb-ring, html[data-motion="reduced"] .ma-magnetic-button .mmb-dot { animation:none; }

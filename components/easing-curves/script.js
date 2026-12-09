@@ -87,6 +87,8 @@ export default function mount(root) {
     const b = e.target.closest("[data-dur]");
     if (!b) return;
     duration = +b.dataset.dur;
+    const ro = el.querySelector(".mec-readout");
+    if (ro) ro.textContent = `${duration / 1000}s`;
     durGroup.querySelectorAll("[data-dur]").forEach((x) => x.setAttribute("aria-checked", String(x === b)));
     play();
   };

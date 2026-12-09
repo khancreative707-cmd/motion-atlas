@@ -2,14 +2,25 @@
   "id": "aurora-shader",
   "title": "Aurora Shader",
   "section": "effects",
-  "description": "A single fragment shader of domain-warped fbm noise that drifts like northern lights. Colours are derived live from --ma-hue and --ma-hue-accent, so it re-tints with your brand.",
-  "tags": ["webgl", "shader", "gradient", "mesh", "noise", "hero", "background"],
+  "description": "A single fragment shader of domain-warped noise that drifts like smoke in the theme's own ink or paper, with only the hottest filaments catching the lime signal. Composed as an editorial hero; the light leans toward your cursor.",
+  "tags": [
+    "webgl",
+    "shader",
+    "gradient",
+    "mesh",
+    "noise",
+    "hero",
+    "background"
+  ],
   "heavy": true,
-  "stageHeight": 440,
+  "stageHeight": 480,
   "props": [
-    {"name": "--ma-hue", "default": "268", "desc": "Primary aurora hue (read when mounted and on theme change)."},
-    {"name": "--ma-hue-accent", "default": "190", "desc": "Secondary hue blended through the curtains."}
+    {
+      "name": "--ma-fg / --ma-signal",
+      "default": "paper / #d0ff41",
+      "desc": "Smoke tone and filament colour, read on mount and on theme change."
+    }
   ],
   "a11y": "Canvas is aria-hidden decoration; content stays real text; reduced motion renders one still frame; animated CSS gradient fallback without WebGL.",
-  "usage": "Place it as a hero background and put your content inside .mas-content. It renders at ~0.6x resolution (soft by nature) and pauses offscreen. Pointer movement nudges the noise field gently on desktop; slow it down via the 0.06 time factor in the shader."
+  "usage": "Use it as a hero background and put your content in .mas-content (bottom-left, over a scrim; the light gathers on the right). It renders at ~0.6x resolution and pauses offscreen. The pointer pulls the light toward it; on touch it drifts on its own. Slow it via the 0.05 time factor."
 }

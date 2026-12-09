@@ -4,27 +4,19 @@ const fmtSize = (b) => (b < 1024 ? `${b} B` : b < 1048576 ? `${(b / 1024).toFixe
 const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const extOf = (name) => (name.split(".").pop() || "file").slice(0, 4).toUpperCase();
 
-// gradient "photos" drawn locally — no network
-function sampleImage(seed, name) {
-  return new Promise((resolve) => {
-    const c = document.createElement("canvas");
-    c.width = c.height = 192;
-    const g = c.getContext("2d");
-    if (!g) return resolve(null);
-    const hues = [[268, 190], [20, 330], [150, 220]][seed % 3];
-    const lin = g.createLinearGradient(0, 0, 192, 192);
-    lin.addColorStop(0, `hsl(${hues[0]} 70% 55%)`);
-    lin.addColorStop(1, `hsl(${hues[1]} 75% 45%)`);
-    g.fillStyle = lin; g.fillRect(0, 0, 192, 192);
-    for (let i = 0; i < 3; i++) {
-      const r = g.createRadialGradient(40 + i * 60, 60 + ((seed + i) % 2) * 70, 0, 40 + i * 60, 60 + ((seed + i) % 2) * 70, 90);
-      r.addColorStop(0, `hsla(${hues[i % 2] + 40} 90% 75% / .7)`); r.addColorStop(1, "transparent");
-      g.fillStyle = r; g.fillRect(0, 0, 192, 192);
-    }
-    g.fillStyle = "rgba(0,0,0,.25)";
-    g.beginPath(); g.moveTo(0, 150); g.quadraticCurveTo(70, 100 + seed * 8, 192, 140); g.lineTo(192, 192); g.lineTo(0, 192); g.fill();
-    c.toBlob((blob) => resolve(blob ? new File([blob], name, { type: "image/png" }) : null), "image/png");
-  });
+// real photographs from the local asset folder (same origin, no third-party network)
+const SAMPLES = [
+  ["dunes", "dunes-final-FINAL.webp"], ["sculpture", "vase-on-plinth.webp"], ["forest", "forest-dawn-v3.webp"],
+  ["concrete", "brutalist-ref.webp"], ["ocean", "ocean-aerial.webp"], ["stars", "ridge-milkyway.webp"],
+];
+async function sampleImage(seed) {
+  const [key, name] = SAMPLES[seed % SAMPLES.length];
+  try {
+    const r = await fetch(`/assets/img/${key}-sm.webp`);
+    if (!r.ok) return null;
+    const blob = await r.blob();
+    return new File([blob], name, { type: "image/webp" });
+  } catch { return null; }
 }
 
 export default function mount(root) {
@@ -145,10 +137,10 @@ export default function mount(root) {
   let n = 0;
   const addSamples = async () => {
     const k = n++;
-    const imgs = await Promise.all([sampleImage(k, `hero-shot-${k + 1}.png`), sampleImage(k + 1, `moodboard-${k + 1}.png`)]);
+    const imgs = await Promise.all([sampleImage(k * 2), sampleImage(k * 2 + 1)]);
     if (dead) return;
     addFile(imgs[0]);
-    later(() => addFile(new File([new Uint8Array(2_400_000)], `brand-guidelines-v${k + 3}.pdf`, { type: "application/pdf" })), 160);
+    later(() => addFile(new File([new Uint8Array(2_400_000)], `brand-guidelines-v${k + 3}-actually-final.pdf`, { type: "application/pdf" })), 160);
     later(() => addFile(imgs[1]), 320);
   };
   on(el.querySelector("[data-mfu-sample]"), "click", (e) => { e.stopPropagation(); addSamples(); });

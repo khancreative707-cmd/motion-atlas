@@ -2,15 +2,38 @@
   "id": "toggle-switch",
   "title": "Tactile Toggle Switch",
   "section": "inputs",
-  "description": "Switches with a thumb that springs across with a little overshoot and squishes wider while pressed, like a real elastic button. Comes in three sizes, a tint variant and a sun/moon icon thumb.",
-  "tags": ["switch", "toggle", "spring", "squish", "settings", "form"],
+  "description": "Tactile switches that squish on press, controlling a real room: the lights switch brightens the photograph, night mode re-grades it, plus size and ink variants.",
+  "tags": [
+    "switch",
+    "toggle",
+    "spring",
+    "squish",
+    "settings",
+    "form"
+  ],
   "heavy": false,
-  "stageHeight": 460,
+  "stageHeight": 560,
   "props": [
-    {"name": "--w / --h / --p", "default": "44px / 26px / 3px", "desc": "Track width, height and thumb inset; thumb size is derived."},
-    {"name": "--squish", "default": "1.32", "desc": "How much wider the thumb gets while pressed."},
-    {"name": "--on", "default": "var(--ma-brand)", "desc": "Track colour when on."},
-    {"name": "class mts-sm | mts-lg | mts-icons", "default": "-", "desc": "Size and icon-thumb variants."}
+    {
+      "name": "--w / --h / --p",
+      "default": "44px / 26px / 3px",
+      "desc": "Track width, height and thumb inset; thumb size is derived."
+    },
+    {
+      "name": "--squish",
+      "default": "1.32",
+      "desc": "How much wider the thumb gets while pressed."
+    },
+    {
+      "name": "--on",
+      "default": "var(--ma-brand)",
+      "desc": "Track colour when on."
+    },
+    {
+      "name": "class mts-sm | mts-lg | mts-icons",
+      "default": "-",
+      "desc": "Size and icon-thumb variants."
+    }
   ],
   "a11y": "<button role=switch> with aria-checked, named by a real <label for> (clicking the text toggles too) and described by its help text; Space/Enter toggle and also show the squish; disabled uses the native attribute; spring shortens to a plain ease under reduced motion.",
   "usage": "Use the button markup and mount the script (it only flips aria-checked and updates the count) — all motion is CSS keyed off [aria-checked]. Resize with --w/--h/--p, recolour with --on; in a form, mirror aria-checked into a hidden input."

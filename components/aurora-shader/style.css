@@ -1,15 +1,33 @@
-.ma-aurora-shader { position: relative; min-height: 440px; height: 100%; overflow: hidden; isolation: isolate; display: grid; place-items: center; background: var(--ma-canvas); }
+.ma-aurora-shader { --ease: cubic-bezier(.23, 1, .32, 1); position: relative; min-height: 480px; height: 100%; overflow: hidden; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end; background: var(--ma-canvas); }
 .ma-aurora-shader .mas-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; }
-.ma-aurora-shader .mas-grain { position: absolute; inset: 0; background-image: var(--ma-noise); opacity: 0.09; mix-blend-mode: overlay; pointer-events: none; z-index: 1; }
-.ma-aurora-shader .mas-content { position: relative; z-index: 2; text-align: center; padding: 32px 24px; max-width: 560px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
-.ma-aurora-shader .mas-content::before { content: ""; position: absolute; inset: -30% -25%; z-index: -1; background: radial-gradient(closest-side, color-mix(in oklch, var(--ma-canvas) 62%, transparent), transparent); pointer-events: none; }
-.ma-aurora-shader .mas-pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: var(--ma-radius-pill); font: 500 var(--ma-text-xs)/1 var(--ma-font-sans); color: var(--ma-fg-muted); background: color-mix(in oklch, var(--ma-surface) 45%, transparent); border: 1px solid var(--ma-border-strong); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: var(--ma-highlight); }
-.ma-aurora-shader .mas-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ma-success); box-shadow: 0 0 8px var(--ma-success); }
-.ma-aurora-shader .mas-title { margin: 0; font: 640 var(--ma-text-h1)/1.02 var(--ma-font-display); letter-spacing: -0.04em; color: var(--ma-fg); text-wrap: balance; }
-.ma-aurora-shader .mas-sub { margin: 0; font-size: var(--ma-text-base); line-height: 1.5; color: var(--ma-fg-muted); max-width: 40ch; text-wrap: balance; }
-/* CSS fallback (no WebGL / reduced motion keeps the shader still) */
+.ma-aurora-shader .mas-scrim { position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(90deg, color-mix(in oklch, var(--ma-canvas) 80%, transparent) 0%, color-mix(in oklch, var(--ma-canvas) 35%, transparent) 46%, transparent 70%),
+    linear-gradient(0deg, color-mix(in oklch, var(--ma-canvas) 70%, transparent), transparent 45%); }
+.ma-aurora-shader .ma-scene-meta { z-index: 3; }
+.ma-aurora-shader .mas-clock { font-weight: 500; color: var(--ma-fg); font-variant-numeric: tabular-nums; }
+.ma-aurora-shader .mas-content { position: relative; z-index: 2; padding: clamp(64px, 8vw, 88px) clamp(22px, 5vw, 56px) clamp(18px, 3vw, 28px); max-width: 760px; display: flex; flex-direction: column; align-items: flex-start; gap: clamp(14px, 2vw, 20px); animation: ma-aurora-shader-rise 900ms var(--ease) both; }
+.ma-aurora-shader .mas-kicker { display: inline-flex; align-items: center; gap: 10px; color: var(--ma-fg-muted); }
+.ma-aurora-shader .mas-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ma-signal); box-shadow: 0 0 0 1px oklch(0 0 0 / .25); }
+.ma-aurora-shader .mas-title { margin: 0; font: 500 clamp(2.7rem, 1.2rem + 5.8vw, 5.9rem)/0.94 var(--ma-font-serif); font-variation-settings: 'opsz' 144; letter-spacing: -0.035em; color: var(--ma-fg); text-wrap: balance; max-width: 11ch; }
+.ma-aurora-shader .mas-title em { font-style: italic; font-weight: 400; }
+.ma-aurora-shader .mas-title .ma-hl { font-style: italic; }
+.ma-aurora-shader .mas-sub { margin: 0; font-size: var(--ma-text-base); line-height: 1.55; color: var(--ma-fg-muted); max-width: 40ch; text-wrap: pretty; }
+.ma-aurora-shader .mas-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+.ma-aurora-shader .mas-actions button { transition: transform .32s var(--ease), background-color .2s var(--ease); }
+.ma-aurora-shader .mas-actions button:hover { transform: translateY(-3px); }
+.ma-aurora-shader .mas-actions button:active { transform: scale(.965); transition-duration: .14s; }
+.ma-aurora-shader .ma-btn-quiet { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.ma-aurora-shader .mas-actions button:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 3px; }
+.ma-aurora-shader .mas-caption { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin: 0 clamp(22px, 5vw, 56px); padding: 14px 0 18px; border-top: 1px solid var(--ma-border); font-size: 13px; color: var(--ma-fg-muted); }
+.ma-aurora-shader .mas-caption b { color: var(--ma-fg); font-weight: 600; }
+.ma-aurora-shader .mas-caption i { font-family: var(--ma-font-serif); font-size: 1.08em; }
+@keyframes ma-aurora-shader-rise { from { opacity: 0; transform: translateY(14px); filter: blur(9px); } to { opacity: 1; transform: none; filter: none; } }
+/* CSS fallback (no WebGL) */
 .ma-aurora-shader.is-fallback .mas-canvas { display: none; }
-.ma-aurora-shader.is-fallback::before { content: ""; position: absolute; inset: -20%; z-index: 0; background: var(--ma-gradient-aurora); filter: blur(30px) saturate(130%); animation: ma-aurora-shader-drift 18s var(--ma-ease-in-out) infinite alternate; }
-@keyframes ma-aurora-shader-drift { 0% { transform: translate3d(-4%, -2%, 0) rotate(0deg) scale(1); } 100% { transform: translate3d(5%, 3%, 0) rotate(8deg) scale(1.12); } }
-@media (prefers-reduced-motion: reduce) { .ma-aurora-shader.is-fallback::before { animation: none; } }
-html[data-motion="reduced"] .ma-aurora-shader.is-fallback::before { animation: none; }
+.ma-aurora-shader.is-fallback::before { content: ""; position: absolute; inset: -20%; z-index: 0;
+  background: radial-gradient(40% 50% at 70% 35%, color-mix(in oklch, var(--ma-fg) 22%, transparent), transparent 70%), radial-gradient(18% 22% at 78% 30%, color-mix(in oklch, var(--ma-signal) 30%, transparent), transparent 70%);
+  filter: blur(30px); animation: ma-aurora-shader-drift 18s ease-in-out infinite alternate; }
+@keyframes ma-aurora-shader-drift { 0% { transform: translate3d(-4%, -2%, 0) scale(1); } 100% { transform: translate3d(5%, 3%, 0) scale(1.12); } }
+@media (max-width: 560px) { .ma-aurora-shader .mas-hint, .ma-aurora-shader .mas-long { display: none; } .ma-aurora-shader .mas-content { padding-top: 150px; } .ma-aurora-shader .mas-actions button { height: 38px; padding: 0 14px; font-size: 13px; } .ma-aurora-shader .mas-scrim { background: linear-gradient(0deg, color-mix(in oklch, var(--ma-canvas) 85%, transparent) 10%, transparent 75%); } }
+@media (prefers-reduced-motion: reduce) { .ma-aurora-shader.is-fallback::before, .ma-aurora-shader .mas-content { animation: none; } }
+html[data-motion="reduced"] .ma-aurora-shader.is-fallback::before, html[data-motion="reduced"] .ma-aurora-shader .mas-content { animation: none; }

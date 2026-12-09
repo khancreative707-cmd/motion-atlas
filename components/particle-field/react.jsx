@@ -7,14 +7,16 @@ export function ParticleField() {
   useEffect(() => mountParticles(ref.current), []);
   return (
     <div ref={ref}>
-      <div className="ma-particle-field">
-        <canvas className="mpf-canvas" role="img" aria-label="Particles forming the word ATLAS" />
+      <div className="ma-particle-field ma-scene">
+        <canvas className="mpf-canvas" role="img" aria-label="Particles forming the word Atlas" />
+        <div className="ma-scene-meta tl" aria-hidden="true"><span className="ma-index">014</span><span className="ma-label">Particle field</span></div>
+        <div className="ma-scene-meta tr" aria-hidden="true"><span className="ma-label mpf-count" /></div>
         <div className="mpf-ui">
+          <p className="mpf-cap"><span><b>Particles</b> · <i>every dot equally unqualified</i></span></p>
           <div className="mpf-seg" role="group" aria-label="Particle mode">
             <button type="button" aria-pressed="true" data-mode="shape">Shape</button>
             <button type="button" aria-pressed="false" data-mode="flow">Flow</button>
           </div>
-          <span className="mpf-count" aria-hidden="true" />
         </div>
       </div>
     </div>

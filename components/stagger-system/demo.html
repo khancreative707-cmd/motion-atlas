@@ -1,6 +1,15 @@
-<div class="ma-stagger-system" data-layout="grid">
+<div class="ma-stagger-system ma-scene" data-layout="grid">
+  <div class="ma-scene-meta tl"><span class="ma-index">11</span><span class="ma-label">Stagger — Physics</span></div>
+  <div class="ma-scene-meta tr"><span class="ma-label">delay = distance × step</span></div>
+  <div class="ma-scene-meta bl"><span class="ma-label">Total</span><span class="ma-index mss2-total"><b>0ms</b></span></div>
+  <div class="ma-scene-meta br"><span class="ma-label">Pick an origin ↗</span></div>
+
+  <header class="mss2-head">
+    <p class="ma-label mss2-kicker">Index · 32 tiles · 1 photograph</p>
+    <h3 class="mss2-title">Arrivals, <em>in</em> <span class="ma-hl">order.</span></h3>
+  </header>
   <div class="mss2-controls">
-    <div class="mss2-group"><span class="mss2-k">From</span>
+    <div class="mss2-group"><span class="ma-label mss2-k">From</span>
       <div class="mss2-seg" role="radiogroup" aria-label="Stagger origin" data-ctl="from">
         <button type="button" role="radio" aria-checked="false" data-v="start">Start</button>
         <button type="button" role="radio" aria-checked="true" data-v="center">Center</button>
@@ -8,7 +17,7 @@
         <button type="button" role="radio" aria-checked="false" data-v="random">Random</button>
       </div>
     </div>
-    <div class="mss2-group"><span class="mss2-k">Enter</span>
+    <div class="mss2-group"><span class="ma-label mss2-k">Enter</span>
       <div class="mss2-seg" role="radiogroup" aria-label="Entrance direction" data-ctl="dir">
         <button type="button" role="radio" aria-checked="true" data-v="up" aria-label="up">↑</button>
         <button type="button" role="radio" aria-checked="false" data-v="down" aria-label="down">↓</button>
@@ -17,7 +26,7 @@
         <button type="button" role="radio" aria-checked="false" data-v="scale" aria-label="scale">Scale</button>
       </div>
     </div>
-    <label class="mss2-group mss2-delay"><span class="mss2-k">Step</span><input type="range" min="10" max="120" step="5" value="45" aria-label="Delay between items in ms"><output>45ms</output></label>
+    <label class="mss2-group mss2-delay"><span class="ma-label mss2-k">Step</span><input type="range" min="10" max="120" step="5" value="45" aria-label="Delay between items in ms"><output>45ms</output></label>
     <div class="mss2-group mss2-end">
       <div class="mss2-seg" role="radiogroup" aria-label="Layout" data-ctl="layout">
         <button type="button" role="radio" aria-checked="true" data-v="grid">Grid</button>
@@ -62,13 +71,13 @@
       <div class="mss2-tile" style="--n:31"><i class="mss2-ms">0</i></div>
     </div>
     <ul class="mss2-list" aria-label="Stagger list demo">
-      <li class="mss2-item"><span class="mss2-av" style="--h:20">AC</span><span class="mss2-txt"><b>Ava Chen</b><span>Approved the motion spec</span></span><span class="mss2-ago">2m</span><i class="mss2-ms">0</i></li>
-      <li class="mss2-item"><span class="mss2-av" style="--h:160">JP</span><span class="mss2-txt"><b>Jonah Park</b><span>Commented on Spring Lab</span></span><span class="mss2-ago">8m</span><i class="mss2-ms">0</i></li>
-      <li class="mss2-item"><span class="mss2-av" style="--h:268">MO</span><span class="mss2-txt"><b>Mira Osei</b><span>Pushed 3 commits to main</span></span><span class="mss2-ago">14m</span><i class="mss2-ms">0</i></li>
-      <li class="mss2-item"><span class="mss2-av" style="--h:200">LS</span><span class="mss2-txt"><b>Leo Santos</b><span>Shipped easing tokens v2</span></span><span class="mss2-ago">31m</span><i class="mss2-ms">0</i></li>
-      <li class="mss2-item"><span class="mss2-av" style="--h:330">IN</span><span class="mss2-txt"><b>Iris Novak</b><span>Requested review on bento</span></span><span class="mss2-ago">1h</span><i class="mss2-ms">0</i></li>
-      <li class="mss2-item"><span class="mss2-av" style="--h:90">SO</span><span class="mss2-txt"><b>Sam Okafor</b><span>Merged reduced-motion fix</span></span><span class="mss2-ago">2h</span><i class="mss2-ms">0</i></li>
+      <li class="mss2-item"><span class="mss2-av">AC</span><span class="mss2-txt"><b>Ava Chen</b><span>Approved the motion spec</span></span><span class="mss2-ago">2m</span><i class="mss2-ms">0</i></li>
+      <li class="mss2-item"><span class="mss2-av">JP</span><span class="mss2-txt"><b>Jonah Park</b><span>Left a comment, mostly kind</span></span><span class="mss2-ago">8m</span><i class="mss2-ms">0</i></li>
+      <li class="mss2-item"><span class="mss2-av">MO</span><span class="mss2-txt"><b>Mira Osei</b><span>Pushed 3 commits to main</span></span><span class="mss2-ago">14m</span><i class="mss2-ms">0</i></li>
+      <li class="mss2-item"><span class="mss2-av">LS</span><span class="mss2-txt"><b>Leo Santos</b><span>Shipped easing tokens v2</span></span><span class="mss2-ago">31m</span><i class="mss2-ms">0</i></li>
+      <li class="mss2-item"><span class="mss2-av">IN</span><span class="mss2-txt"><b>Iris Novak</b><span>Asked for “more bento”</span></span><span class="mss2-ago">1h</span><i class="mss2-ms">0</i></li>
+      <li class="mss2-item"><span class="mss2-av">SO</span><span class="mss2-txt"><b>Sam Okafor</b><span>Merged the reduced-motion fix</span></span><span class="mss2-ago">2h</span><i class="mss2-ms">0</i></li>
     </ul>
   </div>
-  <p class="mss2-foot"><span class="mss2-total">Total choreography <b>0ms</b></span><span class="mss2-hint">delay = distance from origin × step</span></p>
+  <p class="mss2-foot"><span><b>Dunes</b> · <i>reassembled one tile at a time; the lime chip is where the wave starts</i></span></p>
 </div>

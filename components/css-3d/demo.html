@@ -1,32 +1,36 @@
-<div class="ma-css-3d">
+<div class="ma-css-3d ma-scene">
+  <div class="ma-scene-meta tl" aria-hidden="true"><span class="ma-index">013</span><span class="ma-label">CSS 3D</span></div>
+  <div class="ma-scene-meta tr" aria-hidden="true"><span class="ma-label">0 webgl · 1 perspective</span></div>
   <section class="mc3-cell" aria-label="Draggable cube">
-    <span class="mc3-label">Cube · drag</span>
-    <div class="mc3-stage mc3-cube-stage" tabindex="0" role="img" aria-label="3D cube. Drag or use arrow keys to rotate.">
-      <div class="mc3-cube"><div class="mc3-face mc3-front"><span>M</span></div><div class="mc3-face mc3-back"><span>A</span></div><div class="mc3-face mc3-right"><span>T</span></div><div class="mc3-face mc3-left"><span>L</span></div><div class="mc3-face mc3-top"><span>↑</span></div><div class="mc3-face mc3-bottom"><span>S</span></div></div>
+    <span class="mc3-label ma-label">Fig. A · cube · drag</span>
+    <div class="mc3-stage mc3-cube-stage" tabindex="0" role="img" aria-label="3D cube with a photograph on each face. Drag or use arrow keys to rotate.">
+      <div class="mc3-cube"><div class="mc3-face mc3-front" style="--img:url('/assets/img/chrome-sm.webp')"><span>01 · chrome</span></div><div class="mc3-face mc3-back" style="--img:url('/assets/img/concrete-sm.webp')"><span>02 · concrete</span></div><div class="mc3-face mc3-right" style="--img:url('/assets/img/dunes-sm.webp')"><span>03 · dunes</span></div><div class="mc3-face mc3-left" style="--img:url('/assets/img/forest-sm.webp')"><span>04 · forest</span></div><div class="mc3-face mc3-top" style="--img:url('/assets/img/glass-sm.webp')"><span>05 · glass</span></div><div class="mc3-face mc3-bottom" style="--img:url('/assets/img/ocean-sm.webp')"><span>06 · ocean</span></div></div>
       <div class="mc3-floor" aria-hidden="true"></div>
     </div>
+    <p class="mc3-cap"><span><b>Cube</b> · <i>six views, one opinion</i></span></p>
   </section>
   <section class="mc3-cell" aria-label="Ring carousel" aria-roledescription="carousel">
-    <span class="mc3-label">Ring · buttons / keys</span>
+    <span class="mc3-label ma-label">Fig. B · ring · keys</span>
     <div class="mc3-stage mc3-ring-stage" tabindex="0">
-      <div class="mc3-ring" style="--n:8"><div class="mc3-item" style="--i:0;--h:268" aria-hidden="false"><span class="mc3-item-n">01</span><strong>Aurora</strong></div><div class="mc3-item" style="--i:1;--h:200" aria-hidden="true"><span class="mc3-item-n">02</span><strong>Basalt</strong></div><div class="mc3-item" style="--i:2;--h:20" aria-hidden="true"><span class="mc3-item-n">03</span><strong>Cinder</strong></div><div class="mc3-item" style="--i:3;--h:60" aria-hidden="true"><span class="mc3-item-n">04</span><strong>Dune</strong></div><div class="mc3-item" style="--i:4;--h:340" aria-hidden="true"><span class="mc3-item-n">05</span><strong>Ember</strong></div><div class="mc3-item" style="--i:5;--h:170" aria-hidden="true"><span class="mc3-item-n">06</span><strong>Fjord</strong></div><div class="mc3-item" style="--i:6;--h:230" aria-hidden="true"><span class="mc3-item-n">07</span><strong>Glacier</strong></div><div class="mc3-item" style="--i:7;--h:300" aria-hidden="true"><span class="mc3-item-n">08</span><strong>Halo</strong></div></div>
+      <div class="mc3-ring" style="--n:8"><div class="mc3-item" style="--i:0" aria-hidden="false"><img src="/assets/img/chrome-sm.webp" width="479" height="261" alt="" loading="lazy" decoding="async"><span class="mc3-item-n">01</span><strong>Chrome</strong></div><div class="mc3-item" style="--i:1" aria-hidden="true"><img src="/assets/img/concrete-sm.webp" width="479" height="261" alt="" loading="lazy" decoding="async"><span class="mc3-item-n">02</span><strong>Concrete</strong></div><div class="mc3-item" style="--i:2" aria-hidden="true"><img src="/assets/img/dunes-sm.webp" width="479" height="261" alt="" loading="lazy" decoding="async"><span class="mc3-item-n">03</span><strong>Dunes</strong></div><div class="mc3-item" style="--i:3" aria-hidden="true"><img src="/assets/img/forest-sm.webp" width="479" height="261" alt="" loading="lazy" decoding="async"><span class="mc3-item-n">04</span><strong>Forest</strong></div><div class="mc3-item" style="--i:4" aria-hidden="true"><img src="/assets/img/glass-sm.webp" width="479" height="261" alt="" loading="lazy" decoding="async"><span class="mc3-item-n">05</span><strong>Glass</strong></div><div class="mc3-item" style="--i:5" aria-hidden="true"><img src="/assets/img/night-sm.webp" width="479" height="261" alt="" loading="lazy" decoding="async"><span class="mc3-item-n">06</span><strong>Night</strong></div><div class="mc3-item" style="--i:6" aria-hidden="true"><img src="/assets/img/ocean-sm.webp" width="479" height="261" alt="" loading="lazy" decoding="async"><span class="mc3-item-n">07</span><strong>Ocean</strong></div><div class="mc3-item" style="--i:7" aria-hidden="true"><img src="/assets/img/stars-sm.webp" width="479" height="261" alt="" loading="lazy" decoding="async"><span class="mc3-item-n">08</span><strong>Stars</strong></div></div>
     </div>
     <div class="mc3-ring-ui">
       <button type="button" class="mc3-btn mc3-prev" aria-label="Previous item">←</button>
-      <span class="mc3-now" aria-live="polite">Aurora</span>
+      <span class="mc3-now" aria-live="polite">Chrome</span>
       <button type="button" class="mc3-btn mc3-next" aria-label="Next item">→</button>
     </div>
   </section>
   <section class="mc3-cell" aria-label="Parallax depth card">
-    <span class="mc3-label">Depth card · hover</span>
+    <span class="mc3-label ma-label">Fig. C · depth · hover</span>
     <div class="mc3-stage mc3-depth-stage">
       <div class="mc3-depth">
-        <div class="mc3-l mc3-l-sky"></div>
-        <div class="mc3-l mc3-l-moon"></div>
-        <svg class="mc3-l mc3-l-far" viewBox="0 0 200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 80 L40 50 L70 70 L110 34 L150 66 L200 44 V120 H0Z" fill="oklch(0.42 0.1 280)"/></svg>
-        <svg class="mc3-l mc3-l-near" viewBox="0 0 200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 96 L30 78 L70 98 L120 70 L160 92 L200 80 V120 H0Z" fill="oklch(0.24 0.06 280)"/></svg>
-        <div class="mc3-l mc3-l-text"><span>Vol. 03</span><strong>Depth</strong></div>
+        <div class="mc3-l mc3-l-sky"><img src="/assets/img/hall-sm.webp" width="267" height="480" alt="" loading="lazy" decoding="async"></div>
+        <div class="mc3-l mc3-l-moon" aria-hidden="true"></div>
+        <div class="mc3-l mc3-l-far" aria-hidden="true"></div>
+        <div class="mc3-l mc3-l-near" aria-hidden="true">Vol. 03</div>
+        <div class="mc3-l mc3-l-text"><span>The hall</span><strong>Depth<em>, mostly.</em></strong></div>
       </div>
     </div>
+    <p class="mc3-cap"><span><b>Depth</b> · <i>five layers, zero canvas</i></span></p>
   </section>
 </div>

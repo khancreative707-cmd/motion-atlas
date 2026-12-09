@@ -4,9 +4,9 @@ const FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]),select:n
 const focusables = (el) => [...el.querySelectorAll(FOCUSABLE)].filter((n) => n.getClientRects().length);
 
 const CARDS = [
-  { t: "Nebula", d: "Soft violet bloom over a deep field. Built from three radial gradients and a whisper of grain, so it scales to any size without a single image request.", s: ["24", "Violet / Cyan", "Dec 2026"] },
-  { t: "Tidal", d: "Concentric ripples rising from a shallow light source. A repeating radial gradient does the waves; the glow is a single blurred ellipse.", s: ["18", "Teal / Navy", "Nov 2026"] },
-  { t: "Ember", d: "A warm core held inside a slow conic swirl. The conic origin sits below centre so the heat reads as rising, not spinning.", s: ["31", "Amber / Rose", "Oct 2026"] },
+  { t: "Low cloud", d: "Pines at dawn, fog doing most of the composition. Shot handheld, graded quietly, and printed small so you have to lean in.", s: ["024 frames", "fog / pine", "02.12.26"] },
+  { t: "Dusk swell", d: "The Atlantic from above, twenty minutes after sunset. Every wave is equally unqualified to be the subject, which is the point.", s: ["018 frames", "ink / foam", "21.11.26"] },
+  { t: "Plinth", d: "One vase, one spotlight, one very patient afternoon. A study in how little a frame needs before it starts to feel expensive.", s: ["031 frames", "stone / dark", "08.10.26"] },
 ];
 
 export default function mount(root) {

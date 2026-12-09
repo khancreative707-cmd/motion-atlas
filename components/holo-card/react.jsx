@@ -1,33 +1,24 @@
-// React: <HoloCard>{face}</HoloCard> — springs drive CSS variables; style.css does the rest.
+// React: <HoloCard name="Night Shift" no="014" img="/assets/img/night-sm.webp" title="Wet Neon" text="…" foot="Rare · 14/88" />
+// Copy script.js as holo.js (it rigs every .mhc-card inside the element you pass) and js/core.js as core.js.
 import { useEffect, useRef } from "react";
-import { spring, springs, reduced } from "./core"; // copy js/core.js into your project
+import mountHolo from "./holo.js";
 
-export function HoloCard({ children, label = "Holographic card" }) {
+export function HoloCard({ name, no, img, title, text, foot }) {
   const ref = useRef(null);
-  useEffect(() => {
-    const card = ref.current; if (!card) return;
-    const st = { x: 0.5, y: 0.5, o: 0 };
-    const paint = () => {
-      const dx = st.x - 0.5, dy = st.y - 0.5, s = card.style;
-      s.setProperty("--ry", `${dx * 26}deg`); s.setProperty("--rx", `${-dy * 26}deg`);
-      s.setProperty("--mx", `${st.x * 100}%`); s.setProperty("--my", `${st.y * 100}%`);
-      s.setProperty("--bx", `${50 + dx * 90}%`); s.setProperty("--by", `${50 + dy * 90}%`); s.setProperty("--o", st.o);
-    };
-    const o = { stiffness: 170, damping: 18 };
-    const sx = spring(0.5, { ...o, onUpdate: (v) => { st.x = v; paint(); } });
-    const sy = spring(0.5, { ...o, onUpdate: (v) => { st.y = v; paint(); } });
-    const so = spring(0, { ...springs.gentle, onUpdate: (v) => { st.o = v; paint(); } });
-    const move = (e) => { if (reduced()) return; const b = card.getBoundingClientRect(); sx.set((e.clientX - b.left) / b.width); sy.set((e.clientY - b.top) / b.height); so.set(1); };
-    const leave = () => { sx.set(0.5); sy.set(0.5); so.set(0); };
-    card.addEventListener("pointermove", move); card.addEventListener("pointerleave", leave);
-    return () => { card.removeEventListener("pointermove", move); card.removeEventListener("pointerleave", leave); sx.stop(); sy.stop(); so.stop(); };
-  }, []);
+  useEffect(() => mountHolo(ref.current), []);
   return (
-    <div className="ma-holo-card"><div className="mhc-wrap">
-      <article ref={ref} className="mhc-card" tabIndex={0} aria-label={label}>
-        <div className="mhc-face">{children}</div>
-        <div className="mhc-foil" aria-hidden="true" /><div className="mhc-sparkle" aria-hidden="true" /><div className="mhc-glare" aria-hidden="true" />
-      </article>
-    </div></div>
+    <div ref={ref} className="ma-holo-card" style={{ minHeight: 0, padding: 0, background: "none" }}>
+      <div className="mhc-wrap">
+        <article className="mhc-card" tabIndex={0} aria-label={`Holographic card: ${name}`}>
+          <div className="mhc-face">
+            <header className="mhc-head"><span className="mhc-name">{name}</span><span className="mhc-hp">{no}</span></header>
+            <div className="mhc-art"><img src={img} alt="" loading="lazy" decoding="async" /></div>
+            <p className="mhc-text"><b>{title}</b> {text}</p>
+            <footer className="mhc-foot"><span>{foot}</span><span className="mhc-gem" /></footer>
+          </div>
+          <div className="mhc-foil" aria-hidden="true" /><div className="mhc-sparkle" aria-hidden="true" /><div className="mhc-glare" aria-hidden="true" />
+        </article>
+      </div>
+    </div>
   );
 }

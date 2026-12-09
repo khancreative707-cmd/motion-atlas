@@ -1,25 +1,30 @@
-.ma-ambient-glow { min-height: 440px; display: grid; place-items: center; padding: 48px clamp(16px, 4vw, 40px); background: var(--ma-canvas); overflow: hidden; }
-.ma-ambient-glow .mag-row { display: grid; grid-template-columns: repeat(3, minmax(0, 220px)); gap: clamp(14px, 4vw, 40px); justify-content: center; width: 100%; }
-.ma-ambient-glow .mag-card { --art: none; --gx: 0px; --gy: 14px; --gs: 0.92; --go: 0.62; position: relative; isolation: isolate; display: flex; flex-direction: column; gap: 12px; outline: none; cursor: pointer; border-radius: var(--ma-radius-lg); }
-.ma-ambient-glow .mag-a { --art: radial-gradient(circle at 70% 25%, oklch(0.88 0.12 60) 0 10%, transparent 30%), linear-gradient(160deg, oklch(0.45 0.2 300), oklch(0.62 0.24 350) 55%, oklch(0.78 0.16 50)); }
-.ma-ambient-glow .mag-b { --art: radial-gradient(circle at 35% 40%, oklch(0.97 0.08 95) 0 14%, oklch(0.85 0.17 80) 26%, transparent 46%), linear-gradient(200deg, oklch(0.72 0.18 30), oklch(0.62 0.2 10) 50%, oklch(0.35 0.12 300)); }
-.ma-ambient-glow .mag-c { --art: radial-gradient(ellipse at 50% 120%, oklch(0.85 0.13 170) 0 25%, transparent 60%), linear-gradient(180deg, oklch(0.3 0.08 250), oklch(0.5 0.13 220) 55%, oklch(0.7 0.14 190)); }
-/* the duplicate, blurred layer: same art, pushed back and softened into ambient light */
-.ma-ambient-glow .mag-glow { position: absolute; left: 4%; right: 4%; top: 6%; aspect-ratio: 1; z-index: -1; border-radius: inherit; background: var(--art);
-  filter: blur(34px) saturate(1.5); opacity: var(--go); transform: translate3d(var(--gx), var(--gy), 0) scale(var(--gs)); will-change: transform, opacity; pointer-events: none; }
-.ma-ambient-glow .mag-media { position: relative; aspect-ratio: 1; border-radius: var(--ma-radius-lg); background: var(--art); box-shadow: inset 0 0 0 1px oklch(1 0 0 / 0.14), inset 0 1px 0 oklch(1 0 0 / 0.25); overflow: hidden; transform: translateY(var(--lift, 0px)); transition: transform var(--ma-dur-slow) var(--ma-spring-snappy); }
-.ma-ambient-glow .mag-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, oklch(1 0 0 / 0.14), transparent 40%); }
-.ma-ambient-glow .mag-play { position: absolute; right: 10px; bottom: 10px; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; color: oklch(0.15 0 0); background: oklch(0.98 0 0 / 0.92); box-shadow: 0 6px 16px -4px oklch(0 0 0 / 0.5); opacity: 0; transform: translateY(6px) scale(0.9); transition: opacity var(--ma-dur-base) var(--ma-ease-out), transform var(--ma-dur-slow) var(--ma-spring-snappy); z-index: 1; }
+.ma-ambient-glow { --ease: cubic-bezier(.23, 1, .32, 1); min-height: 500px; display: flex; flex-direction: column; justify-content: center; gap: clamp(22px, 4vw, 40px); padding: clamp(60px, 7vw, 72px) clamp(20px, 5vw, 56px) clamp(32px, 4vw, 48px); background: var(--ma-canvas); overflow: hidden; }
+.ma-ambient-glow .mag-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px 32px; flex-wrap: wrap; }
+.ma-ambient-glow .mag-title { margin: 0; font: 500 clamp(2.2rem, 1.2rem + 3.2vw, 3.8rem)/0.95 var(--ma-font-serif); font-variation-settings: 'opsz' 144; letter-spacing: -0.035em; color: var(--ma-fg); max-width: 14ch; }
+.ma-ambient-glow .mag-title em { font-style: italic; font-weight: 400; color: var(--ma-fg-muted); }
+.ma-ambient-glow .mag-lede { margin: 0; max-width: 34ch; font-size: var(--ma-text-sm); line-height: 1.55; color: var(--ma-fg-muted); }
+.ma-ambient-glow .mag-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 3vw, 32px); width: 100%; }
+.ma-ambient-glow .mag-card { --art: none; --gx: 0px; --gy: 14px; --gs: 0.92; --go: 0.8; position: relative; isolation: isolate; display: flex; flex-direction: column; gap: 14px; outline: none; cursor: pointer; border-radius: 24px; }
+/* the duplicate, blurred photo: pushed back and softened into ambient light */
+.ma-ambient-glow .mag-glow { position: absolute; left: -4%; right: -4%; top: 14%; height: 78%; z-index: -1; border-radius: 24px; background: var(--art) center / cover;
+  filter: blur(42px) saturate(1.8) brightness(1.15); opacity: var(--go); transform: translate3d(var(--gx), var(--gy), 0) scale(var(--gs)); will-change: transform, opacity; pointer-events: none; }
+.ma-ambient-glow .mag-media { position: relative; aspect-ratio: 4 / 3; border-radius: 24px; background: var(--art) center / cover, var(--ma-surface); box-shadow: inset 0 0 0 1px oklch(1 0 0 / 0.12); overflow: hidden; transform: translateY(var(--lift, 0px)); transition: transform .5s var(--ease); }
+.ma-ambient-glow .mag-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, oklch(1 0 0 / 0.1), transparent 40%); }
+.ma-ambient-glow .mag-play { position: absolute; right: 12px; bottom: 12px; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; color: #171714; background: var(--ma-signal); box-shadow: 0 8px 20px -6px oklch(0 0 0 / 0.5); opacity: 0; transform: translateY(8px) scale(0.85); transition: opacity .2s var(--ease), transform .46s var(--ease); z-index: 1; }
 .ma-ambient-glow .mag-card:hover .mag-play, .ma-ambient-glow .mag-card:focus-visible .mag-play { opacity: 1; transform: none; }
-.ma-ambient-glow .mag-card:hover, .ma-ambient-glow .mag-card:focus-visible { --lift: -4px; }
-.ma-ambient-glow .mag-card:focus-visible .mag-media { box-shadow: 0 0 0 2px var(--ma-border-focus), inset 0 0 0 1px oklch(1 0 0 / 0.14); }
-.ma-ambient-glow .mag-info { display: flex; flex-direction: column; gap: 2px; padding: 0 2px; min-width: 0; }
-.ma-ambient-glow .mag-info strong { font: 600 var(--ma-text-sm)/1.3 var(--ma-font-sans); color: var(--ma-fg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.ma-ambient-glow .mag-info span { font-size: var(--ma-text-xs); color: var(--ma-fg-subtle); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ma-ambient-glow .mag-card:hover, .ma-ambient-glow .mag-card:focus-visible { --lift: -3px; }
+.ma-ambient-glow .mag-card:active .mag-media { transform: scale(.965); transition-duration: .14s; }
+.ma-ambient-glow .mag-card:focus-visible .mag-media { box-shadow: 0 0 0 2px var(--ma-border-focus); }
+.ma-ambient-glow .mag-info { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 0 4px; min-width: 0; font-size: 13px; color: var(--ma-fg-muted); }
+.ma-ambient-glow .mag-info > span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.ma-ambient-glow .mag-info strong { font-weight: 600; color: var(--ma-fg); }
+.ma-ambient-glow .mag-info i { font-family: var(--ma-font-serif); }
+.ma-ambient-glow .mag-meta { flex: none; font: 500 10.5px/1 var(--ma-font-mono); letter-spacing: .12em; color: var(--ma-fg-subtle); }
 /* CSS-only fallback when the script is absent: hover brightens the glow */
 .ma-ambient-glow:not(.is-js) .mag-card:hover { --go: 0.95; --gs: 1.04; }
-.ma-ambient-glow:not(.is-js) .mag-glow { transition: opacity var(--ma-dur-slower) var(--ma-ease-out), transform var(--ma-dur-slower) var(--ma-ease-out); }
-[data-theme="light"] .ma-ambient-glow .mag-card { --go: 0.7; }
+.ma-ambient-glow:not(.is-js) .mag-glow { transition: opacity .7s var(--ease), transform .7s var(--ease); }
+[data-theme="light"] .ma-ambient-glow .mag-card { --go: 0.55; }
+[data-theme="light"] .ma-ambient-glow .mag-glow { filter: blur(38px) saturate(1.3); }
 @media (prefers-reduced-motion: reduce) { .ma-ambient-glow .mag-media, .ma-ambient-glow .mag-glow, .ma-ambient-glow .mag-play { transition: none; } }
 html[data-motion="reduced"] .ma-ambient-glow .mag-media, html[data-motion="reduced"] .ma-ambient-glow .mag-glow { transition: none; }
-@media (max-width: 560px) { .ma-ambient-glow .mag-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ma-ambient-glow .mag-c { display: none; } }
+@media (max-width: 640px) { .ma-ambient-glow .mag-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ma-ambient-glow .mag-card:nth-child(3) { display: none; } .ma-ambient-glow .mag-lede { display: none; } .ma-ambient-glow .mag-info i { display: none; } .ma-ambient-glow .mag-media { aspect-ratio: 4 / 5; } .ma-ambient-glow .mag-meta, .ma-ambient-glow .ma-scene-meta.tr { display: none; } }

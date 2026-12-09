@@ -17,7 +17,7 @@ export function FilmGrainControls() {
   const [v, setV] = useState(50); const [anim, setAnim] = useState(true);
   return (
     <>
-      <FilmGrain intensity={v / 100} animated={anim}><div className="mfg-sky" /></FilmGrain>
+      <FilmGrain intensity={v / 100} animated={anim}><img className="mfg-photo" src="/assets/img/dunes.webp" alt="" /></FilmGrain>
       <div className="ma-film-grain" style={{ "--grain": v / 100, minHeight: 0 }}>
         <div className="mfg-controls">
           <label className="mfg-slider"><span>Grain</span>

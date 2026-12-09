@@ -1,12 +1,25 @@
-.ma-dot-grid { position: relative; min-height: 440px; height: 100%; overflow: hidden; isolation: isolate; color: var(--ma-fg); font-family: var(--ma-font-sans); touch-action: manipulation;
-  background: radial-gradient(70% 60% at 50% 50%, var(--ma-brand-soft), transparent 75%), var(--ma-canvas); }
+.ma-dot-grid { position: relative; min-height: 460px; height: 100%; overflow: hidden; isolation: isolate; color: var(--ma-fg); font-family: var(--ma-font-sans); touch-action: manipulation; }
 .ma-dot-grid .dg-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block;
-  -webkit-mask-image: radial-gradient(120% 95% at 50% 50%, #000 55%, transparent 100%); mask-image: radial-gradient(120% 95% at 50% 50%, #000 55%, transparent 100%); }
-.ma-dot-grid .dg-overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 24px; pointer-events: none; text-align: center; }
-.ma-dot-grid .dg-pill { position: absolute; top: 18px; left: 18px; display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: var(--ma-radius-pill); font: 500 12px/1 var(--ma-font-mono); color: var(--ma-fg-muted);
-  background: color-mix(in oklch, var(--ma-elevated) 70%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: inset 0 0 0 1px var(--ma-border), var(--ma-highlight); font-variant-numeric: tabular-nums; }
-.ma-dot-grid .dg-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ma-brand); box-shadow: 0 0 10px var(--ma-brand); }
-.ma-dot-grid .dg-title { margin: 0; font: 650 clamp(2rem, 1.2rem + 3.6vw, 3.8rem)/1 var(--ma-font-display); letter-spacing: -0.045em; text-shadow: 0 2px 30px var(--ma-canvas), 0 0 2px var(--ma-canvas); }
-.ma-dot-grid .dg-hint { margin: 0; font-size: 13px; color: var(--ma-fg-muted); text-shadow: 0 0 12px var(--ma-canvas); }
+  -webkit-mask-image: radial-gradient(130% 100% at 60% 50%, #000 60%, transparent 100%); mask-image: radial-gradient(130% 100% at 60% 50%, #000 60%, transparent 100%); }
+.ma-dot-grid .dg-overlay { position: absolute; inset: 0; pointer-events: none; padding: 18px clamp(18px, 4vw, 40px); }
+.ma-dot-grid .dg-cap { position: absolute; top: 18px; left: clamp(18px, 4vw, 40px); margin: 0; font: 500 13px/1.2 var(--ma-font-sans); color: var(--ma-fg-subtle); white-space: nowrap; }
+.ma-dot-grid .dg-cap b { font-weight: 600; color: var(--ma-fg); }
+.ma-dot-grid .dg-cap i { font-family: var(--ma-font-serif); font-size: 14px; color: var(--ma-fg-muted); }
+.ma-dot-grid .dg-pill { position: absolute; top: 14px; right: clamp(18px, 4vw, 40px); display: inline-flex; align-items: center; gap: 8px; height: 30px; padding: 0 12px; border-radius: 999px;
+  font: 500 11px/1 var(--ma-font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ma-fg-muted); background: color-mix(in srgb, var(--ma-surface) 82%, transparent); border: 1px solid var(--ma-border);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); font-variant-numeric: tabular-nums; }
+.ma-dot-grid .dg-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ma-signal); box-shadow: 0 0 0 1px oklch(0 0 0 / 0.15); }
+.ma-dot-grid .dg-copy { position: absolute; left: clamp(18px, 4vw, 40px); top: 50%; transform: translateY(-50%); max-width: min(46%, 520px); }
+.ma-dot-grid .dg-eyebrow { margin: 0 0 14px; font: 500 11px/1 var(--ma-font-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-dot-grid .dg-title { margin: 0; font: 560 clamp(2.6rem, 1.4rem + 4.2vw, 5.6rem)/0.95 var(--ma-font-serif); font-variation-settings: 'opsz' 144; letter-spacing: -0.04em; text-shadow: 0 0 24px var(--ma-canvas), 0 0 6px var(--ma-canvas); }
+.ma-dot-grid .dg-title em { display: block; font-style: italic; font-weight: 460; color: var(--ma-fg-muted); }
+.ma-dot-grid .dg-hint { display: inline-flex; margin: 20px 0 0; padding: 7px 12px; border-radius: 999px; font: 500 11px/1 var(--ma-font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ma-fg-muted);
+  background: color-mix(in srgb, var(--ma-canvas) 80%, transparent); border: 1px solid var(--ma-border); }
+.ma-dot-grid .dg-foot { position: absolute; left: clamp(18px, 4vw, 40px); bottom: 16px; margin: 0; }
 .ma-dot-grid .dg-touch { display: none; }
 @media (hover: none) { .ma-dot-grid .dg-touch { display: inline; } .ma-dot-grid .dg-fine { display: none; } }
+@media (max-width: 640px) {
+  .ma-dot-grid .dg-copy { top: auto; bottom: 22px; transform: none; max-width: 70%; }
+  .ma-dot-grid .dg-cap i, .ma-dot-grid .dg-sep, .ma-dot-grid .dg-foot { display: none; }
+  .ma-dot-grid .dg-eyebrow { display: none; }
+}

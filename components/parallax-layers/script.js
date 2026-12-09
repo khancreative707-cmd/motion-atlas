@@ -5,18 +5,6 @@ export default function mount(root) {
   const vp = root.querySelector(".mpa-viewport");
   const scene = root.querySelector(".mpa-scene");
   if (!demo || !vp || !scene) return () => {};
-  // seeded stars (deterministic so SSR/screenshots match)
-  const stars = root.querySelector(".mpa-stars");
-  if (stars && !stars.childElementCount) {
-    let s = 7; const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
-    const ns = "http://www.w3.org/2000/svg";
-    for (let i = 0; i < 90; i++) {
-      const c = document.createElementNS(ns, "circle");
-      c.setAttribute("cx", (rnd() * 1000).toFixed(1)); c.setAttribute("cy", (rnd() * 500).toFixed(1));
-      c.setAttribute("r", (rnd() * rnd() * 1.8 + 0.4).toFixed(2)); c.setAttribute("opacity", (0.35 + rnd() * 0.65).toFixed(2));
-      stars.appendChild(c);
-    }
-  }
   const layers = [...scene.querySelectorAll(".mpa-layer")].map((el) => ({ el, d: parseFloat(el.dataset.depth || 0), fade: el.hasAttribute("data-fade") }));
   const end = scene.querySelector(".mpa-end");
   const range = parseFloat(scene.dataset.range || 260) * (reduced() ? 0.25 : 1);

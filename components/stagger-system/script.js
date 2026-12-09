@@ -48,15 +48,37 @@ export default function mount(root) {
     return items.map((n) => [tops.indexOf(n.offsetTop), lefts.indexOf(n.offsetLeft)]);
   };
 
+  // Each tile shows its own slice of one photo, so the picture reassembles as the wave lands.
+  const gridEl = el.querySelector(".mss2-grid");
+  const mosaic = () => {
+    if (!gridEl || state.layout !== "grid") return;
+    const gw = gridEl.clientWidth, gh = gridEl.clientHeight;
+    if (!gw || !gh) return;
+    // "cover" the whole grid with the photo (1280×698), then give each tile its own window onto it
+    const k = Math.max(gw / 1280, gh / 698), iw = 1280 * k, ih = 698 * k;
+    const ox = (iw - gw) / 2, oy = (ih - gh) / 2;
+    const tiles = [...gridEl.children].filter((t) => t.offsetParent !== null);
+    const x0 = Math.min(...tiles.map((t) => t.offsetLeft)), y0 = Math.min(...tiles.map((t) => t.offsetTop));
+    tiles.forEach((t) => {
+      t.style.backgroundSize = `${iw.toFixed(1)}px ${ih.toFixed(1)}px`;
+      t.style.backgroundPosition = `${(-(t.offsetLeft - x0) - ox).toFixed(1)}px ${(-(t.offsetTop - y0) - oy).toFixed(1)}px`;
+    });
+  };
+  const ro = new ResizeObserver(mosaic);
+  if (gridEl) ro.observe(gridEl);
+
   const play = () => {
+    mosaic();
     const all = el.querySelectorAll(".mss2-tile, .mss2-item");
     all.forEach((n) => n.getAnimations().forEach((a) => a.cancel()));
     const items = visibleItems();
     const delays = staggerDelays(positions(items), { from: state.from, step: state.step });
     const isReduced = reduced();
+    const minDelay = Math.min(...delays);
     items.forEach((n, i) => {
       const ms = n.querySelector(".mss2-ms");
       if (ms) ms.textContent = isReduced ? "0" : String(delays[i]);
+      n.classList.toggle("is-origin", !isReduced && delays[i] === minDelay);
       if (isReduced) {
         n.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 160, easing: "ease", fill: "both" });
       } else {
@@ -105,6 +127,7 @@ export default function mount(root) {
   io.observe(el);
 
   return () => {
+    ro.disconnect();
     io.disconnect();
     timers.forEach(clearTimeout);
     controls.removeEventListener("click", onSeg);

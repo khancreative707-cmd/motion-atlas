@@ -1,19 +1,28 @@
-.ma-spotlight-border { min-height: 420px; display: grid; place-items: center; padding: clamp(16px, 4vw, 40px); background: var(--ma-canvas); }
-.ma-spotlight-border .msb-grid { --x: -999px; --y: -999px; --on: 0; width: 100%; max-width: 880px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr)); gap: 10px; }
+.ma-spotlight-border { min-height: 480px; display: grid; place-items: center; padding: 64px clamp(16px, 5vw, 56px) 36px; background: var(--ma-canvas); }
+.ma-spotlight-border .msb-wrap { width: 100%; max-width: 940px; display: flex; flex-direction: column; gap: clamp(18px, 3vw, 28px); }
+.ma-spotlight-border .msb-header { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px 24px; flex-wrap: wrap; }
+.ma-spotlight-border .msb-h { margin: 0; font: 500 clamp(2.2rem, 1.3rem + 3vw, 3.8rem)/0.95 var(--ma-font-serif); font-variation-settings: 'opsz' 144; letter-spacing: -0.035em; color: var(--ma-fg); }
+.ma-spotlight-border .msb-h em { font-style: italic; font-weight: 400; color: var(--ma-fg-muted); }
+.ma-spotlight-border .msb-sub { margin: 0 0 6px; }
+.ma-spotlight-border .msb-grid { --x: -999px; --y: -999px; --on: 0; width: 100%; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr)); gap: 10px; }
 @media (min-width: 640px) { .ma-spotlight-border .msb-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; } }
-.ma-spotlight-border .msb-card { --x: -999px; --y: -999px; position: relative; isolation: isolate; padding: clamp(14px, 2.4vw, 22px); border-radius: var(--ma-radius-lg); background: var(--ma-surface); box-shadow: inset 0 0 0 1px var(--ma-border), var(--ma-highlight); display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.ma-spotlight-border .msb-card { --x: -999px; --y: -999px; position: relative; isolation: isolate; padding: clamp(16px, 2.6vw, 26px); border-radius: 24px; background: var(--ma-surface); box-shadow: inset 0 0 0 1px var(--ma-border), var(--ma-highlight); display: flex; flex-direction: column; gap: 8px; min-width: 0; transition: transform .32s cubic-bezier(.23, 1, .32, 1); }
+.ma-spotlight-border .msb-card:hover { transform: translateY(-3px); }
+.ma-spotlight-border .msb-n { position: absolute; top: clamp(16px, 2.6vw, 26px); right: clamp(16px, 2.6vw, 26px); font: 500 10.5px/1 var(--ma-font-mono); letter-spacing: .1em; color: var(--ma-fg-subtle); }
 /* border light: radial gradient, masked to a 1px ring */
 .ma-spotlight-border .msb-card::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; z-index: 1;
-  background: radial-gradient(280px circle at var(--x) var(--y), color-mix(in oklch, var(--ma-brand) 70%, var(--ma-fg)), color-mix(in oklch, var(--ma-brand) 30%, transparent) 35%, transparent 70%);
+  background: radial-gradient(260px circle at var(--x) var(--y), var(--ma-fg), color-mix(in oklch, var(--ma-fg) 30%, transparent) 35%, transparent 70%);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
   opacity: var(--on); transition: opacity var(--ma-dur-slow) var(--ma-ease-out); }
 /* surface light: a much softer wash */
 .ma-spotlight-border .msb-card::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: -1;
-  background: radial-gradient(420px circle at var(--x) var(--y), color-mix(in oklch, var(--ma-brand) 12%, transparent), transparent 60%);
+  background: radial-gradient(380px circle at var(--x) var(--y), color-mix(in oklch, var(--ma-fg) 7%, transparent), transparent 60%);
   opacity: var(--on); transition: opacity var(--ma-dur-slow) var(--ma-ease-out); }
 .ma-spotlight-border .msb-grid.is-lit .msb-card { --on: 1; }
-.ma-spotlight-border .msb-icon { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 9px; color: var(--ma-fg); background: var(--ma-elevated); box-shadow: inset 0 0 0 1px var(--ma-border-strong), var(--ma-shadow-sm); margin-bottom: 6px; }
-.ma-spotlight-border .msb-title { margin: 0; font: 600 var(--ma-text-base)/1.25 var(--ma-font-sans); letter-spacing: -0.01em; color: var(--ma-fg); }
+.ma-spotlight-border .msb-icon { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 999px; color: var(--ma-fg); background: transparent; box-shadow: inset 0 0 0 1px var(--ma-border-strong); margin-bottom: 10px; transition: background .2s, color .2s; }
+.ma-spotlight-border .msb-card:hover .msb-icon { background: var(--ma-signal); color: #171714; box-shadow: none; }
+.ma-spotlight-border .msb-title { margin: 0; font: 500 22px/1.1 var(--ma-font-serif); font-variation-settings: 'opsz' 144; letter-spacing: -0.02em; color: var(--ma-fg); }
 .ma-spotlight-border .msb-text { margin: 0; font-size: var(--ma-text-sm); line-height: 1.45; color: var(--ma-fg-muted); }
 @media (prefers-reduced-motion: reduce) { .ma-spotlight-border .msb-card::before, .ma-spotlight-border .msb-card::after { transition: none; } }
 html[data-motion="reduced"] .ma-spotlight-border .msb-card::before, html[data-motion="reduced"] .ma-spotlight-border .msb-card::after { transition: none; }
+@media (max-width: 560px) { .ma-spotlight-border .ma-scene-meta.tr, .ma-spotlight-border .msb-text { display: none; } .ma-spotlight-border .msb-title { font-size: 18px; } .ma-spotlight-border .msb-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

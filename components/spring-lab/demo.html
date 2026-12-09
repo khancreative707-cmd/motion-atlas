@@ -1,5 +1,14 @@
-<div class="ma-spring-lab">
-  <div class="msl-stage">
+<div class="ma-spring-lab ma-scene">
+  <div class="ma-scene-meta tl"><span class="ma-index">10</span><span class="ma-label">Spring Lab — Physics</span></div>
+  <div class="ma-scene-meta tr"><span class="ma-label">k · c · m → linear()</span></div>
+  <div class="ma-scene-meta bl"><span class="ma-label">Engine</span><span class="ma-index msl-meta-v">core.js spring()</span></div>
+  <div class="ma-scene-meta br"><span class="ma-label">Tap the track ↓</span></div>
+
+  <header class="msl-head">
+    <div class="msl-intro">
+      <p class="ma-label msl-kicker">Index · 5 presets · 3 knobs</p>
+      <h3 class="msl-title">Physics, <em>with</em> <span class="ma-hl">manners.</span></h3>
+    </div>
     <div class="msl-presets" role="radiogroup" aria-label="Spring presets">
       <button type="button" role="radio" aria-checked="true" data-preset="snappy">Snappy</button>
       <button type="button" role="radio" aria-checked="false" data-preset="bouncy">Bouncy</button>
@@ -7,11 +16,14 @@
       <button type="button" role="radio" aria-checked="false" data-preset="heavy">Heavy</button>
       <button type="button" role="radio" aria-checked="false" data-preset="wobbly">Wobbly</button>
     </div>
+  </header>
+
+  <div class="msl-stage">
     <div class="msl-track" tabindex="0" role="slider" aria-label="Spring target: click or tap anywhere on the track, or use arrow keys" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
       <span class="msl-rail" aria-hidden="true"></span>
       <span class="msl-target" aria-hidden="true"></span>
       <span class="msl-ball" aria-hidden="true"><span class="msl-ball-core"></span></span>
-      <span class="msl-hint" aria-hidden="true">Tap anywhere on the track</span>
+      <span class="msl-hint" aria-hidden="true">tap anywhere, it’s fine</span>
     </div>
     <div class="msl-plot-wrap">
       <canvas class="msl-plot" aria-label="Spring step response curve" role="img"></canvas>
@@ -26,7 +38,7 @@
       <input type="range" min="1" max="60" step="0.5" value="32" data-param="damping"></label>
     <label class="msl-param"><span class="msl-top"><b>Mass</b><output class="msl-out" data-for="mass">1</output></span>
       <input type="range" min="0.2" max="5" step="0.1" value="1" data-param="mass"></label>
-    <p class="msl-note">Tap the track to fire the spring. The plot is position over time for a 0 → 1 step; the dotted line marks where it settles.</p>
+    <p class="msl-note"><b>Step response</b> · <i>position over time for a 0 → 1 move; the dotted line is where it finally calms down.</i></p>
     <div class="msl-code-wrap">
       <span class="msl-k">CSS · linear()</span>
       <div class="msl-codebox"><code class="msl-code">transition: transform 600ms linear(…);</code></div>

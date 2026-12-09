@@ -3,12 +3,28 @@
   "title": "CRT Terminal",
   "section": "styles",
   "description": "A retro-futurist CRT: curved tube (elliptical radius + vignette), scanlines and aperture grille, phosphor glow text, a rolling refresh band and a controlled channel-split glitch on hover and at rare intervals.",
-  "tags": ["crt", "retro", "terminal", "scanlines", "glitch", "phosphor", "typewriter"],
+  "tags": [
+    "crt",
+    "retro",
+    "terminal",
+    "scanlines",
+    "glitch",
+    "phosphor",
+    "typewriter"
+  ],
   "heavy": false,
-  "stageHeight": 460,
+  "stageHeight": 500,
   "props": [
-    {"name": "data-phosphor", "default": "green", "desc": "green (P1), amber (P3) or white (P4)."},
-    {"name": "--ph", "default": "phosphor colour", "desc": "Text and glow colour."}
+    {
+      "name": "data-phosphor",
+      "default": "green",
+      "desc": "green (P1, lime-leaning), white (P4) or ice (P7)."
+    },
+    {
+      "name": "--ph",
+      "default": "phosphor colour",
+      "desc": "Text and glow colour."
+    }
   ],
   "a11y": "Screen is focusable (focus triggers one glitch), log is aria-hidden, phosphor buttons use aria-pressed; timers and typing stop offscreen; reduced motion removes flicker, roll, blink, typing and glitches.",
   "usage": "Put any content in .mcr-content; overlays (.mcr-scan, .mcr-roll, .mcr-glass) sit on top with pointer-events none. Trigger a glitch by toggling .is-glitch on .mcr-screen for ~320ms; keep them rare so they read as character, not noise."

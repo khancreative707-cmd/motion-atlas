@@ -2,15 +2,34 @@
   "id": "modal",
   "title": "Modal & Confirm Dialog",
   "section": "overlays",
-  "description": "A dialog that scales in on a spring over a blurred backdrop and leaves faster than it arrives, plus a destructive confirm that refuses backdrop clicks with a small nudge instead of closing.",
-  "tags": ["modal", "dialog", "alertdialog", "focus-trap", "backdrop-blur", "confirm"],
+  "description": "A dialog that blur-scales in on a spring over a real project page and leaves faster than it arrives, plus a destructive confirm that refuses backdrop clicks with a small nudge instead of closing.",
+  "tags": [
+    "modal",
+    "dialog",
+    "alertdialog",
+    "focus-trap",
+    "backdrop-blur",
+    "confirm"
+  ],
   "heavy": false,
   "stageHeight": 460,
   "props": [
-    {"name": "data-open", "default": "—", "desc": "On any button: the data-dialog name of the layer to open."},
-    {"name": "data-static", "default": "absent", "desc": "On a .md-layer: backdrop clicks nudge instead of closing (use for destructive confirms)."},
-    {"name": "data-autofocus", "default": "first field", "desc": "Element focused on open; the confirm focuses Cancel, the safe choice."}
+    {
+      "name": "data-open",
+      "default": "—",
+      "desc": "On any button: the data-dialog name of the layer to open."
+    },
+    {
+      "name": "data-static",
+      "default": "absent",
+      "desc": "On a .md-layer: backdrop clicks nudge instead of closing (use for destructive confirms)."
+    },
+    {
+      "name": "data-autofocus",
+      "default": "first field",
+      "desc": "Element focused on open; the confirm focuses Cancel, the safe choice."
+    }
   ],
   "a11y": "role=dialog / alertdialog with aria-modal, labelledby and describedby; the page behind is inert; Tab and Shift+Tab are trapped; Esc closes; focus returns to the button that opened it. Rendered inside the demo, not on <body>. Reduced motion swaps the scale for a short fade.",
-  "usage": "Give a trigger data-open=\"name\" and a layer data-dialog=\"name\", then mount(root). Enter uses the --ma-spring-snappy curve (520ms) while exit is a 160ms ease-in, because leaving should never make people wait. Elements with data-close dismiss the layer."
+  "usage": "Give a trigger data-open=\"name\" and a layer data-dialog=\"name\", then mount(root). Enter uses the --ma-spring-snappy curve (520ms) while exit is a 160ms ease-in, because leaving should never make people wait. Elements with data-close dismiss the layer. The page behind (.md-page) is ordinary markup; replace it with yours."
 }

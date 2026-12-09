@@ -13,7 +13,7 @@ export default function mount(root) {
     const s = clamp(p, 0, 1);
     fill.style.transform = `scaleY(${s})`;
     head.style.setProperty("--inv", s > 0.001 ? (1 / s).toFixed(4) : 0);
-    meterN.textContent = Math.round(s * 100);
+    meterN.textContent = String(Math.round(s * 100)).padStart(3, "0");
   };
   const sp = spring(0, { ...springs.snappy, precision: 0.0005, onUpdate: render });
 

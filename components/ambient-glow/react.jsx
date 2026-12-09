@@ -1,8 +1,8 @@
-// React: <AmbientCard art="url(/cover.jpg)" title="…" subtitle="…" />
+// React: <AmbientCard art="url(/assets/img/dunes-sm.webp)" title="Last Light" aside="slow, mostly sand" meta="LP · 12" />
 import { useEffect, useRef } from "react";
 import { spring, springs, reduced } from "./core"; // copy js/core.js into your project
 
-export function AmbientCard({ art, title, subtitle }) {
+export function AmbientCard({ art, title, aside, meta }) {
   const ref = useRef(null);
   useEffect(() => {
     const card = ref.current; if (!card || reduced() || !matchMedia("(pointer: fine)").matches) return;
@@ -21,7 +21,7 @@ export function AmbientCard({ art, title, subtitle }) {
     <article ref={ref} className="mag-card" tabIndex={0} style={{ "--art": art }}>
       <div className="mag-glow" aria-hidden="true" />
       <div className="mag-media" role="img" aria-label={`${title} cover art`} />
-      <div className="mag-info"><strong>{title}</strong><span>{subtitle}</span></div>
+      <div className="mag-info"><span><strong>{title}</strong> · <i>{aside}</i></span><span className="mag-meta">{meta}</span></div>
     </article>
   );
 }

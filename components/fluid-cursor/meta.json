@@ -2,10 +2,17 @@
   "id": "fluid-cursor",
   "title": "Fluid Cursor",
   "section": "effects",
-  "description": "A real stable-fluids ink simulation (advection, vorticity, pressure projection) that your cursor stirs. Low-res velocity grid keeps it smooth even on mid-range phones.",
-  "tags": ["webgl", "fluid", "ink", "cursor", "simulation", "shader"],
+  "description": "A real stable-fluids simulation (advection, vorticity, pressure projection) in raw WebGL2: your cursor stirs ink in the theme's own ink or paper tone, with every fifth splat catching the lime signal. An idle ghost cursor keeps it alive on touch.",
+  "tags": [
+    "webgl",
+    "fluid",
+    "ink",
+    "cursor",
+    "simulation",
+    "shader"
+  ],
   "heavy": true,
-  "stageHeight": 440,
+  "stageHeight": 480,
   "a11y": "Decorative canvas with role=img label; touch-action pan-y keeps page scroll; reduced motion renders one settled still frame; CSS gradient fallback without WebGL2.",
   "usage": "Drop the markup in a positioned container and call `mount(container)`. Ink hues orbit --ma-hue, and the background follows --ma-canvas so it works in light theme. Tune curl (24), dissipation (0.32) and the sim resolution (128 / 96 on small screens) at the top of step()."
 }

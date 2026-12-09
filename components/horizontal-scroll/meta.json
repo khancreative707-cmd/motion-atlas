@@ -2,12 +2,23 @@
   "id": "horizontal-scroll",
   "title": "Horizontal Scroll",
   "section": "scroll",
-  "description": "Scroll down, move sideways: a pinned track translates a gallery of gradient cards horizontally while the page scrolls vertically, with a little inner parallax on every card.",
-  "tags": ["horizontal", "sticky", "gallery", "scroll", "parallax", "pinned"],
+  "description": "A pinned photo gallery that converts vertical scroll into sideways travel inside its own scroller. Each frame’s photo drifts against the track for parallax depth, captions follow the “title · aside” pattern, and a lime counter and hairline progress bar track the reel.",
+  "tags": [
+    "horizontal",
+    "sticky",
+    "gallery",
+    "scroll",
+    "parallax",
+    "pinned"
+  ],
   "heavy": false,
-  "stageHeight": 440,
+  "stageHeight": 500,
   "props": [
-    {"name": "data-parallax", "default": "0.12", "desc": "How much each card's artwork drifts against the track (0 disables)."}
+    {
+      "name": "data-parallax",
+      "default": "0.12",
+      "desc": "How much each card's artwork drifts against the track (0 disables)."
+    }
   ],
   "a11y": "Cards are real links in DOM order, so Tab moves through them and the script scrolls the focused one into view; reduced motion removes the inner parallax.",
   "usage": "A tall `.mhs-section` holds a `position:sticky` frame; the script sets the section's height to viewport height + overflow width, then maps vertical progress to translateX on `.mhs-track`. Add or remove `.mhs-card` items freely; heights recompute with a ResizeObserver."

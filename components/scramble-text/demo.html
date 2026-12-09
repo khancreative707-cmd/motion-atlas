@@ -1,25 +1,37 @@
-<div class="ma-scramble-text" data-charset="alpha">
-  <div class="sc-panel">
-    <header class="sc-head">
-      <div class="sc-status"><span class="sc-led"></span><span data-scramble>NODE / FRA-1</span></div>
+<div class="ma-scramble-text ma-scene" data-charset="alpha">
+  <p class="ma-scene-meta tl sc-head"><b>Scramble</b><span class="sc-cap-sep"> · </span><i>a cipher with commitment issues</i></p>
+  <div class="ma-scene-meta tr sc-live"><span class="sc-led"></span><span class="ma-label" data-scramble>uplink · kpl-7 · 09.12.26</span></div>
+
+  <section class="sc-copy">
+    <h3 class="sc-title" tabindex="0">
+      <span class="sc-l1" data-scramble data-duration="1200">Decrypting</span>
+      <span class="sc-l2" data-scramble data-duration="1500">the signal</span>
+    </h3>
+    <p class="sc-sub" data-scramble data-duration="1600">Hover or tap any line. It decrypts again, out of sheer habit.</p>
+    <div class="sc-tools">
       <div class="sc-seg" role="group" aria-label="Character set">
         <button type="button" data-set-charset="alpha" aria-pressed="true">A–Z</button>
         <button type="button" data-set-charset="hex">Hex</button>
         <button type="button" data-set-charset="binary">0/1</button>
         <button type="button" data-set-charset="symbols">#%&amp;</button>
       </div>
-    </header>
-    <h3 class="sc-title" data-scramble data-duration="1300" tabindex="0">DECRYPTING THE SIGNAL</h3>
-    <p class="sc-sub" data-scramble data-duration="1500">Hover or tap any line to rerun the cipher.</p>
+      <button type="button" class="sc-rerun"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Re-run all</button>
+    </div>
+  </section>
+
+  <figure class="sc-card">
+    <div class="sc-still">
+      <img src="/assets/img/stars-sm.webp" alt="Milky Way rising over a dark mountain ridge" width="479" height="261" loading="lazy" decoding="async">
+      <span class="sc-hud sc-hud-a" aria-hidden="true"></span>
+      <span class="sc-reticle" aria-hidden="true"></span>
+      <figcaption class="sc-cap"><span class="ma-label">Fig. 3</span><span class="ma-label" data-scramble>RA 17h45m · DEC −29°</span></figcaption>
+    </div>
     <dl class="sc-rows">
       <div class="sc-row" tabindex="0"><dt>Latency</dt><dd data-scramble>012.48 ms</dd></div>
       <div class="sc-row" tabindex="0"><dt>Checksum</dt><dd data-scramble>4F9C 2E1A B7D0</dd></div>
       <div class="sc-row" tabindex="0"><dt>Throughput</dt><dd data-scramble>1,284.06 MB/s</dd></div>
       <div class="sc-row" tabindex="0"><dt>Status</dt><dd data-scramble class="sc-ok">OPERATIONAL</dd></div>
     </dl>
-    <footer class="sc-foot">
-      <span class="sc-hint">charset <b data-sc-charset>A–Z</b></span>
-      <button type="button" class="sc-rerun">Re-run all</button>
-    </footer>
-  </div>
+    <footer class="sc-foot"><span>charset <b data-sc-charset>A–Z</b></span><span>30 fps · one rAF</span></footer>
+  </figure>
 </div>

@@ -2,17 +2,19 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { spring, lerp, clamp } from "./core";
 
-export function AccordionItem({ title, hue = 268, defaultOpen = false, children }) {
+export function AccordionItem({ n = 1, title, tag, defaultOpen = false, children }) {
   const [open, setOpen] = useState(defaultOpen);
   const id = useId();
   return (
     <div className="xc-item" data-open={String(open)}>
       <h3 className="xc-h">
         <button className="xc-trigger" id={`${id}-t`} aria-expanded={open} aria-controls={`${id}-p`} onClick={() => setOpen((o) => !o)}>
-          <span className="xc-dot" style={{ "--h": hue }} aria-hidden="true" />
+          <span className="xc-n" aria-hidden="true">{String(n).padStart(3, "0")}</span>
           <span className="xc-tt">{title}</span>
+          <span className="xc-lead" aria-hidden="true" />
+          {tag && <span className="xc-tag" aria-hidden="true">{tag}</span>}
           <span className="xc-chev" aria-hidden="true">
-            <svg viewBox="0 0 16 16" width="14" height="14"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
+            <svg viewBox="0 0 16 16" width="12" height="12"><path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" /></svg>
           </span>
         </button>
       </h3>
@@ -24,7 +26,8 @@ export function AccordionItem({ title, hue = 268, defaultOpen = false, children 
 }
 
 /** Card that FLIPs into a dialog filling the nearest positioned ancestor (wrap both in .ma-expand-card). */
-export function ExpandCard({ art = 0, title, kicker = "Collection", children }) {
+// art 0/1/2 = forest / ocean / sculpture photos (see .xc-art-N in style.css)
+export function ExpandCard({ art = 0, title, kicker = "001 / 003", children }) {
   const cardRef = useRef(null), sheetRef = useRef(null), innerRef = useRef(null), scrimRef = useRef(null);
   const [open, setOpen] = useState(false);
   const anim = useRef(null);

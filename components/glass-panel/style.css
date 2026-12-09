@@ -1,49 +1,61 @@
-.ma-glass-panel { position: relative; min-height: 440px; overflow: hidden; isolation: isolate; display: grid; place-items: center; padding: 32px 16px; background: var(--ma-canvas); }
-.ma-glass-panel .mgp-blobs { position: absolute; inset: 0; margin-inline: auto; width: min(100%, 760px); z-index: 0; filter: blur(34px); opacity: 0.82; }
-.ma-glass-panel .mgp-blobs i { position: absolute; border-radius: 50%; will-change: transform; }
-.ma-glass-panel .mgp-b1 { width: 46%; aspect-ratio: 1; left: 14%; top: 4%; background: oklch(0.62 0.2 var(--ma-hue)); animation: ma-glass-panel-a 16s var(--ma-ease-in-out) infinite alternate; }
-.ma-glass-panel .mgp-b2 { width: 38%; aspect-ratio: 1; right: 10%; top: 24%; background: oklch(0.74 0.13 var(--ma-hue-accent)); animation: ma-glass-panel-b 19s var(--ma-ease-in-out) infinite alternate; }
-.ma-glass-panel .mgp-b3 { width: 32%; aspect-ratio: 1; left: 36%; bottom: -8%; background: oklch(0.68 0.19 350); animation: ma-glass-panel-c 14s var(--ma-ease-in-out) infinite alternate; }
-.ma-glass-panel .mgp-b4 { width: 20%; aspect-ratio: 1; left: 6%; bottom: 10%; background: oklch(0.82 0.14 75); animation: ma-glass-panel-b 22s var(--ma-ease-in-out) infinite alternate-reverse; }
-@keyframes ma-glass-panel-a { to { transform: translate3d(30%, 22%, 0) scale(1.15); } }
-@keyframes ma-glass-panel-b { to { transform: translate3d(-34%, 18%, 0) scale(0.85); } }
-@keyframes ma-glass-panel-c { to { transform: translate3d(-26%, -40%, 0) scale(1.2); } }
-.ma-glass-panel .mgp-scene { position: relative; z-index: 1; width: min(340px, 100%); }
-/* Glass 2.0: blur + saturation, a specular gradient edge, chromatic refraction rim, grain, and a pointer-tracked sheen */
+/* Glass over a real photograph: the photo is a deliberate dark piece in both themes, so glass text stays paper. */
+.ma-glass-panel { --ease: cubic-bezier(.23, 1, .32, 1); position: relative; min-height: 480px; overflow: hidden; isolation: isolate; display: grid; grid-template-columns: 1fr minmax(0, 360px); align-items: center; gap: 32px; padding: 64px clamp(20px, 5vw, 56px) 64px; background: #131311; color: #f2f1ea; }
+.ma-glass-panel .ma-label, .ma-glass-panel .ma-index { color: oklch(0.96 0.01 85 / 0.66); }
+.ma-glass-panel .mgp-photo { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
+.ma-glass-panel .mgp-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.06); animation: ma-glass-panel-drift 26s ease-in-out infinite alternate; }
+.ma-glass-panel .mgp-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, oklch(0.12 0.005 95 / 0.72), oklch(0.12 0.005 95 / 0.15) 55%, oklch(0.12 0.005 95 / 0.35)), linear-gradient(0deg, oklch(0.12 0.005 95 / 0.6), transparent 40%); }
+@keyframes ma-glass-panel-drift { to { transform: scale(1.14) translate3d(-2%, -1.5%, 0); } }
+.ma-glass-panel .mgp-copy { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 14px; align-self: end; padding-bottom: 24px; }
+.ma-glass-panel .mgp-big { margin: 0; font: 500 clamp(2.4rem, 1.2rem + 4vw, 4.4rem)/0.96 var(--ma-font-serif); font-variation-settings: 'opsz' 144; letter-spacing: -0.035em; max-width: 11ch; text-shadow: 0 2px 30px oklch(0 0 0 / 0.4); }
+.ma-glass-panel .mgp-big em { font-style: italic; font-weight: 400; color: oklch(0.96 0.01 85 / 0.72); }
+.ma-glass-panel .mgp-scene { position: relative; z-index: 1; width: 100%; margin-top: 30px; }
+/* Glass: heavy blur + saturation, specular gradient edge, faint refraction rim, grain, pointer-tracked sheen */
 .ma-glass-panel .mgp-glass {
   --mx: 20%; --my: 0%; --hl: 0.55;
-  position: relative; isolation: isolate; border-radius: var(--ma-radius-xl); color: var(--ma-fg);
-  background: linear-gradient(160deg, color-mix(in oklch, var(--ma-surface) 38%, transparent), color-mix(in oklch, var(--ma-surface) 14%, transparent));
-  backdrop-filter: blur(22px) saturate(180%); -webkit-backdrop-filter: blur(22px) saturate(180%);
-  box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.28), inset 0 -1px 0 oklch(1 0 0 / 0.06), inset 1px 0 0 oklch(0.85 0.12 340 / 0.18), inset -1px 0 0 oklch(0.85 0.1 200 / 0.18), 0 24px 60px -20px oklch(0 0 0 / 0.45), 0 2px 6px -2px oklch(0 0 0 / 0.2);
+  position: relative; isolation: isolate; border-radius: 24px; color: #f2f1ea;
+  background: linear-gradient(160deg, oklch(1 0 0 / 0.14), oklch(1 0 0 / 0.04));
+  backdrop-filter: blur(28px) saturate(160%) brightness(0.95); -webkit-backdrop-filter: blur(28px) saturate(160%) brightness(0.95);
+  box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.3), inset 0 -1px 0 oklch(1 0 0 / 0.06), inset 1px 0 0 oklch(1 0 0 / 0.1), 0 30px 60px -24px oklch(0 0 0 / 0.6), 0 2px 6px -2px oklch(0 0 0 / 0.3);
 }
 .ma-glass-panel .mgp-glass::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; z-index: 2;
-  background: radial-gradient(220px circle at var(--mx) var(--my), oklch(1 0 0 / calc(var(--hl) + 0.25)), transparent 70%), linear-gradient(150deg, oklch(1 0 0 / 0.45), oklch(1 0 0 / 0.05) 40%, oklch(1 0 0 / 0.02) 60%, oklch(1 0 0 / 0.22));
+  background: radial-gradient(220px circle at var(--mx) var(--my), oklch(1 0 0 / calc(var(--hl) + 0.2)), transparent 70%), linear-gradient(150deg, oklch(1 0 0 / 0.5), oklch(1 0 0 / 0.06) 40%, oklch(1 0 0 / 0.02) 60%, oklch(1 0 0 / 0.22));
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
 .ma-glass-panel .mgp-glass::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: -1;
-  background: radial-gradient(320px circle at var(--mx) var(--my), oklch(1 0 0 / calc(var(--hl) * 0.16)), transparent 65%), var(--ma-noise); background-size: auto, 160px; opacity: 0.45; mix-blend-mode: soft-light; }
-.ma-glass-panel .mgp-main { padding: 18px; display: grid; grid-template-columns: 76px 1fr; gap: 14px 16px; align-items: center; }
-.ma-glass-panel .mgp-art { width: 76px; aspect-ratio: 1; border-radius: 14px; background: radial-gradient(circle at 30% 30%, oklch(0.9 0.1 85), transparent 50%), conic-gradient(from 200deg, oklch(0.65 0.22 var(--ma-hue)), oklch(0.78 0.16 var(--ma-hue-accent)), oklch(0.72 0.2 350), oklch(0.65 0.22 var(--ma-hue))); box-shadow: 0 10px 24px -10px oklch(0 0 0 / 0.5), inset 0 0 0 1px oklch(1 0 0 / 0.2); }
-.ma-glass-panel .mgp-meta { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-.ma-glass-panel .mgp-over { font: 600 10px/1 var(--ma-font-sans); letter-spacing: var(--ma-tracking-wide); text-transform: uppercase; color: var(--ma-fg-muted); }
-.ma-glass-panel .mgp-title { font: 650 var(--ma-text-h5)/1.15 var(--ma-font-display); letter-spacing: -0.02em; }
-.ma-glass-panel .mgp-artist { font-size: var(--ma-text-sm); color: var(--ma-fg-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.ma-glass-panel .mgp-progress { grid-column: 1 / -1; height: 4px; border-radius: 99px; background: color-mix(in oklch, var(--ma-fg) 16%, transparent); overflow: hidden; }
-.ma-glass-panel .mgp-progress span { display: block; width: 42%; height: 100%; border-radius: inherit; background: var(--ma-fg); box-shadow: 0 0 12px color-mix(in oklch, var(--ma-fg) 60%, transparent); }
-.ma-glass-panel .mgp-times { grid-column: 1 / -1; display: flex; justify-content: space-between; margin-top: -8px; font: 500 11px/1 var(--ma-font-mono); color: var(--ma-fg-muted); font-variant-numeric: tabular-nums; }
+  background: radial-gradient(320px circle at var(--mx) var(--my), oklch(1 0 0 / calc(var(--hl) * 0.18)), transparent 65%), var(--ma-noise); background-size: auto, 160px; opacity: 0.5; mix-blend-mode: soft-light; }
+.ma-glass-panel .mgp-main { padding: 20px; display: grid; grid-template-columns: 84px 1fr; gap: 16px 16px; align-items: center; }
+.ma-glass-panel .mgp-art { width: 84px; aspect-ratio: 1; border-radius: 14px; overflow: hidden; box-shadow: 0 12px 26px -10px oklch(0 0 0 / 0.6), 0 0 0 1px oklch(1 0 0 / 0.18); }
+.ma-glass-panel .mgp-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ma-glass-panel .mgp-meta { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.ma-glass-panel .mgp-over { font: 500 10.5px/1 var(--ma-font-mono); letter-spacing: 0.14em; text-transform: uppercase; color: oklch(0.96 0.01 85 / 0.62); }
+.ma-glass-panel .mgp-title { font: 500 26px/1.05 var(--ma-font-serif); font-variation-settings: 'opsz' 144; letter-spacing: -0.025em; }
+.ma-glass-panel .mgp-artist { font-size: 13px; color: oklch(0.96 0.01 85 / 0.7); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ma-glass-panel .mgp-progress { grid-column: 1 / -1; height: 4px; border-radius: 99px; background: oklch(1 0 0 / 0.16); overflow: hidden; }
+.ma-glass-panel .mgp-progress span { display: block; width: 42%; height: 100%; border-radius: inherit; background: var(--ma-signal); }
+.ma-glass-panel .mgp-times { grid-column: 1 / -1; display: flex; justify-content: space-between; margin-top: -8px; font: 500 11px/1 var(--ma-font-mono); color: oklch(0.96 0.01 85 / 0.62); font-variant-numeric: tabular-nums; }
 .ma-glass-panel .mgp-ctrls { grid-column: 1 / -1; display: flex; justify-content: center; gap: 18px; }
-.ma-glass-panel .mgp-ctrls button { width: 40px; height: 40px; display: grid; place-items: center; border: 0; border-radius: 50%; cursor: pointer; color: var(--ma-fg); background: transparent; transition: background var(--ma-dur-base) var(--ma-ease-out), transform var(--ma-dur-base) var(--ma-spring-bouncy); }
-.ma-glass-panel .mgp-ctrls button:hover { background: color-mix(in oklch, var(--ma-fg) 10%, transparent); }
-.ma-glass-panel .mgp-ctrls button:active { transform: scale(0.9); transition-duration: var(--ma-dur-instant); }
-.ma-glass-panel .mgp-ctrls .mgp-play { width: 50px; height: 50px; background: color-mix(in oklch, var(--ma-fg) 92%, transparent); color: var(--ma-canvas); box-shadow: 0 8px 20px -8px oklch(0 0 0 / 0.5); }
-.ma-glass-panel .mgp-ctrls .mgp-play:hover { background: var(--ma-fg); }
-.ma-glass-panel .mgp-ctrls button:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 2px; }
-.ma-glass-panel .mgp-chip { position: absolute; right: -28px; top: -34px; display: flex; gap: 10px; align-items: center; padding: 10px 14px 10px 12px; border-radius: var(--ma-radius-lg); font-size: var(--ma-text-xs); animation: ma-glass-panel-float 6s var(--ma-ease-in-out) infinite; }
-.ma-glass-panel .mgp-chip div { display: flex; flex-direction: column; gap: 2px; }
-.ma-glass-panel .mgp-chip strong { font-weight: 600; font-size: var(--ma-text-sm); }
-.ma-glass-panel .mgp-chip span { color: var(--ma-fg-muted); }
-.ma-glass-panel .mgp-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ma-success); box-shadow: 0 0 0 3px color-mix(in oklch, var(--ma-success) 25%, transparent), 0 0 12px var(--ma-success); }
+.ma-glass-panel .mgp-ctrls button { width: 42px; height: 42px; display: grid; place-items: center; border: 0; border-radius: 50%; cursor: pointer; color: #f2f1ea; background: transparent; transition: background .2s var(--ease), transform .32s var(--ease); }
+.ma-glass-panel .mgp-ctrls button:hover { background: oklch(1 0 0 / 0.1); transform: translateY(-2px); }
+.ma-glass-panel .mgp-ctrls button:active { transform: scale(0.965); transition-duration: .14s; }
+.ma-glass-panel .mgp-ctrls .mgp-play { width: 54px; height: 54px; background: #f2f1ea; color: #171714; box-shadow: 0 10px 24px -10px oklch(0 0 0 / 0.6); }
+.ma-glass-panel .mgp-ctrls .mgp-play:hover { background: var(--ma-signal); }
+.ma-glass-panel .mgp-ctrls button:focus-visible { outline: 2px solid var(--ma-signal); outline-offset: 2px; }
+.ma-glass-panel .mgp-chip { position: absolute; right: -14px; top: -40px; display: flex; gap: 10px; align-items: center; padding: 10px 14px 10px 12px; border-radius: 999px; font-size: 12px; animation: ma-glass-panel-float 6s ease-in-out infinite; }
+.ma-glass-panel .mgp-chip div { display: flex; gap: 8px; align-items: baseline; }
+.ma-glass-panel .mgp-chip strong { font-weight: 600; font-size: 13px; }
+.ma-glass-panel .mgp-chip span { color: oklch(0.96 0.01 85 / 0.66); font-family: var(--ma-font-mono); font-size: 11px; }
+.ma-glass-panel .mgp-dot { width: 7px; height: 7px; border-radius: 50%; background: #3dd97c; box-shadow: 0 0 0 3px oklch(0.78 0.17 150 / 0.22); }
 @keyframes ma-glass-panel-float { 50% { transform: translateY(-6px); } }
-@media (max-width: 480px) { .ma-glass-panel .mgp-chip { right: 6px; top: -46px; } .ma-glass-panel .mgp-scene { margin-top: 36px; } }
-@media (prefers-reduced-motion: reduce) { .ma-glass-panel .mgp-blobs i, .ma-glass-panel .mgp-chip { animation: none; } }
-html[data-motion="reduced"] .ma-glass-panel .mgp-blobs i, html[data-motion="reduced"] .ma-glass-panel .mgp-chip { animation: none; }
+.ma-glass-panel .mgp-caption { position: absolute; z-index: 2; left: clamp(20px, 5vw, 56px); right: clamp(20px, 5vw, 56px); bottom: 0; display: flex; justify-content: space-between; align-items: baseline; padding: 12px 0 16px; border-top: 1px solid oklch(1 0 0 / 0.14); font-size: 13px; color: oklch(0.96 0.01 85 / 0.7); }
+.ma-glass-panel .mgp-caption b { color: #f2f1ea; font-weight: 600; }
+.ma-glass-panel .mgp-caption i { font-family: var(--ma-font-serif); }
+@media (max-width: 720px) {
+  .ma-glass-panel { grid-template-columns: minmax(0, 1fr); align-content: center; gap: 18px; padding-bottom: 64px; }
+  .ma-glass-panel .mgp-copy { padding: 0; }
+  .ma-glass-panel .mgp-big { font-size: 2.2rem; }
+  .ma-glass-panel .mgp-chip { right: 4px; top: -46px; }
+  .ma-glass-panel .mgp-scene { margin-top: 52px; }
+  .ma-glass-panel .mgp-title { font-size: 22px; }
+  .ma-glass-panel .mgp-caption .ma-label { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .ma-glass-panel .mgp-photo img, .ma-glass-panel .mgp-chip { animation: none; } }
+html[data-motion="reduced"] .ma-glass-panel .mgp-photo img, html[data-motion="reduced"] .ma-glass-panel .mgp-chip { animation: none; }

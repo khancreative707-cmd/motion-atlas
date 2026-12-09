@@ -62,6 +62,7 @@ export function CodeBlock({ files }) {
             <pre className="cb-pre"><code className="cb-code" dangerouslySetInnerHTML={{ __html: highlight(f.code, f.lang) }} /></pre>
           </div>
         ))}
+        <div className="cb-foot" aria-hidden="true"><span className="cb-meta">{files[cur].label} · {files[cur].code.split("\n").length} lines</span><span>UTF-8 · LF · Spaces 2</span><span className="cb-ready"><i />Ready</span></div>
       </div>
       <div className={`cb-toast${toast ? " is-on" : ""}`} role="status" aria-live="polite"><span className="cb-toast-t">{toast}</span></div>
     </>

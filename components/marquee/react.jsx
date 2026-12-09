@@ -28,3 +28,10 @@ export function Marquee({ children, duration = "38s", reverse = false, hoverRate
     </div>
   );
 }
+
+// Editorial example (wrap in <div className="ma-marquee ma-scene">):
+// <Marquee duration="48s">
+//   <span className="mq-word">Design</span>
+//   <span className="mq-pic" aria-hidden="true"><img src="/assets/img/chrome-sm.webp" alt="" width="480" height="261" loading="lazy" decoding="async" /></span>
+//   <span className="mq-word mq-it">motion</span>
+// </Marquee>

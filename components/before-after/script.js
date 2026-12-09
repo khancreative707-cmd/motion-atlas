@@ -5,6 +5,8 @@ export default function mount(root) {
   const handle = root.querySelector(".ba-handle");
   const tagL = root.querySelector(".ba-tag-l");
   const tagR = root.querySelector(".ba-tag-r");
+  const valL = root.querySelector(".ba-val-l");
+  const valR = root.querySelector(".ba-val-r");
   if (!frame || !handle) return () => {};
 
   let target = 50, touched = false;
@@ -13,13 +15,14 @@ export default function mount(root) {
     frame.style.setProperty("--pos", v.toFixed(2) + "%");
     tagL.classList.toggle("is-hidden", v < 16);
     tagR.classList.toggle("is-hidden", v > 84);
+    if (valL) { const r = Math.round(v); valL.textContent = String(r).padStart(2, "0"); valR.textContent = String(100 - r).padStart(2, "0"); }
   };
   const pos = spring(50, { stiffness: 520, damping: 42, onUpdate: render });
   const setValue = (v, immediate = false) => {
     target = clamp(v, 0, 100);
     const r = Math.round(target);
     handle.setAttribute("aria-valuenow", String(r));
-    handle.setAttribute("aria-valuetext", `${r}% wireframe, ${100 - r}% render`);
+    handle.setAttribute("aria-valuetext", `${r}% raw, ${100 - r}% graded`);
     immediate ? pos.jump(target) : pos.set(target);
   };
   const fromEvent = (e) => {

@@ -2,15 +2,34 @@
   "id": "marquee",
   "title": "Infinite Marquee",
   "section": "text",
-  "description": "A seamless, edge-faded marquee of type and logos whose core is pure CSS. Hovering eases it down to a crawl instead of stopping dead, and reversing glides through zero rather than snapping.",
-  "tags": ["marquee", "ticker", "logos", "infinite", "css", "mask"],
+  "description": "A magazine-cover marquee: huge Fraunces words, roman and italic, stitched together with tilted photo capsules over a mono index ticker running the other way. Hovering eases a row to a crawl instead of stopping dead, and reversing glides through zero.",
+  "tags": [
+    "marquee",
+    "ticker",
+    "logos",
+    "infinite",
+    "css",
+    "mask"
+  ],
   "heavy": false,
-  "stageHeight": 420,
+  "stageHeight": 460,
   "props": [
-    {"name": "--mq-duration", "default": "38s", "desc": "Time for one full loop of a row (CSS custom property on .mq-row)."},
-    {"name": "data-dir", "default": "forward", "desc": "forward | reverse on a .mq-row sets its base direction."},
-    {"name": "data-hover-rate", "default": "0.18", "desc": "Fraction of full speed while hovered (JS enhancement)."}
+    {
+      "name": "--mq-duration",
+      "default": "38s",
+      "desc": "Time for one full loop of a row (CSS custom property on .mq-row)."
+    },
+    {
+      "name": "data-dir",
+      "default": "forward",
+      "desc": "forward | reverse on a .mq-row sets its base direction."
+    },
+    {
+      "name": "data-hover-rate",
+      "default": "0.18",
+      "desc": "Fraction of full speed while hovered (JS enhancement)."
+    }
   ],
   "a11y": "The duplicate copy of each row is aria-hidden so content is read once; Pause and Reverse are real toggle buttons; reduced motion stops the animation and lets rows scroll horizontally by hand.",
-  "usage": "Each .mq-track holds two identical .mq-group copies and animates translateX(0 → −50%), so it loops seamlessly with zero JS; keep each copy wider than the container. The optional script only eases the animation's playbackRate (hover-to-slow, pause, reverse) through the Web Animations API, so it never restarts or jumps."
+  "usage": "Each .mq-track holds two identical .mq-group copies and animates translateX(0 → −50%), so it loops seamlessly with zero JS; keep each copy wider than the container. Mix `.mq-word`, `.mq-word.mq-it` (italic) and `.mq-pic` image capsules in any order. The optional script only eases the animation's playbackRate (hover-to-slow, pause, reverse) through the Web Animations API and mirrors it in the RATE readout, so it never restarts or jumps."
 }

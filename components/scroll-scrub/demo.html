@@ -1,36 +1,43 @@
-<div class="ma-scroll-scrub">
+<div class="ma-scroll-scrub ma-scene">
   <div class="mss-viewport" tabindex="0" aria-label="Scroll to scrub the animation">
     <div class="mss-track">
       <div class="mss-panel">
-        <div class="mss-head"><span class="mss-eyebrow">animation-timeline: scroll()</span><h3>Your scroll is the playhead</h3></div>
-        <div class="mss-tiles">
-          <figure class="mss-tile">
-            <svg viewBox="0 0 120 120" class="mss-ring" aria-hidden="true">
-              <defs><linearGradient id="mss-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="oklch(0.72 0.2 268)"/><stop offset="1" stop-color="oklch(0.8 0.14 190)"/></linearGradient></defs>
-              <circle class="mss-ring-bg" cx="60" cy="60" r="48"/>
-              <circle class="mss-ring-fg" cx="60" cy="60" r="48" pathLength="100"/>
-            </svg>
-            <figcaption>Ring</figcaption>
-          </figure>
-          <figure class="mss-tile">
-            <svg viewBox="0 0 160 120" class="mss-path" aria-hidden="true">
-              <path class="mss-path-bg" d="M8 92 C 30 92, 34 40, 58 44 S 84 96, 106 70 S 132 18, 152 26"/>
-              <path class="mss-path-fg" pathLength="100" d="M8 92 C 30 92, 34 40, 58 44 S 84 96, 106 70 S 132 18, 152 26"/>
-              <circle class="mss-path-dot" r="5" cx="152" cy="26"/>
-            </svg>
-            <figcaption>Path</figcaption>
-          </figure>
-          <figure class="mss-tile mss-num-tile">
-            <div class="mss-num" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Scroll progress"></div>
-            <figcaption>Counter</figcaption>
-          </figure>
+        <div class="mss-copy">
+          <span class="ma-label mss-eyebrow">animation-timeline · scroll()</span>
+          <h3>your scroll is <em>the playhead.</em></h3>
+          <div class="mss-num" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Scroll progress"></div>
+          <div class="mss-foot">
+            <div class="mss-bar"><span></span></div>
+            <span class="ma-label mss-mode">CSS scroll()</span>
+          </div>
         </div>
-        <div class="mss-foot">
-          <span class="mss-hint">Scroll inside ↓</span>
-          <div class="mss-bar"><span></span></div>
-          <span class="mss-mode">CSS scroll()</span>
+        <div class="mss-tiles">
+          <figure class="mss-tile mss-photo">
+            <span class="mss-frame"><img src="/assets/img/ocean.webp" width="1600" height="872" alt="" loading="lazy" decoding="async"></span>
+            <figcaption><b>reveal</b> · <i>clip-path, scrubbed</i></figcaption>
+          </figure>
+          <figure class="mss-tile">
+            <span class="mss-box">
+              <svg viewBox="0 0 120 120" class="mss-ring" aria-hidden="true">
+                <circle class="mss-ring-bg" cx="60" cy="60" r="48"/>
+                <circle class="mss-ring-fg" cx="60" cy="60" r="48" pathLength="100"/>
+              </svg>
+            </span>
+            <figcaption><b>ring</b> · <i>full circle</i></figcaption>
+          </figure>
+          <figure class="mss-tile mss-path-tile">
+            <span class="mss-box">
+              <svg viewBox="0 0 160 120" class="mss-path" aria-hidden="true">
+                <path class="mss-path-bg" d="M8 92 C 30 92, 34 40, 58 44 S 84 96, 106 70 S 132 18, 152 26"/>
+                <path class="mss-path-fg" pathLength="100" d="M8 92 C 30 92, 34 40, 58 44 S 84 96, 106 70 S 132 18, 152 26"/>
+                <circle class="mss-path-dot" r="6" cx="152" cy="26"/>
+              </svg>
+            </span>
+            <figcaption><b>path</b> · <i>gets there eventually</i></figcaption>
+          </figure>
         </div>
       </div>
     </div>
   </div>
+  <span class="mss-hint ma-label" aria-hidden="true">scroll inside ↓</span>
 </div>

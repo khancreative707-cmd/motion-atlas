@@ -36,7 +36,7 @@ export function ElasticCursor({ children, lag = 10, maxStretch = 0.55 }) {
     return () => { cancelAnimationFrame(raf); el.removeEventListener("pointermove", move); el.removeEventListener("pointerleave", leave); };
   }, [lag, maxStretch]);
   return (
-    <div ref={host} className="ma-elastic-cursor">
+    <div ref={host} className="ma-elastic-cursor ma-scene">
       {children}
       <div ref={ring} className="ec-ring" aria-hidden="true"><div ref={shape} className="ec-ring-shape" /></div>
       <div ref={dot} className="ec-dot" aria-hidden="true" />
