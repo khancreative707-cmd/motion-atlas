@@ -94,6 +94,15 @@ export default function mount(root) {
     const order = flying.slice();
     for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
     if (order.every((b, i) => b === flying[i])) order.push(order.shift()); // always visibly change
+    // data-gw-external (set by a framework wrapper such as react.jsx): don't move nodes the framework owns —
+    // announce the new order and let the owner re-render, then it fires gw:remeasure and we FLIP from there.
+    if (host.hasAttribute("data-gw-external")) {
+      const all = [...grid.querySelectorAll(".gw-item")];
+      const perm = all.map((el) => all.indexOf(el));
+      flying.forEach((b, i) => { perm[all.indexOf(b.el)] = all.indexOf(order[i].el); });
+      host.dispatchEvent(new CustomEvent("gw:shuffle", { bubbles: true, detail: { order: perm } }));
+      return;
+    }
     const active = document.activeElement;
     order.forEach((b, i) => lis[i].append(b.el));
     if (active && root.contains(active) && active !== document.activeElement) active.focus({ preventScroll: true });
@@ -271,6 +280,8 @@ export default function mount(root) {
   mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   readColors();
   let raf = 0, alive = true;
+  const remeasure = () => { bodies.sort((a, b) => (a.el.compareDocumentPosition(b.el) & 4 ? -1 : 1)); measure(); };
+  host.addEventListener("gw:remeasure", remeasure);
   const ro = new ResizeObserver(() => { cancelAnimationFrame(raf); raf = requestAnimationFrame(measure); });
   ro.observe(field);
   measure();
@@ -293,7 +304,7 @@ export default function mount(root) {
     field.removeEventListener("pointerup", onUp); field.removeEventListener("pointercancel", onUp); field.removeEventListener("lostpointercapture", onUp);
     field.removeEventListener("touchmove", onTouchMove); field.removeEventListener("click", onClickCapture, true);
     field.removeEventListener("contextmenu", onContext); field.removeEventListener("keydown", onKeyDown); field.removeEventListener("keyup", onKeyUp);
-    field.removeEventListener("focusout", onBlur); root.removeEventListener("click", onSeg);
+    field.removeEventListener("focusout", onBlur); root.removeEventListener("click", onSeg); host.removeEventListener("gw:remeasure", remeasure);
     field.removeAttribute("data-holding"); host.removeAttribute("data-active");
     bodies.forEach((b) => { b.el.style.transform = ""; b.el.removeAttribute("data-orbit"); b.el.removeAttribute("data-pulled"); b.el.parentElement?.removeAttribute("data-vacant"); });
   };

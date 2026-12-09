@@ -1,0 +1,70 @@
+.ma-zipper-reveal { --zr-ease: cubic-bezier(.23, 1, .32, 1); --zr-ink: #171714; container-type: inline-size; position: relative; min-height: 500px; height: 100%;
+  display: grid; place-items: center; padding: 64px clamp(14px, 4cqi, 48px) 44px; box-sizing: border-box; color: var(--ma-fg); font-family: var(--ma-font-sans); }
+.ma-zipper-reveal *, .ma-zipper-reveal *::before, .ma-zipper-reveal *::after { box-sizing: border-box; }
+
+.ma-zipper-reveal .zr-card { position: relative; width: min(100%, 720px); padding: clamp(20px, 4cqi, 40px) clamp(14px, 4cqi, 40px) clamp(16px, 3cqi, 24px);
+  border-radius: 24px; border: 1px solid var(--ma-border); background: var(--ma-surface); box-shadow: var(--ma-highlight), var(--ma-shadow-lg); }
+.ma-zipper-reveal .zr-eyebrow { margin: 0 0 10px; font: 500 11px/1 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-zipper-reveal .zr-title { margin: 0 0 clamp(16px, 3cqi, 24px); font-family: var(--ma-font-serif); font-weight: 560; font-variation-settings: 'opsz' 144;
+  font-size: clamp(1.9rem, 1.1rem + 3.4cqi, 3.1rem); line-height: .98; letter-spacing: -.035em; }
+.ma-zipper-reveal .zr-title em { font-style: italic; font-weight: 440; color: var(--ma-fg-muted); }
+
+/* the pocket: fabric, lining (clipped to the opening), teeth overlay, slider */
+.ma-zipper-reveal .zr-pocket { position: relative; height: clamp(190px, 34cqi, 250px); border-radius: 18px; overflow: hidden; touch-action: pan-y;
+  user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.ma-zipper-reveal .zr-fabric { position: absolute; inset: 0; border-radius: inherit; border: 1px solid var(--ma-border-strong);
+  background:
+    repeating-linear-gradient(45deg, color-mix(in oklab, var(--ma-fg) 5%, transparent) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(-45deg, color-mix(in oklab, var(--ma-fg) 3%, transparent) 0 1px, transparent 1px 5px),
+    linear-gradient(180deg, var(--ma-elevated), color-mix(in oklab, var(--ma-elevated) 88%, var(--ma-fg))); }
+.ma-zipper-reveal .zr-stitch { position: absolute; inset: 9px; border-radius: 11px; border: 1.25px dashed color-mix(in oklab, var(--ma-fg) 22%, transparent); }
+
+.ma-zipper-reveal .zr-lining { position: absolute; inset: 0; clip-path: polygon(0 50%, 100% 50%, 100% 50%, 0 50%); pointer-events: none; background: var(--zr-ink); }
+.ma-zipper-reveal .zr-lining img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .72; filter: saturate(.8); }
+.ma-zipper-reveal .zr-lining::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(120% 80% at 50% 50%, transparent 30%, oklch(0 0 0 / .55)), linear-gradient(180deg, oklch(0 0 0 / .45), transparent 30% 70%, oklch(0 0 0 / .45)); }
+.ma-zipper-reveal .zr-lining.is-open { pointer-events: auto; }
+.ma-zipper-reveal .zr-inside { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+.ma-zipper-reveal .zr-in-label { color: #f6f4ef; opacity: .75; }
+.ma-zipper-reveal .zr-code { padding: 8px 14px 7px; border-radius: 10px; background: var(--ma-signal); color: var(--zr-ink);
+  font: 600 clamp(17px, 1rem + 1.6cqi, 26px)/1 var(--ma-font-mono); letter-spacing: .08em; box-shadow: 0 10px 30px -10px oklch(0 0 0 / .6); }
+.ma-zipper-reveal .zr-copy { appearance: none; border: 1px solid oklch(1 0 0 / .35); background: oklch(0 0 0 / .35); color: #f6f4ef; border-radius: 999px; padding: 6px 12px;
+  font: 500 11px/1 var(--ma-font-mono); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.ma-zipper-reveal .zr-copy:hover { background: oklch(0 0 0 / .55); }
+.ma-zipper-reveal .zr-copy:focus-visible { outline: 2px solid var(--ma-signal); outline-offset: 2px; }
+
+.ma-zipper-reveal .zr-teeth { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.ma-zipper-reveal .zr-tape { fill: none; stroke: color-mix(in oklab, var(--ma-fg) 78%, var(--ma-canvas)); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+.ma-zipper-reveal .zr-tooth { fill: color-mix(in oklab, var(--ma-fg-subtle) 60%, var(--ma-canvas)); stroke: color-mix(in oklab, var(--ma-fg) 85%, var(--ma-canvas)); stroke-width: .6; }
+.ma-zipper-reveal .zr-stop { fill: var(--ma-fg-muted); }
+
+.ma-zipper-reveal .zr-slider { position: absolute; left: 0; top: 0; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 12px; cursor: grab; touch-action: none; outline: none; z-index: 2; }
+.ma-zipper-reveal .zr-slider.is-drag { cursor: grabbing; }
+.ma-zipper-reveal .zr-body { position: absolute; left: 50%; top: 50%; width: 30px; height: 18px; margin: -9px 0 0 -15px; border-radius: 6px 9px 9px 6px;
+  background: linear-gradient(180deg, color-mix(in oklab, var(--ma-fg) 92%, var(--ma-canvas)), color-mix(in oklab, var(--ma-fg) 70%, var(--ma-canvas)));
+  box-shadow: inset 0 1px 0 oklch(1 0 0 / .25), 0 2px 6px -1px oklch(0 0 0 / .45); }
+.ma-zipper-reveal .zr-pull { position: absolute; left: 50%; top: 50%; width: 16px; height: 40px; margin-left: -8px; border-radius: 4px 4px 8px 8px; transform-origin: 50% 2px;
+  background: var(--ma-signal); border: 1px solid color-mix(in oklab, var(--zr-ink) 35%, transparent); box-shadow: 0 6px 12px -6px oklch(0 0 0 / .6); }
+.ma-zipper-reveal .zr-pull-hole { position: absolute; left: 50%; bottom: 7px; width: 6px; height: 11px; margin-left: -3px; border-radius: 3px; background: var(--zr-ink); opacity: .82; }
+.ma-zipper-reveal .zr-slider:focus-visible .zr-body { box-shadow: 0 0 0 2px var(--ma-canvas), 0 0 0 4px var(--ma-border-focus); }
+
+.ma-zipper-reveal .zr-caption { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--ma-border); }
+.ma-zipper-reveal .zr-cap { font: 500 12.5px/1.3 var(--ma-font-sans); color: var(--ma-fg-subtle); }
+.ma-zipper-reveal .zr-cap b { font-weight: 600; color: var(--ma-fg); }
+.ma-zipper-reveal .zr-cap i { font-family: var(--ma-font-serif); font-size: 13.5px; color: var(--ma-fg-muted); }
+.ma-zipper-reveal .zr-actions { display: flex; align-items: center; gap: 12px; }
+.ma-zipper-reveal .zr-zip { appearance: none; border: 1px solid var(--ma-border-strong); background: transparent; color: var(--ma-fg); border-radius: 999px; padding: 7px 12px;
+  font: 500 11px/1 var(--ma-font-mono); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; white-space: nowrap;
+  transition: background-color .2s var(--zr-ease), opacity .2s var(--zr-ease); }
+.ma-zipper-reveal .zr-zip:hover { background: color-mix(in oklab, var(--ma-fg) 7%, transparent); }
+.ma-zipper-reveal .zr-zip:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 2px; }
+.ma-zipper-reveal .zr-zip[disabled] { opacity: .4; cursor: default; }
+.ma-zipper-reveal .zr-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
+
+@container (max-width: 520px) {
+  .ma-zipper-reveal .zr-long, .ma-zipper-reveal .zr-keys { display: none; }
+  .ma-zipper-reveal .zr-pocket { height: 200px; }
+}
+
+@media (prefers-reduced-motion: reduce) { .ma-zipper-reveal .zr-zip { transition: none; } }
+html[data-motion="reduced"] .ma-zipper-reveal .zr-zip { transition: none; }

@@ -14,3 +14,9 @@ Every Original must have:
 7. Everything in docs/CONTRACT.md (scoped .ma-<id>, prefixed keyframes, mount(root) returns cleanup, no network except /assets/img, react.jsx wrapper).
 8. Sound only if opt-in via the site's sound toggle pattern (see components/ui-sounds) — off by default.
 Run `./tools/test.sh <ids>` until it passes; inspect desktop + mobile + light screenshots and fix what looks off. Only touch your own component folders.
+
+## Ideas shipped
+1–18. ink-bleed, thread-stitch, stamp-press, string-nav, tide-text, tension-slider, iron-filings, gravity-well, dust-settle, origami-menu, receipt-toast, blueprint-loupe, sundial-theme, shutter-scroll, light-leak, gesture-glyphs, breathing-layout, liquid-type-cursor (launch set).
+19. zipper-reveal — Zipper Reveal: a pocket you unzip; slider on interlocking teeth, fabric edges as a tensioned 1D wave equation pinned at the stop and wedged by the slider, pendulum pull tab, friction holds position. Use: invite codes, API keys, spoilers.
+20. abacus-counter — Abacus Counter: a 0–999 quantity input on a soroban; beads are 1D spring bodies with contact pushes and inelastic clacks, tap flicks / drag slides, friction picks the slot on release. Use: tickets, prints, seats, tips.
+21. spirit-level — Spirit-level Straighten: photo straighten tool; buoyant bubble in a curved vial (viscous spring to R·tan θ, speed-stretch), flywheel degree ruler with friction coast and a magnetic level detent, cover-scaled rotation. Use: crop/upload editors.

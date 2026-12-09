@@ -8,7 +8,7 @@
   "scripts": {
     "build": "node tools/build.mjs",
     "thumbs": "node tools/thumbs.mjs",
-    "test": "node tools/test.mjs",
+    "test": "node tools/check-jsx.mjs && node tools/test.mjs",
     "test:site": "node tools/site-test.mjs"
   },
   "keywords": [

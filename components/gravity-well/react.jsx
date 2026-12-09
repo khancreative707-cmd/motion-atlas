@@ -1,14 +1,35 @@
 // React: <GravityWell items={[...]} /> — wraps the vanilla module (copy script.js as gravity-well.js and js/core.js as core.js, fix the import).
 // items: [{ label, count, img?, hl? }] — an item with img renders as a photo tile, otherwise as a chip.
-import { useEffect, useRef } from "react";
+// Shuffle works in React too: the wrapper sets data-gw-external, so the module never moves React's nodes. It fires
+// gw:shuffle with the new order, we re-render in that order (keyed <li>s move, their buttons ride along), then
+// fire gw:remeasure so the module FLIPs every item from where it is on screen into its new slot.
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import mountGravityWell from "./gravity-well.js";
 
-export function GravityWell({ items }) {
+export function GravityWell({ items: initialItems, onShuffle }) {
   const ref = useRef(null);
-  useEffect(() => mountGravityWell(ref.current), [items.length]);
+  const [items, setItems] = useState(initialItems);
+  const shuffled = useRef(false);
+  useEffect(() => setItems(initialItems), [initialItems]);
+  useEffect(() => {
+    const el = ref.current;
+    const cleanup = mountGravityWell(el);
+    const host = el.querySelector(".ma-gravity-well");
+    const onOrder = (e) => {
+      shuffled.current = true;
+      setItems((cur) => { const next = e.detail.order.map((i) => cur[i]); onShuffle?.(next); return next; });
+    };
+    host.addEventListener("gw:shuffle", onOrder);
+    return () => { host.removeEventListener("gw:shuffle", onOrder); cleanup(); };
+  }, [items.length]);
+  useLayoutEffect(() => {
+    if (!shuffled.current) return;
+    shuffled.current = false;
+    ref.current.querySelector(".ma-gravity-well").dispatchEvent(new CustomEvent("gw:remeasure"));
+  }, [items]);
   return (
     <div ref={ref}>
-      <div className="ma-gravity-well ma-scene">
+      <div className="ma-gravity-well ma-scene" data-gw-external="">
         <header className="gw-head">
           <div>
             <p className="gw-eyebrow">Fig. 08 — Hold to orbit</p>
@@ -45,5 +66,3 @@ export function GravityWell({ items }) {
     </div>
   );
 }
-// Note: the vanilla module re-orders DOM nodes in Shuffle mode. In React, keep Shuffle off, or lift the new order into
-// state from the module (read .gw-item order after release) and re-render, so React and the DOM agree.

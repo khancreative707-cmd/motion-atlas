@@ -13,13 +13,18 @@ const PITCH = [392, 329.63, 523.25, 293.66, 440, 261.63, 493.88]; // short strin
 const NS = "http://www.w3.org/2000/svg";
 
 /* ---------- opt-in Karplus-Strong synth (no AudioContext until the switch is turned on) ---------- */
-function createHarp() {
-  const AC = window.AudioContext || window.webkitAudioContext;
-  if (!AC) return null;
-  let ctx;
-  try { ctx = new AC(); } catch { return null; }
-  const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -20; comp.ratio.value = 5;
-  const master = ctx.createGain(); master.gain.value = 0.5;
+// Pass an OfflineAudioContext to render it headless (tools/audio-test.mjs proves it makes real, non-silent samples).
+export function createHarp(offline) {
+  let ctx = offline;
+  if (!ctx) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    try { ctx = new AC(); } catch { return null; }
+  }
+  // a live context only plays while running; an offline one schedules before startRendering()
+  const silent = () => (offline ? ctx.state === "closed" : ctx.state !== "running");
+  const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -10; comp.ratio.value = 4; comp.attack.value = 0.002;
+  const master = ctx.createGain(); master.gain.value = 1.4;
   master.connect(comp); comp.connect(ctx.destination);
   const cache = new Map();
   const ks = (f, bright) => {
@@ -28,8 +33,10 @@ function createHarp() {
     const sr = ctx.sampleRate, len = Math.floor(sr * 1.8), N = Math.max(2, Math.round(sr / f));
     const buf = ctx.createBuffer(1, len, sr), y = buf.getChannelData(0);
     // excitation: a noise burst, low-passed by how close to the bridge it was plucked
-    let lp = 0;
-    for (let i = 0; i < N; i++) { lp += (Math.random() * 2 - 1 - lp) * bright; y[i] = lp; }
+    let lp = 0, pk = 1e-6;
+    for (let i = 0; i < N; i++) { lp += (Math.random() * 2 - 1 - lp) * bright; y[i] = lp; pk = Math.max(pk, Math.abs(lp)); }
+    // the low-pass eats most of the burst's energy: normalise it, or a soft pluck lands ~-45 dBFS (inaudible on a phone)
+    for (let i = 0; i < N; i++) y[i] *= 0.9 / pk;
     const decay = 0.4985;
     for (let i = N; i < len; i++) y[i] = decay * (y[i - N] + y[i - N - 1 < 0 ? 0 : i - N - 1]);
     // short fade-out tail
@@ -39,18 +46,18 @@ function createHarp() {
   };
   return {
     pluck(f, strength = 0.5, pan = 0, bright = 0.6) {
-      if (ctx.state !== "running") return;
+      if (silent()) return;
       const t = ctx.currentTime + 0.004;
       const src = ctx.createBufferSource(); src.buffer = ks(f, Math.round(bright * 4) / 4 || 0.25);
-      const g = ctx.createGain(); g.gain.value = clamp(strength, 0.05, 1) * 0.55;
+      const g = ctx.createGain(); g.gain.value = (0.3 + 0.7 * Math.sqrt(clamp(strength, 0, 1))) * 0.6; // perceptual: soft sweeps stay audible
       let node = g;
       if (ctx.createStereoPanner) { const p = ctx.createStereoPanner(); p.pan.value = clamp(pan, -0.8, 0.8); g.connect(p); node = p; }
       node.connect(master); src.connect(g); src.start(t);
     },
     clack() {
-      if (ctx.state !== "running") return;
+      if (silent()) return;
       const t = ctx.currentTime + 0.004;
-      [[1800, 0.18, 0.025], [140, 0.4, 0.09]].forEach(([f, peak, d]) => {
+      [[1800, 0.36, 0.025], [140, 0.8, 0.09]].forEach(([f, peak, d]) => {
         const o = ctx.createOscillator(), g = ctx.createGain();
         o.type = "triangle"; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f * 0.5, t + d);
         g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + 0.002); g.gain.exponentialRampToValueAtTime(0.0001, t + d);

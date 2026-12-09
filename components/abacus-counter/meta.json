@@ -1,0 +1,17 @@
+{
+  "id": "abacus-counter",
+  "title": "Abacus Counter",
+  "section": "originals",
+  "order": 20,
+  "description": "A quantity input you count out on a soroban: each rod is a column (hundreds, tens, ones) with one five-bead above the beam and four one-beads below. Beads are 1D rigid bodies on their rod: flick or drag one and it shoves its neighbours, overshoots on a spring and settles into the slot friction would hold it in, so the number is something you physically arrange instead of type.",
+  "tags": ["original", "inputs", "stepper", "number", "abacus", "soroban", "physics", "collision", "aria"],
+  "heavy": false,
+  "stageHeight": 520,
+  "props": [
+    { "name": "data-value / data-max", "default": "128 / 999", "desc": "Starting quantity and upper bound on `[data-ac-frame]` (0 is the floor; three rods cover 0–999)." },
+    { "name": "data-rate / data-unit", "default": "24 / prints", "desc": "Price per unit for the total readout and the unit word used in aria-valuetext." },
+    { "name": "K / ZETA", "default": "900 / 0.55", "desc": "Bead spring stiffness and damping ratio: lower ZETA gives a livelier clack-and-bounce." }
+  ],
+  "a11y": "The whole frame is one focusable role=spinbutton with aria-valuenow and a spoken valuetext (\"128 prints, $3,072\"): arrows step by 1, Shift+arrows by 10, PageUp/PageDown by 100, Home/End jump to the bounds, and the beads animate to match. Beads themselves are decorative pointer targets. Reduced motion moves beads straight to their slots with no spring or bounce.",
+  "usage": "Use it for small, meaningful quantities where counting should feel deliberate: tickets, prints, seats, servings, a tip. Set `data-value`, `data-max` and `data-rate` on `[data-ac-frame]` and listen for the `ac:change` event (detail.value) or the aria-valuenow change. Tap a bead to flick it (and everything between it and the beam) across, or drag it; the rods stay in sync with keyboard steps."
+}

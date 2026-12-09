@@ -1,0 +1,17 @@
+{
+  "id": "spirit-level",
+  "title": "Spirit-level Straighten",
+  "section": "originals",
+  "order": 21,
+  "description": "A photo-straighten tool with a real spirit level bolted to the frame: an air bubble in a curved, liquid-filled vial floats toward the high side of the horizon on a viscous spring, stretching as it races and wobbling as it settles, while a flick of the degree ruler coasts on friction and a magnetic detent clicks the horizon dead level. You read crooked with your peripheral vision, the way carpenters do.",
+  "tags": ["original", "editor", "rotate", "straighten", "crop", "level", "buoyancy", "inertia", "aria"],
+  "heavy": false,
+  "stageHeight": 560,
+  "props": [
+    { "name": "data-tilt", "default": "-4.2", "desc": "How crooked the photo was shot, in degrees, on `[data-sl-frame]` (the bubble and readout show tilt + your correction)." },
+    { "name": "data-horizon", "default": "0.22", "desc": "Where the horizon sits in the photo (0 top – 1 bottom): the guide line is drawn there while you straighten." },
+    { "name": "PX_PER_DEG / VIAL_R", "default": "12 / 900", "desc": "Ruler scale and vial radius; a larger radius makes the bubble more sensitive, like a finer level." }
+  ],
+  "a11y": "The ruler is a role=slider (−45° to 45° of correction) with a spoken valuetext (\"horizon tilts 1.3° clockwise\" / \"level\"): arrows step 0.1°, Shift+arrows 1°, PageUp/PageDown 5°, Home/End the bounds, Enter levels the horizon; reaching level is announced politely. Reduced motion drops ruler inertia and the bubble's swing and stretch, the bubble simply sits where the level says.",
+  "usage": "Drop it into any crop or upload flow where photos come in crooked: set `data-tilt` (or feed it from EXIF/your own horizon detection) and `data-horizon`, then read the correction from aria-valuenow or the `sl:change` event (detail.angle, detail.level). The image is rotated and scaled to always cover its frame, so there are never empty corners; the loop only runs while the ruler coasts or the bubble moves."
+}

@@ -1,0 +1,17 @@
+{
+  "id": "zipper-reveal",
+  "title": "Zipper Reveal",
+  "section": "originals",
+  "order": 19,
+  "description": "A pocket you unzip to see what's inside: the pull tab drags a slider along real interlocking teeth, and behind it the two fabric edges part into an eye-shaped opening governed by a tensioned 1D wave equation (sewn shut at the stop, held closed by the slider's wedge), so a fast tug makes the cloth ripple and the dangling tab swings like a pendulum. Friction keeps it wherever you leave it, just like the real thing.",
+  "tags": ["original", "reveal", "zipper", "fabric", "wave-equation", "physics", "slider", "aria", "svg"],
+  "heavy": false,
+  "stageHeight": 500,
+  "props": [
+    { "name": "data-value", "default": "0.38", "desc": "Initial zip position on `[data-zr-pocket]`, 0 (closed) to 1 (fully open)." },
+    { "name": "OPEN_TOP / OPEN_BOT", "default": "0.40 / 0.46", "desc": "Maximum opening of each edge as a fraction of the pocket height; the lower flap sags more, as gravity would have it." },
+    { "name": "N / C", "default": "48 / 1.6", "desc": "Nodes per fabric edge and wave speed (in pocket-widths per second); higher C means stiffer, less wobbly cloth." }
+  ],
+  "a11y": "The pull tab is a focusable role=slider (0–100 % unzipped) with arrows, PageUp/PageDown, Home/End, and Enter to zip fully open or shut; the hidden lining stays aria-hidden and unclickable until the pocket is open, then a polite live region announces the reveal. Reduced motion solves the cloth to its resting shape instantly: no ripple, no swinging tab.",
+  "usage": "Use it where a reveal deserves a little ceremony or friction: invite codes, API keys, spoilers, a gift message, a 'show secret' toggle. Put anything inside `.zr-lining`, set the starting position with `data-value` and listen to the tab's aria-valuenow (or the `zr:open` / `zr:close` events on the pocket). The lining is clipped with a plain clip-path polygon (no SVG ids, safe to mount twice) and the loop only runs while the cloth or tab is still moving."
+}

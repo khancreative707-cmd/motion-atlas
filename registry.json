@@ -1,5 +1,48 @@
 [
  {
+  "id": "abacus-counter",
+  "title": "Abacus Counter",
+  "section": "originals",
+  "description": "A quantity input you count out on a soroban: each rod is a column (hundreds, tens, ones) with one five-bead above the beam and four one-beads below. Beads are 1D rigid bodies on their rod: flick or drag one and it shoves its neighbours, overshoots on a spring and settles into the slot friction would hold it in, so the number is something you physically arrange instead of type.",
+  "tags": [
+   "original",
+   "inputs",
+   "stepper",
+   "number",
+   "abacus",
+   "soroban",
+   "physics",
+   "collision",
+   "aria"
+  ],
+  "heavy": false,
+  "stageHeight": 520,
+  "props": [
+   {
+    "name": "data-value / data-max",
+    "default": "128 / 999",
+    "desc": "Starting quantity and upper bound on `[data-ac-frame]` (0 is the floor; three rods cover 0–999)."
+   },
+   {
+    "name": "data-rate / data-unit",
+    "default": "24 / prints",
+    "desc": "Price per unit for the total readout and the unit word used in aria-valuetext."
+   },
+   {
+    "name": "K / ZETA",
+    "default": "900 / 0.55",
+    "desc": "Bead spring stiffness and damping ratio: lower ZETA gives a livelier clack-and-bounce."
+   }
+  ],
+  "a11y": "The whole frame is one focusable role=spinbutton with aria-valuenow and a spoken valuetext (\"128 prints, $3,072\"): arrows step by 1, Shift+arrows by 10, PageUp/PageDown by 100, Home/End jump to the bounds, and the beads animate to match. Beads themselves are decorative pointer targets. Reduced motion moves beads straight to their slots with no spring or bounce.",
+  "usage": "Use it for small, meaningful quantities where counting should feel deliberate: tickets, prints, seats, servings, a tip. Set `data-value`, `data-max` and `data-rate` on `[data-ac-frame]` and listen for the `ac:change` event (detail.value) or the aria-valuenow change. Tap a bead to flick it (and everything between it and the beam) across, or drag it; the rods stay in sync with keyboard steps.",
+  "order": 20,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/abacus-counter.jpg"
+ },
+ {
   "id": "ambient-glow",
   "title": "Ambient Glow",
   "section": "lighting",
@@ -2786,6 +2829,49 @@
   "thumb": "thumbs/spacing-scale.jpg"
  },
  {
+  "id": "spirit-level",
+  "title": "Spirit-level Straighten",
+  "section": "originals",
+  "description": "A photo-straighten tool with a real spirit level bolted to the frame: an air bubble in a curved, liquid-filled vial floats toward the high side of the horizon on a viscous spring, stretching as it races and wobbling as it settles, while a flick of the degree ruler coasts on friction and a magnetic detent clicks the horizon dead level. You read crooked with your peripheral vision, the way carpenters do.",
+  "tags": [
+   "original",
+   "editor",
+   "rotate",
+   "straighten",
+   "crop",
+   "level",
+   "buoyancy",
+   "inertia",
+   "aria"
+  ],
+  "heavy": false,
+  "stageHeight": 560,
+  "props": [
+   {
+    "name": "data-tilt",
+    "default": "-4.2",
+    "desc": "How crooked the photo was shot, in degrees, on `[data-sl-frame]` (the bubble and readout show tilt + your correction)."
+   },
+   {
+    "name": "data-horizon",
+    "default": "0.22",
+    "desc": "Where the horizon sits in the photo (0 top – 1 bottom): the guide line is drawn there while you straighten."
+   },
+   {
+    "name": "PX_PER_DEG / VIAL_R",
+    "default": "12 / 900",
+    "desc": "Ruler scale and vial radius; a larger radius makes the bubble more sensitive, like a finer level."
+   }
+  ],
+  "a11y": "The ruler is a role=slider (−45° to 45° of correction) with a spoken valuetext (\"horizon tilts 1.3° clockwise\" / \"level\"): arrows step 0.1°, Shift+arrows 1°, PageUp/PageDown 5°, Home/End the bounds, Enter levels the horizon; reaching level is announced politely. Reduced motion drops ruler inertia and the bubble's swing and stretch, the bubble simply sits where the level says.",
+  "usage": "Drop it into any crop or upload flow where photos come in crooked: set `data-tilt` (or feed it from EXIF/your own horizon detection) and `data-horizon`, then read the correction from aria-valuenow or the `sl:change` event (detail.angle, detail.level). The image is rotated and scaled to always cover its frame, so there are never empty corners; the loop only runs while the ruler coasts or the bubble moves.",
+  "order": 21,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/spirit-level.jpg"
+ },
+ {
   "id": "split-text",
   "title": "Split Text Reveal",
   "section": "text",
@@ -3797,5 +3883,48 @@
   "react": true,
   "usesCore": true,
   "thumb": "thumbs/wave-dividers.jpg"
+ },
+ {
+  "id": "zipper-reveal",
+  "title": "Zipper Reveal",
+  "section": "originals",
+  "description": "A pocket you unzip to see what's inside: the pull tab drags a slider along real interlocking teeth, and behind it the two fabric edges part into an eye-shaped opening governed by a tensioned 1D wave equation (sewn shut at the stop, held closed by the slider's wedge), so a fast tug makes the cloth ripple and the dangling tab swings like a pendulum. Friction keeps it wherever you leave it, just like the real thing.",
+  "tags": [
+   "original",
+   "reveal",
+   "zipper",
+   "fabric",
+   "wave-equation",
+   "physics",
+   "slider",
+   "aria",
+   "svg"
+  ],
+  "heavy": false,
+  "stageHeight": 500,
+  "props": [
+   {
+    "name": "data-value",
+    "default": "0.38",
+    "desc": "Initial zip position on `[data-zr-pocket]`, 0 (closed) to 1 (fully open)."
+   },
+   {
+    "name": "OPEN_TOP / OPEN_BOT",
+    "default": "0.40 / 0.46",
+    "desc": "Maximum opening of each edge as a fraction of the pocket height; the lower flap sags more, as gravity would have it."
+   },
+   {
+    "name": "N / C",
+    "default": "48 / 1.6",
+    "desc": "Nodes per fabric edge and wave speed (in pocket-widths per second); higher C means stiffer, less wobbly cloth."
+   }
+  ],
+  "a11y": "The pull tab is a focusable role=slider (0–100 % unzipped) with arrows, PageUp/PageDown, Home/End, and Enter to zip fully open or shut; the hidden lining stays aria-hidden and unclickable until the pocket is open, then a polite live region announces the reveal. Reduced motion solves the cloth to its resting shape instantly: no ripple, no swinging tab.",
+  "usage": "Use it where a reveal deserves a little ceremony or friction: invite codes, API keys, spoilers, a gift message, a 'show secret' toggle. Put anything inside `.zr-lining`, set the starting position with `data-value` and listen to the tab's aria-valuenow (or the `zr:open` / `zr:close` events on the pocket). The lining is clipped with a plain clip-path polygon (no SVG ids, safe to mount twice) and the loop only runs while the cloth or tab is still moving.",
+  "order": 19,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/zipper-reveal.jpg"
  }
 ]
