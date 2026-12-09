@@ -1,0 +1,17 @@
+{
+  "id": "tension-slider",
+  "title": "Rubber-band Slider",
+  "section": "originals",
+  "order": 6,
+  "description": "A range control made of an elastic band stretched between two pegs: the thumb rides on the band, so dragging deforms it into two taut spans that visibly thin as they stretch, over-pulling past an end or off-axis stores tension with rubbery resistance, and letting go snaps it home with overshoot while each span twangs at a pitch set by its tension. Limits you can feel, not just read.",
+  "tags": ["original", "inputs", "slider", "range", "elastic", "spring", "physics", "aria", "svg"],
+  "heavy": false,
+  "stageHeight": 460,
+  "props": [
+    { "name": "data-min / data-max / data-value", "default": "1 / 100 / 24", "desc": "Range and starting value (integers; the thumb snaps to whole steps on release)." },
+    { "name": "data-unit / data-rate", "default": "seats / 16", "desc": "Unit used in the label and aria-valuetext, and an optional price per unit for the readout." },
+    { "name": "MAX_PULL / MAX_LIFT", "default": "64 / 48 px", "desc": "How far the band gives past an end and off-axis before the rubber curve flattens out." }
+  ],
+  "a11y": "The thumb is a focusable role=slider with aria-valuemin/max/now and a spoken valuetext (\"24 seats, $384 per month\"); arrows step by 1, PageUp/PageDown by a tenth, Home/End jump to the ends, and pressing past a limit gives a small rubbery bump. Reduced motion keeps the band and the readout but drops overshoot, twang and off-axis pull.",
+  "usage": "Use it wherever a limit matters and should be felt: seat counts, budgets, volume, zoom. Set the range on `[data-ts-track]`, listen for the aria-valuenow change (or wire `setValue` to your state) and restyle the band with the `.ts-lo` / `.ts-hi` strokes. The band is two SVG quadratic spans, the loop only runs while something is moving and stops the moment the springs settle."
+}

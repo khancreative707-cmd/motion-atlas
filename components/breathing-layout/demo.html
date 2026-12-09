@@ -1,0 +1,76 @@
+<div class="ma-breathing-layout ma-scene" data-mode="auto">
+  <div class="ma-scene-meta tl"><span class="ma-index">017 / 018</span><span class="ma-label bl-hide-sm">Breathing layout</span></div>
+  <div class="ma-scene-meta tr"><span class="ma-label bl-hint">Move fast. Then stop.</span></div>
+  <header class="bl-top">
+    <div class="bl-intro">
+      <p class="bl-eyebrow">Original — Adaptive density</p>
+      <h3 class="bl-title">The page <em>exhales</em><br>when you do.</h3>
+    </div>
+    <div class="bl-meter" aria-label="Inferred attention">
+      <svg class="bl-lung" viewBox="0 0 48 48" aria-hidden="true"><circle class="bl-lung-o" cx="24" cy="24" r="21"/><circle class="bl-lung-i" cx="24" cy="24" r="12"/></svg>
+      <div class="bl-meter-txt">
+        <p class="bl-state" aria-live="polite"><span class="bl-state-w">calm</span></p>
+        <p class="bl-read"><span>attn <b class="bl-a">0.00</b></span><span><b class="bl-rpm">6</b> br/min</span></p>
+      </div>
+      <canvas class="bl-trace" width="150" height="38" aria-hidden="true"></canvas>
+      <div class="bl-seg" role="radiogroup" aria-label="Density">
+        <button type="button" role="radio" data-set="auto" aria-checked="true">Auto</button>
+        <button type="button" role="radio" data-set="0" aria-checked="false">Calm</button>
+        <button type="button" role="radio" data-set="1" aria-checked="false">Focus</button>
+        <button type="button" role="radio" data-set="2" aria-checked="false">Busy</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="bl-grid" data-d="0">
+    <article class="bl-tile t-hero" data-min="0"><div class="bl-bg"></div><div class="bl-in">
+      <p class="bl-k"><span>Revenue · 30d</span><span class="bl-tag">usd</span></p>
+      <div class="bl-row"><p class="bl-v">48.2<small>k</small></p><svg class="bl-spark" data-s="3,4,3.6,5,4.6,6,5.8,7.2,6.6,8,8.6,9.4" viewBox="0 0 100 30" preserveAspectRatio="none"></svg></div>
+      <p class="bl-d"><b>+12.4%</b> <i>a good month, allegedly</i></p>
+    </div></article>
+    <article class="bl-tile t-photo" data-min="0"><div class="bl-bg"><img src="/assets/img/ocean-sm.webp" alt="Aerial view of waves at dusk" width="480" height="320" loading="lazy" decoding="async"></div><div class="bl-in">
+      <p class="bl-k"><span>Field note</span></p>
+      <p class="bl-cap"><i>the tide doesn’t refresh</i></p>
+    </div></article>
+    <article class="bl-tile t-riders" data-min="0"><div class="bl-bg"></div><div class="bl-in">
+      <p class="bl-k"><span><span class="bl-live"></span>Active now</span></p>
+      <div class="bl-row"><p class="bl-v">1,284</p><svg class="bl-spark" data-s="5,6,5,7,6,8,7,7,9,8,10,9" viewBox="0 0 100 30" preserveAspectRatio="none"></svg></div>
+      <p class="bl-d"><b>+38</b> <i>since you blinked</i></p>
+    </div></article>
+    <article class="bl-tile t-conv" data-min="0"><div class="bl-bg"></div><div class="bl-in">
+      <p class="bl-k"><span>Conversion</span></p>
+      <div class="bl-row"><p class="bl-v">3.9<small>%</small></p><svg class="bl-spark" data-s="4,4.2,3.9,4.4,4.1,4.6,4.3,4.8,4.4,4.9,4.7,5" viewBox="0 0 100 30" preserveAspectRatio="none"></svg></div>
+      <p class="bl-d"><b>+0.3</b> <i>steady hands</i></p>
+    </div></article>
+    <article class="bl-tile t-lat" data-min="1"><div class="bl-bg"></div><div class="bl-in">
+      <p class="bl-k"><span>Latency p95</span></p>
+      <div class="bl-row"><p class="bl-v">182<small>ms</small></p><svg class="bl-spark" data-s="6,5,7,5,6,9,6,5,6,5,7,6" viewBox="0 0 100 30" preserveAspectRatio="none"></svg></div>
+      <p class="bl-d"><b>−14</b> <i>fast enough to argue about</i></p>
+    </div></article>
+    <article class="bl-tile t-churn" data-min="1"><div class="bl-bg"></div><div class="bl-in">
+      <p class="bl-k"><span>Churn</span></p>
+      <div class="bl-row"><p class="bl-v">1.2<small>%</small></p><svg class="bl-spark" data-s="8,7,7.5,6,6.4,5,5.6,4.4,4.8,4,3.6,3.2" viewBox="0 0 100 30" preserveAspectRatio="none"></svg></div>
+      <p class="bl-d"><b>−0.4</b> <i>they stay for the font</i></p>
+    </div></article>
+    <article class="bl-tile t-queue" data-min="2"><div class="bl-bg"></div><div class="bl-in">
+      <p class="bl-k"><span>Support queue</span></p>
+      <div class="bl-row"><p class="bl-v">37</p><svg class="bl-spark" data-s="3,5,4,6,8,7,9,8,6,7,5,6" viewBox="0 0 100 30" preserveAspectRatio="none"></svg></div>
+      <p class="bl-d"><b>+9</b> <i>busy</i></p>
+    </div></article>
+    <article class="bl-tile t-err" data-min="2"><div class="bl-bg"></div><div class="bl-in">
+      <p class="bl-k"><span>Error rate</span></p>
+      <div class="bl-row"><p class="bl-v">0.04<small>%</small></p><svg class="bl-spark" data-s="2,2,3,2,2,6,3,2,2,3,2,2" viewBox="0 0 100 30" preserveAspectRatio="none"></svg></div>
+      <p class="bl-d"><b>±0</b> <i>quiet</i></p>
+    </div></article>
+    <article class="bl-tile t-log" data-min="2"><div class="bl-bg"></div><div class="bl-in">
+      <p class="bl-k"><span>Event log</span><span class="bl-tag">tail -f</span></p>
+      <ol class="bl-log">
+        <li><time>19:42:07</time><span>api</span><em>p95 spike 412ms on /checkout</em><b>ack</b></li>
+        <li><time>19:41:52</time><span>billing</span><em>3 invoices retried, 3 paid</em><b>ok</b></li>
+        <li><time>19:41:30</time><span>edge</span><em>cache warmed in bom1, sin1</em><b>ok</b></li>
+        <li><time>19:40:58</time><span>auth</span><em>magic-link rate limit raised to 12/min</em><b>info</b></li>
+      </ol>
+    </div></article>
+  </div>
+  <p class="bl-foot"><span><b>Breathing layout</b> · <i>it reads the room, not your mind</i></span><span class="ma-label bl-tiles">4 tiles · editorial</span></p>
+</div>

@@ -1,0 +1,17 @@
+{
+  "id": "dust-settle",
+  "title": "Dust Settle",
+  "section": "originals",
+  "order": 9,
+  "description": "Idle Dust: stop moving and fine grains drift down through a shaft of window light, landing on the top edges of cards and the shoulders of the headline's letters, piling at their angle of repose in a per-ledge height map. Move, scroll or tap and it all puffs off — and a little note tells you how long you were gone.",
+  "tags": ["original", "idle", "away", "particles", "canvas", "physics", "sandpile", "presence", "toast"],
+  "heavy": true,
+  "stageHeight": 520,
+  "props": [
+    { "name": "data-ds-surface", "default": "—", "desc": "Dust settles along this element's top edge (inset by its corner radius)." },
+    { "name": "data-ds-text", "default": "—", "desc": "Dust settles on each line of this text, at the tops of the lowercase letters." },
+    { "name": "IDLE_AFTER", "default": "1600ms", "desc": "Stillness before dust starts to fall (raise to 30–120s in a real product)." }
+  ],
+  "a11y": "The canvas is aria-hidden; the idle clock is a role=timer and the 'welcome back' note is a polite status. Reduced motion skips falling and puffing entirely: after the idle delay a still layer of dust fades in, and any input fades it out.",
+  "usage": "Mark card tops with `data-ds-surface` and headlines with `data-ds-text`, drop the canvas over the board and call `mount(root)`. Ledges are read from the DOM once per resize (never in the loop); settled grains are baked into an offscreen layer so only airborne ones cost anything, capped at 3,200 (1,100 on touch, DPR ≤ 1.5). Use it for idle/away states on dashboards, kiosks or reading apps: the dust is a soft, honest 'this is stale' signal, and the shake-off is the natural moment for a 'while you were away' summary."
+}

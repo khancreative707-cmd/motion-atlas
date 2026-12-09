@@ -1,0 +1,17 @@
+{
+  "id": "shutter-scroll",
+  "title": "Shutter Speed",
+  "section": "originals",
+  "order": 14,
+  "description": "Scroll velocity becomes exposure time. A gentle scroll stays at 1/1000 and pin-sharp; a fling opens the shutter toward 1/8 and photos and type smear along the scroll axis (Y-only Gaussian blur, length = velocity × exposure) with faint ghost exposures trailing behind. Stop, and a soft focus-pull brings the frame back. Motion blur as honest feedback about speed, not decoration.",
+  "tags": ["original", "scroll", "velocity", "motion-blur", "svg-filter", "photography", "feed"],
+  "heavy": false,
+  "stageHeight": 540,
+  "props": [
+    { "name": "STOPS (script)", "default": "1000 … 8", "desc": "The shutter ladder the readout snaps to; the blur itself is continuous." },
+    { "name": "90 px/s (script)", "default": "one stop per doubling", "desc": "Velocity at which the shutter opens one stop; raise it for calmer feeds." },
+    { "name": "--ss-filter", "default": "none", "desc": "Written by the script while moving; apply it to anything else that should smear with the feed." }
+  ],
+  "a11y": "The feed is a focusable, labelled scroll region (keyboard and screen-reader scrolling work normally); the readout is decorative text and the Fling button is a real button. Blur only exists while moving and is removed at rest; with reduced motion there is no blur or focus-pull at all, the shutter readout still reports speed, and Fling jumps a page instead of animating.",
+  "usage": "Wrap your feed in `.ss-viewport > .ss-track` and mark each photo or text block `.ss-item`; mount(root) finds the inner scroller, measures its velocity every frame, and only the items in view carry the SVG filter, so long feeds stay cheap. Use it for photo-heavy feeds, portfolios and lookbooks where scroll speed should feel physical; drop the readout panel if you only want the blur."
+}

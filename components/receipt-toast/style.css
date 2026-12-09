@@ -1,0 +1,113 @@
+.ma-receipt-toast { --rt-ease: cubic-bezier(.23, 1, .32, 1); --rt-slot: 64px; --rt-w: 236px; --rt-paper: #f4f1e8; --rt-ink: #22211d;
+  position: relative; box-sizing: border-box; min-height: 540px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 420px); gap: clamp(24px, 5vw, 64px);
+  padding: clamp(18px, 3vw, 28px) clamp(18px, 3.4vw, 40px); color: var(--ma-fg); font-family: var(--ma-font-sans); }
+.ma-receipt-toast *, .ma-receipt-toast *::before, .ma-receipt-toast *::after { box-sizing: border-box; }
+html[data-theme="light"] .ma-receipt-toast { --rt-paper: #fffefa; }
+
+/* ---------- copy ---------- */
+.ma-receipt-toast .rt-copy { display: flex; flex-direction: column; min-width: 0; padding: 8px 0 4px; }
+.ma-receipt-toast .rt-eyebrow { margin: 0; display: flex; gap: 10px; align-items: center; font: 500 11px/1 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-receipt-toast .rt-num { padding: 4px 7px; border: 1px solid var(--ma-border-strong); border-radius: 999px; color: var(--ma-fg); letter-spacing: .08em; }
+.ma-receipt-toast .rt-title { margin: auto 0 0; padding-top: 24px; font-family: var(--ma-font-serif); font-weight: 560; font-variation-settings: 'opsz' 144; font-size: clamp(2.5rem, 1.2rem + 4.1vw, 5.2rem); line-height: .98; letter-spacing: -.04em; text-wrap: balance; }
+.ma-receipt-toast .rt-title em { font-style: italic; font-weight: 460; color: var(--ma-fg-muted); }
+.ma-receipt-toast .rt-hl { background: var(--ma-signal); color: #171714; padding: 0 .1em; border-radius: .08em; }
+.ma-receipt-toast .rt-lede { margin: 20px 0 0; max-width: 42ch; font-size: 14.5px; line-height: 1.55; color: var(--ma-fg-muted); }
+.ma-receipt-toast .rt-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; }
+.ma-receipt-toast .rt-btn { appearance: none; display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 16px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--ma-border-strong); background: var(--ma-surface); color: var(--ma-fg); font: 500 11.5px/1 var(--ma-font-mono); letter-spacing: .08em; text-transform: uppercase;
+  transition: transform .14s var(--rt-ease), background-color .25s var(--rt-ease), border-color .25s var(--rt-ease); }
+.ma-receipt-toast .rt-btn span { font-size: 13px; opacity: .7; }
+.ma-receipt-toast .rt-btn:hover { transform: translateY(-2px); border-color: var(--ma-fg-subtle); }
+.ma-receipt-toast .rt-btn:active { transform: scale(.965); }
+.ma-receipt-toast .rt-btn.is-primary { background: var(--ma-signal); color: #171714; border-color: transparent; }
+.ma-receipt-toast :focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 2px; }
+.ma-receipt-toast .rt-specs { display: flex; margin: 22px 0 0; border-top: 1px solid var(--ma-border); border-bottom: 1px solid var(--ma-border); }
+.ma-receipt-toast .rt-specs div { flex: 1; padding: 12px 0; }
+.ma-receipt-toast .rt-specs div + div { padding-left: 14px; border-left: 1px solid var(--ma-border); }
+.ma-receipt-toast .rt-specs dt { font: 500 10px/1 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-receipt-toast .rt-specs dd { margin: 7px 0 0; font: 500 15px/1 var(--ma-font-mono); font-variant-numeric: tabular-nums; }
+.ma-receipt-toast .rt-cap { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 16px 0 0; font-size: 12.5px; color: var(--ma-fg-subtle); }
+.ma-receipt-toast .rt-cap b { font-weight: 600; color: var(--ma-fg); }
+.ma-receipt-toast .rt-cap i { font-family: var(--ma-font-serif); font-size: 13.5px; color: var(--ma-fg-muted); }
+.ma-receipt-toast .rt-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
+
+/* ---------- the bay: printer, hanging strip, flying pieces, spike ---------- */
+.ma-receipt-toast .rt-bay { position: relative; min-height: 470px; margin: calc(-1 * clamp(18px, 3vw, 28px)) 0; overflow: hidden; }
+.ma-receipt-toast .rt-printer { position: absolute; z-index: 4; top: 0; left: 50%; width: calc(var(--rt-w) + 64px); height: calc(var(--rt-slot) + 10px); transform: translateX(-50%);
+  border-radius: 0 0 22px 22px; border: 1px solid var(--ma-border-strong); border-top: 0;
+  background: linear-gradient(180deg, var(--ma-elevated), var(--ma-surface)); box-shadow: var(--ma-highlight), var(--ma-shadow-lg); }
+.ma-receipt-toast .rt-printer::after { content: ""; position: absolute; left: 18px; right: 18px; top: 0; height: 1px; background: linear-gradient(90deg, transparent, oklch(1 0 0 / .14), transparent); }
+.ma-receipt-toast .rt-printer-top { display: flex; align-items: center; gap: 9px; padding: 22px 20px 0; font: 500 9.5px/1 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-receipt-toast .rt-led { width: 7px; height: 7px; border-radius: 50%; background: var(--ma-signal); box-shadow: 0 0 0 2px oklch(0.94 0.2 125 / .18), 0 0 10px oklch(0.94 0.2 125 / .5); }
+.ma-receipt-toast.is-printing .rt-led { animation: ma-receipt-toast-blink .26s steps(2, jump-none) infinite; }
+.ma-receipt-toast .rt-status { margin-left: auto; color: var(--ma-fg-muted); }
+.ma-receipt-toast .rt-slot { position: absolute; left: 22px; right: 22px; bottom: 9px; height: 7px; border-radius: 6px; background: #0b0b0a; box-shadow: inset 0 2px 3px oklch(0 0 0 / .8), 0 1px 0 oklch(1 0 0 / .08); }
+.ma-receipt-toast .rt-slot i { position: absolute; left: 10px; right: 10px; top: 3px; height: 1px; background: repeating-linear-gradient(90deg, oklch(1 0 0 / .18) 0 3px, transparent 3px 6px); }
+@keyframes ma-receipt-toast-blink { to { opacity: .25; } }
+
+.ma-receipt-toast .rt-window { position: absolute; top: calc(var(--rt-slot) + 4px); left: 0; right: 0; bottom: 0; overflow: hidden; perspective: 760px; perspective-origin: 50% 0; touch-action: none;
+  -webkit-mask-image: linear-gradient(180deg, #000 78%, transparent 99%); mask-image: linear-gradient(180deg, #000 78%, transparent 99%); }
+.ma-receipt-toast .rt-strip { position: absolute; top: 0; left: 50%; width: var(--rt-w); margin-left: calc(var(--rt-w) / -2); transform-origin: 50% 0; will-change: transform; }
+.ma-receipt-toast .rt-feed { display: flex; flex-direction: column; transform-origin: 50% 0; will-change: transform; filter: drop-shadow(0 1px 0 oklch(0 0 0 / .18)) drop-shadow(0 14px 18px oklch(0 0 0 / .32)); }
+html[data-theme="light"] .ma-receipt-toast .rt-feed { filter: drop-shadow(0 1px 0 oklch(0 0 0 / .08)) drop-shadow(0 12px 16px oklch(0 0 0 / .12)); }
+.ma-receipt-toast .rt-group { transform-origin: 0 0; will-change: transform; }
+
+/* the paper */
+.ma-receipt-toast .rt-receipt { position: relative; padding: 0 16px 16px; background: var(--rt-paper); color: var(--rt-ink); font: 500 11px/18px var(--ma-font-mono); letter-spacing: .02em; text-transform: uppercase; cursor: grab; outline-offset: -3px;
+  background-image: linear-gradient(90deg, oklch(0 0 0 / .07), transparent 9%, transparent 91%, oklch(0 0 0 / .07)); }
+.ma-receipt-toast .rt-receipt::before { content: ""; position: absolute; inset: 0; pointer-events: none; background-image: var(--ma-noise); opacity: .16; mix-blend-mode: multiply; }
+.ma-receipt-toast .rt-receipt:last-child { clip-path: var(--rt-jag-bottom); padding-bottom: 22px; }
+.ma-receipt-toast .rt-receipt:last-child::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 54px; pointer-events: none;
+  background: linear-gradient(180deg, transparent, oklch(1 0 0 / .5) 45%, oklch(0 0 0 / .1) 70%, oklch(0 0 0 / .22)); }
+.ma-receipt-toast.is-dragging .rt-receipt { cursor: grabbing; }
+.ma-receipt-toast .rt-perf { position: relative; height: 16px; margin: 0 -16px; }
+.ma-receipt-toast .rt-perf::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: repeating-linear-gradient(90deg, oklch(0 0 0 / .32) 0 3px, transparent 3px 6px); opacity: calc(.6 + var(--t, 0) * .4); }
+.ma-receipt-toast .rt-l { display: flex; justify-content: space-between; gap: 10px; white-space: nowrap; opacity: .14; filter: blur(.6px); transition: opacity .32s ease-out, filter .32s ease-out; }
+.ma-receipt-toast .rt-l.is-inked { opacity: .9; filter: none; }
+.ma-receipt-toast .rt-l.c { justify-content: center; }
+.ma-receipt-toast .rt-l.h { font-weight: 700; font-size: 14px; letter-spacing: .16em; line-height: 24px; }
+.ma-receipt-toast .rt-l.big { font-weight: 700; font-size: 15px; line-height: 26px; }
+.ma-receipt-toast .rt-l.lower { text-transform: none; font-family: var(--ma-font-serif); font-style: italic; font-size: 13px; letter-spacing: 0; }
+.ma-receipt-toast .rt-l.rule { height: 18px; }
+.ma-receipt-toast .rt-l.rule::before { content: ""; flex: 1; align-self: center; border-top: 1px dashed currentColor; opacity: .55; }
+.ma-receipt-toast .rt-l.bar { height: 34px; margin-top: 6px; background: repeating-linear-gradient(90deg, currentColor 0 2px, transparent 2px 3px, currentColor 3px 4px, transparent 4px 7px, currentColor 7px 10px, transparent 10px 11px); }
+.ma-receipt-toast .rt-l.stamp span { padding: 0 6px; border: 1.5px solid currentColor; border-radius: 3px; font-weight: 700; letter-spacing: .14em; }
+
+/* flying pieces */
+.ma-receipt-toast .rt-fly { position: absolute; inset: 0; pointer-events: none; perspective: 900px; z-index: 3; }
+.ma-receipt-toast .rt-piece { position: absolute; left: 0; top: 0; will-change: transform; transform-style: preserve-3d; filter: drop-shadow(0 16px 18px oklch(0 0 0 / .3)); }
+.ma-receipt-toast .rt-piece-paper { position: relative; clip-path: var(--rt-jag-top); }
+.ma-receipt-toast .rt-piece-paper .rt-receipt:last-child { clip-path: var(--rt-jag-bottom); }
+.ma-receipt-toast .rt-piece-shade { position: absolute; inset: 0; background: oklch(0 0 0 / .5); opacity: 0; clip-path: var(--rt-jag-top); }
+
+/* the spike: everything you tore */
+.ma-receipt-toast .rt-spike { position: absolute; z-index: 2; left: 8px; bottom: 26px; width: 74px; height: 96px; }
+.ma-receipt-toast .rt-needle { position: absolute; left: 36px; bottom: 6px; width: 2px; height: 88px; border-radius: 2px 2px 0 0; background: linear-gradient(90deg, var(--ma-fg-subtle), var(--ma-fg-muted)); }
+.ma-receipt-toast .rt-base { position: absolute; left: 10px; right: 10px; bottom: 0; height: 7px; border-radius: 4px; background: var(--ma-elevated); border: 1px solid var(--ma-border-strong); }
+.ma-receipt-toast .rt-slips { position: absolute; inset: 0; }
+.ma-receipt-toast .rt-slip { position: absolute; left: 7px; width: 60px; height: 17px; border-radius: 1px; background: var(--rt-paper); box-shadow: 0 1px 0 oklch(0 0 0 / .2), 0 3px 6px oklch(0 0 0 / .25);
+  background-image: repeating-linear-gradient(90deg, oklch(0 0 0 / .32) 0 6px, transparent 6px 9px); background-size: 40px 1.5px; background-repeat: no-repeat; background-position: 6px 5px; }
+.ma-receipt-toast .rt-slip::after { content: ""; position: absolute; left: 6px; top: 10px; width: 26px; height: 1.5px; background: oklch(0 0 0 / .25); }
+.ma-receipt-toast .rt-slip.is-new { animation: ma-receipt-toast-spike .5s var(--rt-ease) both; }
+@keyframes ma-receipt-toast-spike { from { translate: 0 -46px; opacity: 0; } 60% { opacity: 1; } }
+.ma-receipt-toast .rt-hint { position: absolute; z-index: 2; right: 10px; bottom: 30px; margin: 0; writing-mode: vertical-rl; transform: rotate(180deg); }
+
+@media (max-width: 720px) {
+  .ma-receipt-toast { grid-template-columns: minmax(0, 1fr); gap: 10px; --rt-w: 214px; }
+  .ma-receipt-toast .rt-title { margin: 0; padding-top: 14px; font-size: clamp(2.3rem, 9.5vw, 3rem); }
+  .ma-receipt-toast .rt-lede { font-size: 13.5px; margin-top: 12px; }
+  .ma-receipt-toast .rt-actions { margin-top: 16px; }
+  .ma-receipt-toast .rt-actions { gap: 6px; flex-wrap: nowrap; }
+  .ma-receipt-toast .rt-btn { height: 36px; padding: 0 12px; font-size: 11px; }
+  .ma-receipt-toast .rt-btn span { display: none; }
+  .ma-receipt-toast .rt-specs, .ma-receipt-toast .rt-cap, .ma-receipt-toast .rt-hint { display: none; }
+  .ma-receipt-toast .rt-bay { margin: 0 calc(-1 * clamp(18px, 3.4vw, 40px)) calc(-1 * clamp(18px, 3vw, 28px)); min-height: 440px; }
+  .ma-receipt-toast .rt-spike { transform: scale(.85); transform-origin: 0 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ma-receipt-toast.is-printing .rt-led { animation: none; }
+  .ma-receipt-toast .rt-l { transition: none; }
+  .ma-receipt-toast .rt-slip.is-new { animation: none; }
+}
+html[data-motion="reduced"] .ma-receipt-toast.is-printing .rt-led, html[data-motion="reduced"] .ma-receipt-toast .rt-slip.is-new { animation: none; }
+html[data-motion="reduced"] .ma-receipt-toast .rt-l { transition: none; }

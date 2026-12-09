@@ -1,0 +1,17 @@
+{
+  "id": "breathing-layout",
+  "title": "Breathing Layout",
+  "section": "originals",
+  "order": 17,
+  "description": "Attention-aware density — a dashboard that reads how you move: idle, unhurried pointing keeps it a spacious editorial page with big serif numbers; fast, darting, back-and-forth movement compacts the very same DOM into a dense, mono, scan-friendly grid. Why it's new: layout density is driven by an inferred attention signal (speed + direction reversals, inhaling fast and exhaling slowly, with hysteresis), and every tile FLIPs on its own spring so the grid breathes instead of snapping.",
+  "tags": ["original", "layout", "flip", "spring", "adaptive", "density", "dashboard", "grid"],
+  "heavy": false,
+  "stageHeight": 600,
+  "props": [
+    { "name": "data-min (per tile)", "default": "0 | 1 | 2", "desc": "The density level at which a tile appears: 0 always, 1 from focused, 2 only when busy." },
+    { "name": "UP / DOWN", "default": "0.34,0.62 / 0.16,0.42", "desc": "Attention thresholds to enter and leave each level; the gap between them is the hysteresis that stops flicker." },
+    { "name": "data-s (sparklines)", "default": "comma list", "desc": "Values for each tile's sparkline, drawn as a non-scaling SVG polyline." }
+  ],
+  "a11y": "A radio group (Auto / Calm / Focus / Busy, arrow keys move between them) lets anyone pick a density by hand and pins it; the state word is a polite live region; the same DOM is re-flowed, so reading order never changes; reduced motion swaps the spring FLIP for an instant re-flow and stops the breathing indicator.",
+  "usage": "Put any grid of cards inside .bl-grid, give each a data-min level, and describe the three densities with plain CSS keyed on [data-d=\"0|1|2\"] (spans, type, what's hidden). The script only measures, toggles data-d and springs each card from its old box to its new one. Feed the attention model from whatever signal your product has — pointer kinematics, scroll velocity, an incident flag — and always keep the manual control so users can pin the density they prefer."
+}

@@ -1,0 +1,18 @@
+{
+  "id": "iron-filings",
+  "title": "Iron Filings",
+  "section": "originals",
+  "order": 7,
+  "description": "Magnetic Field UI: every button on the page is a magnet pole and a few thousand ink filings lie in its field. Hover a button and its pole flips to a strong sink — the filings torque round (fastest where the field is strongest, so it ripples outward) until the whole page points at the action. Attention without a single glow.",
+  "tags": ["original", "canvas", "field-lines", "magnetism", "cta", "attention", "physics", "hover"],
+  "heavy": true,
+  "stageHeight": 540,
+  "props": [
+    { "name": "data-if-pole", "default": "(any button)", "desc": "Marks an element as a magnet pole. Hover / focus / tap makes it the sink every filing turns toward." },
+    { "name": "data-if-primary", "default": "first pole", "desc": "The pole the field rests on when nothing is hovered — usually your one CTA." },
+    { "name": "data-if-block", "default": "—", "desc": "Keep-out zone: no filings are laid under this element (headlines, body copy)." },
+    { "name": "data-if-label", "default": "—", "desc": "Name used in the live readout and the polite screen-reader announcement." }
+  ],
+  "a11y": "The canvas is aria-hidden decoration; poles are real buttons, keyboard focus moves the field exactly like hover and a polite live region names the pole. Reduced motion draws the aligned field once and redraws it instantly on hover/focus — no swing, no cursor pole, no loop.",
+  "usage": "Tag any buttons with `data-if-pole` (and your main CTA with `data-if-primary`), drop the canvas behind them and call `mount(root)`. Each filing is a damped torsion spring driven by B = Σ q(p − c)/(r² + ε²), so a hovered pole flips sign and pulls the whole page's grain toward it. Use it on landing heroes, pricing pages or empty states where you want the eye to travel to one action without glows or bouncing arrows; filings cap at 4,200 (1,500 on touch, DPR ≤ 1.5), pause offscreen and sleep when the field is still. Tap empty paper to shake them."
+}

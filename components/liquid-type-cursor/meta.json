@@ -1,0 +1,17 @@
+{
+  "id": "liquid-type-cursor",
+  "title": "Melting Letters",
+  "section": "originals",
+  "order": 18,
+  "description": "Melting Letters — a big Fraunces word that behaves like warm wax under the cursor: the glyphs slump, their feet grow beads that neck, pinch off and fall, and the wax pools on a lime shelf before the word sets again. Why it's new: it's not a hover distortion but a small material sim — a 1D heat field (source, diffusion, cooling) drives viscous creep of every glyph column, and drips are metaballs with gravity that spread into pools.",
+  "tags": ["original", "typography", "canvas", "physics", "heat", "metaball", "drip", "hero", "404"],
+  "heavy": true,
+  "stageHeight": 500,
+  "props": [
+    { "name": "data-word", "default": "melt", "desc": "The word to melt (short words read best: a hero word, 404, oops)." },
+    { "name": "Heat lamp", "default": "off", "desc": "Button that sweeps an automatic heat source across the word — the touch and keyboard way to melt it." },
+    { "name": "GOLD / maxD", "default": "0.45 / 0.22em", "desc": "Where along the glyph the sag begins, and how far a fully molten column may slump." }
+  ],
+  "a11y": "The word is exposed once as role=img with its text as the label; the canvases are aria-hidden; the heat lamp and word buttons are real toggle buttons, so it can be melted without a pointer; touch drags only heat horizontally and leave vertical scrolling alone; reduced motion renders a still, already-melted sculpture with no loop.",
+  "usage": "Use it for a hero word, an empty state or a 404 — anywhere a single word should feel physical. Set data-word, keep words short, and the script fits the type to the stage, samples the glyph feet from the rendered font and runs only while something is warm (it idles to zero work once the wax has set and sleeps offscreen). Pair it with a calm caption; the melt is the joke, not the message."
+}

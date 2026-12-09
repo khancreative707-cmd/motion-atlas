@@ -1,0 +1,17 @@
+{
+  "id": "tide-text",
+  "title": "Floating Type",
+  "section": "originals",
+  "order": 5,
+  "description": "A headline that floats: every letter is a buoyant body riding a water line simulated as a 1D wave equation, so taps drop a stone that sends real ripples (they travel, reflect and interfere), scroll speed builds a swell, and letters bob, tilt with the local slope and splash when a big hit throws them. Drawn as an ink engraving, with lime only where the stone lands.",
+  "tags": ["original", "text", "headline", "wave-equation", "physics", "buoyancy", "canvas", "404"],
+  "heavy": false,
+  "stageHeight": 500,
+  "props": [
+    { "name": "data-preset", "default": "404", "desc": "404 | hero — headline, eyebrow, body and CTA copy (see PRESETS in script.js to add your own)." },
+    { "name": "[data-tt-word] data-italic", "default": "at,sea.", "desc": "Comma-separated words set in italic Fraunces." },
+    { "name": "K / DAMP", "default": "0.24 / 0.988", "desc": "Wave speed² and per-substep damping of the water column; lower DAMP = calmer sea." }
+  ],
+  "a11y": "The headline keeps its text in aria-label (letter spans are aria-hidden); the water canvas is decorative and the CTA is a real link. Reduced motion freezes a gentle swell — the type still sits tilted on the line — and taps only leave a fading lime mark.",
+  "usage": "Made for the moments a product can afford a breath: a 404, a landing hero, an empty state. Put your headline in `[data-tt-word]` (or add a preset), keep it to one line of ~6–14 characters, and the letters will find the water line on their own. The water is ~60–200 columns with three substeps per frame, the canvas is capped at 1.5× DPR, spray is capped at 36 droplets and the loop stops offscreen and on hidden tabs."
+}

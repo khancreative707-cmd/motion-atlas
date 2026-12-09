@@ -222,6 +222,55 @@
   "thumb": "thumbs/blend-cursor.jpg"
  },
  {
+  "id": "blueprint-loupe",
+  "title": "Spec Loupe",
+  "section": "originals",
+  "description": "A magnifying loupe you drag over a finished card; inside the glass the UI turns back into its blueprint: wireframe, hatched padding, spacing redlines, radii and type specs with their token names, all measured live from the real DOM. New because spec overlays are static screenshots in a handoff tool; this one reads the running code, so it can't lie and it updates when the layout does.",
+  "tags": [
+   "original",
+   "design-system",
+   "docs",
+   "handoff",
+   "loupe",
+   "magnifier",
+   "redlines",
+   "tokens",
+   "drag",
+   "spring"
+  ],
+  "heavy": false,
+  "stageHeight": 560,
+  "props": [
+   {
+    "name": "data-spec",
+    "default": "on each part",
+    "desc": "Mark any element inside the card to have it measured, outlined and named in the spec sheet."
+   },
+   {
+    "name": "ZOOM (script)",
+    "default": "1.45",
+    "desc": "Magnification inside the glass."
+   },
+   {
+    "name": "--bl-r",
+    "default": "116px (88px on phones)",
+    "desc": "Loupe radius."
+   },
+   {
+    "name": "data-density",
+    "default": "comfy",
+    "desc": "comfy | compact. Swaps the card's spacing tokens to show the redlines re-measuring live."
+   }
+  ],
+  "a11y": "The loupe is a focusable slider: arrow keys move it (Shift for bigger steps), Home returns it to the title, and aria-valuetext names the element under the crosshair; the spec sheet is a polite live region in plain text; the blueprint layer is aria-hidden and the real card stays fully interactive. Reduced motion moves the glass instantly with no spring, sweep or blur-in.",
+  "usage": "Wrap any component in `.bl-field` next to the `.bl-lensview` and `.bl-lens` markup, tag its parts with `data-spec` and call `mount(root)`. The script clones the component into a wireframe, draws redlines from getBoundingClientRect/getComputedStyle and matches every value back to the page's own --ma-* tokens, re-measuring on resize, font load and class changes. Use it in design-system docs, handoff pages or a component gallery so people can check spacing and type against the tokens without opening devtools.",
+  "order": 12,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/blueprint-loupe.jpg"
+ },
+ {
   "id": "bottom-sheet",
   "title": "Bottom Sheet & Drawer",
   "section": "overlays",
@@ -260,6 +309,48 @@
   "react": true,
   "usesCore": true,
   "thumb": "thumbs/bottom-sheet.jpg"
+ },
+ {
+  "id": "breathing-layout",
+  "title": "Breathing Layout",
+  "section": "originals",
+  "description": "Attention-aware density — a dashboard that reads how you move: idle, unhurried pointing keeps it a spacious editorial page with big serif numbers; fast, darting, back-and-forth movement compacts the very same DOM into a dense, mono, scan-friendly grid. Why it's new: layout density is driven by an inferred attention signal (speed + direction reversals, inhaling fast and exhaling slowly, with hysteresis), and every tile FLIPs on its own spring so the grid breathes instead of snapping.",
+  "tags": [
+   "original",
+   "layout",
+   "flip",
+   "spring",
+   "adaptive",
+   "density",
+   "dashboard",
+   "grid"
+  ],
+  "heavy": false,
+  "stageHeight": 600,
+  "props": [
+   {
+    "name": "data-min (per tile)",
+    "default": "0 | 1 | 2",
+    "desc": "The density level at which a tile appears: 0 always, 1 from focused, 2 only when busy."
+   },
+   {
+    "name": "UP / DOWN",
+    "default": "0.34,0.62 / 0.16,0.42",
+    "desc": "Attention thresholds to enter and leave each level; the gap between them is the hysteresis that stops flicker."
+   },
+   {
+    "name": "data-s (sparklines)",
+    "default": "comma list",
+    "desc": "Values for each tile's sparkline, drawn as a non-scaling SVG polyline."
+   }
+  ],
+  "a11y": "A radio group (Auto / Calm / Focus / Busy, arrow keys move between them) lets anyone pick a density by hand and pins it; the state word is a polite live region; the same DOM is re-flowed, so reading order never changes; reduced motion swaps the spring FLIP for an instant re-flow and stops the breathing indicator.",
+  "usage": "Put any grid of cards inside .bl-grid, give each a data-min level, and describe the three densities with plain CSS keyed on [data-d=\"0|1|2\"] (spans, type, what's hidden). The script only measures, toggles data-d and springs each card from its old box to its new one. Feed the attention model from whatever signal your product has — pointer kinematics, scroll velocity, an incident flag — and always keep the manual control so users can pin the density they prefer.",
+  "order": 17,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/breathing-layout.jpg"
  },
  {
   "id": "buttons",
@@ -840,6 +931,49 @@
   "thumb": "thumbs/drag-throw.jpg"
  },
  {
+  "id": "dust-settle",
+  "title": "Dust Settle",
+  "section": "originals",
+  "description": "Idle Dust: stop moving and fine grains drift down through a shaft of window light, landing on the top edges of cards and the shoulders of the headline's letters, piling at their angle of repose in a per-ledge height map. Move, scroll or tap and it all puffs off — and a little note tells you how long you were gone.",
+  "tags": [
+   "original",
+   "idle",
+   "away",
+   "particles",
+   "canvas",
+   "physics",
+   "sandpile",
+   "presence",
+   "toast"
+  ],
+  "heavy": true,
+  "stageHeight": 520,
+  "props": [
+   {
+    "name": "data-ds-surface",
+    "default": "—",
+    "desc": "Dust settles along this element's top edge (inset by its corner radius)."
+   },
+   {
+    "name": "data-ds-text",
+    "default": "—",
+    "desc": "Dust settles on each line of this text, at the tops of the lowercase letters."
+   },
+   {
+    "name": "IDLE_AFTER",
+    "default": "1600ms",
+    "desc": "Stillness before dust starts to fall (raise to 30–120s in a real product)."
+   }
+  ],
+  "a11y": "The canvas is aria-hidden; the idle clock is a role=timer and the 'welcome back' note is a polite status. Reduced motion skips falling and puffing entirely: after the idle delay a still layer of dust fades in, and any input fades it out.",
+  "usage": "Mark card tops with `data-ds-surface` and headlines with `data-ds-text`, drop the canvas over the board and call `mount(root)`. Ledges are read from the DOM once per resize (never in the loop); settled grains are baked into an offscreen layer so only airborne ones cost anything, capped at 3,200 (1,100 on touch, DPR ≤ 1.5). Use it for idle/away states on dashboards, kiosks or reading apps: the dust is a soft, honest 'this is stale' signal, and the shake-off is the natural moment for a 'while you were away' summary.",
+  "order": 9,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/dust-settle.jpg"
+ },
+ {
   "id": "easing-curves",
   "title": "Easing Curves",
   "section": "physics",
@@ -1158,6 +1292,43 @@
   "thumb": "thumbs/fluid-cursor.jpg"
  },
  {
+  "id": "gesture-glyphs",
+  "title": "Ink Commands",
+  "section": "originals",
+  "description": "Ink Commands — draw a glyph anywhere and the interface obeys: circle searches, check completes, zigzag undoes, arrow moves on. Why it's new: the ink is a real nib (speed and pressure set its width), a hand-written $1-style recognizer reads it, and the stroke itself springs point-by-point into its icon on a lime seal and flies to the thing it commands; a glyph it doesn't know shakes its head and evaporates.",
+  "tags": [
+   "original",
+   "gesture",
+   "ink",
+   "recognizer",
+   "canvas",
+   "spring",
+   "commands",
+   "pen"
+  ],
+  "heavy": false,
+  "stageHeight": 500,
+  "props": [
+   {
+    "name": "threshold",
+    "default": "0.83",
+    "desc": "Recognizer confidence (0–1) needed before a glyph runs; lower is more forgiving, higher more literal."
+   },
+   {
+    "name": "GHOST / ICONS",
+    "default": "4 glyphs",
+    "desc": "Each command has a recognizer template set, an icon polyline it morphs into, and a ghost path used by the keyboard buttons."
+   }
+  ],
+  "a11y": "Every glyph has a real button that ghost-writes it (so keyboard and screen-reader users get the same commands), results are announced in a polite live region, touch drawing is limited to the task card so the page still scrolls, and reduced motion runs commands instantly with a short ink fade instead of the morph and flight.",
+  "usage": "Use it as a power-user shortcut layer over lists, editors and canvases: drop the canvas over any region, keep the recognizer (recognizer.js, ~3 kB, no dependencies) and map each glyph name to your own handler in act(). Add a glyph by adding template polylines plus an icon to morph into. Keep a visible button for every gesture — the ink is the shortcut, never the only door.",
+  "order": 16,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/gesture-glyphs.jpg"
+ },
+ {
   "id": "glass-panel",
   "title": "Glass Panel 2.0",
   "section": "lighting",
@@ -1301,6 +1472,50 @@
   "thumb": "thumbs/gradients.jpg"
  },
  {
+  "id": "gravity-well",
+  "title": "Gravity Well",
+  "section": "originals",
+  "description": "Hold to Orbit: press and hold anywhere and a point mass grows under your finger, bending the paper's grid into a funnel. Tags and photos inside its widening reach lift off their slots and fall into real orbits (softened 1/r², drag, a hard core, body–body repulsion); let go and each one slingshots home on a spring with a small overshoot — or, in Shuffle, into somebody else's slot.",
+  "tags": [
+   "original",
+   "physics",
+   "n-body",
+   "orbit",
+   "hold",
+   "long-press",
+   "shuffle",
+   "spring",
+   "tags",
+   "gallery"
+  ],
+  "heavy": false,
+  "stageHeight": 520,
+  "props": [
+   {
+    "name": "on release",
+    "default": "home",
+    "desc": "home: everything returns to its own slot · shuffle: orbiting items are re-dealt into each other's slots (a physical shuffle)."
+   },
+   {
+    "name": ".gw-item",
+    "default": "—",
+    "desc": "Anything inside a .gw-slot becomes a body; size sets its collision radius."
+   },
+   {
+    "name": "G / SOFT2 / hold delay",
+    "default": "6.2e6 / 34² / 170ms",
+    "desc": "Constants at the top of script.js: well strength, softening, and how long a touch must stay still before it counts as a hold (so pages still scroll)."
+   }
+  ],
+  "a11y": "Items stay real buttons in DOM order (re-ordered for real after a shuffle). Holding Space on the field — or on a focused tag — creates the well there; a polite live region reports how many items returned or were reshuffled. Touch needs a 170ms still hold, so swipes keep scrolling. Reduced motion: no orbits — nearby items are outlined and lean 6px toward the press, then settle back (shuffle still re-orders, instantly).",
+  "usage": "Wrap tags, filters or thumbnails in `.gw-grid > .gw-slot > .gw-item` inside a `.gw-field` and call `mount(root)`. Slots are read once per resize with a transform-free offset chain, then everything moves with transforms only. Use it as a playful 'explore' or 'shuffle' gesture on a tag cloud, a moodboard or a gallery: hold to stir, release to tidy — and in Shuffle mode the release is your new random order, already animated.",
+  "order": 8,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/gravity-well.jpg"
+ },
+ {
   "id": "holo-card",
   "title": "Holo Card",
   "section": "effects",
@@ -1394,6 +1609,143 @@
   "thumb": "thumbs/image-distortion.jpg"
  },
  {
+  "id": "ink-bleed",
+  "title": "Wet Ink Type",
+  "section": "originals",
+  "description": "A headline that is still wet. Linger on it and water wicks out along the paper's own fibres, dragging iron-gall ink into feathered, direction-biased bleeds; then the sheet dries, blue-black sheen fading to warm matte. Not a filter: a real anisotropic diffusion of water and pigment through a fibre field.",
+  "tags": [
+   "original",
+   "ink",
+   "diffusion",
+   "simulation",
+   "typography",
+   "canvas",
+   "editorial",
+   "hover",
+   "paper"
+  ],
+  "heavy": true,
+  "stageHeight": 480,
+  "props": [
+   {
+    "name": "data-paper",
+    "default": "cotton",
+    "desc": "cotton | laid | blotter — fibre direction, anisotropy, absorbency and drying time."
+   },
+   {
+    "name": "PAD",
+    "default": "30",
+    "desc": "Bleed margin in px around the type box (script constant)."
+   },
+   {
+    "name": "SUB / RATE",
+    "default": "3 / 0.105",
+    "desc": "Sim substeps per frame and diffusion rate; raise SUB for faster wicking."
+   },
+   {
+    "name": "WET / DRY",
+    "default": "rgb(24 34 68) / rgb(27 23 19)",
+    "desc": "Fresh and oxidised ink colours; the sheen and the shift between them are computed per cell."
+   }
+  ],
+  "a11y": "The headline stays real, selectable DOM text (the ink canvas is aria-hidden and pointer-transparent); paper and reset are labelled buttons with aria-pressed; reduced motion skips the intro and the live wicking, and a tap instead lays down one quiet, already-dried bleed.",
+  "usage": "Use it for the one headline that deserves a moment: an editorial hero, a signature, a 'thank you' on a success page. Wrap any heading in `.ib-type` with an `.ib-ink` canvas beside it and call `mount(root)`; the script redraws the heading's own word boxes as an ink mask, so any font, size or wrap works. Water only goes where the pointer lingers, so the bleed is bounded and the page always returns to calm; 'New sheet' wipes it. The grid is capped at ~40k cells (14k on touch) and sleeps when the paper is dry, so it costs nothing at rest.",
+  "order": 1,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/ink-bleed.jpg"
+ },
+ {
+  "id": "iron-filings",
+  "title": "Iron Filings",
+  "section": "originals",
+  "description": "Magnetic Field UI: every button on the page is a magnet pole and a few thousand ink filings lie in its field. Hover a button and its pole flips to a strong sink — the filings torque round (fastest where the field is strongest, so it ripples outward) until the whole page points at the action. Attention without a single glow.",
+  "tags": [
+   "original",
+   "canvas",
+   "field-lines",
+   "magnetism",
+   "cta",
+   "attention",
+   "physics",
+   "hover"
+  ],
+  "heavy": true,
+  "stageHeight": 540,
+  "props": [
+   {
+    "name": "data-if-pole",
+    "default": "(any button)",
+    "desc": "Marks an element as a magnet pole. Hover / focus / tap makes it the sink every filing turns toward."
+   },
+   {
+    "name": "data-if-primary",
+    "default": "first pole",
+    "desc": "The pole the field rests on when nothing is hovered — usually your one CTA."
+   },
+   {
+    "name": "data-if-block",
+    "default": "—",
+    "desc": "Keep-out zone: no filings are laid under this element (headlines, body copy)."
+   },
+   {
+    "name": "data-if-label",
+    "default": "—",
+    "desc": "Name used in the live readout and the polite screen-reader announcement."
+   }
+  ],
+  "a11y": "The canvas is aria-hidden decoration; poles are real buttons, keyboard focus moves the field exactly like hover and a polite live region names the pole. Reduced motion draws the aligned field once and redraws it instantly on hover/focus — no swing, no cursor pole, no loop.",
+  "usage": "Tag any buttons with `data-if-pole` (and your main CTA with `data-if-primary`), drop the canvas behind them and call `mount(root)`. Each filing is a damped torsion spring driven by B = Σ q(p − c)/(r² + ε²), so a hovered pole flips sign and pulls the whole page's grain toward it. Use it on landing heroes, pricing pages or empty states where you want the eye to travel to one action without glows or bouncing arrows; filings cap at 4,200 (1,500 on touch, DPR ≤ 1.5), pause offscreen and sleep when the field is still. Tap empty paper to shake them.",
+  "order": 7,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/iron-filings.jpg"
+ },
+ {
+  "id": "light-leak",
+  "title": "Light Leak Cursor",
+  "section": "originals",
+  "description": "The cursor is a gap in the camera back. Where it lingers over a photo, light accumulates in a low-res exposure buffer and burns a warm-to-lime leak into the emulsion; it halates along the film, saturates, and recovers over seconds like film. A fast pass leaves only a thin streak. Hover that rewards attention instead of a glow that follows you around.",
+  "tags": [
+   "original",
+   "cursor",
+   "hover",
+   "canvas",
+   "photography",
+   "gallery",
+   "film",
+   "simulation"
+  ],
+  "heavy": true,
+  "stageHeight": 540,
+  "props": [
+   {
+    "name": "data-iso",
+    "default": "400",
+    "desc": "Film speed: 100 (slow burn, long memory) · 400 · 1600 (hot, quick to recover)."
+   },
+   {
+    "name": "CELL (script)",
+    "default": "6",
+    "desc": "Pixels per exposure cell. Bigger = softer and cheaper; the field is capped at 14k cells."
+   },
+   {
+    "name": "tone stops (script)",
+    "default": "red → amber → lime",
+    "desc": "The colour curve energy is mapped through before it is screened over the photo."
+   }
+  ],
+  "a11y": "Frames are focusable figures with real alt text; focusing one lets light in from its top-right edge, and the canvases are aria-hidden. Touch: press and hold a frame (page scrolling still works); with no pointer a slow ghost light wanders the strip. Reduced motion: no simulation, just a still warm fog on the frame you hover or focus.",
+  "usage": "Put any photos in `.ll-frame` figures (each with an empty canvas) inside `.ll-film` and mount(root). One shared exposure field spans the strip, so a leak can creep from one frame into the next; each frame draws its own slice, clipped by its border radius. Use it for gallery hover, photography portfolios and case-study covers, and tune data-iso for how long the burn lingers.",
+  "order": 15,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/light-leak.jpg"
+ },
+ {
   "id": "lightbox",
   "title": "Gallery Lightbox",
   "section": "data",
@@ -1466,6 +1818,49 @@
   "react": true,
   "usesCore": true,
   "thumb": "thumbs/line-draw.jpg"
+ },
+ {
+  "id": "liquid-type-cursor",
+  "title": "Melting Letters",
+  "section": "originals",
+  "description": "Melting Letters — a big Fraunces word that behaves like warm wax under the cursor: the glyphs slump, their feet grow beads that neck, pinch off and fall, and the wax pools on a lime shelf before the word sets again. Why it's new: it's not a hover distortion but a small material sim — a 1D heat field (source, diffusion, cooling) drives viscous creep of every glyph column, and drips are metaballs with gravity that spread into pools.",
+  "tags": [
+   "original",
+   "typography",
+   "canvas",
+   "physics",
+   "heat",
+   "metaball",
+   "drip",
+   "hero",
+   "404"
+  ],
+  "heavy": true,
+  "stageHeight": 500,
+  "props": [
+   {
+    "name": "data-word",
+    "default": "melt",
+    "desc": "The word to melt (short words read best: a hero word, 404, oops)."
+   },
+   {
+    "name": "Heat lamp",
+    "default": "off",
+    "desc": "Button that sweeps an automatic heat source across the word — the touch and keyboard way to melt it."
+   },
+   {
+    "name": "GOLD / maxD",
+    "default": "0.45 / 0.22em",
+    "desc": "Where along the glyph the sag begins, and how far a fully molten column may slump."
+   }
+  ],
+  "a11y": "The word is exposed once as role=img with its text as the label; the canvases are aria-hidden; the heat lamp and word buttons are real toggle buttons, so it can be melted without a pointer; touch drags only heat horizontally and leave vertical scrolling alone; reduced motion renders a still, already-melted sculpture with no loop.",
+  "usage": "Use it for a hero word, an empty state or a 404 — anywhere a single word should feel physical. Set data-word, keep words short, and the script fits the type to the stage, samples the glyph feet from the rendered font and runs only while something is warm (it idles to zero work once the wax has set and sleeps offscreen). Pair it with a calm caption; the melt is the joke, not the message.",
+  "order": 18,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/liquid-type-cursor.jpg"
  },
  {
   "id": "loaders",
@@ -1758,6 +2153,49 @@
   "react": true,
   "usesCore": true,
   "thumb": "thumbs/neumorphism.jpg"
+ },
+ {
+  "id": "origami-menu",
+  "title": "Folding Menu",
+  "section": "originals",
+  "description": "The page itself folds like a map to reveal the menu underneath: five rigid facets hinged in alternating valleys and ridges, with the first crease placed exactly where you grabbed. New because drawers slide in from somewhere else; here the content you were reading becomes the closing gesture, and pulling it back down unfolds it.",
+  "tags": [
+   "original",
+   "navigation",
+   "menu",
+   "drawer",
+   "3d",
+   "paper",
+   "drag",
+   "spring",
+   "mobile"
+  ],
+  "heavy": false,
+  "stageHeight": 520,
+  "props": [
+   {
+    "name": "N (script)",
+    "default": "5",
+    "desc": "Number of facets the page is cut into. Odd numbers end on a valley, which stacks flattest."
+   },
+   {
+    "name": "MAX (script)",
+    "default": "84°",
+    "desc": "Fold angle when fully open. Higher packs the bundle thinner; 90° hides the page entirely."
+   },
+   {
+    "name": "creasesFor(g)",
+    "default": "one crease at the grab point",
+    "desc": "Exported helper that lays out N-1 creases with one exactly at fraction g of the page height."
+   }
+  ],
+  "a11y": "A real button (aria-expanded, aria-controls) toggles the fold; Escape closes and returns focus; the menu is inert while covered and links are plain anchors; facets are aria-hidden copies while the original page stays readable to screen readers; a polite live region says open/closed. Reduced motion snaps between flat and folded with no in-between frames.",
+  "usage": "Put your page markup in `.om-page` inside `.om-sheet`, your nav in `.om-menu`, and call `mount(root)`. The script clones the page into hinged facets and drives them with a spring: drag up anywhere on the page to fold (the crease follows your grab), flick or pass halfway to commit, drag the bundle down or tap it to unfold. Use it as a mobile menu or drawer replacement where the content folding away tells people exactly where it went and how to get it back.",
+  "order": 10,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/origami-menu.jpg"
  },
  {
   "id": "otp-input",
@@ -2086,6 +2524,49 @@
   "thumb": "thumbs/range-slider.jpg"
  },
  {
+  "id": "receipt-toast",
+  "title": "Thermal Receipts",
+  "section": "originals",
+  "description": "Notifications print out of a slot as thermal receipt paper, one stepper-motor line at a time, hang and sway on their own weight, and tear off along a jagged perforation with a swipe; the torn piece flutters away under real gravity, drag and lift and lands on a spike. New because toasts vanish on a timer; a receipt stays until you decide it is done, and dismissing it feels like finishing something.",
+  "tags": [
+   "original",
+   "notifications",
+   "toast",
+   "feedback",
+   "paper",
+   "physics",
+   "pendulum",
+   "swipe",
+   "tear"
+  ],
+  "heavy": false,
+  "stageHeight": 540,
+  "props": [
+   {
+    "name": "data-rt-print",
+    "default": "order | payout | refund",
+    "desc": "Any button with this attribute prints that receipt template; queues while the printer is busy."
+   },
+   {
+    "name": "TEAR (script)",
+    "default": "92",
+    "desc": "Pixels of drag tension that rip the perforation. A fast flick past 30% tears early."
+   },
+   {
+    "name": "MAX_HANGING (script)",
+    "default": "4",
+    "desc": "Receipts that can hang at once; the oldest drops onto the spike by itself beyond that."
+   }
+  ],
+  "a11y": "Receipts are focusable list items with a full text label; Delete, Backspace or Enter tears the focused one and moves focus up the strip; every new print and tear is announced in a polite live region; the printer and spike are aria-hidden. Reduced motion prints each receipt whole, drops the sway and fades torn pieces straight onto the spike.",
+  "usage": "Call `mount(root)` and trigger prints with `data-rt-print` buttons (or extend `template()` with your own line arrays: header, rule, item rows, total, stamp, barcode). Each receipt is plain DOM, so its text stays selectable and readable. Use it for order, payout or activity notifications where people should acknowledge each item: tearing one also tears everything older below it, exactly like paper, so clearing a backlog is one swipe.",
+  "order": 11,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/receipt-toast.jpg"
+ },
+ {
   "id": "reduced-motion",
   "title": "Reduced Motion Strategy",
   "section": "physics",
@@ -2229,6 +2710,47 @@
   "react": true,
   "usesCore": false,
   "thumb": "thumbs/scroll-scrub.jpg"
+ },
+ {
+  "id": "shutter-scroll",
+  "title": "Shutter Speed",
+  "section": "originals",
+  "description": "Scroll velocity becomes exposure time. A gentle scroll stays at 1/1000 and pin-sharp; a fling opens the shutter toward 1/8 and photos and type smear along the scroll axis (Y-only Gaussian blur, length = velocity × exposure) with faint ghost exposures trailing behind. Stop, and a soft focus-pull brings the frame back. Motion blur as honest feedback about speed, not decoration.",
+  "tags": [
+   "original",
+   "scroll",
+   "velocity",
+   "motion-blur",
+   "svg-filter",
+   "photography",
+   "feed"
+  ],
+  "heavy": false,
+  "stageHeight": 540,
+  "props": [
+   {
+    "name": "STOPS (script)",
+    "default": "1000 … 8",
+    "desc": "The shutter ladder the readout snaps to; the blur itself is continuous."
+   },
+   {
+    "name": "90 px/s (script)",
+    "default": "one stop per doubling",
+    "desc": "Velocity at which the shutter opens one stop; raise it for calmer feeds."
+   },
+   {
+    "name": "--ss-filter",
+    "default": "none",
+    "desc": "Written by the script while moving; apply it to anything else that should smear with the feed."
+   }
+  ],
+  "a11y": "The feed is a focusable, labelled scroll region (keyboard and screen-reader scrolling work normally); the readout is decorative text and the Fling button is a real button. Blur only exists while moving and is removed at rest; with reduced motion there is no blur or focus-pull at all, the shutter readout still reports speed, and Fling jumps a page instead of animating.",
+  "usage": "Wrap your feed in `.ss-viewport > .ss-track` and mark each photo or text block `.ss-item`; mount(root) finds the inner scroller, measures its velocity every frame, and only the items in view carry the SVG filter, so long feeds stay cheap. Use it for photo-heavy feeds, portfolios and lookbooks where scroll speed should feel physical; drop the readout panel if you only want the blur.",
+  "order": 14,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/shutter-scroll.jpg"
  },
  {
   "id": "spacing-scale",
@@ -2411,6 +2933,55 @@
   "thumb": "thumbs/stagger-system.jpg"
  },
  {
+  "id": "stamp-press",
+  "title": "Rubber Stamp Button",
+  "section": "originals",
+  "description": "A confirm button that leaves evidence. Hold to load the rubber (hold time becomes ink density), press off-centre to lean the impression, slide to smudge it; release for a sprung rebound and a real inked mark on the receipt beneath, built per pixel from the die, a pressure plane, a blotchy pad and the paper's tooth. Marks dry lighter, pile up and slowly fade, and the pad runs dry.",
+  "tags": [
+   "original",
+   "button",
+   "confirm",
+   "approve",
+   "feedback",
+   "canvas",
+   "press",
+   "hold",
+   "receipt",
+   "paper"
+  ],
+  "heavy": false,
+  "stageHeight": 520,
+  "props": [
+   {
+    "name": "data-die",
+    "default": "approved",
+    "desc": "approved | paid | done — the die art (ring text, centre word, today's date) and the button label."
+   },
+   {
+    "name": "FULL_MS",
+    "default": "950",
+    "desc": "Hold time for a fully loaded die; a quick tap still inks at ~22%."
+   },
+   {
+    "name": "MAX_MARKS",
+    "default": "9",
+    "desc": "Impressions kept on the slip before the oldest is dropped."
+   },
+   {
+    "name": "INK",
+    "default": "rgb(24 23 20)",
+    "desc": "Ink colour; impressions multiply onto the paper, so type underneath stays legible."
+   }
+  ],
+  "a11y": "The stamp is a real button with a descriptive label; Space or Enter held down loads it and key-up stamps, so keyboard users get the same density; signed rows update an aria-live list; reduced motion drops the rebound, the thunk and the tear, and marks appear already dry.",
+  "usage": "Use it for decisions that deserve weight: approving an invoice, signing off a release, marking something paid or done, with the receipt as the audit trail. Call `mount(root)`; each press signs the next `[data-sp-row]` and writes its time, so wire your real request to the same place and only stamp once it succeeds. Swap the die art in `DIES`; everything else (lean, slip, pad wear, drying) comes from how the person pressed.",
+  "order": 3,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/stamp-press.jpg"
+ },
+ {
   "id": "stepper",
   "title": "Stepper, Breadcrumbs & Scroll Progress",
   "section": "navigation",
@@ -2482,6 +3053,96 @@
   "react": true,
   "usesCore": true,
   "thumb": "thumbs/sticky-story.jpg"
+ },
+ {
+  "id": "string-nav",
+  "title": "Plucked Navigation",
+  "section": "originals",
+  "description": "Navigation you can play: each item hangs from the ceiling on a verlet string, so sweeping the pointer across plucks them — the string rings with a decaying standing wave while the tag swings as a real hinged pendulum — and pulling a tag like a light cord switches the page. Nav as an instrument, not a list.",
+  "tags": [
+   "original",
+   "navigation",
+   "verlet",
+   "physics",
+   "pendulum",
+   "string",
+   "sound",
+   "karplus-strong",
+   "svg"
+  ],
+  "heavy": false,
+  "stageHeight": 500,
+  "props": [
+   {
+    "name": ".sn-tag[data-title / data-body]",
+    "default": "per item",
+    "desc": "The section each string opens: headline (HTML allowed for <em>) and body copy."
+   },
+   {
+    "name": ".sn-tag[data-img / data-cap / data-meta]",
+    "default": "hall · …",
+    "desc": "Photo key from /assets/img, the plate caption aside and its mono meta."
+   },
+   {
+    "name": "LENGTHS / PITCH",
+    "default": "0.62, 0.86 … / 392, 330 … Hz",
+    "desc": "Relative drop of each string and the Karplus-Strong pitch it rings at (shorter strings ring higher)."
+   },
+   {
+    "name": "Sound switch",
+    "default": "off",
+    "desc": "Opt-in: no AudioContext exists until the switch is turned on inside a click."
+   }
+  ],
+  "a11y": "A real <nav> of buttons with aria-current; arrow keys / Home / End move focus (and give the string a little pluck), Enter or Space pulls the cord; the page copy is an aria-live region. Reduced motion hangs the strings dead still and swaps sections with a short fade.",
+  "usage": "Use it where a site has 3–7 top-level sections and some personality to spare: portfolio headers, studio sites, a playful docs index. Each `.sn-tag` button carries its section's copy in data attributes; swap `go()` for your router call to navigate for real. Strings are an SVG overlay driven by a 12-point verlet chain each, the loop sleeps when everything is still, pauses offscreen and on hidden tabs, and the optional sound is a per-string Karplus-Strong pluck panned to its position.",
+  "order": 4,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/string-nav.jpg"
+ },
+ {
+  "id": "sundial-theme",
+  "title": "Sundial Theme",
+  "section": "originals",
+  "description": "Theming by the real sun: a solar-position model reads your local clock, a gnomon casts a true shadow, every card's shadow points away from the sun's actual azimuth (length = height ÷ tan altitude), light warms at golden hour and turns to paper-moonlight at night. Switching day/night sweeps the gnomon's shadow around the page as the transition — dark mode as an event, not a toggle.",
+  "tags": [
+   "original",
+   "theming",
+   "dark-mode",
+   "light",
+   "shadow",
+   "time",
+   "ambient",
+   "physics"
+  ],
+  "heavy": false,
+  "stageHeight": 540,
+  "props": [
+   {
+    "name": "data-lat",
+    "default": "30",
+    "desc": "Latitude in degrees (negative = south). Sets how high the sun climbs and the shape of the day curve."
+   },
+   {
+    "name": "data-lon",
+    "default": "auto",
+    "desc": "Longitude in degrees east; auto uses the centre of the visitor's time zone (offset × 15°)."
+   },
+   {
+    "name": "--z (per card)",
+    "default": "1",
+    "desc": "How high a card floats above the desk: shadow length and penumbra scale with it."
+   }
+  ],
+  "a11y": "The 24h strip is a role=slider (arrows ±15 min, PgUp/PgDn ±1 h, Home/End) with a spoken value text; the theme switch is an aria-pressed button group; decorative desk is aria-hidden and the sweep clone is inert. Reduced motion: shadows and palette jump to the chosen time and the theme changes without the sweep.",
+  "usage": "Mount it and the scene follows the visitor's clock with no permission prompt (no geolocation: longitude comes from the time zone, latitude from data-lat). In a product, read the four CSS variables it writes (--sd-dx/--sd-dy shadow vector, --sd-bl blur, --sd-lc light colour) on any element and give cards a --z: your whole UI then casts shadows from the real sun. Use Auto for ambient day/night theming of dashboards, reading apps or a portfolio, and keep the Day/Night override for people who disagree with astronomy.",
+  "order": 13,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/sundial-theme.jpg"
  },
  {
   "id": "swipe-dismiss",
@@ -2590,6 +3251,140 @@
   "react": true,
   "usesCore": true,
   "thumb": "thumbs/tag-input.jpg"
+ },
+ {
+  "id": "tension-slider",
+  "title": "Rubber-band Slider",
+  "section": "originals",
+  "description": "A range control made of an elastic band stretched between two pegs: the thumb rides on the band, so dragging deforms it into two taut spans that visibly thin as they stretch, over-pulling past an end or off-axis stores tension with rubbery resistance, and letting go snaps it home with overshoot while each span twangs at a pitch set by its tension. Limits you can feel, not just read.",
+  "tags": [
+   "original",
+   "inputs",
+   "slider",
+   "range",
+   "elastic",
+   "spring",
+   "physics",
+   "aria",
+   "svg"
+  ],
+  "heavy": false,
+  "stageHeight": 460,
+  "props": [
+   {
+    "name": "data-min / data-max / data-value",
+    "default": "1 / 100 / 24",
+    "desc": "Range and starting value (integers; the thumb snaps to whole steps on release)."
+   },
+   {
+    "name": "data-unit / data-rate",
+    "default": "seats / 16",
+    "desc": "Unit used in the label and aria-valuetext, and an optional price per unit for the readout."
+   },
+   {
+    "name": "MAX_PULL / MAX_LIFT",
+    "default": "64 / 48 px",
+    "desc": "How far the band gives past an end and off-axis before the rubber curve flattens out."
+   }
+  ],
+  "a11y": "The thumb is a focusable role=slider with aria-valuemin/max/now and a spoken valuetext (\"24 seats, $384 per month\"); arrows step by 1, PageUp/PageDown by a tenth, Home/End jump to the ends, and pressing past a limit gives a small rubbery bump. Reduced motion keeps the band and the readout but drops overshoot, twang and off-axis pull.",
+  "usage": "Use it wherever a limit matters and should be felt: seat counts, budgets, volume, zoom. Set the range on `[data-ts-track]`, listen for the aria-valuenow change (or wire `setValue` to your state) and restyle the band with the `.ts-lo` / `.ts-hi` strokes. The band is two SVG quadratic spans, the loop only runs while something is moving and stops the moment the springs settle.",
+  "order": 6,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/tension-slider.jpg"
+ },
+ {
+  "id": "thread-stitch",
+  "title": "Sewn Reveal",
+  "section": "originals",
+  "description": "Onboarding progress, sewn. A needle runs a real over-under running stitch from step to step and ties a cross-stitch at each one, trailing a slack verlet thread; finish and the knot pulls tight. Undo is physical: drag the loose end and, past a tension threshold, the thread drags the needle back out, unpicking one stitch at a time.",
+  "tags": [
+   "original",
+   "onboarding",
+   "progress",
+   "stepper",
+   "verlet",
+   "rope",
+   "svg",
+   "drag",
+   "undo",
+   "textile"
+  ],
+  "heavy": false,
+  "stageHeight": 520,
+  "props": [
+   {
+    "name": "[data-ts-step] items",
+    "default": "4",
+    "desc": "Each list item is a node; the route, cross-stitches and labels are laid out from however many you add."
+   },
+   {
+    "name": "STITCH / GAP",
+    "default": "10 / 6",
+    "desc": "Length of a stitch over the cloth and of the hidden run under it (px)."
+   },
+   {
+    "name": "PULL_STITCH / PULL_KNOT",
+    "default": "34 / 74",
+    "desc": "Stretch in px needed to unpick one stitch and to slip the final knot: the 'resistance'."
+   },
+   {
+    "name": "SPEED",
+    "default": "15",
+    "desc": "Stitches per second while sewing."
+   }
+  ],
+  "a11y": "Steps are a real ordered list; the thread end is a focusable button (Enter, Space or Backspace unpicks the last step) and the primary action is a labelled button whose text says what it will do; reduced motion places stitches without needle travel and skips the flicks.",
+  "usage": "Use it where progress should feel earned and reversible: onboarding checklists, multi-step forms, a 'profile complete' card or a signup-success moment. Put your steps in `.ts-steps` and call `mount(root)`; call the same logic your 'next' button uses whenever a real step completes, and treat an unpick (the read-out drops a step) as 'reopen this step'. The patch lays itself out horizontally above 520px and as a vertical seam on phones.",
+  "order": 2,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/thread-stitch.jpg"
+ },
+ {
+  "id": "tide-text",
+  "title": "Floating Type",
+  "section": "originals",
+  "description": "A headline that floats: every letter is a buoyant body riding a water line simulated as a 1D wave equation, so taps drop a stone that sends real ripples (they travel, reflect and interfere), scroll speed builds a swell, and letters bob, tilt with the local slope and splash when a big hit throws them. Drawn as an ink engraving, with lime only where the stone lands.",
+  "tags": [
+   "original",
+   "text",
+   "headline",
+   "wave-equation",
+   "physics",
+   "buoyancy",
+   "canvas",
+   "404"
+  ],
+  "heavy": false,
+  "stageHeight": 500,
+  "props": [
+   {
+    "name": "data-preset",
+    "default": "404",
+    "desc": "404 | hero — headline, eyebrow, body and CTA copy (see PRESETS in script.js to add your own)."
+   },
+   {
+    "name": "[data-tt-word] data-italic",
+    "default": "at,sea.",
+    "desc": "Comma-separated words set in italic Fraunces."
+   },
+   {
+    "name": "K / DAMP",
+    "default": "0.24 / 0.988",
+    "desc": "Wave speed² and per-substep damping of the water column; lower DAMP = calmer sea."
+   }
+  ],
+  "a11y": "The headline keeps its text in aria-label (letter spans are aria-hidden); the water canvas is decorative and the CTA is a real link. Reduced motion freezes a gentle swell — the type still sits tilted on the line — and taps only leave a fading lime mark.",
+  "usage": "Made for the moments a product can afford a breath: a 404, a landing hero, an empty state. Put your headline in `[data-tt-word]` (or add a preset), keep it to one line of ~6–14 characters, and the letters will find the water line on their own. The water is ~60–200 columns with three substeps per frame, the canvas is capped at 1.5× DPR, spray is capped at 36 droplets and the loop stops offscreen and on hidden tabs.",
+  "order": 5,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/tide-text.jpg"
  },
  {
   "id": "tilt-card",

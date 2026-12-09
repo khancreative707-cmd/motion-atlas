@@ -1,0 +1,67 @@
+/* Light Leak — the cursor is a gap in the camera back; light burns into the emulsion and slowly recovers. */
+.ma-light-leak { --ll-e: cubic-bezier(.23, 1, .32, 1); --ll-base: #0e0e0c; position: relative; min-height: 540px; height: 100%; box-sizing: border-box;
+  display: flex; flex-direction: column; gap: 16px; padding: 56px clamp(16px, 3vw, 30px) 18px; color: var(--ma-fg); font-family: var(--ma-font-sans); }
+
+.ma-light-leak .ll-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
+.ma-light-leak .ll-copy { min-width: 0; }
+.ma-light-leak .ll-eyebrow { margin: 0 0 12px; font: 500 11px/1 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-light-leak .ll-title { margin: 0; max-width: 13ch; font: 540 clamp(2rem, 1.1rem + 2.7vw, 3.6rem)/.98 var(--ma-font-serif); font-variation-settings: 'opsz' 144; letter-spacing: -.035em; text-wrap: balance; }
+.ma-light-leak .ll-title em { font-weight: 430; color: var(--ma-fg-muted); }
+.ma-light-leak .ll-side { display: flex; flex-direction: column; align-items: flex-end; gap: 12px; flex: none; }
+.ma-light-leak .ll-read { display: flex; margin: 0; border-top: 1px solid var(--ma-border); border-bottom: 1px solid var(--ma-border); }
+.ma-light-leak .ll-read div { padding: 9px 14px 9px 0; min-width: 76px; }
+.ma-light-leak .ll-read div + div { padding-left: 14px; border-left: 1px solid var(--ma-border); }
+.ma-light-leak .ll-read dt { font: 500 9.5px/1 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ma-fg-subtle); margin-bottom: 6px; }
+.ma-light-leak .ll-read dd { margin: 0; font: 500 12.5px/1 var(--ma-font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ma-light-leak .ll-ctrl { display: flex; gap: 8px; align-items: center; }
+.ma-light-leak .ll-seg { display: inline-flex; padding: 3px; gap: 2px; border-radius: 999px; background: var(--ma-surface); border: 1px solid var(--ma-border); }
+.ma-light-leak .ll-seg button, .ma-light-leak .ll-rewind { appearance: none; border: 0; cursor: pointer; border-radius: 999px; font: 500 10.5px/1 var(--ma-font-mono); letter-spacing: .08em; text-transform: uppercase;
+  transition: color .2s var(--ll-e), background-color .25s var(--ll-e), transform .14s var(--ll-e); }
+.ma-light-leak .ll-seg button { padding: 8px 11px; background: transparent; color: var(--ma-fg-muted); font-variant-numeric: tabular-nums; }
+.ma-light-leak .ll-seg button:hover { color: var(--ma-fg); }
+.ma-light-leak .ll-seg button[aria-pressed="true"] { background: var(--ma-signal); color: #171714; }
+.ma-light-leak .ll-rewind { display: inline-flex; align-items: center; gap: 6px; padding: 9px 13px; background: var(--ma-surface); color: var(--ma-fg); border: 1px solid var(--ma-border-strong); }
+.ma-light-leak .ll-rewind:hover { transform: translateY(-2px); }
+.ma-light-leak button:active { transform: scale(.965); }
+.ma-light-leak :focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 2px; }
+
+/* the strip: film base is film-coloured in every theme */
+.ma-light-leak .ll-film { position: relative; flex: 1; min-height: 250px; display: flex; flex-direction: column; border-radius: 20px; overflow: hidden;
+  background: var(--ll-base); box-shadow: 0 0 0 1px rgb(255 255 255 / .04) inset, var(--ma-shadow-lg); }
+.ma-light-leak .ll-edge { position: relative; display: flex; justify-content: space-between; align-items: center; height: 30px; padding: 0 18px; flex: none;
+  font: 600 9px/1 var(--ma-font-mono); letter-spacing: .16em; color: rgb(242 241 234 / .4); text-transform: uppercase; }
+.ma-light-leak .ll-edge::before { content: ""; position: absolute; left: 6px; right: 6px; height: 9px; top: 50%; margin-top: -4.5px; pointer-events: none;
+  background: radial-gradient(closest-side, transparent, transparent) , repeating-linear-gradient(90deg, transparent 0 7px, rgb(242 241 234 / .1) 7px 17px, transparent 17px 24px);
+  -webkit-mask: repeating-linear-gradient(90deg, transparent 0 7px, #000 7px 17px, transparent 17px 24px); mask: repeating-linear-gradient(90deg, transparent 0 7px, #000 7px 17px, transparent 17px 24px);
+  border-radius: 2px; opacity: .9; }
+.ma-light-leak .ll-edge span { position: relative; padding: 0 6px; background: var(--ll-base); }
+.ma-light-leak .ll-frames { flex: 1; min-height: 0; display: grid; grid-template-columns: 1.55fr .72fr 1.2fr; gap: 10px; padding: 0 10px; }
+.ma-light-leak .ll-frame { position: relative; margin: 0; min-height: 0; overflow: hidden; border-radius: 6px; cursor: crosshair; outline-offset: 3px; isolation: isolate; }
+.ma-light-leak .ll-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(.92) contrast(1.04); }
+.ma-light-leak .f2 img { object-position: 50% 40%; }
+.ma-light-leak .ll-frame canvas { position: absolute; inset: 0; width: 100%; height: 100%; mix-blend-mode: screen; pointer-events: none; }
+.ma-light-leak .ll-frame figcaption { position: absolute; left: 10px; bottom: 9px; font: 600 9px/1 var(--ma-font-mono); letter-spacing: .14em; color: rgb(242 241 234 / .7); mix-blend-mode: difference; pointer-events: none; }
+/* static leak for reduced motion: a warm fog from the frame's edge */
+.ma-light-leak .ll-frame::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; mix-blend-mode: screen;
+  background: radial-gradient(70% 90% at 100% 20%, rgb(255 178 56 / .55), rgb(224 84 26 / .3) 40%, transparent 70%), radial-gradient(30% 40% at 96% 18%, rgb(208 255 65 / .5), transparent 70%);
+  transition: opacity .6s var(--ll-e); }
+.ma-light-leak .ll-frame.ll-lit::after { opacity: 1; }
+
+.ma-light-leak .ll-cap { margin: 0; font: 500 12.5px/1.3 var(--ma-font-sans); color: var(--ma-fg-subtle); }
+.ma-light-leak .ll-cap b { color: var(--ma-fg); font-weight: 600; }
+.ma-light-leak .ll-cap i { font: italic 450 13.5px/1.3 var(--ma-font-serif); color: var(--ma-fg-muted); }
+
+@media (max-width: 760px) {
+  .ma-light-leak { padding-top: 52px; }
+  .ma-light-leak .ll-head { flex-direction: column; align-items: stretch; gap: 14px; }
+  .ma-light-leak .ll-side { align-items: stretch; }
+  .ma-light-leak .ll-read div { flex: 1; min-width: 0; }
+  .ma-light-leak .ll-ctrl { justify-content: space-between; }
+  .ma-light-leak .ll-film { min-height: 340px; }
+  .ma-light-leak .ll-frames { grid-template-columns: 1fr 1fr; grid-template-rows: 1.2fr 1fr; }
+  .ma-light-leak .f1 { grid-column: 1 / -1; }
+  .ma-light-leak .ll-hide-s { display: none; }
+  .ma-light-leak .ma-scene-meta.tr { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .ma-light-leak .ll-frame::after { transition-duration: .2s; } }
+html[data-motion="reduced"] .ma-light-leak .ll-frame::after { transition-duration: .2s; }

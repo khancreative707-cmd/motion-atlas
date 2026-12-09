@@ -1,0 +1,17 @@
+{
+  "id": "receipt-toast",
+  "title": "Thermal Receipts",
+  "section": "originals",
+  "order": 11,
+  "description": "Notifications print out of a slot as thermal receipt paper, one stepper-motor line at a time, hang and sway on their own weight, and tear off along a jagged perforation with a swipe; the torn piece flutters away under real gravity, drag and lift and lands on a spike. New because toasts vanish on a timer; a receipt stays until you decide it is done, and dismissing it feels like finishing something.",
+  "tags": ["original", "notifications", "toast", "feedback", "paper", "physics", "pendulum", "swipe", "tear"],
+  "heavy": false,
+  "stageHeight": 540,
+  "props": [
+    { "name": "data-rt-print", "default": "order | payout | refund", "desc": "Any button with this attribute prints that receipt template; queues while the printer is busy." },
+    { "name": "TEAR (script)", "default": "92", "desc": "Pixels of drag tension that rip the perforation. A fast flick past 30% tears early." },
+    { "name": "MAX_HANGING (script)", "default": "4", "desc": "Receipts that can hang at once; the oldest drops onto the spike by itself beyond that." }
+  ],
+  "a11y": "Receipts are focusable list items with a full text label; Delete, Backspace or Enter tears the focused one and moves focus up the strip; every new print and tear is announced in a polite live region; the printer and spike are aria-hidden. Reduced motion prints each receipt whole, drops the sway and fades torn pieces straight onto the spike.",
+  "usage": "Call `mount(root)` and trigger prints with `data-rt-print` buttons (or extend `template()` with your own line arrays: header, rule, item rows, total, stamp, barcode). Each receipt is plain DOM, so its text stays selectable and readable. Use it for order, payout or activity notifications where people should acknowledge each item: tearing one also tears everything older below it, exactly like paper, so clearing a backlog is one swipe."
+}

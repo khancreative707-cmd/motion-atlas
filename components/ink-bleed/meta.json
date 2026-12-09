@@ -1,0 +1,18 @@
+{
+  "id": "ink-bleed",
+  "title": "Wet Ink Type",
+  "section": "originals",
+  "order": 1,
+  "description": "A headline that is still wet. Linger on it and water wicks out along the paper's own fibres, dragging iron-gall ink into feathered, direction-biased bleeds; then the sheet dries, blue-black sheen fading to warm matte. Not a filter: a real anisotropic diffusion of water and pigment through a fibre field.",
+  "tags": ["original", "ink", "diffusion", "simulation", "typography", "canvas", "editorial", "hover", "paper"],
+  "heavy": true,
+  "stageHeight": 480,
+  "props": [
+    { "name": "data-paper", "default": "cotton", "desc": "cotton | laid | blotter — fibre direction, anisotropy, absorbency and drying time." },
+    { "name": "PAD", "default": "30", "desc": "Bleed margin in px around the type box (script constant)." },
+    { "name": "SUB / RATE", "default": "3 / 0.105", "desc": "Sim substeps per frame and diffusion rate; raise SUB for faster wicking." },
+    { "name": "WET / DRY", "default": "rgb(24 34 68) / rgb(27 23 19)", "desc": "Fresh and oxidised ink colours; the sheen and the shift between them are computed per cell." }
+  ],
+  "a11y": "The headline stays real, selectable DOM text (the ink canvas is aria-hidden and pointer-transparent); paper and reset are labelled buttons with aria-pressed; reduced motion skips the intro and the live wicking, and a tap instead lays down one quiet, already-dried bleed.",
+  "usage": "Use it for the one headline that deserves a moment: an editorial hero, a signature, a 'thank you' on a success page. Wrap any heading in `.ib-type` with an `.ib-ink` canvas beside it and call `mount(root)`; the script redraws the heading's own word boxes as an ink mask, so any font, size or wrap works. Water only goes where the pointer lingers, so the bleed is bounded and the page always returns to calm; 'New sheet' wipes it. The grid is capped at ~40k cells (14k on touch) and sleeps when the paper is dry, so it costs nothing at rest."
+}

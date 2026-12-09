@@ -1,0 +1,68 @@
+.ma-iron-filings { --if-ease: cubic-bezier(.23, 1, .32, 1); position: relative; min-height: 540px; height: 100%; box-sizing: border-box;
+  color: var(--ma-fg); font-family: var(--ma-font-sans); background: var(--ma-canvas); }
+.ma-iron-filings.ma-scene::before { display: none; }
+.ma-iron-filings .if-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; pointer-events: none; }
+
+.ma-iron-filings .if-ui { position: relative; z-index: 2; min-height: 540px; box-sizing: border-box; display: flex; flex-direction: column;
+  padding: clamp(16px, 2.6vw, 26px) clamp(18px, 3.4vw, 40px) 64px; pointer-events: none; }
+.ma-iron-filings .if-ui button { pointer-events: auto; }
+
+/* nav */
+.ma-iron-filings .if-nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; align-self: stretch; }
+.ma-iron-filings .if-logo { display: inline-flex; align-items: center; gap: 9px; font: 600 14px/1 var(--ma-font-sans); letter-spacing: -0.02em; }
+.ma-iron-filings .if-logo-mark { width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid var(--ma-fg); position: relative; }
+.ma-iron-filings .if-logo-mark::after { content: ""; position: absolute; inset: 3.5px; border-radius: 50%; background: var(--ma-fg); }
+.ma-iron-filings .if-links { display: flex; gap: 4px; padding: 3px; border-radius: 999px; border: 1px solid var(--ma-border); background: color-mix(in oklab, var(--ma-canvas) 82%, transparent); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.ma-iron-filings .if-link { appearance: none; border: 0; background: transparent; color: var(--ma-fg-muted); cursor: pointer; padding: 9px 14px; border-radius: 999px;
+  font: 500 11px/1 var(--ma-font-mono); letter-spacing: .1em; text-transform: uppercase; transition: color .2s var(--if-ease), background-color .2s var(--if-ease); }
+.ma-iron-filings .if-link:hover, .ma-iron-filings .if-link[data-active] { color: var(--ma-fg); background: var(--ma-surface); }
+
+/* hero */
+.ma-iron-filings .if-hero { margin-top: auto; max-width: 560px; display: flex; flex-direction: column; align-items: flex-start; }
+.ma-iron-filings .if-eyebrow { margin: 0 0 16px; font: 500 11px/1 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ma-fg-subtle);
+  }
+.ma-iron-filings .if-title { margin: 0; font-family: var(--ma-font-serif); font-weight: 540; font-variation-settings: 'opsz' 144; font-size: clamp(2.15rem, 1.2rem + 3.6vw, 4.4rem);
+  line-height: 0.98; letter-spacing: -0.035em; text-wrap: balance; }
+.ma-iron-filings .if-title em { font-style: italic; font-weight: 460; color: var(--ma-fg-muted); }
+.ma-iron-filings .if-lede { margin: 16px 0 0; max-width: 40ch; font: 400 14.5px/1.5 var(--ma-font-sans); color: var(--ma-fg-muted); text-wrap: pretty; }
+.ma-iron-filings .if-ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+
+.ma-iron-filings .if-btn { appearance: none; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; height: 46px; padding: 0 22px; border-radius: 999px;
+  font: 560 14.5px/1 var(--ma-font-sans); letter-spacing: -0.01em; transition: transform .35s var(--if-ease), background-color .25s var(--if-ease), border-color .25s var(--if-ease), box-shadow .35s var(--if-ease); }
+.ma-iron-filings .if-btn-primary { background: var(--ma-signal); color: #171714; border: 1px solid oklch(0 0 0 / .12); box-shadow: inset 0 1px 0 oklch(1 0 0 / .45), var(--ma-shadow-sm); }
+.ma-iron-filings .if-btn-ghost { background: var(--ma-canvas); color: var(--ma-fg); border: 1px solid var(--ma-border-strong); }
+.ma-iron-filings .if-btn:hover, .ma-iron-filings .if-btn[data-active] { transform: translateY(-3px); }
+.ma-iron-filings .if-btn-ghost:hover, .ma-iron-filings .if-btn-ghost[data-active] { border-color: var(--ma-fg-subtle); }
+.ma-iron-filings .if-btn:active { transform: scale(.965); transition-duration: .14s; }
+.ma-iron-filings .if-arrow { display: inline-block; transition: transform .45s var(--if-ease); }
+.ma-iron-filings .if-btn:hover .if-arrow, .ma-iron-filings .if-btn[data-active] .if-arrow { transform: translateX(3px); }
+
+.ma-iron-filings .if-help { position: absolute; right: clamp(22px, 13%, 150px); top: 46%; width: 52px; height: 52px; border-radius: 50%; cursor: pointer;
+  appearance: none; border: 1px solid var(--ma-border-strong); background: var(--ma-surface); color: var(--ma-fg);
+  font: italic 500 22px/1 var(--ma-font-serif); box-shadow: var(--ma-highlight), var(--ma-shadow-md); transition: transform .35s var(--if-ease), border-color .25s var(--if-ease); }
+.ma-iron-filings .if-help:hover, .ma-iron-filings .if-help[data-active] { transform: scale(1.06); border-color: var(--ma-fg-subtle); }
+
+.ma-iron-filings :focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 3px; }
+
+/* captions */
+.ma-iron-filings .if-cap { font: 500 12.5px/1.3 var(--ma-font-sans); color: var(--ma-fg-subtle); z-index: 3; }
+.ma-iron-filings .if-cap b { color: var(--ma-fg); font-weight: 600; }
+.ma-iron-filings .if-cap i { font-family: var(--ma-font-serif); font-size: 13.5px; color: var(--ma-fg-muted); }
+.ma-iron-filings .if-cap, .ma-iron-filings .ma-scene-meta.br { background: var(--ma-canvas); box-shadow: 0 0 0 7px var(--ma-canvas); border-radius: 2px; }
+.ma-iron-filings .if-readout { display: inline-flex; align-items: center; gap: 8px; font-variant-numeric: tabular-nums; }
+.ma-iron-filings .if-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ma-signal); box-shadow: 0 0 0 1px oklch(0 0 0 / .2); }
+.ma-iron-filings .if-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
+
+@media (max-width: 640px) {
+  .ma-iron-filings .if-ui { padding-bottom: 92px; }
+  .ma-iron-filings .if-help { top: auto; bottom: 96px; right: 20px; width: 46px; height: 46px; }
+  .ma-iron-filings .if-hero { margin-top: 96px; }
+  .ma-iron-filings .if-lede { font-size: 13.5px; max-width: 30ch; }
+  .ma-iron-filings .if-btn { height: 44px; padding: 0 18px; font-size: 14px; }
+  .ma-iron-filings .if-cap { display: none; }
+  .ma-iron-filings .ma-scene-meta.br { right: auto; left: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ma-iron-filings .if-btn, .ma-iron-filings .if-arrow, .ma-iron-filings .if-help { transition: none; }
+}
+html[data-motion="reduced"] .ma-iron-filings .if-btn, html[data-motion="reduced"] .ma-iron-filings .if-arrow, html[data-motion="reduced"] .ma-iron-filings .if-help { transition: none; }

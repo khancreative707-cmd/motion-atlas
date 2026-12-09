@@ -1,0 +1,80 @@
+.ma-gravity-well { --gw-ease: cubic-bezier(.23, 1, .32, 1); position: relative; min-height: 500px; height: 100%; box-sizing: border-box; display: flex; flex-direction: column;
+  padding: clamp(18px, 2.8vw, 28px) clamp(18px, 3.4vw, 40px) 54px; color: var(--ma-fg); font-family: var(--ma-font-sans); background: var(--ma-canvas); }
+.ma-gravity-well.ma-scene::before { display: none; } /* the canvas draws (and bends) its own grid */
+
+.ma-gravity-well .gw-head { position: relative; z-index: 3; display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; pointer-events: none; }
+.ma-gravity-well .gw-eyebrow { margin: 0 0 12px; font: 500 11px/1 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-gravity-well .gw-title { margin: 0; max-width: 15ch; font-family: var(--ma-font-serif); font-weight: 540; font-variation-settings: 'opsz' 144; font-size: clamp(1.9rem, 1.1rem + 2.6vw, 3.4rem); line-height: 1; letter-spacing: -0.035em; text-wrap: balance; }
+.ma-gravity-well .gw-title em { font-style: italic; font-weight: 460; color: var(--ma-fg-muted); }
+
+.ma-gravity-well .gw-seg { pointer-events: auto; display: inline-flex; align-items: center; gap: 2px; padding: 3px; border-radius: 999px; background: var(--ma-surface); border: 1px solid var(--ma-border); }
+.ma-gravity-well .gw-seg-label { padding: 0 10px 0 11px; font: 500 10.5px/1 var(--ma-font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-gravity-well .gw-seg button { appearance: none; border: 0; background: transparent; color: var(--ma-fg-muted); cursor: pointer; padding: 9px 13px; border-radius: 999px;
+  font: 500 11px/1 var(--ma-font-mono); letter-spacing: .08em; text-transform: uppercase; transition: color .2s var(--gw-ease), background-color .2s var(--gw-ease); }
+.ma-gravity-well .gw-seg button:hover { color: var(--ma-fg); }
+.ma-gravity-well .gw-seg button[aria-pressed="true"] { background: var(--ma-signal); color: #171714; }
+
+/* the field */
+.ma-gravity-well .gw-field { position: relative; flex: 1; min-height: 300px; margin: 18px calc(-1 * clamp(18px, 3.4vw, 40px)) 0; display: flex; align-items: center; justify-content: center;
+  touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; cursor: grab; outline: none; }
+.ma-gravity-well .gw-field[data-holding] { cursor: grabbing; }
+.ma-gravity-well .gw-field:focus-visible { box-shadow: inset 0 0 0 2px var(--ma-border-focus); border-radius: 18px; }
+.ma-gravity-well .gw-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+
+.ma-gravity-well .gw-grid { position: relative; z-index: 1; list-style: none; margin: 0; padding: 0 clamp(18px, 4vw, 56px); display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
+  gap: 14px 12px; max-width: 940px; }
+.ma-gravity-well .gw-slot { position: relative; display: flex; }
+.ma-gravity-well .gw-slot::before { content: ""; position: absolute; inset: 0; border-radius: inherit; border: 1px dashed var(--ma-border-strong); opacity: 0; transition: opacity .3s var(--gw-ease); pointer-events: none; }
+.ma-gravity-well .gw-slot:has(.gw-chip)::before { border-radius: 999px; }
+.ma-gravity-well .gw-slot:has(.gw-photo)::before { border-radius: 16px; height: 84px; }
+.ma-gravity-well .gw-slot[data-vacant]::before { opacity: 1; }
+
+.ma-gravity-well .gw-item { appearance: none; margin: 0; position: relative; z-index: 1; cursor: inherit; color: var(--ma-fg); will-change: transform; transform-origin: 50% 50%;
+  transition: box-shadow .4s var(--gw-ease), border-color .3s var(--gw-ease), background-color .3s var(--gw-ease); }
+.ma-gravity-well .gw-chip { display: inline-flex; align-items: center; gap: 9px; height: 36px; padding: 0 15px; border-radius: 999px; border: 1px solid var(--ma-border-strong);
+  background: var(--ma-surface); font: 500 11.5px/1 var(--ma-font-mono); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; box-shadow: var(--ma-highlight); }
+.ma-gravity-well .gw-chip b { font-weight: 500; color: var(--ma-fg-subtle); font-variant-numeric: tabular-nums; }
+.ma-gravity-well .gw-chip-hl { background: var(--ma-signal); color: #171714; border-color: oklch(0 0 0 / .12); }
+.ma-gravity-well .gw-chip-hl b { color: #171714; opacity: .55; }
+.ma-gravity-well .gw-photo { display: flex; flex-direction: column; align-items: center; gap: 7px; padding: 0; border: 0; background: transparent; font: 500 10px/1 var(--ma-font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-gravity-well .gw-photo img { display: block; width: 84px; height: 84px; object-fit: cover; border-radius: 16px; border: 1px solid var(--ma-border); box-shadow: var(--ma-shadow-sm); transition: box-shadow .4s var(--gw-ease); pointer-events: none; }
+.ma-gravity-well .gw-item[data-orbit].gw-chip { box-shadow: var(--ma-highlight), var(--ma-shadow-lg); border-color: var(--ma-fg-subtle); }
+.ma-gravity-well .gw-item[data-orbit] img { box-shadow: var(--ma-shadow-xl); }
+.ma-gravity-well .gw-item:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 3px; }
+.ma-gravity-well .gw-item[data-pulled] { outline: 1px solid var(--ma-fg-subtle); outline-offset: 4px; }
+
+/* the well */
+.ma-gravity-well .gw-well { position: absolute; left: 0; top: 0; z-index: 2; width: 0; height: 0; pointer-events: none; opacity: 0; transition: opacity .35s var(--gw-ease); }
+.ma-gravity-well .gw-field[data-holding] .gw-well { opacity: 1; }
+.ma-gravity-well .gw-ring { position: absolute; left: 0; top: 0; width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%; border: 1px solid var(--ma-fg-muted); opacity: .6; transform: scale(var(--gw-s, .4)); }
+.ma-gravity-well .gw-ring.r2 { width: 220px; height: 220px; margin: -110px 0 0 -110px; opacity: .28; border-style: dashed; }
+.ma-gravity-well .gw-ring.r3 { width: 340px; height: 340px; margin: -170px 0 0 -170px; opacity: .14; }
+.ma-gravity-well .gw-core { position: absolute; left: -7px; top: -7px; width: 14px; height: 14px; border-radius: 50%; background: var(--ma-signal); box-shadow: 0 0 0 4px var(--ma-canvas), 0 0 0 5px var(--ma-fg-subtle); }
+.ma-gravity-well .gw-mass { position: absolute; left: 14px; top: 12px; white-space: nowrap; font: 500 10.5px/1 var(--ma-font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ma-fg-muted);
+  background: var(--ma-canvas); padding: 4px 6px; border-radius: 4px; font-variant-numeric: tabular-nums; }
+
+/* captions */
+.ma-gravity-well .gw-cap { font: 500 12.5px/1.3 var(--ma-font-sans); color: var(--ma-fg-subtle); }
+.ma-gravity-well .gw-cap b { color: var(--ma-fg); font-weight: 600; }
+.ma-gravity-well .gw-cap i { font-family: var(--ma-font-serif); font-size: 13.5px; color: var(--ma-fg-muted); }
+.ma-gravity-well .gw-readout { display: inline-flex; align-items: center; gap: 8px; font-variant-numeric: tabular-nums; }
+.ma-gravity-well .gw-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ma-fg-subtle); transition: background-color .2s; }
+.ma-gravity-well[data-active] .gw-dot { background: var(--ma-signal); box-shadow: 0 0 0 1px oklch(0 0 0 / .2); }
+.ma-gravity-well .gw-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
+
+@media (max-width: 640px) {
+  .ma-gravity-well { padding-bottom: 50px; }
+  .ma-gravity-well .gw-head { align-items: flex-start; }
+  .ma-gravity-well .gw-seg-label { display: none; }
+  .ma-gravity-well .gw-grid { gap: 9px; padding: 0 14px; }
+  .ma-gravity-well .gw-chip { height: 32px; padding: 0 12px; font-size: 10.5px; }
+  .ma-gravity-well .gw-photo img { width: 64px; height: 64px; border-radius: 13px; }
+  .ma-gravity-well .gw-slot:has(.gw-photo)::before { height: 64px; border-radius: 13px; }
+  .ma-gravity-well .gw-slot:nth-child(n+13) { display: none; }
+  .ma-gravity-well .gw-cap { display: none; }
+  .ma-gravity-well .ma-scene-meta.br { right: auto; left: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ma-gravity-well .gw-item { transition: transform .3s ease, outline-color .3s ease; }
+}
+html[data-motion="reduced"] .ma-gravity-well .gw-item { transition: transform .3s ease, outline-color .3s ease; }

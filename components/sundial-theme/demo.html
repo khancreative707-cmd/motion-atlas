@@ -1,0 +1,69 @@
+<div class="ma-sundial-theme ma-scene" data-lat="30" data-lon="auto">
+  <div class="sd-sheet" data-mode="day">
+    <div class="sd-light" aria-hidden="true"></div>
+    <div class="ma-scene-meta tl"><span class="ma-index">013</span><span class="ma-label">Sundial theme</span></div>
+    <div class="ma-scene-meta tr"><span class="sd-live" data-sd-live><i></i><span data-sd-livelabel>Live</span></span><span class="ma-label" data-sd-lat>30°N</span></div>
+
+    <div class="sd-copy">
+      <p class="sd-eyebrow">Ambient theming · original</p>
+      <h3 class="sd-title">Lit by the <em>actual</em> sun.</h3>
+      <div class="sd-clock" aria-live="off"><span data-sd-time>12:00</span><small data-sd-zone>local</small></div>
+      <dl class="sd-read">
+        <div><dt>Az</dt><dd data-sd-az>180°</dd></div>
+        <div><dt>Alt</dt><dd data-sd-alt>45°</dd></div>
+        <div><dt>Light</dt><dd data-sd-k>5200K</dd></div>
+      </dl>
+      <p class="sd-mood"><b data-sd-phase>High sun</b> · <i data-sd-mood>shadows hiding under things</i></p>
+    </div>
+
+    <div class="sd-desk" aria-hidden="true">
+      <svg class="sd-dial" viewBox="0 0 200 200">
+        <circle class="sd-plate" cx="100" cy="100" r="92"/>
+        <circle class="sd-ring" cx="100" cy="100" r="78"/>
+        <g class="sd-ticks"></g>
+        <text class="sd-n" x="100" y="13">N</text>
+        <path class="sd-shadow" d="M100 100 L100 100"/>
+        <circle class="sd-sun" cx="100" cy="8" r="4.5"/>
+        <circle class="sd-pin-base" cx="100" cy="100" r="7"/>
+        <circle class="sd-pin" cx="100" cy="100" r="3.6"/>
+      </svg>
+      <figure class="sd-card c1" style="--z:1.5">
+        <img src="/assets/img/dunes-sm.webp" alt="" width="479" height="261" loading="lazy" decoding="async">
+        <figcaption><b>Dunes</b><span>f/8 · 1/250</span></figcaption>
+      </figure>
+      <figure class="sd-card c2" style="--z:2.4">
+        <img src="/assets/img/sculpture-sm.webp" alt="" width="267" height="480" loading="lazy" decoding="async">
+      </figure>
+      <div class="sd-card sd-note c3" style="--z:0.8">
+        <span class="sd-note-k">Note</span>
+        <p>Your UI, <em>but it knows</em> what time it is.</p>
+        <span class="sd-pill">auto</span>
+      </div>
+    </div>
+
+    <div class="sd-bar">
+      <div class="sd-strip" role="slider" tabindex="0" aria-label="Preview time of day" aria-valuemin="0" aria-valuemax="1439" aria-valuenow="720" aria-valuetext="12:00">
+        <svg class="sd-curve" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
+          <rect class="sd-night" x="0" y="50" width="1440" height="50"/>
+          <path class="sd-day-fill" d="M0 50 L1440 50"/>
+          <line class="sd-horizon" x1="0" y1="50" x2="1440" y2="50"/>
+          <path class="sd-path" d="M0 50 L1440 50"/>
+          <line class="sd-nowline" x1="720" y1="0" x2="720" y2="100"/>
+        </svg>
+        <span class="sd-knob" aria-hidden="true"></span>
+        <div class="sd-hours" aria-hidden="true"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+      </div>
+      <div class="sd-ctrl">
+        <button type="button" class="sd-now" data-sd-now disabled>
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+          <span>Now</span>
+        </button>
+        <div class="sd-seg" role="group" aria-label="Theme">
+          <button type="button" data-sd-mode="auto" aria-pressed="true">Auto</button>
+          <button type="button" data-sd-mode="day">Day</button>
+          <button type="button" data-sd-mode="night">Night</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

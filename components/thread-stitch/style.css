@@ -1,0 +1,95 @@
+.ma-thread-stitch { --ts-ease: cubic-bezier(.23, 1, .32, 1); --ts-cloth: #23241f; --ts-paper: #f2f1ea; --ts-thread: #d0ff41;
+  min-height: 520px; box-sizing: border-box; padding: 58px clamp(14px, 3vw, 40px) clamp(18px, 3vw, 34px); display: flex; color: var(--ma-fg); font-family: var(--ma-font-sans); }
+.ma-thread-stitch .ts-live { width: 6px; height: 6px; border-radius: 50%; background: var(--ma-fg-subtle); transition: background-color .3s var(--ts-ease); }
+.ma-thread-stitch.is-done .ts-live { background: var(--ma-signal); box-shadow: 0 0 0 3px oklch(0.94 0.2 125 / 0.16); }
+.ma-thread-stitch [data-ts-read] { font-variant-numeric: tabular-nums; }
+
+.ma-thread-stitch .ts-wrap { flex: 1; display: grid; grid-template-columns: minmax(220px, 0.72fr) minmax(0, 1.6fr); gap: clamp(22px, 4vw, 56px); align-items: stretch; }
+.ma-thread-stitch .ts-intro { display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 6px; min-width: 0; }
+.ma-thread-stitch .ts-eyebrow { margin: 0 0 auto; padding-bottom: 14px; border-bottom: 1px solid var(--ma-border); font: 500 10.5px/1 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-thread-stitch .ts-title { margin: 28px 0 0; font-family: var(--ma-font-serif); font-weight: 560; font-variation-settings: 'opsz' 144; font-size: clamp(2.5rem, 1.4rem + 3.6vw, 4.8rem); line-height: .96; letter-spacing: -0.04em; text-wrap: balance; }
+.ma-thread-stitch .ts-title em { font-style: italic; font-weight: 470; color: var(--ma-fg-muted); }
+.ma-thread-stitch .ts-lede { margin: 16px 0 22px; max-width: 34ch; font-size: 14.5px; line-height: 1.5; color: var(--ma-fg-muted); text-wrap: pretty; }
+.ma-thread-stitch .ts-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.ma-thread-stitch .ts-next { appearance: none; border: 0; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; padding: 13px 18px 13px 20px; border-radius: 999px;
+  background: var(--ma-signal); color: #171714; font: 600 13.5px/1 var(--ma-font-sans); letter-spacing: -0.01em;
+  box-shadow: inset 0 0 0 1px oklch(0.3 0.08 125 / 0.25), 0 10px 24px -12px oklch(0.6 0.2 125 / 0.7); transition: transform .14s var(--ts-ease), opacity .2s var(--ts-ease); }
+.ma-thread-stitch .ts-next svg { transition: transform .5s var(--ts-ease); }
+.ma-thread-stitch .ts-next:hover { transform: translateY(-3px); }
+.ma-thread-stitch .ts-next:hover svg { transform: translateX(3px); }
+.ma-thread-stitch .ts-next:active { transform: scale(.965); }
+.ma-thread-stitch .ts-next[aria-busy="true"] { opacity: .55; pointer-events: none; }
+.ma-thread-stitch .ts-hint-touch { display: none; }
+@media (hover: none) { .ma-thread-stitch .ts-hint-fine { display: none; } .ma-thread-stitch .ts-hint-touch { display: inline; } }
+.ma-thread-stitch :focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 3px; }
+
+/* the patch: a deliberate piece of dark linen in both themes */
+.ma-thread-stitch .ts-patch { position: relative; min-height: 380px; border-radius: 24px; overflow: hidden; isolation: isolate; color: var(--ts-paper); touch-action: pan-y;
+  background:
+    radial-gradient(120% 90% at 15% 0%, oklch(1 0 0 / 0.06), transparent 55%),
+    radial-gradient(90% 80% at 100% 100%, oklch(0 0 0 / 0.35), transparent 60%),
+    repeating-linear-gradient(0deg, oklch(1 0 0 / 0.035) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, oklch(0 0 0 / 0.22) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(45deg, oklch(1 0 0 / 0.012) 0 2px, transparent 2px 5px),
+    var(--ts-cloth);
+  box-shadow: 0 0 0 1px oklch(0 0 0 / 0.5), inset 0 1px 0 oklch(1 0 0 / 0.08), 0 2px 4px oklch(0 0 0 / 0.25), 0 30px 60px -28px oklch(0 0 0 / 0.7); }
+[data-theme="light"] .ma-thread-stitch .ts-patch { box-shadow: 0 0 0 1px oklch(0 0 0 / 0.4), inset 0 1px 0 oklch(1 0 0 / 0.08), 0 2px 4px oklch(0.2 0.01 80 / 0.12), 0 30px 60px -28px oklch(0.2 0.01 80 / 0.45); }
+.ma-thread-stitch .ts-patch::before { content: ""; position: absolute; inset: 11px; border-radius: 16px; border: 1px dashed oklch(1 0 0 / 0.13); pointer-events: none; z-index: 0; }
+.ma-thread-stitch .ts-patch::after { content: ""; position: absolute; inset: 0; background-image: var(--ma-noise); opacity: .22; mix-blend-mode: overlay; pointer-events: none; z-index: 3; }
+.ma-thread-stitch .ts-svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; overflow: visible; pointer-events: none; }
+.ma-thread-stitch .ts-chalk { fill: none; stroke: oklch(0.96 0.01 85 / 0.2); stroke-width: 1.2; stroke-dasharray: 2 5; stroke-linecap: round; }
+.ma-thread-stitch .ts-holes { fill: oklch(0 0 0 / 0.75); }
+.ma-thread-stitch .ts-st-shadow { fill: none; stroke: oklch(0 0 0 / 0.55); stroke-width: 3.6; stroke-linecap: round; transform: translate(0.7px, 1.4px); }
+.ma-thread-stitch .ts-st { fill: none; stroke: var(--ts-thread); stroke-width: 2.7; stroke-linecap: round; transition: stroke-width .5s var(--ts-ease); }
+.ma-thread-stitch .ts-st-hi { fill: none; stroke: oklch(1 0.05 120 / 0.75); stroke-width: .9; stroke-dasharray: 1.6 2.6; stroke-linecap: round; transform: translate(-0.4px, -0.6px); }
+.ma-thread-stitch.is-done .ts-st { stroke-width: 2.3; }
+.ma-thread-stitch .ts-loose { fill: none; stroke: var(--ts-thread); stroke-width: 2; stroke-linecap: round; opacity: 0; }
+.ma-thread-stitch .ts-knot { fill: var(--ts-thread); stroke: oklch(0 0 0 / 0.5); stroke-width: 1; transform-box: fill-box; transform-origin: center; transform: scale(0); transition: transform .7s var(--ma-spring-bouncy); }
+.ma-thread-stitch.is-done .ts-knot { transform: scale(1); }
+.ma-thread-stitch .ts-rope-shadow { fill: none; stroke: oklch(0 0 0 / 0.45); stroke-width: 3; stroke-linecap: round; transform: translate(1.5px, 3px); }
+.ma-thread-stitch .ts-rope-main { fill: none; stroke: var(--ts-thread); stroke-width: 2.2; stroke-linecap: round; }
+.ma-thread-stitch .ts-needle-body { fill: #c9ccc8; stroke: oklch(0 0 0 / 0.35); stroke-width: .5; }
+.ma-thread-stitch .ts-needle-shadow { fill: oklch(0 0 0 / 0.45); }
+.ma-thread-stitch .ts-needle-eye { stroke: #23241f; stroke-width: 1.1; stroke-linecap: round; }
+.ma-thread-stitch .ts-needle-glint { stroke: #fff; stroke-width: .8; stroke-linecap: round; opacity: .85; }
+.ma-thread-stitch .ts-needle { transition: opacity .35s var(--ts-ease); }
+.ma-thread-stitch.is-done .ts-needle { opacity: 0; }
+
+.ma-thread-stitch .ts-steps { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.ma-thread-stitch .ts-steps li { position: absolute; left: 0; top: 0; display: flex; gap: 10px; align-items: flex-start; width: 150px; transition: opacity .5s var(--ts-ease); opacity: .55; }
+.ma-thread-stitch .ts-steps li.is-sewn { opacity: 1; }
+.ma-thread-stitch .ts-num { flex: none; font: 500 10.5px/1 var(--ma-font-mono); letter-spacing: .06em; padding: 5px 7px; border-radius: 999px; box-shadow: inset 0 0 0 1px oklch(1 0 0 / 0.2); color: oklch(0.96 0.01 85 / 0.8); transition: background-color .4s var(--ts-ease), color .4s var(--ts-ease), box-shadow .4s var(--ts-ease); }
+.ma-thread-stitch li.is-sewn .ts-num { background: var(--ts-thread); color: #171714; box-shadow: none; }
+.ma-thread-stitch .ts-txt { display: flex; flex-direction: column; gap: 3px; padding-top: 1px; }
+.ma-thread-stitch .ts-txt b { font: 600 13.5px/1.2 var(--ma-font-sans); letter-spacing: -0.01em; color: var(--ts-paper); }
+.ma-thread-stitch .ts-txt i { font: italic 400 13.5px/1.2 var(--ma-font-serif); color: oklch(0.96 0.01 85 / 0.55); }
+.ma-thread-stitch .ts-steps.is-h li { flex-direction: column; align-items: center; text-align: center; gap: 8px; }
+.ma-thread-stitch .ts-steps.is-h .ts-txt { align-items: center; }
+.ma-thread-stitch .ts-steps.is-h li.is-above { flex-direction: column-reverse; }
+
+.ma-thread-stitch .ts-tail { position: absolute; left: 0; top: 0; z-index: 4; width: 44px; height: 44px; margin: -22px 0 0 -22px; padding: 0; border: 0; border-radius: 50%; background: transparent; cursor: grab; touch-action: none; }
+.ma-thread-stitch .ts-tail::after { content: ""; position: absolute; inset: 16px; border-radius: 50%; box-shadow: 0 0 0 1px oklch(0.94 0.2 125 / 0.35); transition: box-shadow .3s var(--ts-ease), inset .3s var(--ts-ease); }
+.ma-thread-stitch .ts-tail:hover::after, .ma-thread-stitch .ts-tail:focus-visible::after { box-shadow: 0 0 0 1px oklch(0.94 0.2 125 / 0.6); inset: 10px; }
+.ma-thread-stitch.is-dragging .ts-tail { cursor: grabbing; }
+.ma-thread-stitch .ts-tail[hidden] { display: none; }
+.ma-thread-stitch .ts-big { position: absolute; left: 26px; bottom: 40px; margin: 0; z-index: 1; pointer-events: none; font-family: var(--ma-font-serif); font-style: italic; font-weight: 420; font-variation-settings: 'opsz' 144;
+  font-size: clamp(3.6rem, 2rem + 4vw, 6rem); line-height: .8; letter-spacing: -0.05em; color: oklch(0.96 0.01 85 / 0.9); font-variant-numeric: tabular-nums; }
+.ma-thread-stitch .ts-big small { font-size: .34em; font-style: normal; font-family: var(--ma-font-mono); letter-spacing: .04em; color: oklch(0.96 0.01 85 / 0.4); margin-left: .3em; }
+.ma-thread-stitch.is-done .ts-big { color: var(--ts-thread); }
+.ma-thread-stitch .ts-tag { position: absolute; left: 24px; right: 24px; bottom: 20px; margin: 0; z-index: 2; display: flex; justify-content: space-between; font: 500 10px/1 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: oklch(0.96 0.01 85 / 0.42); pointer-events: none; }
+.ma-thread-stitch [data-ts-tension] { font-variant-numeric: tabular-nums; transition: color .2s; }
+.ma-thread-stitch.is-taut [data-ts-tension] { color: var(--ts-thread); }
+
+@media (max-width: 760px) {
+  .ma-thread-stitch { padding: 52px 12px 14px; min-height: 0; }
+  .ma-thread-stitch .ts-wrap { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .ma-thread-stitch .ts-eyebrow { margin-bottom: 0; }
+  .ma-thread-stitch .ts-title { margin-top: 20px; font-size: clamp(2.3rem, 11vw, 3rem); }
+  .ma-thread-stitch .ts-lede { margin: 12px 0 16px; font-size: 14px; }
+  .ma-thread-stitch .ts-patch { min-height: 430px; }
+  .ma-thread-stitch .ma-scene-meta.tl .ma-label { display: none; }
+  .ma-thread-stitch .ts-big { left: auto; right: 24px; bottom: 40px; font-size: 3.4rem; }
+}
+@media (prefers-reduced-motion: reduce) { .ma-thread-stitch .ts-knot { transition: none; } .ma-thread-stitch .ts-next:hover { transform: none; } }
+html[data-motion="reduced"] .ma-thread-stitch .ts-knot { transition: none; }
+html[data-motion="reduced"] .ma-thread-stitch .ts-next:hover { transform: none; }

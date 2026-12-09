@@ -1,0 +1,100 @@
+.ma-origami-menu { --om-ease: cubic-bezier(.23, 1, .32, 1); --om-paper: var(--ma-surface); position: relative; box-sizing: border-box; min-height: 520px; height: 100%;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 380px); gap: clamp(24px, 5vw, 72px); align-items: stretch;
+  padding: clamp(18px, 3vw, 28px) clamp(18px, 3.4vw, 40px); color: var(--ma-fg); font-family: var(--ma-font-sans); }
+.ma-origami-menu *, .ma-origami-menu *::before, .ma-origami-menu *::after { box-sizing: border-box; }
+
+/* ---------- left: editorial copy ---------- */
+.ma-origami-menu .om-copy { display: flex; flex-direction: column; min-width: 0; padding: 8px 0 4px; }
+.ma-origami-menu .om-eyebrow { margin: 0; display: flex; gap: 10px; align-items: center; font: 500 11px/1 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-origami-menu .om-num { padding: 4px 7px; border: 1px solid var(--ma-border-strong); border-radius: 999px; color: var(--ma-fg); letter-spacing: .08em; }
+.ma-origami-menu .om-title { margin: auto 0 0; padding-top: 24px; font-family: var(--ma-font-serif); font-weight: 560; font-variation-settings: 'opsz' 144; font-size: clamp(2.5rem, 1.2rem + 4.2vw, 5.4rem); line-height: .98; letter-spacing: -.04em; text-wrap: balance; }
+.ma-origami-menu .om-title em { font-style: italic; font-weight: 460; color: var(--ma-fg-muted); }
+.ma-origami-menu .om-hl { background: var(--ma-signal); color: #171714; padding: 0 .1em; border-radius: .08em; }
+.ma-origami-menu .om-lede { margin: 20px 0 0; max-width: 40ch; font-size: 14.5px; line-height: 1.55; color: var(--ma-fg-muted); }
+.ma-origami-menu .om-specs { display: flex; gap: 0; margin: 22px 0 0; border-top: 1px solid var(--ma-border); border-bottom: 1px solid var(--ma-border); }
+.ma-origami-menu .om-specs div { flex: 1; padding: 12px 0; }
+.ma-origami-menu .om-specs div + div { padding-left: 14px; border-left: 1px solid var(--ma-border); }
+.ma-origami-menu .om-specs dt { font: 500 10px/1 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-origami-menu .om-specs dd { margin: 7px 0 0; font: 500 15px/1 var(--ma-font-mono); font-variant-numeric: tabular-nums; color: var(--ma-fg); }
+.ma-origami-menu .om-cap { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 16px 0 0; font-size: 12.5px; color: var(--ma-fg-subtle); }
+.ma-origami-menu .om-cap b { font-weight: 600; color: var(--ma-fg); }
+.ma-origami-menu .om-cap i { font-family: var(--ma-font-serif); font-size: 13.5px; color: var(--ma-fg-muted); }
+.ma-origami-menu .om-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
+
+/* ---------- right: a little site in a frame ---------- */
+.ma-origami-menu .om-device { position: relative; display: flex; flex-direction: column; min-height: 440px; border-radius: 28px; overflow: hidden;
+  background: var(--ma-canvas); border: 1px solid var(--ma-border-strong);
+  box-shadow: var(--ma-highlight), 0 0 0 6px color-mix(in oklab, var(--ma-surface) 70%, transparent), 0 0 0 7px var(--ma-border), var(--ma-shadow-xl); }
+.ma-origami-menu .om-bar { position: relative; z-index: 3; display: flex; align-items: center; justify-content: space-between; height: 58px; padding: 0 12px 0 20px; background: var(--ma-canvas); border-bottom: 1px solid var(--ma-border); }
+.ma-origami-menu .om-brand { font-family: var(--ma-font-serif); font-weight: 600; font-variation-settings: 'opsz' 144; font-size: 19px; letter-spacing: -.02em; }
+.ma-origami-menu .om-brand i { font-weight: 420; color: var(--ma-fg-subtle); }
+.ma-origami-menu .om-toggle { appearance: none; display: inline-flex; align-items: center; gap: 9px; height: 36px; padding: 0 14px 0 12px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--ma-border-strong); background: var(--ma-surface); color: var(--ma-fg); font: 500 11px/1 var(--ma-font-mono); letter-spacing: .1em; text-transform: uppercase;
+  transition: background-color .3s var(--om-ease), color .3s var(--om-ease), border-color .3s var(--om-ease), transform .14s var(--om-ease); }
+.ma-origami-menu .om-toggle:hover { transform: translateY(-1px); }
+.ma-origami-menu .om-toggle:active { transform: scale(.965); }
+.ma-origami-menu .om-toggle[aria-expanded="true"] { background: var(--ma-signal); color: #171714; border-color: transparent; }
+.ma-origami-menu .om-toggle-ico { position: relative; width: 14px; height: 10px; }
+.ma-origami-menu .om-toggle-ico i { position: absolute; left: 0; width: 14px; height: 1.5px; border-radius: 2px; background: currentColor; transition: transform .45s var(--om-ease), top .45s var(--om-ease); }
+.ma-origami-menu .om-toggle-ico i:first-child { top: 1.5px; } .ma-origami-menu .om-toggle-ico i:last-child { top: 7px; }
+.ma-origami-menu .om-toggle[aria-expanded="true"] .om-toggle-ico i:first-child { top: 4.25px; transform: rotate(45deg); }
+.ma-origami-menu .om-toggle[aria-expanded="true"] .om-toggle-ico i:last-child { top: 4.25px; transform: rotate(-45deg); }
+.ma-origami-menu :focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 2px; }
+
+.ma-origami-menu .om-stage { position: relative; flex: 1; min-height: 0; perspective: 1150px; perspective-origin: 50% -10%; touch-action: none; user-select: none; -webkit-user-select: none; }
+
+/* the menu that was under the page all along */
+.ma-origami-menu .om-menu { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 76px 22px 18px; }
+.ma-origami-menu .om-menu ul { list-style: none; margin: 10px 0 0; padding: 0; }
+.ma-origami-menu .om-menu-eyebrow { margin: 0; }
+.ma-origami-menu .om-item a { display: flex; align-items: baseline; gap: 12px; padding: 9px 0 10px; color: var(--ma-fg); text-decoration: none; border-bottom: 1px solid var(--ma-border); outline-offset: -2px; }
+.ma-origami-menu .om-n { font: 500 10.5px/1 var(--ma-font-mono); letter-spacing: .08em; color: var(--ma-fg-subtle); transform: translateY(-.55em); }
+.ma-origami-menu .om-w { font-family: var(--ma-font-serif); font-weight: 540; font-variation-settings: 'opsz' 144; font-size: clamp(25px, 2.5vw, 31px); line-height: 1; letter-spacing: -.03em; transition: transform .4s var(--om-ease); }
+.ma-origami-menu .om-w em { font-style: italic; font-weight: 440; color: var(--ma-fg-muted); }
+.ma-origami-menu .om-lead { flex: 1; min-width: 12px; border-bottom: 1px dotted var(--ma-border-strong); transform: translateY(-.3em); }
+.ma-origami-menu .om-tag { font: 500 10.5px/1 var(--ma-font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ma-fg-subtle); padding: 4px 7px; border-radius: 999px; border: 1px solid var(--ma-border); }
+.ma-origami-menu .om-tag.is-new { background: var(--ma-signal); color: #171714; border-color: transparent; }
+.ma-origami-menu .om-item a:hover .om-w { transform: translateX(6px); }
+.ma-origami-menu .om-menu-foot { display: flex; justify-content: space-between; margin: auto 0 0; padding-top: 14px; }
+
+/* the page: five hinged facets cut from one sheet */
+.ma-origami-menu .om-sheet { position: absolute; inset: 0; transform-style: preserve-3d; pointer-events: none; }
+.ma-origami-menu .om-panel { pointer-events: auto; cursor: grab; }
+.ma-origami-menu.is-dragging .om-sheet, .ma-origami-menu.is-dragging .om-stage { cursor: grabbing; }
+.ma-origami-menu .om-src { position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important; clip: rect(0 0 0 0) !important; white-space: nowrap; }
+.ma-origami-menu .om-panel { --s: 0; position: absolute; left: 0; top: 0; width: 100%; overflow: hidden; transform-origin: 50% 0; will-change: transform; backface-visibility: visible; background: var(--om-paper); }
+.ma-origami-menu .om-face { position: absolute; left: 0; width: 100%; }
+.ma-origami-menu .om-shade { position: absolute; inset: 0; pointer-events: none; opacity: var(--s); }
+/* facets tilting back face the light; facets tilting forward fall into shadow */
+.ma-origami-menu .om-panel.is-even .om-shade { background: linear-gradient(180deg, oklch(1 0 0 / .16) 0%, oklch(1 0 0 / 0) 26%, oklch(0 0 0 / .05) 62%, oklch(0 0 0 / .34) 100%); }
+.ma-origami-menu .om-panel.is-odd .om-shade { background: linear-gradient(180deg, oklch(0 0 0 / .62) 0%, oklch(0 0 0 / .44) 55%, oklch(0 0 0 / .3) 92%, oklch(1 0 0 / .08) 100%); }
+/* crisp crease lines: a lit ridge on top of every back-tilting facet, a dark valley under it */
+.ma-origami-menu .om-panel::before, .ma-origami-menu .om-panel::after { content: ""; position: absolute; left: 0; right: 0; height: 1px; pointer-events: none; opacity: var(--s); z-index: 2; }
+.ma-origami-menu .om-panel.is-even::before { top: 0; background: linear-gradient(90deg, oklch(1 0 0 / .1), oklch(1 0 0 / .7) 30%, oklch(1 0 0 / .7) 70%, oklch(1 0 0 / .1)); }
+.ma-origami-menu .om-panel.is-even::after { bottom: 0; background: oklch(0 0 0 / .55); }
+.ma-origami-menu .om-panel.is-odd::after { bottom: 0; background: oklch(1 0 0 / .35); }
+.ma-origami-menu .om-cast { position: absolute; left: 0; right: 0; top: 0; height: 46px; pointer-events: none; opacity: 0;
+  background: linear-gradient(180deg, oklch(0 0 0 / .42), oklch(0 0 0 / .12) 45%, transparent); }
+
+.ma-origami-menu .om-page { position: relative; display: flex; flex-direction: column; height: 100%; padding: 14px 14px 18px; background: var(--om-paper); }
+.ma-origami-menu .om-page::after { content: ""; position: absolute; inset: 0; pointer-events: none; background-image: var(--ma-noise); opacity: .05; mix-blend-mode: overlay; }
+.ma-origami-menu .om-photo { flex: 1 1 52%; min-height: 120px; border-radius: 16px; overflow: hidden; border: 1px solid var(--ma-border); }
+.ma-origami-menu .om-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; filter: saturate(.85) contrast(1.05); -webkit-user-drag: none; }
+.ma-origami-menu .om-kicker { display: flex; justify-content: space-between; margin: 16px 6px 0; font: 500 10.5px/1 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-origami-menu .om-head { margin: 12px 6px 0; font-family: var(--ma-font-serif); font-weight: 560; font-variation-settings: 'opsz' 144; font-size: clamp(28px, 3vw, 36px); line-height: 1; letter-spacing: -.035em; }
+.ma-origami-menu .om-head em { font-style: italic; font-weight: 440; color: var(--ma-fg-muted); }
+.ma-origami-menu .om-body { margin: 10px 6px 0; font-size: 13.5px; line-height: 1.5; color: var(--ma-fg-muted); }
+.ma-origami-menu .om-meta { display: flex; align-items: center; gap: 8px; margin: 14px 6px 0; padding-top: 12px; border-top: 1px solid var(--ma-border); font: 500 10.5px/1 var(--ma-font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-origami-menu .om-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--ma-signal); }
+
+@media (max-width: 720px) {
+  .ma-origami-menu { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .ma-origami-menu .om-title { margin: 0; padding-top: 14px; font-size: clamp(2.3rem, 9vw, 3rem); }
+  .ma-origami-menu .om-lede { font-size: 13.5px; margin-top: 12px; }
+  .ma-origami-menu .om-specs, .ma-origami-menu .om-cap { display: none; }
+  .ma-origami-menu .om-device { min-height: 470px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ma-origami-menu .om-toggle-ico i, .ma-origami-menu .om-w { transition: none; }
+}
+html[data-motion="reduced"] .ma-origami-menu .om-toggle-ico i, html[data-motion="reduced"] .ma-origami-menu .om-w { transition: none; }

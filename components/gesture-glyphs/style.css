@@ -1,0 +1,91 @@
+.ma-gesture-glyphs { --gg-ease: cubic-bezier(.23, 1, .32, 1); --gg-ink: #171714; position: relative; min-height: 500px; box-sizing: border-box; color: var(--ma-fg); font-family: var(--ma-font-sans);
+  padding: clamp(54px, 7vw, 64px) clamp(18px, 3.4vw, 40px) clamp(22px, 3vw, 32px); cursor: crosshair; user-select: none; -webkit-user-select: none; }
+.ma-gesture-glyphs .gg-ink { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 20; pointer-events: none; }
+.ma-gesture-glyphs .gg-wrap { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: clamp(22px, 4.5vw, 64px); align-items: center; height: 100%; }
+
+/* corner meta */
+.ma-gesture-glyphs .gg-pen { width: 7px; height: 7px; border-radius: 50%; background: var(--ma-signal); box-shadow: 0 0 0 1px oklch(0 0 0 / .18); transition: transform .3s var(--gg-ease); }
+.ma-gesture-glyphs[data-inking] .gg-pen { transform: scale(1.6); }
+
+/* left: editorial intro */
+.ma-gesture-glyphs .gg-intro { min-width: 0; display: flex; flex-direction: column; }
+.ma-gesture-glyphs .gg-eyebrow { margin: 0 0 18px; font: 500 11px/1 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-gesture-glyphs .gg-title { margin: 0; font-family: var(--ma-font-serif); font-variation-settings: 'opsz' 144; font-weight: 560; font-size: clamp(2.5rem, 1.4rem + 3.6vw, 4.6rem); line-height: .96; letter-spacing: -.035em; }
+.ma-gesture-glyphs .gg-title em { font-style: italic; font-weight: 440; position: relative; white-space: nowrap; }
+.ma-gesture-glyphs .gg-title em::after { content: ""; position: absolute; left: -.04em; right: -.06em; bottom: .06em; height: .13em; border-radius: 99px; background: var(--ma-signal); z-index: -1; transform-origin: 0 50%; }
+.ma-gesture-glyphs .gg-lede { margin: 18px 0 24px; max-width: 34ch; font: 400 14.5px/1.55 var(--ma-font-sans); color: var(--ma-fg-muted); text-wrap: pretty; }
+
+.ma-gesture-glyphs .gg-legend { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; max-width: 420px; }
+.ma-gesture-glyphs .gg-legend button { appearance: none; display: flex; align-items: center; gap: 12px; padding: 10px 12px; min-height: 52px; border-radius: 14px; border: 1px solid var(--ma-border); background: var(--ma-surface); color: var(--ma-fg); cursor: pointer; text-align: left;
+  transition: transform .2s var(--gg-ease), border-color .2s var(--gg-ease), background-color .2s var(--gg-ease); }
+.ma-gesture-glyphs .gg-legend button:hover { transform: translateY(-2px); border-color: var(--ma-border-strong); }
+.ma-gesture-glyphs .gg-legend button:active { transform: scale(.965); transition-duration: .14s; }
+.ma-gesture-glyphs .gg-legend button.is-fired { border-color: transparent; background: var(--ma-signal); color: var(--gg-ink); }
+.ma-gesture-glyphs .gg-legend button.is-fired i { color: oklch(0.2 0.01 95 / .7); }
+.ma-gesture-glyphs .gg-legend svg { flex: none; width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.ma-gesture-glyphs .gg-legend span { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.ma-gesture-glyphs .gg-legend b { font: 500 11px/1 var(--ma-font-mono); letter-spacing: .1em; text-transform: uppercase; }
+.ma-gesture-glyphs .gg-legend i { font: italic 440 14px/1.1 var(--ma-font-serif); color: var(--ma-fg-subtle); }
+.ma-gesture-glyphs :focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 2px; }
+
+/* right: the app being commanded */
+.ma-gesture-glyphs .gg-app { min-width: 0; position: relative; padding: 16px 16px 12px; border-radius: 24px; border: 1px solid var(--ma-border); background: var(--ma-surface); box-shadow: var(--ma-highlight), var(--ma-shadow-lg); touch-action: none; }
+.ma-gesture-glyphs .gg-head { display: flex; align-items: center; gap: 10px; }
+.ma-gesture-glyphs .gg-search { position: relative; display: flex; align-items: center; gap: 8px; flex: 0 1 132px; height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--ma-border); background: var(--ma-canvas); color: var(--ma-fg-subtle); overflow: hidden;
+  transition: flex-basis .7s var(--ma-spring-bouncy, var(--gg-ease)), border-color .3s var(--gg-ease), box-shadow .3s var(--gg-ease); }
+.ma-gesture-glyphs .gg-search svg { flex: none; width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.ma-gesture-glyphs .gg-ph { font: 500 12.5px/1 var(--ma-font-sans); }
+.ma-gesture-glyphs .gg-q { font: 500 13px/1 var(--ma-font-sans); color: var(--ma-fg); white-space: nowrap; }
+.ma-gesture-glyphs .gg-caret { width: 1.5px; height: 15px; background: var(--ma-fg); display: none; animation: ma-gesture-glyphs-blink 1s steps(1) infinite; }
+.ma-gesture-glyphs .gg-app[data-search] .gg-search { flex-basis: 100%; border-color: var(--ma-border-strong); box-shadow: 0 0 0 3px var(--ma-brand-soft); color: var(--ma-fg); }
+.ma-gesture-glyphs .gg-app[data-search] .gg-ph { display: none; }
+.ma-gesture-glyphs .gg-app[data-search] .gg-caret { display: block; }
+.ma-gesture-glyphs .gg-hist { margin-left: auto; white-space: nowrap; }
+.ma-gesture-glyphs .gg-hist b { color: var(--ma-fg); font-weight: 600; }
+
+.ma-gesture-glyphs .gg-day { display: flex; align-items: baseline; gap: 10px; margin: 18px 4px 8px; font: 560 22px/1 var(--ma-font-serif); font-variation-settings: 'opsz' 144; letter-spacing: -.02em; }
+.ma-gesture-glyphs .gg-day em { font-weight: 400; font-size: 15px; color: var(--ma-fg-subtle); }
+.ma-gesture-glyphs .gg-count { margin-left: auto; font-variant-numeric: tabular-nums; }
+
+.ma-gesture-glyphs .gg-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.ma-gesture-glyphs .gg-row { position: relative; display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 0 12px; border-radius: 12px; transition: background-color .35s var(--gg-ease), opacity .35s var(--gg-ease), transform .5s var(--gg-ease); }
+.ma-gesture-glyphs .gg-row::before { content: ""; position: absolute; left: 0; top: 12px; bottom: 12px; width: 3px; border-radius: 3px; background: var(--ma-signal); transform: scaleY(0); transition: transform .45s var(--ma-spring-bouncy, var(--gg-ease)); }
+.ma-gesture-glyphs .gg-row.is-focus { background: var(--ma-elevated); box-shadow: inset 0 0 0 1px var(--ma-border); }
+.ma-gesture-glyphs .gg-row.is-focus::before { transform: scaleY(1); }
+.ma-gesture-glyphs .gg-box { flex: none; position: relative; width: 18px; height: 18px; border-radius: 6px; border: 1.5px solid var(--ma-border-strong); transition: background-color .3s var(--gg-ease), border-color .3s var(--gg-ease), transform .45s var(--ma-spring-bouncy, var(--gg-ease)); }
+.ma-gesture-glyphs .gg-box svg { position: absolute; inset: 1px; fill: none; stroke: var(--gg-ink); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 20; stroke-dashoffset: 20; transition: stroke-dashoffset .4s .08s var(--gg-ease); }
+.ma-gesture-glyphs .gg-row.is-done .gg-box { background: var(--ma-signal); border-color: transparent; transform: scale(1.08); }
+.ma-gesture-glyphs .gg-row.is-done .gg-box svg { stroke-dashoffset: 0; }
+.ma-gesture-glyphs .gg-txt { position: relative; flex: 0 1 auto; margin-right: auto; min-width: 0; font: 500 14.5px/1.25 var(--ma-font-sans); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: color .35s var(--gg-ease); }
+.ma-gesture-glyphs .gg-txt::after { content: ""; position: absolute; left: 0; right: 0; top: 54%; height: 1.5px; background: currentColor; transform: scaleX(0); transform-origin: 0 50%; transition: transform .5s var(--gg-ease); }
+.ma-gesture-glyphs .gg-row.is-done .gg-txt { color: var(--ma-fg-subtle); }
+.ma-gesture-glyphs .gg-row.is-done .gg-txt::after { transform: scaleX(1); }
+.ma-gesture-glyphs .gg-txt mark { background: var(--ma-signal); color: var(--gg-ink); border-radius: 3px; padding: 0 .1em; }
+.ma-gesture-glyphs .gg-tag { flex: none; font: 500 10px/1 var(--ma-font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ma-fg-subtle); padding: 5px 8px; border-radius: 999px; border: 1px solid var(--ma-border); }
+.ma-gesture-glyphs .gg-app[data-search] .gg-row:not(.is-match) { opacity: .3; }
+
+.ma-gesture-glyphs .gg-foot { display: flex; align-items: center; gap: 8px; margin-top: 10px; padding: 12px 4px 2px; border-top: 1px dashed var(--ma-border-strong); font: 500 11px/1.2 var(--ma-font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ma-fg-subtle); font-variant-numeric: tabular-nums; }
+.ma-gesture-glyphs .gg-read { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ma-gesture-glyphs .gg-read b { color: var(--ma-fg); font-weight: 500; }
+.ma-gesture-glyphs .gg-dot { flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--ma-fg-subtle); transition: background-color .3s var(--gg-ease); }
+.ma-gesture-glyphs .gg-foot[data-state="ok"] .gg-dot { background: var(--ma-signal); }
+.ma-gesture-glyphs .gg-foot[data-state="no"] .gg-dot { background: var(--ma-danger, #e5484d); }
+.ma-gesture-glyphs .gg-live { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@keyframes ma-gesture-glyphs-blink { 50% { opacity: 0; } }
+
+@media (max-width: 720px) {
+  .ma-gesture-glyphs { padding: 56px 16px 18px; }
+  .ma-gesture-glyphs .gg-wrap { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .ma-gesture-glyphs .gg-lede { margin: 12px 0 16px; font-size: 14px; }
+  .ma-gesture-glyphs .gg-legend { max-width: none; }
+  .ma-gesture-glyphs .gg-legend button { padding: 8px 10px; min-height: 46px; gap: 10px; }
+  .ma-gesture-glyphs .gg-legend svg { width: 24px; height: 24px; }
+  .ma-gesture-glyphs .gg-hide-sm { display: none; }
+  .ma-gesture-glyphs .gg-app { padding: 12px 10px 10px; }
+  .ma-gesture-glyphs .gg-tag { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ma-gesture-glyphs *, .ma-gesture-glyphs *::before, .ma-gesture-glyphs *::after { transition-duration: .01s !important; animation: none !important; }
+}
+html[data-motion="reduced"] .ma-gesture-glyphs *, html[data-motion="reduced"] .ma-gesture-glyphs *::before, html[data-motion="reduced"] .ma-gesture-glyphs *::after { transition-duration: .01s !important; animation: none !important; }

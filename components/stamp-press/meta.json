@@ -1,0 +1,18 @@
+{
+  "id": "stamp-press",
+  "title": "Rubber Stamp Button",
+  "section": "originals",
+  "order": 3,
+  "description": "A confirm button that leaves evidence. Hold to load the rubber (hold time becomes ink density), press off-centre to lean the impression, slide to smudge it; release for a sprung rebound and a real inked mark on the receipt beneath, built per pixel from the die, a pressure plane, a blotchy pad and the paper's tooth. Marks dry lighter, pile up and slowly fade, and the pad runs dry.",
+  "tags": ["original", "button", "confirm", "approve", "feedback", "canvas", "press", "hold", "receipt", "paper"],
+  "heavy": false,
+  "stageHeight": 520,
+  "props": [
+    { "name": "data-die", "default": "approved", "desc": "approved | paid | done — the die art (ring text, centre word, today's date) and the button label." },
+    { "name": "FULL_MS", "default": "950", "desc": "Hold time for a fully loaded die; a quick tap still inks at ~22%." },
+    { "name": "MAX_MARKS", "default": "9", "desc": "Impressions kept on the slip before the oldest is dropped." },
+    { "name": "INK", "default": "rgb(24 23 20)", "desc": "Ink colour; impressions multiply onto the paper, so type underneath stays legible." }
+  ],
+  "a11y": "The stamp is a real button with a descriptive label; Space or Enter held down loads it and key-up stamps, so keyboard users get the same density; signed rows update an aria-live list; reduced motion drops the rebound, the thunk and the tear, and marks appear already dry.",
+  "usage": "Use it for decisions that deserve weight: approving an invoice, signing off a release, marking something paid or done, with the receipt as the audit trail. Call `mount(root)`; each press signs the next `[data-sp-row]` and writes its time, so wire your real request to the same place and only stamp once it succeeds. Swap the die art in `DIES`; everything else (lean, slip, pad wear, drying) comes from how the person pressed."
+}

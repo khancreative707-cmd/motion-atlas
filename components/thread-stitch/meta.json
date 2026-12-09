@@ -1,0 +1,18 @@
+{
+  "id": "thread-stitch",
+  "title": "Sewn Reveal",
+  "section": "originals",
+  "order": 2,
+  "description": "Onboarding progress, sewn. A needle runs a real over-under running stitch from step to step and ties a cross-stitch at each one, trailing a slack verlet thread; finish and the knot pulls tight. Undo is physical: drag the loose end and, past a tension threshold, the thread drags the needle back out, unpicking one stitch at a time.",
+  "tags": ["original", "onboarding", "progress", "stepper", "verlet", "rope", "svg", "drag", "undo", "textile"],
+  "heavy": false,
+  "stageHeight": 520,
+  "props": [
+    { "name": "[data-ts-step] items", "default": "4", "desc": "Each list item is a node; the route, cross-stitches and labels are laid out from however many you add." },
+    { "name": "STITCH / GAP", "default": "10 / 6", "desc": "Length of a stitch over the cloth and of the hidden run under it (px)." },
+    { "name": "PULL_STITCH / PULL_KNOT", "default": "34 / 74", "desc": "Stretch in px needed to unpick one stitch and to slip the final knot: the 'resistance'." },
+    { "name": "SPEED", "default": "15", "desc": "Stitches per second while sewing." }
+  ],
+  "a11y": "Steps are a real ordered list; the thread end is a focusable button (Enter, Space or Backspace unpicks the last step) and the primary action is a labelled button whose text says what it will do; reduced motion places stitches without needle travel and skips the flicks.",
+  "usage": "Use it where progress should feel earned and reversible: onboarding checklists, multi-step forms, a 'profile complete' card or a signup-success moment. Put your steps in `.ts-steps` and call `mount(root)`; call the same logic your 'next' button uses whenever a real step completes, and treat an unpick (the read-out drops a step) as 'reopen this step'. The patch lays itself out horizontally above 520px and as a vertical seam on phones."
+}

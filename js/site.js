@@ -2,6 +2,7 @@
 import { reduced } from "./core.js";
 
 const SECTIONS = [
+  { id: "originals", title: "Atlas Originals", d: "Interactions invented here. You won't find these in other libraries.", h: 125 },
   { id: "foundations", title: "Foundations", d: "OKLCH colour, fluid type, spacing, radii, elevation, grids.", h: 270 },
   { id: "physics", title: "Physics & Easing", d: "Springs, cubic-béziers, choreography, reduced motion.", h: 300 },
   { id: "gestures", title: "Gestures", d: "Magnetic, tilt, press, drag-and-throw, swipe, pull.", h: 200 },
@@ -138,6 +139,7 @@ function pageHome() {
   document.title = "Motion Atlas — a design & motion library";
   const words = ["motion,", "engineered", "for", "<em>feeling.</em>"];
   const stats = [[REG.length, "components & effects"], [SECTIONS.filter((s) => count(s.id)).length, "categories"], [REG.filter((c) => c.react).length, "React snippets"], [0, "dependencies"]];
+  const origs = REG.filter((c) => c.section === "originals");
   const featured = ["fluid-cursor", "holo-card", "image-distortion", "spring-lab", "glass-panel", "split-text", "dot-globe", "floating-dock"].map((id) => REG.find((c) => c.id === id)).filter(Boolean);
   main.innerHTML = `
   <section class="hero">
@@ -162,6 +164,8 @@ function pageHome() {
          ["Fast on a budget phone", "Demos mount only when visible, loops pause offscreen, WebGL is capped and opt-in on mobile, and reduced motion is honoured everywhere.", "M13 2 3 14h9l-1 8 10-12h-9z"]]
         .map(([t, d, p]) => `<div class="feature"><div class="ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${p}"/></svg></div><h3>${t}</h3><p>${d}</p></div>`).join("")}
     </div>
+    ${origs.length ? `<div class="sec-head"><div><span class="kicker">Fig. 00 — Invented here</span><h2>Atlas <em>Originals</em></h2><p>${origs.length} interactions you won’t find in any other library. Real physics, real materials, a reason to exist.</p></div><a class="btn btn-ghost btn-sm" href="#/s/originals">All ${origs.length} originals</a></div>
+    <div class="grid" id="orig">${origs.slice(0, 6).map(card).join("")}</div>` : ""}
     <div class="sec-head"><div><span class="kicker">Fig. 01 — Selected</span><h2>Featured <em>work</em></h2><p>A few pieces that show what the system can do.</p></div><a class="btn btn-ghost btn-sm" href="#/all">See all ${REG.length}</a></div>
     <div class="grid" id="feat">${featured.map(card).join("")}</div>
     <div class="sec-head"><div><span class="kicker">Fig. 02 — Index</span><h2>Explore by <em>category</em></h2><p>From the token layer up to shaders and sound.</p></div></div>

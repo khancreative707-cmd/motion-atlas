@@ -1,0 +1,73 @@
+<div class="ma-shutter-scroll ma-scene">
+  <svg class="ss-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <filter id="ss-shutter" x="-2%" y="-25%" width="104%" height="150%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="0 0" result="b"/>
+      <feOffset in="b" dx="0" dy="0" result="o1"/>
+      <feOffset in="b" dx="0" dy="0" result="o2"/>
+      <feComponentTransfer in="o1" result="g1"><feFuncA type="linear" slope="0.26"/></feComponentTransfer>
+      <feComponentTransfer in="o2" result="g2"><feFuncA type="linear" slope="0.12"/></feComponentTransfer>
+      <feMerge><feMergeNode in="g2"/><feMergeNode in="g1"/><feMergeNode in="b"/></feMerge>
+    </filter>
+  </svg>
+
+  <aside class="ss-back" aria-label="Shutter readout">
+    <div class="ss-top"><span class="ma-index">014</span><span class="ss-mode"><i></i>S · shutter priority</span></div>
+    <div class="ss-trace" aria-hidden="true">
+      <div class="ss-trace-h"><span>Velocity trace</span><span>3 s</span></div>
+      <svg viewBox="0 0 180 64" preserveAspectRatio="none"><path class="ss-trace-fill" d="M0 64 L180 64Z"/><polyline class="ss-trace-line" points="0,63 180,63"/></svg>
+    </div>
+    <div class="ss-speed" aria-live="off"><span class="ss-frac" data-ss-speed>1/1000</span><small>sec</small></div>
+    <ol class="ss-ladder" aria-hidden="true">
+      <li>1000</li><li>500</li><li>250</li><li>125</li><li>60</li><li>30</li><li>15</li><li>8</li>
+      <span class="ss-needle"></span>
+    </ol>
+    <dl class="ss-meter">
+      <div><dt>Velocity</dt><dd><span data-ss-v>0</span> px/s</dd></div>
+      <div><dt>Smear</dt><dd><span data-ss-blur>0.0</span> px</dd></div>
+    </dl>
+    <p class="ss-cap"><b>Shutter Speed</b> · <i>scroll gently for crisp, fling for art.</i></p>
+    <button type="button" class="ss-fling" data-ss-fling>
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M6 14l6 6 6-6"/></svg>
+      <span data-ss-flinglabel>Fling it</span>
+    </button>
+  </aside>
+
+  <div class="ss-viewport" tabindex="0" aria-label="Photo feed — scroll fast to see motion blur">
+    <div class="ss-track">
+      <header class="ss-item ss-hero">
+        <p class="ss-eyebrow">Contact roll · 08 frames</p>
+        <h3>Long exposure, <em>by accident.</em></h3>
+        <p class="ss-lede">Every frame here was shot at 1/1000. Your thumb sets the rest.</p>
+      </header>
+      <figure class="ss-item ss-wide">
+        <img src="/assets/img/ocean-sm.webp" alt="Aerial view of waves at dusk" width="479" height="261" loading="lazy" decoding="async">
+        <figcaption><span><b>01</b> · Ocean, at dusk</span><span class="ss-exif">ISO 100 · f/5.6</span></figcaption>
+      </figure>
+      <div class="ss-item ss-pair">
+        <figure><img src="/assets/img/hall-sm.webp" alt="A figure in a vast concrete hall under a shaft of light" width="267" height="480" loading="lazy" decoding="async"><figcaption><span><b>02</b> · Hall</span></figcaption></figure>
+        <figure><img src="/assets/img/sculpture-sm.webp" alt="A vase on a plinth under a spotlight" width="267" height="480" loading="lazy" decoding="async"><figcaption><span><b>03</b> · Vase, lit</span></figcaption></figure>
+      </div>
+      <blockquote class="ss-item ss-quote">“The vase did not move. <em>You did.</em>”</blockquote>
+      <figure class="ss-item ss-wide">
+        <img src="/assets/img/night-sm.webp" alt="A rainy neon street at night" width="479" height="261" loading="lazy" decoding="async">
+        <figcaption><span><b>04</b> · Night bus, 23:40</span><span class="ss-exif">ISO 3200 · f/1.4</span></figcaption>
+      </figure>
+      <figure class="ss-item ss-wide">
+        <img src="/assets/img/stars-sm.webp" alt="The milky way over a ridge" width="479" height="261" loading="lazy" decoding="async">
+        <figcaption><span><b>05</b> · Stars, being patient</span><span class="ss-exif">30 sec · for real</span></figcaption>
+      </figure>
+      <div class="ss-item ss-pair">
+        <figure><img src="/assets/img/forest-sm.webp" alt="Misty pine forest at dawn" width="480" height="267" loading="lazy" decoding="async"><figcaption><span><b>06</b> · Pines</span></figcaption></figure>
+        <figure><img src="/assets/img/dunes-sm.webp" alt="Black dunes under amber light" width="479" height="261" loading="lazy" decoding="async"><figcaption><span><b>07</b> · Dunes</span></figcaption></figure>
+      </div>
+      <figure class="ss-item ss-wide">
+        <img src="/assets/img/concrete-sm.webp" alt="A brutalist building at blue hour" width="480" height="203" loading="lazy" decoding="async">
+        <figcaption><span><b>08</b> · Concrete, blue hour</span><span class="ss-exif">ISO 400 · f/8</span></figcaption>
+      </figure>
+      <footer class="ss-item ss-end">
+        <p>Stop. <span class="ma-hl">Focus pulls back.</span></p>
+        <span class="ma-label">end of roll · 08 / 08</span>
+      </footer>
+    </div>
+  </div>
+</div>

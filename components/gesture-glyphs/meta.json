@@ -1,0 +1,16 @@
+{
+  "id": "gesture-glyphs",
+  "title": "Ink Commands",
+  "section": "originals",
+  "order": 16,
+  "description": "Ink Commands — draw a glyph anywhere and the interface obeys: circle searches, check completes, zigzag undoes, arrow moves on. Why it's new: the ink is a real nib (speed and pressure set its width), a hand-written $1-style recognizer reads it, and the stroke itself springs point-by-point into its icon on a lime seal and flies to the thing it commands; a glyph it doesn't know shakes its head and evaporates.",
+  "tags": ["original", "gesture", "ink", "recognizer", "canvas", "spring", "commands", "pen"],
+  "heavy": false,
+  "stageHeight": 500,
+  "props": [
+    { "name": "threshold", "default": "0.83", "desc": "Recognizer confidence (0–1) needed before a glyph runs; lower is more forgiving, higher more literal." },
+    { "name": "GHOST / ICONS", "default": "4 glyphs", "desc": "Each command has a recognizer template set, an icon polyline it morphs into, and a ghost path used by the keyboard buttons." }
+  ],
+  "a11y": "Every glyph has a real button that ghost-writes it (so keyboard and screen-reader users get the same commands), results are announced in a polite live region, touch drawing is limited to the task card so the page still scrolls, and reduced motion runs commands instantly with a short ink fade instead of the morph and flight.",
+  "usage": "Use it as a power-user shortcut layer over lists, editors and canvases: drop the canvas over any region, keep the recognizer (recognizer.js, ~3 kB, no dependencies) and map each glyph name to your own handler in act(). Add a glyph by adding template polylines plus an icon to morph into. Keep a visible button for every gesture — the ink is the shortcut, never the only door."
+}

@@ -1,0 +1,17 @@
+{
+  "id": "gravity-well",
+  "title": "Gravity Well",
+  "section": "originals",
+  "order": 8,
+  "description": "Hold to Orbit: press and hold anywhere and a point mass grows under your finger, bending the paper's grid into a funnel. Tags and photos inside its widening reach lift off their slots and fall into real orbits (softened 1/r², drag, a hard core, body–body repulsion); let go and each one slingshots home on a spring with a small overshoot — or, in Shuffle, into somebody else's slot.",
+  "tags": ["original", "physics", "n-body", "orbit", "hold", "long-press", "shuffle", "spring", "tags", "gallery"],
+  "heavy": false,
+  "stageHeight": 520,
+  "props": [
+    { "name": "on release", "default": "home", "desc": "home: everything returns to its own slot · shuffle: orbiting items are re-dealt into each other's slots (a physical shuffle)." },
+    { "name": ".gw-item", "default": "—", "desc": "Anything inside a .gw-slot becomes a body; size sets its collision radius." },
+    { "name": "G / SOFT2 / hold delay", "default": "6.2e6 / 34² / 170ms", "desc": "Constants at the top of script.js: well strength, softening, and how long a touch must stay still before it counts as a hold (so pages still scroll)." }
+  ],
+  "a11y": "Items stay real buttons in DOM order (re-ordered for real after a shuffle). Holding Space on the field — or on a focused tag — creates the well there; a polite live region reports how many items returned or were reshuffled. Touch needs a 170ms still hold, so swipes keep scrolling. Reduced motion: no orbits — nearby items are outlined and lean 6px toward the press, then settle back (shuffle still re-orders, instantly).",
+  "usage": "Wrap tags, filters or thumbnails in `.gw-grid > .gw-slot > .gw-item` inside a `.gw-field` and call `mount(root)`. Slots are read once per resize with a transform-free offset chain, then everything moves with transforms only. Use it as a playful 'explore' or 'shuffle' gesture on a tag cloud, a moodboard or a gallery: hold to stir, release to tidy — and in Shuffle mode the release is your new random order, already animated."
+}

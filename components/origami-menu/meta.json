@@ -1,0 +1,17 @@
+{
+  "id": "origami-menu",
+  "title": "Folding Menu",
+  "section": "originals",
+  "order": 10,
+  "description": "The page itself folds like a map to reveal the menu underneath: five rigid facets hinged in alternating valleys and ridges, with the first crease placed exactly where you grabbed. New because drawers slide in from somewhere else; here the content you were reading becomes the closing gesture, and pulling it back down unfolds it.",
+  "tags": ["original", "navigation", "menu", "drawer", "3d", "paper", "drag", "spring", "mobile"],
+  "heavy": false,
+  "stageHeight": 520,
+  "props": [
+    { "name": "N (script)", "default": "5", "desc": "Number of facets the page is cut into. Odd numbers end on a valley, which stacks flattest." },
+    { "name": "MAX (script)", "default": "84°", "desc": "Fold angle when fully open. Higher packs the bundle thinner; 90° hides the page entirely." },
+    { "name": "creasesFor(g)", "default": "one crease at the grab point", "desc": "Exported helper that lays out N-1 creases with one exactly at fraction g of the page height." }
+  ],
+  "a11y": "A real button (aria-expanded, aria-controls) toggles the fold; Escape closes and returns focus; the menu is inert while covered and links are plain anchors; facets are aria-hidden copies while the original page stays readable to screen readers; a polite live region says open/closed. Reduced motion snaps between flat and folded with no in-between frames.",
+  "usage": "Put your page markup in `.om-page` inside `.om-sheet`, your nav in `.om-menu`, and call `mount(root)`. The script clones the page into hinged facets and drives them with a spring: drag up anywhere on the page to fold (the crease follows your grab), flick or pass halfway to commit, drag the bundle down or tap it to unfold. Use it as a mobile menu or drawer replacement where the content folding away tells people exactly where it went and how to get it back."
+}

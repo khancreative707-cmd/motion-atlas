@@ -1,0 +1,30 @@
+<div class="ma-liquid-type-cursor ma-scene" data-word="melt">
+  <svg class="lt-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <filter id="ma-liquid-type-cursor-goo" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="4.5" result="b"/>
+      <feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9" result="g"/>
+      <feComposite in="SourceGraphic" in2="g" operator="atop"/>
+    </filter>
+  </svg>
+  <div class="ma-scene-meta tl"><span class="ma-index">018 / 018</span><span class="ma-label lt-hide-sm">Melting letters</span></div>
+  <div class="ma-scene-meta tr"><span class="lt-temp-dot" aria-hidden="true"></span><span class="ma-label lt-temp">wax 21°c · solid</span></div>
+
+  <div class="lt-stage" role="img" aria-label="melt">
+    <canvas class="lt-word" aria-hidden="true"></canvas>
+    <canvas class="lt-drip" aria-hidden="true"></canvas>
+    <div class="lt-shelf" aria-hidden="true"><span></span></div>
+    <div class="lt-lamp" aria-hidden="true"></div>
+  </div>
+
+  <div class="lt-foot">
+    <p class="lt-cap"><b>Melting letters</b> · <i>it was like this when i found it</i></p>
+    <div class="lt-ctrl">
+      <div class="lt-seg" role="group" aria-label="Word">
+        <button type="button" data-word="melt" aria-pressed="true">melt</button>
+        <button type="button" data-word="404" aria-pressed="false">404</button>
+        <button type="button" data-word="oops" aria-pressed="false">oops</button>
+      </div>
+      <button type="button" class="lt-heat" aria-pressed="false"><span class="lt-heat-dot" aria-hidden="true"></span><span>Heat lamp</span></button>
+    </div>
+  </div>
+</div>

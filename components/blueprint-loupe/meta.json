@@ -1,0 +1,18 @@
+{
+  "id": "blueprint-loupe",
+  "title": "Spec Loupe",
+  "section": "originals",
+  "order": 12,
+  "description": "A magnifying loupe you drag over a finished card; inside the glass the UI turns back into its blueprint: wireframe, hatched padding, spacing redlines, radii and type specs with their token names, all measured live from the real DOM. New because spec overlays are static screenshots in a handoff tool; this one reads the running code, so it can't lie and it updates when the layout does.",
+  "tags": ["original", "design-system", "docs", "handoff", "loupe", "magnifier", "redlines", "tokens", "drag", "spring"],
+  "heavy": false,
+  "stageHeight": 560,
+  "props": [
+    { "name": "data-spec", "default": "on each part", "desc": "Mark any element inside the card to have it measured, outlined and named in the spec sheet." },
+    { "name": "ZOOM (script)", "default": "1.45", "desc": "Magnification inside the glass." },
+    { "name": "--bl-r", "default": "116px (88px on phones)", "desc": "Loupe radius." },
+    { "name": "data-density", "default": "comfy", "desc": "comfy | compact. Swaps the card's spacing tokens to show the redlines re-measuring live." }
+  ],
+  "a11y": "The loupe is a focusable slider: arrow keys move it (Shift for bigger steps), Home returns it to the title, and aria-valuetext names the element under the crosshair; the spec sheet is a polite live region in plain text; the blueprint layer is aria-hidden and the real card stays fully interactive. Reduced motion moves the glass instantly with no spring, sweep or blur-in.",
+  "usage": "Wrap any component in `.bl-field` next to the `.bl-lensview` and `.bl-lens` markup, tag its parts with `data-spec` and call `mount(root)`. The script clones the component into a wireframe, draws redlines from getBoundingClientRect/getComputedStyle and matches every value back to the page's own --ma-* tokens, re-measuring on resize, font load and class changes. Use it in design-system docs, handoff pages or a component gallery so people can check spacing and type against the tokens without opening devtools."
+}

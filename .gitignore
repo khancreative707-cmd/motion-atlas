@@ -2,3 +2,4 @@ node_modules/
 tools/shots/
 tools/site-shots/
 .vercel
+.busy

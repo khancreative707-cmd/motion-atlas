@@ -1,0 +1,85 @@
+/* Shutter Speed — scroll velocity is the exposure time. */
+.ma-shutter-scroll { --ss-e: cubic-bezier(.23, 1, .32, 1); --ss-filter: none; position: relative; height: 540px; box-sizing: border-box;
+  display: grid; grid-template-columns: minmax(250px, 300px) minmax(0, 1fr); gap: clamp(14px, 2.4vw, 28px); padding: clamp(14px, 2.2vw, 22px);
+  color: var(--ma-fg); font-family: var(--ma-font-sans); }
+.ma-shutter-scroll .ss-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+/* camera back */
+.ma-shutter-scroll .ss-back { position: relative; display: flex; flex-direction: column; min-height: 0; padding: 20px 20px 18px; border-radius: 24px; box-sizing: border-box;
+  background: var(--ma-surface); border: 1px solid var(--ma-border); box-shadow: var(--ma-highlight), var(--ma-shadow-md); }
+.ma-shutter-scroll .ss-top { display: flex; justify-content: space-between; align-items: center; }
+.ma-shutter-scroll .ss-mode { display: inline-flex; align-items: center; gap: 7px; font: 500 10.5px/1 var(--ma-font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-shutter-scroll .ss-mode i { width: 6px; height: 6px; border-radius: 50%; background: #3dd97c; box-shadow: 0 0 0 3px rgb(61 217 124 / .16); }
+.ma-shutter-scroll .ss-trace { flex: 1; display: flex; flex-direction: column; min-height: 60px; margin-top: 18px; }
+.ma-shutter-scroll .ss-trace-h { display: flex; justify-content: space-between; font: 500 9.5px/1 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ma-fg-subtle); margin-bottom: 8px; }
+.ma-shutter-scroll .ss-trace svg { flex: 1; width: 100%; min-height: 40px; border-radius: 10px; background:
+  repeating-linear-gradient(90deg, var(--ma-border) 0 1px, transparent 1px 25%), linear-gradient(var(--ma-border) 1px, transparent 1px) 0 50% / 100% 2px no-repeat; }
+.ma-shutter-scroll .ss-trace-line { fill: none; stroke: var(--ma-fg); stroke-width: 1.4; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.ma-shutter-scroll .ss-trace-fill { fill: var(--ma-signal); opacity: .22; }
+.ma-shutter-scroll .ss-speed { display: flex; align-items: baseline; gap: 8px; margin: 0; padding-top: 16px; }
+.ma-shutter-scroll .ss-frac { font: 400 clamp(3rem, 2rem + 3vw, 4.1rem)/.9 var(--ma-font-mono); letter-spacing: -.06em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ma-shutter-scroll .ss-speed small { font: 500 11px/1 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-shutter-scroll .ss-ladder { position: relative; display: grid; grid-template-columns: repeat(8, 1fr); margin: 18px 0 0; padding: 12px 0 0; list-style: none; border-top: 1px solid var(--ma-border); }
+.ma-shutter-scroll .ss-ladder li { position: relative; text-align: center; font: 500 9.5px/1 var(--ma-font-mono); color: var(--ma-fg-subtle); font-variant-numeric: tabular-nums; padding-top: 12px; transition: color .2s; }
+.ma-shutter-scroll .ss-ladder li::before { content: ""; position: absolute; top: 0; left: 50%; width: 1px; height: 7px; background: var(--ma-border-strong); }
+.ma-shutter-scroll .ss-ladder li.on { color: var(--ma-fg); }
+.ma-shutter-scroll .ss-needle { position: absolute; top: 9px; left: 0; width: calc(100% / 8); height: 30px; pointer-events: none; transform: translateX(calc(var(--ss-idx, 0) * 100%)); }
+.ma-shutter-scroll .ss-needle::before { content: ""; position: absolute; left: 50%; top: -3px; width: 2px; height: 12px; margin-left: -1px; border-radius: 2px; background: var(--ma-signal); box-shadow: 0 0 0 1px #171714; }
+.ma-shutter-scroll .ss-meter { display: grid; grid-template-columns: 1fr 1fr; margin: 16px 0 0; border-top: 1px solid var(--ma-border); border-bottom: 1px solid var(--ma-border); }
+.ma-shutter-scroll .ss-meter div { padding: 10px 0; }
+.ma-shutter-scroll .ss-meter div + div { padding-left: 14px; border-left: 1px solid var(--ma-border); }
+.ma-shutter-scroll .ss-meter dt { font: 500 10px/1 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ma-fg-subtle); margin-bottom: 6px; }
+.ma-shutter-scroll .ss-meter dd { margin: 0; font: 500 12.5px/1 var(--ma-font-mono); color: var(--ma-fg-muted); font-variant-numeric: tabular-nums; }
+.ma-shutter-scroll .ss-meter dd span { color: var(--ma-fg); }
+.ma-shutter-scroll .ss-cap { margin: 14px 0 14px; font: 500 12.5px/1.4 var(--ma-font-sans); color: var(--ma-fg-subtle); }
+.ma-shutter-scroll .ss-cap b { color: var(--ma-fg); font-weight: 600; }
+.ma-shutter-scroll .ss-cap i { font: italic 450 13.5px/1.3 var(--ma-font-serif); color: var(--ma-fg-muted); }
+.ma-shutter-scroll .ss-fling { appearance: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 42px; border: 0; border-radius: 999px; cursor: pointer;
+  background: var(--ma-signal); color: #171714; font: 600 13.5px/1 var(--ma-font-sans); box-shadow: inset 0 -1px 0 rgb(0 0 0 / .14), 0 10px 24px -12px rgb(208 255 65 / .5);
+  transition: transform .14s var(--ss-e), box-shadow .3s var(--ss-e); }
+.ma-shutter-scroll .ss-fling:hover { transform: translateY(-2px); }
+.ma-shutter-scroll .ss-fling:active { transform: scale(.965); }
+.ma-shutter-scroll .ss-fling svg { transition: transform .5s var(--ss-e); }
+.ma-shutter-scroll .ss-fling[data-up] svg { transform: rotate(180deg); }
+.ma-shutter-scroll :focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 2px; }
+
+/* the feed */
+.ma-shutter-scroll .ss-viewport { position: relative; min-height: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; border-radius: 24px; border: 1px solid var(--ma-border);
+  background: var(--ma-canvas); scrollbar-width: none; outline: none; }
+.ma-shutter-scroll .ss-viewport::-webkit-scrollbar { display: none; }
+.ma-shutter-scroll .ss-viewport:focus-visible { box-shadow: inset 0 0 0 2px var(--ma-border-focus); }
+.ma-shutter-scroll .ss-track { display: flex; flex-direction: column; gap: clamp(22px, 3vw, 36px); padding: clamp(22px, 3.4vw, 40px) clamp(18px, 3.4vw, 40px) 60px; transform-origin: 50% 0; }
+.ma-shutter-scroll .ss-item { margin: 0; }
+.ma-shutter-scroll .ss-item.ss-live { filter: var(--ss-filter); }
+.ma-shutter-scroll .ss-hero { padding: 18px 0 6px; }
+.ma-shutter-scroll .ss-eyebrow { margin: 0 0 14px; font: 500 11px/1 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-shutter-scroll .ss-hero h3 { margin: 0; font: 540 clamp(2.3rem, 1.2rem + 3.4vw, 4.4rem)/.98 var(--ma-font-serif); font-variation-settings: 'opsz' 144; letter-spacing: -.035em; text-wrap: balance; }
+.ma-shutter-scroll .ss-hero h3 em { font-weight: 440; color: var(--ma-fg-muted); }
+.ma-shutter-scroll .ss-lede { margin: 16px 0 0; max-width: 34ch; font: 450 15px/1.5 var(--ma-font-sans); color: var(--ma-fg-muted); }
+.ma-shutter-scroll figure img { display: block; width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--ma-border); background: var(--ma-surface); }
+.ma-shutter-scroll .ss-wide img { aspect-ratio: 16 / 9; object-fit: cover; }
+.ma-shutter-scroll figcaption { display: flex; justify-content: space-between; gap: 10px; margin-top: 10px; padding: 0 4px; font: 500 12.5px/1.3 var(--ma-font-sans); color: var(--ma-fg-subtle); }
+.ma-shutter-scroll figcaption b { font: 500 11px/1 var(--ma-font-mono); color: var(--ma-fg); letter-spacing: .06em; }
+.ma-shutter-scroll .ss-exif { font: 500 10.5px/1.3 var(--ma-font-mono); letter-spacing: .08em; text-transform: uppercase; }
+.ma-shutter-scroll .ss-pair { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(12px, 2vw, 20px); }
+.ma-shutter-scroll .ss-pair img { aspect-ratio: 3 / 4; object-fit: cover; }
+.ma-shutter-scroll .ss-quote { margin: 6px 0; font: 500 clamp(1.6rem, 1rem + 2vw, 2.6rem)/1.08 var(--ma-font-serif); letter-spacing: -.025em; text-wrap: balance; }
+.ma-shutter-scroll .ss-quote em { font-weight: 420; color: var(--ma-fg-muted); }
+.ma-shutter-scroll .ss-end { display: flex; flex-direction: column; gap: 14px; padding: 30px 0 10px; border-top: 1px solid var(--ma-border); }
+.ma-shutter-scroll .ss-end p { margin: 0; font: 540 clamp(1.8rem, 1.1rem + 2vw, 2.8rem)/1 var(--ma-font-serif); letter-spacing: -.03em; }
+
+@media (max-width: 680px) {
+  .ma-shutter-scroll { height: auto; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 440px; }
+  .ma-shutter-scroll .ss-back { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "top top" "speed fling" "ladder ladder"; align-items: end; gap: 0 12px; padding: 16px 16px 14px; }
+  .ma-shutter-scroll .ss-top { grid-area: top; }
+  .ma-shutter-scroll .ss-speed { grid-area: speed; }
+  .ma-shutter-scroll .ss-fling { grid-area: fling; margin-bottom: 2px; }
+  .ma-shutter-scroll .ss-trace { display: none; }
+  .ma-shutter-scroll .ss-speed { padding-top: 14px; }
+  .ma-shutter-scroll .ss-back { min-width: 0; }
+  .ma-shutter-scroll .ss-frac { font-size: 2.35rem; }
+  .ma-shutter-scroll .ss-speed small { display: none; }
+  .ma-shutter-scroll .ss-fling { height: 38px; padding: 0 14px; font-size: 12.5px; white-space: nowrap; }
+  .ma-shutter-scroll .ss-ladder { grid-area: ladder; margin-top: 14px; }
+  .ma-shutter-scroll .ss-meter, .ma-shutter-scroll .ss-cap { display: none; }
+}

@@ -1,0 +1,18 @@
+{
+  "id": "string-nav",
+  "title": "Plucked Navigation",
+  "section": "originals",
+  "order": 4,
+  "description": "Navigation you can play: each item hangs from the ceiling on a verlet string, so sweeping the pointer across plucks them — the string rings with a decaying standing wave while the tag swings as a real hinged pendulum — and pulling a tag like a light cord switches the page. Nav as an instrument, not a list.",
+  "tags": ["original", "navigation", "verlet", "physics", "pendulum", "string", "sound", "karplus-strong", "svg"],
+  "heavy": false,
+  "stageHeight": 500,
+  "props": [
+    { "name": ".sn-tag[data-title / data-body]", "default": "per item", "desc": "The section each string opens: headline (HTML allowed for <em>) and body copy." },
+    { "name": ".sn-tag[data-img / data-cap / data-meta]", "default": "hall · …", "desc": "Photo key from /assets/img, the plate caption aside and its mono meta." },
+    { "name": "LENGTHS / PITCH", "default": "0.62, 0.86 … / 392, 330 … Hz", "desc": "Relative drop of each string and the Karplus-Strong pitch it rings at (shorter strings ring higher)." },
+    { "name": "Sound switch", "default": "off", "desc": "Opt-in: no AudioContext exists until the switch is turned on inside a click." }
+  ],
+  "a11y": "A real <nav> of buttons with aria-current; arrow keys / Home / End move focus (and give the string a little pluck), Enter or Space pulls the cord; the page copy is an aria-live region. Reduced motion hangs the strings dead still and swaps sections with a short fade.",
+  "usage": "Use it where a site has 3–7 top-level sections and some personality to spare: portfolio headers, studio sites, a playful docs index. Each `.sn-tag` button carries its section's copy in data attributes; swap `go()` for your router call to navigate for real. Strings are an SVG overlay driven by a 12-point verlet chain each, the loop sleeps when everything is still, pauses offscreen and on hidden tabs, and the optional sound is a per-string Karplus-Strong pluck panned to its position."
+}

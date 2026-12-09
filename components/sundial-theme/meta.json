@@ -1,0 +1,17 @@
+{
+  "id": "sundial-theme",
+  "title": "Sundial Theme",
+  "section": "originals",
+  "order": 13,
+  "description": "Theming by the real sun: a solar-position model reads your local clock, a gnomon casts a true shadow, every card's shadow points away from the sun's actual azimuth (length = height ÷ tan altitude), light warms at golden hour and turns to paper-moonlight at night. Switching day/night sweeps the gnomon's shadow around the page as the transition — dark mode as an event, not a toggle.",
+  "tags": ["original", "theming", "dark-mode", "light", "shadow", "time", "ambient", "physics"],
+  "heavy": false,
+  "stageHeight": 540,
+  "props": [
+    { "name": "data-lat", "default": "30", "desc": "Latitude in degrees (negative = south). Sets how high the sun climbs and the shape of the day curve." },
+    { "name": "data-lon", "default": "auto", "desc": "Longitude in degrees east; auto uses the centre of the visitor's time zone (offset × 15°)." },
+    { "name": "--z (per card)", "default": "1", "desc": "How high a card floats above the desk: shadow length and penumbra scale with it." }
+  ],
+  "a11y": "The 24h strip is a role=slider (arrows ±15 min, PgUp/PgDn ±1 h, Home/End) with a spoken value text; the theme switch is an aria-pressed button group; decorative desk is aria-hidden and the sweep clone is inert. Reduced motion: shadows and palette jump to the chosen time and the theme changes without the sweep.",
+  "usage": "Mount it and the scene follows the visitor's clock with no permission prompt (no geolocation: longitude comes from the time zone, latitude from data-lat). In a product, read the four CSS variables it writes (--sd-dx/--sd-dy shadow vector, --sd-bl blur, --sd-lc light colour) on any element and give cards a --z: your whole UI then casts shadows from the real sun. Use Auto for ambient day/night theming of dashboards, reading apps or a portfolio, and keep the Day/Night override for people who disagree with astronomy."
+}

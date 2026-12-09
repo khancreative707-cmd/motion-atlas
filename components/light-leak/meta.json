@@ -1,0 +1,17 @@
+{
+  "id": "light-leak",
+  "title": "Light Leak Cursor",
+  "section": "originals",
+  "order": 15,
+  "description": "The cursor is a gap in the camera back. Where it lingers over a photo, light accumulates in a low-res exposure buffer and burns a warm-to-lime leak into the emulsion; it halates along the film, saturates, and recovers over seconds like film. A fast pass leaves only a thin streak. Hover that rewards attention instead of a glow that follows you around.",
+  "tags": ["original", "cursor", "hover", "canvas", "photography", "gallery", "film", "simulation"],
+  "heavy": true,
+  "stageHeight": 540,
+  "props": [
+    { "name": "data-iso", "default": "400", "desc": "Film speed: 100 (slow burn, long memory) · 400 · 1600 (hot, quick to recover)." },
+    { "name": "CELL (script)", "default": "6", "desc": "Pixels per exposure cell. Bigger = softer and cheaper; the field is capped at 14k cells." },
+    { "name": "tone stops (script)", "default": "red → amber → lime", "desc": "The colour curve energy is mapped through before it is screened over the photo." }
+  ],
+  "a11y": "Frames are focusable figures with real alt text; focusing one lets light in from its top-right edge, and the canvases are aria-hidden. Touch: press and hold a frame (page scrolling still works); with no pointer a slow ghost light wanders the strip. Reduced motion: no simulation, just a still warm fog on the frame you hover or focus.",
+  "usage": "Put any photos in `.ll-frame` figures (each with an empty canvas) inside `.ll-film` and mount(root). One shared exposure field spans the strip, so a leak can creep from one frame into the next; each frame draws its own slice, clipped by its border radius. Use it for gallery hover, photography portfolios and case-study covers, and tune data-iso for how long the burn lingers."
+}

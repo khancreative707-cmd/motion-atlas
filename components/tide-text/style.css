@@ -1,0 +1,46 @@
+.ma-tide-text { --tt-ease: cubic-bezier(.23, 1, .32, 1); container-type: inline-size; position: relative; min-height: 500px; height: 100%; box-sizing: border-box;
+  color: var(--ma-fg); font-family: var(--ma-font-sans); }
+.ma-tide-text *, .ma-tide-text *::before, .ma-tide-text *::after { box-sizing: border-box; }
+
+/* the sea: canvas water drawn over the letters so their keels sit under the surface */
+.ma-tide-text .tt-sea { position: absolute; inset: 0; cursor: crosshair; touch-action: pan-y; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+.ma-tide-text .tt-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
+.ma-tide-text .tt-word { position: absolute; left: 0; right: 0; top: 30%; z-index: 1; margin: 0; padding: 0 20px; text-align: center; white-space: nowrap;
+  font-family: var(--ma-font-serif); font-weight: 560; font-variation-settings: 'opsz' 144; font-size: clamp(50px, 15.5cqi, 138px); line-height: 1; letter-spacing: -0.035em; pointer-events: none; }
+.ma-tide-text .tt-ch { display: inline-block; transform-origin: 50% 72%; will-change: transform; }
+.ma-tide-text .tt-ch.is-it { font-style: italic; font-weight: 460; color: var(--ma-fg-muted); }
+.ma-tide-text .tt-sp { display: inline-block; width: 0.22em; }
+
+/* footer copy floats in the deep, where the water is calm */
+.ma-tide-text .tt-foot { position: absolute; z-index: 3; left: clamp(20px, 4cqi, 44px); bottom: 54px; max-width: min(25rem, calc(100% - 40px)); pointer-events: none; }
+.ma-tide-text .tt-eyebrow { margin: 0 0 10px; font: 500 11px/1 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ma-fg); }
+.ma-tide-text .tt-body { margin: 0 0 18px; font: 400 14.5px/1.55 var(--ma-font-sans); color: var(--ma-fg-muted); text-wrap: pretty; }
+.ma-tide-text .tt-cta { pointer-events: auto; display: inline-flex; align-items: center; gap: 10px; padding: 12px 18px; border-radius: 999px; text-decoration: none;
+  background: var(--ma-fg); color: var(--ma-canvas); font: 560 13.5px/1 var(--ma-font-sans); box-shadow: var(--ma-shadow-md);
+  transition: transform .2s var(--tt-ease), box-shadow .2s var(--tt-ease); }
+.ma-tide-text .tt-cta svg { transition: transform .35s var(--tt-ease); }
+.ma-tide-text .tt-cta:hover { transform: translateY(-3px); }
+.ma-tide-text .tt-cta:hover svg { transform: translateX(3px); }
+.ma-tide-text .tt-cta:active { transform: scale(.965); transition-duration: .14s; }
+.ma-tide-text .tt-cta:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 3px; }
+
+.ma-tide-text .tt-meta-tr { pointer-events: auto; }
+.ma-tide-text .tt-seg { display: inline-flex; padding: 3px; gap: 2px; border-radius: 999px; background: var(--ma-surface); border: 1px solid var(--ma-border); }
+.ma-tide-text .tt-seg button { appearance: none; border: 0; background: transparent; color: var(--ma-fg-muted); cursor: pointer; padding: 8px 12px; border-radius: 999px;
+  font: 500 10.5px/1 var(--ma-font-mono); letter-spacing: .1em; text-transform: uppercase; transition: color .2s var(--tt-ease), background-color .2s var(--tt-ease); }
+.ma-tide-text .tt-seg button:hover { color: var(--ma-fg); }
+.ma-tide-text .tt-seg button[aria-pressed="true"] { background: var(--ma-fg); color: var(--ma-canvas); }
+.ma-tide-text .tt-seg button:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 2px; }
+.ma-tide-text .ma-scene-meta.br, .ma-tide-text .ma-scene-meta.bl { z-index: 4; }
+
+@container (max-width: 560px) {
+  .ma-tide-text .tt-long, .ma-tide-text .tt-hint { display: none; }
+  .ma-tide-text .tt-word { padding: 0 12px; }
+  .ma-tide-text .tt-body { font-size: 14px; }
+  .ma-tide-text .tt-foot { bottom: 48px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ma-tide-text .tt-cta, .ma-tide-text .tt-cta svg { transition: none; }
+}
+html[data-motion="reduced"] .ma-tide-text .tt-cta, html[data-motion="reduced"] .ma-tide-text .tt-cta svg { transition: none; }
