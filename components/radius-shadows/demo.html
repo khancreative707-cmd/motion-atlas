@@ -1,0 +1,36 @@
+<div class="ma-radius-shadows" data-light="top">
+  <svg class="mrs-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><clipPath id="ma-radius-shadows-squircle" clipPathUnits="objectBoundingBox"><path class="mrs-squircle-path" d="M0.5 0 L1 0.5 L0.5 1 L0 0.5 Z"/></clipPath></defs></svg>
+  <section class="mrs-radii" aria-label="Radius scale">
+    <header class="mrs-head"><span class="mrs-k">Radius</span><label class="mrs-n"><span>squircle n</span><input type="range" min="2" max="10" step="0.5" value="5" aria-label="Squircle exponent n"><output>5</output></label></header>
+    <div class="mrs-radius-grid">
+      <figure class="mrs-r"><span class="mrs-shape" style="border-radius: var(--ma-radius-none)"></span><figcaption><b>none</b><i>0</i></figcaption></figure>
+      <figure class="mrs-r"><span class="mrs-shape" style="border-radius: var(--ma-radius-xs)"></span><figcaption><b>xs</b><i>4px</i></figcaption></figure>
+      <figure class="mrs-r"><span class="mrs-shape" style="border-radius: var(--ma-radius-sm)"></span><figcaption><b>sm</b><i>6px</i></figcaption></figure>
+      <figure class="mrs-r"><span class="mrs-shape" style="border-radius: var(--ma-radius-md)"></span><figcaption><b>md</b><i>10px</i></figcaption></figure>
+      <figure class="mrs-r"><span class="mrs-shape" style="border-radius: var(--ma-radius-lg)"></span><figcaption><b>lg</b><i>16px</i></figcaption></figure>
+      <figure class="mrs-r"><span class="mrs-shape" style="border-radius: var(--ma-radius-xl)"></span><figcaption><b>xl</b><i>24px</i></figcaption></figure>
+      <figure class="mrs-r"><span class="mrs-shape" style="border-radius: var(--ma-radius-2xl)"></span><figcaption><b>2xl</b><i>32px</i></figcaption></figure>
+      <figure class="mrs-r"><span class="mrs-shape mrs-pill" style="border-radius: var(--ma-radius-pill)"></span><figcaption><b>pill</b><i>999px</i></figcaption></figure>
+      <figure class="mrs-r mrs-r-squircle"><span class="mrs-shape mrs-squircle"></span><figcaption><b>squircle</b><i>superellipse</i></figcaption></figure>
+    </div>
+  </section>
+  <section class="mrs-elev" aria-label="Elevation ladder">
+    <header class="mrs-head"><span class="mrs-k">Elevation</span>
+      <div class="mrs-light" role="radiogroup" aria-label="Light source direction">
+        <button type="button" role="radio" aria-checked="false" data-dir="top-left" title="Light from top left"><span aria-hidden="true">↖</span><span class="mrs-light-label">Top left</span></button>
+        <button type="button" role="radio" aria-checked="true" data-dir="top" title="Light from top"><span aria-hidden="true">↑</span><span class="mrs-light-label">Top</span></button>
+        <button type="button" role="radio" aria-checked="false" data-dir="top-right" title="Light from top right"><span aria-hidden="true">↗</span><span class="mrs-light-label">Top right</span></button>
+        <button type="button" role="radio" aria-checked="false" data-dir="overhead" title="Light from overhead"><span aria-hidden="true">◎</span><span class="mrs-light-label">Overhead</span></button>
+      </div>
+    </header>
+    <div class="mrs-ladder">
+      <span class="mrs-sunlight" aria-hidden="true"></span>
+      <div class="mrs-card mrs-sm"><code>--ma-shadow-sm</code><span class="mrs-sp"></span><b>sm</b><i>resting</i></div>
+      <div class="mrs-card mrs-md"><code>--ma-shadow-md</code><span class="mrs-sp"></span><b>md</b><i>raised</i></div>
+      <div class="mrs-card mrs-lg"><code>--ma-shadow-lg</code><span class="mrs-sp"></span><b>lg</b><i>floating</i></div>
+      <div class="mrs-card mrs-xl"><code>--ma-shadow-xl</code><span class="mrs-sp"></span><b>xl</b><i>modal</i></div>
+      <div class="mrs-card mrs-glow"><code>--ma-shadow-glow</code><span class="mrs-sp"></span><b>glow</b><i>focus / brand</i></div>
+      <div class="mrs-card mrs-ambient"><code>tinted layers</code><span class="mrs-sp"></span><b>ambient</b><i>coloured</i></div>
+    </div>
+  </section>
+</div>

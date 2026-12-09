@@ -1,0 +1,16 @@
+{
+  "id": "data-table",
+  "title": "Interactive Data Table",
+  "section": "data",
+  "description": "A services table that sorts with FLIP-animated row reordering, filters as you type, and selects rows with a bulk-action bar. Tabular numbers, status pills and latency bars keep it scannable; under 640px the rows reflow into cards.",
+  "tags": ["table", "sort", "filter", "flip", "selection", "responsive", "container-query"],
+  "heavy": false,
+  "stageHeight": 480,
+  "props": [
+    {"name": "data-<key>", "default": "—", "desc": "Each <tr> carries its raw sort values (data-name, data-status, data-requests, data-latency, data-cost)."},
+    {"name": "data-s", "default": "healthy", "desc": "Status pill variant: healthy | degraded | down | paused."},
+    {"name": "--l", "default": "0–1", "desc": "Latency bar fill on the p95 cell."}
+  ],
+  "a11y": "A real <table> with a caption, row headers and aria-sort on column headers; sort controls are buttons; row checkboxes are labelled, the select-all shows indeterminate; filter and sort results are announced in a polite live region; the scroll area is a focusable labelled region. Reduced motion reorders instantly.",
+  "usage": "Render your rows with their raw values in data-* attributes and call mount(root). Sorting records every row's rect, reorders the DOM, then plays each row back from its old position with a spring-shaped linear() easing. The container query switches to the card layout based on the table's own width, not the viewport."
+}

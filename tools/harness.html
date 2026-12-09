@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>harness</title>
+<link rel="stylesheet" href="/css/atlas.css">
+<style>
+  html,body{margin:0;min-height:100%}
+  body{padding:24px}
+  #stage{position:relative;min-height:420px;border:1px solid var(--ma-border);border-radius:16px;overflow:hidden;background:var(--ma-surface)}
+</style>
+</head>
+<body class="ma-root">
+<div id="stage" class="ma-demo"></div>
+<script type="module">
+const p = new URLSearchParams(location.search);
+const id = p.get("c");
+if (p.get("theme")) document.documentElement.dataset.theme = p.get("theme");
+const base = `/components/${id}/`;
+const stage = document.getElementById("stage");
+const meta = await (await fetch(base + "meta.json")).json();
+document.title = meta.title;
+const css = await fetch(base + "style.css");
+if (css.ok) { const s = document.createElement("style"); s.textContent = await css.text(); document.head.append(s); }
+stage.innerHTML = await (await fetch(base + "demo.html")).text();
+if (meta.stageHeight) stage.style.minHeight = meta.stageHeight + "px";
+let cleanup;
+if (meta.script !== false) {
+  try {
+    const mod = await import(base + "script.js");
+    cleanup = await mod.default?.(stage, { reduced: matchMedia("(prefers-reduced-motion: reduce)").matches });
+  } catch (e) { if (!String(e).includes("Failed to fetch")) throw e; }
+}
+window.__mounted = true;
+window.__cleanup = () => { typeof cleanup === "function" && cleanup(); };
+</script>
+</body></html>

@@ -1,0 +1,83 @@
+<div class="ma-expand-card">
+ <div class="xc-wrap">
+  <section class="xc-col" aria-labelledby="xc-acc-label">
+    <p class="xc-eyebrow" id="xc-acc-label">Accordion</p>
+    <div class="xc-accordion">
+      <div class="xc-item" data-open="true">
+        <h3 class="xc-h">
+          <button class="xc-trigger" id="xc-t1" aria-expanded="true" aria-controls="xc-p1">
+            <span class="xc-dot" style="--h:268" aria-hidden="true"></span>
+            <span class="xc-tt">Spring physics</span>
+            <span class="xc-chev" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+        </h3>
+        <div class="xc-panel" id="xc-p1" role="region" aria-labelledby="xc-t1">
+          <div class="xc-panel-inner"><p>Height is animated with <code>grid-template-rows: 0fr → 1fr</code>, so content of any length opens smoothly with no measuring and no fixed max-height.</p></div>
+        </div>
+      </div>
+      <div class="xc-item" data-open="false">
+        <h3 class="xc-h">
+          <button class="xc-trigger" id="xc-t2" aria-expanded="false" aria-controls="xc-p2">
+            <span class="xc-dot" style="--h:190" aria-hidden="true"></span>
+            <span class="xc-tt">Shared layout</span>
+            <span class="xc-chev" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+        </h3>
+        <div class="xc-panel" id="xc-p2" role="region" aria-labelledby="xc-t2">
+          <div class="xc-panel-inner"><p>Cards on the right grow into a full dialog with a FLIP transform. The content is counter-scaled each frame, so text never squashes mid-flight.</p></div>
+        </div>
+      </div>
+      <div class="xc-item" data-open="false">
+        <h3 class="xc-h">
+          <button class="xc-trigger" id="xc-t3" aria-expanded="false" aria-controls="xc-p3">
+            <span class="xc-dot" style="--h:340" aria-hidden="true"></span>
+            <span class="xc-tt">Keyboard first</span>
+            <span class="xc-chev" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+        </h3>
+        <div class="xc-panel" id="xc-p3" role="region" aria-labelledby="xc-t3">
+          <div class="xc-panel-inner"><p>Arrow keys, Home and End move between headers. Closed panels are hidden from assistive tech, and the dialog traps focus and hands it back on close.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="xc-col" aria-labelledby="xc-cards-label">
+    <p class="xc-eyebrow" id="xc-cards-label">Expand to dialog</p>
+    <div class="xc-cards">
+      <button class="xc-card" data-card="0" aria-haspopup="dialog">
+        <span class="xc-art xc-art-0" aria-hidden="true"></span>
+        <span class="xc-card-meta"><span class="xc-card-k">Collection</span><span class="xc-card-t">Nebula</span></span>
+      </button>
+      <button class="xc-card" data-card="1" aria-haspopup="dialog">
+        <span class="xc-art xc-art-1" aria-hidden="true"></span>
+        <span class="xc-card-meta"><span class="xc-card-k">Collection</span><span class="xc-card-t">Tidal</span></span>
+      </button>
+      <button class="xc-card" data-card="2" aria-haspopup="dialog">
+        <span class="xc-art xc-art-2" aria-hidden="true"></span>
+        <span class="xc-card-meta"><span class="xc-card-k">Collection</span><span class="xc-card-t">Ember</span></span>
+      </button>
+    </div>
+  </section>
+ </div>
+
+  <div class="xc-layer" hidden>
+    <div class="xc-scrim"></div>
+    <div class="xc-sheet" role="dialog" aria-modal="true" aria-labelledby="xc-mtitle" aria-describedby="xc-mdesc" tabindex="-1">
+      <div class="xc-sheet-inner">
+        <div class="xc-sheet-art xc-art" aria-hidden="true"></div>
+        <div class="xc-sheet-body">
+          <p class="xc-card-k">Collection</p>
+          <h2 class="xc-mtitle" id="xc-mtitle">Nebula</h2>
+          <p class="xc-mdesc" id="xc-mdesc"></p>
+          <dl class="xc-stats">
+            <div><dt>Pieces</dt><dd class="xc-s1"></dd></div>
+            <div><dt>Palette</dt><dd class="xc-s2"></dd></div>
+            <div><dt>Updated</dt><dd class="xc-s3"></dd></div>
+          </dl>
+        </div>
+      </div>
+      <button class="xc-close" aria-label="Close dialog"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</div>

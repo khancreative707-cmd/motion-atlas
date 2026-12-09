@@ -1,0 +1,15 @@
+{
+  "id": "flip-grid",
+  "title": "FLIP Grid",
+  "section": "transitions",
+  "description": "A filterable grid where every card glides to its new place instead of jumping, using FLIP with the Web Animations API. Tap a card and it expands into a full-stage detail view, then folds back into its slot.",
+  "tags": ["flip", "layout-animation", "filter", "web-animations", "shared-element", "grid"],
+  "heavy": false,
+  "stageHeight": 480,
+  "props": [
+    {"name": "data-cat", "default": "—", "desc": "Category on each card; chips filter by it."},
+    {"name": "data-duration", "default": "560", "desc": "Layout animation length in ms."}
+  ],
+  "a11y": "Chips are a radiogroup-like set of toggle buttons with aria-pressed; cards are buttons; the detail view is a dialog that traps focus loosely, closes on Esc and returns focus to its card; reduced motion swaps instantly.",
+  "usage": "Call `mount(container)`. Filtering records every card's rect (First), changes the DOM (Last), then animates the inverted transform back to zero (Invert, Play). Leaving cards are lifted to absolute positions and faded out. The detail view runs the same trick between a card's artwork and the large hero artwork."
+}

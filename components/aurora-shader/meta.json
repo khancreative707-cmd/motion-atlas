@@ -1,0 +1,15 @@
+{
+  "id": "aurora-shader",
+  "title": "Aurora Shader",
+  "section": "effects",
+  "description": "A single fragment shader of domain-warped fbm noise that drifts like northern lights. Colours are derived live from --ma-hue and --ma-hue-accent, so it re-tints with your brand.",
+  "tags": ["webgl", "shader", "gradient", "mesh", "noise", "hero", "background"],
+  "heavy": true,
+  "stageHeight": 440,
+  "props": [
+    {"name": "--ma-hue", "default": "268", "desc": "Primary aurora hue (read when mounted and on theme change)."},
+    {"name": "--ma-hue-accent", "default": "190", "desc": "Secondary hue blended through the curtains."}
+  ],
+  "a11y": "Canvas is aria-hidden decoration; content stays real text; reduced motion renders one still frame; animated CSS gradient fallback without WebGL.",
+  "usage": "Place it as a hero background and put your content inside .mas-content. It renders at ~0.6x resolution (soft by nature) and pauses offscreen. Pointer movement nudges the noise field gently on desktop; slow it down via the 0.06 time factor in the shader."
+}

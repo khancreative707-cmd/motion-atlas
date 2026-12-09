@@ -1,0 +1,15 @@
+{
+  "id": "checkbox-radio",
+  "title": "Checkboxes & Radio Cards",
+  "section": "inputs",
+  "description": "Checkboxes whose ticks draw themselves with a tiny pop, a parent that settles into an indeterminate dash when only some children are on, and radio cards where one highlight glides on a spring to the chosen option.",
+  "tags": ["checkbox", "radio", "indeterminate", "tri-state", "form", "svg", "stroke"],
+  "heavy": false,
+  "stageHeight": 460,
+  "props": [
+    {"name": "aria-controls (parent checkbox)", "default": "child ids", "desc": "List the child checkbox ids; the script keeps checked / indeterminate in sync."},
+    {"name": ".mcr-slider", "default": "-", "desc": "Optional moving highlight inside .mcr-cards; remove it for static cards."}
+  ],
+  "a11y": "Native checkbox and radio inputs (visually hidden, still focusable), so Space toggles and arrow keys move between radios; the parent uses the real indeterminate property (announced as mixed); grouped with fieldset/legend; draw and slide animations shorten under reduced motion.",
+  "usage": "Keep the native input as the first child of each label, followed by .mcr-box (checkbox) or .mcr-dot (radio): all visuals key off :checked and :indeterminate, so they work without JS. Mount the script only for the tri-state parent and the sliding radio highlight."
+}

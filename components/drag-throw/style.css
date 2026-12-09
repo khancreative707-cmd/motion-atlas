@@ -1,0 +1,25 @@
+.ma-drag-throw { min-height:460px; display:flex; flex-direction:column; padding:16px; gap:12px; }
+.ma-drag-throw .mdt-bar { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:0 4px; }
+.ma-drag-throw .mdt-title { font-size: var(--ma-text-sm); font-weight:600; color: var(--ma-fg-muted); }
+.ma-drag-throw .mdt-switch { display:inline-flex; align-items:center; gap:10px; font-size: var(--ma-text-sm); color: var(--ma-fg-muted); cursor:pointer; user-select:none; }
+.ma-drag-throw .mdt-snap { position:absolute; opacity:0; width:1px; height:1px; }
+.ma-drag-throw .mdt-track { width:36px; height:20px; border-radius:999px; background: var(--ma-elevated); box-shadow: inset 0 0 0 1px var(--ma-border-strong); position:relative; transition: background-color 200ms var(--ma-ease-out); }
+.ma-drag-throw .mdt-thumb { position:absolute; top:2px; left:2px; width:16px; height:16px; border-radius:50%; background: var(--ma-fg); box-shadow: var(--ma-shadow-sm); transition: transform 360ms var(--ma-spring-snappy); }
+.ma-drag-throw .mdt-snap:checked + .mdt-track { background: var(--ma-brand); }
+.ma-drag-throw .mdt-snap:checked + .mdt-track .mdt-thumb { transform: translateX(16px); background: var(--ma-fg-on-brand); }
+.ma-drag-throw .mdt-snap:focus-visible + .mdt-track { outline:2px solid var(--ma-border-focus); outline-offset:2px; }
+.ma-drag-throw .mdt-stage { --mdt-grid:40px; position:relative; flex:1; min-height:380px; border-radius:var(--ma-radius-lg); border:1px solid var(--ma-border); overflow:hidden;
+  background-color: color-mix(in oklch, var(--ma-canvas) 60%, transparent);
+  background-image: radial-gradient(circle at 1px 1px, color-mix(in oklch, var(--ma-fg) 10%, transparent) 1px, transparent 1.5px);
+  background-size: var(--mdt-grid) var(--mdt-grid); background-position: -1px -1px; transition: background-color 300ms var(--ma-ease-out); }
+.ma-drag-throw[data-snap] .mdt-stage { background-image: linear-gradient(color-mix(in oklch, var(--ma-brand) 16%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in oklch, var(--ma-brand) 16%, transparent) 1px, transparent 1px); }
+.ma-drag-throw .mdt-item { position:absolute; left:0; top:0; width:120px; height:120px; border-radius:22px; padding:14px; display:flex; flex-direction:column; justify-content:space-between;
+  touch-action:none; cursor:grab; user-select:none; will-change:transform; outline:none; color: oklch(0.98 0.01 var(--h));
+  background: radial-gradient(90% 90% at 15% 0%, oklch(0.78 0.15 var(--h) / .9), transparent 60%), linear-gradient(160deg, oklch(0.52 0.17 var(--h)), oklch(0.3 0.1 calc(var(--h) + 30)));
+  box-shadow: inset 0 1px 0 oklch(1 0 0 / .25), inset 0 0 0 1px oklch(1 0 0 / .08), var(--ma-shadow-lg); transition: box-shadow 200ms var(--ma-ease-out); }
+.ma-drag-throw .mdt-item.is-drag { cursor:grabbing; box-shadow: inset 0 1px 0 oklch(1 0 0 / .25), inset 0 0 0 1px oklch(1 0 0 / .12), var(--ma-shadow-xl); }
+.ma-drag-throw .mdt-item:focus-visible { box-shadow: 0 0 0 2px var(--ma-canvas), 0 0 0 4px var(--ma-border-focus), var(--ma-shadow-lg); }
+.ma-drag-throw .mdt-glyph { font-size:24px; line-height:1; opacity:.95; }
+.ma-drag-throw .mdt-name { font-weight:600; font-size:15px; letter-spacing:-.01em; }
+.ma-drag-throw .mdt-meta { position:absolute; top:14px; right:14px; font: 500 11px/1 var(--ma-font-mono); opacity:.6; }
+@media (max-width: 480px) { .ma-drag-throw .mdt-item { width:96px; height:96px; border-radius:18px; padding:12px; } .ma-drag-throw .mdt-glyph { font-size:20px; } }

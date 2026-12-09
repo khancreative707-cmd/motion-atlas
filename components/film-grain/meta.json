@@ -1,0 +1,15 @@
+{
+  "id": "film-grain",
+  "title": "Film Grain",
+  "section": "effects",
+  "description": "Cinematic grain from an SVG feTurbulence tile, jittered in hard steps so it reads like real 24fps film stock, over a letterboxed gradient scene. Intensity slider plus a static grain utility.",
+  "tags": ["grain", "noise", "svg", "feTurbulence", "cinematic", "texture", "overlay"],
+  "heavy": false,
+  "stageHeight": 460,
+  "props": [
+    {"name": "--grain", "default": "0.5", "desc": "Grain intensity 0–1 (the slider writes it)."},
+    {"name": ".mfg-static-grain", "default": "—", "desc": "Utility class: a still grain overlay for any positioned element."}
+  ],
+  "a11y": "Grain is aria-hidden; real range input and pressed-state buttons; reduced motion switches to static grain and stops the flicker.",
+  "usage": "Put .mfg-grain as the last child of any positioned, overflow-hidden container. It costs one composited transform animation (steps(8)), no JS. Set --grain from 0 to 1; use .mfg-static-grain when you only want texture."
+}

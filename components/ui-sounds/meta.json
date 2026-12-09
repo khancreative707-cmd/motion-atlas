@@ -1,0 +1,15 @@
+{
+  "id": "ui-sounds",
+  "title": "UI Sounds",
+  "section": "sound",
+  "description": "Six interface sounds synthesized live with Web Audio (no files): click, hover tick, toggle pop, success chime, error buzz and swipe whoosh. Strictly opt-in behind a master switch that defaults to off.",
+  "tags": ["sound", "audio", "web-audio", "sfx", "feedback", "haptics", "opt-in"],
+  "heavy": false,
+  "stageHeight": 420,
+  "props": [
+    {"name": "master gain", "default": "0.55", "desc": "Overall level, through a soft compressor."},
+    {"name": "data-sound", "default": "click | tick | pop | success | error | whoosh", "desc": "Which synth patch a pad plays."}
+  ],
+  "a11y": "Sound is off by default and the master is a role=switch; the AudioContext is only created on that gesture and closed on unmount; pads describe the state via aria-describedby; muted presses give a visual nudge; never the only feedback channel.",
+  "usage": "Call createSynth() from a user gesture and keep the returned object; synth.play('success') schedules a few oscillator/noise nodes a few ms ahead and lets them garbage-collect. Keep UI sounds short (15–400ms), quiet, and always behind a user setting; suspend the context when sound is off."
+}

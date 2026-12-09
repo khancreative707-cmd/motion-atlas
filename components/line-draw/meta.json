@@ -1,0 +1,16 @@
+{
+  "id": "line-draw",
+  "title": "SVG Line Draw",
+  "section": "svg",
+  "description": "A signature, a logo mark and a small landscape that draw themselves stroke by stroke the moment they scroll into view. Each stroke's duration follows its real length, so the pen keeps an even, believable speed.",
+  "tags": ["svg", "stroke-dasharray", "draw", "signature", "illustration", "intersection observer"],
+  "heavy": false,
+  "stageHeight": 460,
+  "props": [
+    {"name": "data-draw", "default": "stagger", "desc": "On an <svg>: sequence (each stroke waits for the last, like a pen) or stagger (overlapping)."},
+    {"name": "data-speed", "default": "420", "desc": "Pen speed in SVG units per second; durations derive from getTotalLength()."},
+    {"name": "pathLength=\"1\"", "default": "", "desc": "Set on every drawn shape so the CSS can use dasharray/offset 1 regardless of real length."}
+  ],
+  "a11y": "Each drawing is an <svg role=img> with a <title>; the replay button is a real button; reduced motion shows the finished drawings with no animation.",
+  "usage": "Give every stroke `pathLength=\"1\"` and the class `ld-path`, then call `mount(container)`. An IntersectionObserver adds `.is-drawing` when the card becomes visible (and again after it fully leaves), and the script writes `--d` (duration) and `--w` (delay) per stroke from its real length. No scroll listeners, so it costs nothing while idle."
+}

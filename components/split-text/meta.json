@@ -1,0 +1,16 @@
+{
+  "id": "split-text",
+  "title": "Split Text Reveal",
+  "section": "text",
+  "description": "Headlines that arrive piece by piece — by character, word or line — with a masked slide, a 3D flip or a blur-in. The stagger scales to the unit so every mode feels equally composed.",
+  "tags": ["typography", "reveal", "stagger", "split", "headline", "waapi"],
+  "heavy": false,
+  "stageHeight": 440,
+  "props": [
+    {"name": "data-split", "default": "words", "desc": "chars | words | lines — the unit each piece is split into."},
+    {"name": "data-variant", "default": "slide", "desc": "slide (masked slide-up) | flip (3D flip-in) | blur (blur reveal)."},
+    {"name": "data-stagger", "default": "auto", "desc": "Delay between pieces in ms; auto picks 18/55/110 for chars/words/lines."}
+  ],
+  "a11y": "The container carries aria-label with the full sentence and every generated span is aria-hidden, so screen readers read one clean string; reduced motion swaps the reveal for a short fade.",
+  "usage": "Put `data-split-text` on any element containing plain text and call `mount(container)`. The script splits it into spans (words never break mid-word), re-measures lines on resize and animates with the Web Animations API, so replay is just calling `play()` again. Tune the unit and variant with data attributes."
+}

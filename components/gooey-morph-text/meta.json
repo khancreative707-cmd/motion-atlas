@@ -1,0 +1,16 @@
+{
+  "id": "gooey-morph-text",
+  "title": "Gooey Morph Text",
+  "section": "text",
+  "description": "Words that melt into one another: two layers cross-blur while an SVG alpha-threshold filter snaps the blur back into crisp, liquid letterforms. Pauses between words so each one gets a beat to land.",
+  "tags": ["typography", "morph", "svg filter", "gooey", "feColorMatrix", "loop"],
+  "heavy": false,
+  "stageHeight": 420,
+  "props": [
+    {"name": "data-words", "default": "Design,Motion,Physics,Craft,Feeling", "desc": "Comma-separated words to cycle through."},
+    {"name": "data-morph", "default": "1.1", "desc": "Seconds spent melting from one word to the next."},
+    {"name": "data-hold", "default": "1.6", "desc": "Seconds each word rests before the next morph."}
+  ],
+  "a11y": "An aria-live polite label announces only the settled word; the two morphing layers are aria-hidden. Reduced motion swaps the melt for a plain crossfade; the cycle pauses off-screen and has a pause button.",
+  "usage": "Keep the inline SVG <filter> in the page and point the text wrapper at it with `filter: url(#id)`. The script drives blur and opacity on two stacked spans; the feColorMatrix row `0 0 0 36 -15` turns any soft edge into a hard one, which is what makes it look liquid. Change the threshold (−15) and gain (36) to make the goo thicker or thinner."
+}

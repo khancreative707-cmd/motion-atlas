@@ -1,0 +1,30 @@
+.ma-elastic-cursor { position: relative; min-height: 420px; display: grid; place-items: center; padding: 28px 18px; box-sizing: border-box; overflow: hidden; color: var(--ma-fg); font-family: var(--ma-font-sans);
+  background: radial-gradient(55% 55% at 50% 45%, var(--ma-brand-soft), transparent 75%); }
+.ma-elastic-cursor.is-active, .ma-elastic-cursor.is-active * { cursor: none !important; }
+.ma-elastic-cursor .ec-center { display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; }
+.ma-elastic-cursor .ec-kicker { margin: 0; font: 600 11px/1 var(--ma-font-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-elastic-cursor .ec-touch { display: none; }
+@media (hover: none) { .ma-elastic-cursor .ec-touch { display: inline; } .ma-elastic-cursor .ec-fine { display: none; } }
+.ma-elastic-cursor .ec-title { margin: 0; font: 640 clamp(1.8rem, 1.1rem + 3vw, 3.2rem)/1.02 var(--ma-font-display); letter-spacing: -0.045em; }
+.ma-elastic-cursor .ec-row { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+.ma-elastic-cursor .ec-btn, .ma-elastic-cursor .ec-icon { appearance: none; border: 0; font: 600 14px/1 var(--ma-font-sans); cursor: pointer; will-change: transform; transition: background var(--ma-dur-base) var(--ma-ease-out), color var(--ma-dur-base); }
+.ma-elastic-cursor .ec-btn { padding: 14px 22px; border-radius: var(--ma-radius-pill); }
+.ma-elastic-cursor .ec-primary { color: var(--ma-fg-on-brand); background: var(--ma-brand); box-shadow: var(--ma-shadow-glow), inset 0 1px 0 oklch(1 0 0 / 0.25); }
+.ma-elastic-cursor .ec-ghost { color: var(--ma-fg); background: var(--ma-elevated); box-shadow: inset 0 0 0 1px var(--ma-border-strong), var(--ma-highlight); }
+.ma-elastic-cursor .ec-icon { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; color: var(--ma-fg-muted); background: var(--ma-surface); box-shadow: inset 0 0 0 1px var(--ma-border), var(--ma-shadow-sm), var(--ma-highlight); }
+.ma-elastic-cursor .ec-icon:hover { color: var(--ma-fg); }
+.ma-elastic-cursor .ec-icon svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ma-elastic-cursor :focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 3px; }
+/* cursor parts: zero-size anchors at the pointer; shapes are centred on them */
+.ma-elastic-cursor .ec-ring, .ma-elastic-cursor .ec-dot { position: absolute; left: 0; top: 0; z-index: 20; pointer-events: none; opacity: 0; transition: opacity var(--ma-dur-base) var(--ma-ease-out); will-change: transform; }
+.ma-elastic-cursor.is-active .ec-ring, .ma-elastic-cursor.is-active .ec-dot, .ma-elastic-cursor.is-ghost .ec-ring, .ma-elastic-cursor.is-ghost .ec-dot { opacity: 1; }
+.ma-elastic-cursor .ec-ring { width: 0; height: 0; transform-origin: 0 0; }
+.ma-elastic-cursor .ec-ring-shape { position: absolute; left: 0; top: 0; width: 38px; height: 38px; border-radius: 999px; transform: translate(-50%, -50%); box-sizing: border-box; border: 1.5px solid var(--ma-fg); background: oklch(1 0 0 / 0.02);
+  transition: width 460ms var(--ma-spring-snappy), height 460ms var(--ma-spring-snappy), border-radius 460ms var(--ma-spring-snappy), border-color var(--ma-dur-base), background var(--ma-dur-base); }
+.ma-elastic-cursor .ec-ring.is-snapped .ec-ring-shape { border-color: var(--ma-brand); background: var(--ma-brand-soft); }
+.ma-elastic-cursor .ec-dot { width: 0; height: 0; }
+.ma-elastic-cursor .ec-dot::before { content: ""; position: absolute; left: -3px; top: -3px; width: 6px; height: 6px; border-radius: 50%; background: var(--ma-fg); transition: transform 300ms var(--ma-spring-snappy); }
+.ma-elastic-cursor .ec-dot.is-hidden::before { transform: scale(0); }
+.ma-elastic-cursor.is-down .ec-ring-shape { width: 30px; height: 30px; }
+@media (prefers-reduced-motion: reduce) { .ma-elastic-cursor .ec-ring-shape { transition-duration: 1ms; } }
+html[data-motion="reduced"] .ma-elastic-cursor .ec-ring-shape { transition-duration: 1ms; }

@@ -1,0 +1,43 @@
+/* Deliberately stylistic: a CRT is always a dark tube in a beige-grey bezel, regardless of theme */
+.ma-crt-retro { --ph: oklch(0.86 0.2 145); --ph-dim: oklch(0.6 0.15 145); min-height: 440px; display: grid; place-items: center; padding: clamp(14px, 4vw, 36px); background: radial-gradient(80% 70% at 50% 40%, oklch(0.3 0.01 90), oklch(0.16 0.005 90)); font-family: var(--ma-font-mono); }
+.ma-crt-retro[data-phosphor="amber"] { --ph: oklch(0.84 0.16 70); --ph-dim: oklch(0.6 0.13 60); }
+.ma-crt-retro[data-phosphor="white"] { --ph: oklch(0.94 0.03 240); --ph-dim: oklch(0.68 0.03 240); }
+.ma-crt-retro .mcr-bezel { width: min(100%, 640px); min-width: 0; box-sizing: border-box; padding: clamp(14px, 3vw, 26px) clamp(14px, 3vw, 26px) 14px; border-radius: 26px; background: linear-gradient(170deg, oklch(0.8 0.02 85), oklch(0.66 0.02 80)); box-shadow: inset 0 2px 0 oklch(1 0 0 / 0.5), inset 0 -3px 0 oklch(0 0 0 / 0.2), 0 30px 60px -20px oklch(0 0 0 / 0.7), 0 2px 4px oklch(0 0 0 / 0.4); }
+.ma-crt-retro .mcr-screen { position: relative; aspect-ratio: 4 / 3; max-height: 360px; width: 100%; overflow: hidden; outline: none; cursor: crosshair;
+  border-radius: 9% / 12%; background: radial-gradient(120% 110% at 50% 45%, oklch(0.2 0.03 160) 0%, oklch(0.1 0.01 160) 70%, oklch(0.05 0 0) 100%);
+  box-shadow: inset 0 0 0 10px oklch(0.12 0.005 80), inset 0 0 70px 20px oklch(0 0 0 / 0.85), 0 0 0 2px oklch(0.45 0.01 80); }
+.ma-crt-retro[data-phosphor="amber"] .mcr-screen { background: radial-gradient(120% 110% at 50% 45%, oklch(0.2 0.03 60), oklch(0.1 0.01 60) 70%, oklch(0.05 0 0)); }
+.ma-crt-retro[data-phosphor="white"] .mcr-screen { background: radial-gradient(120% 110% at 50% 45%, oklch(0.22 0.02 240), oklch(0.1 0.01 240) 70%, oklch(0.05 0 0)); }
+.ma-crt-retro .mcr-screen:focus-visible { box-shadow: inset 0 0 0 10px oklch(0.12 0.005 80), inset 0 0 70px 20px oklch(0 0 0 / 0.85), 0 0 0 3px var(--ma-border-focus); }
+.ma-crt-retro .mcr-content { position: absolute; inset: 9% 10%; min-width: 0; display: flex; flex-direction: column; gap: clamp(8px, 2vw, 14px); color: var(--ph); text-shadow: 0 0 2px var(--ph), 0 0 10px color-mix(in oklch, var(--ph) 60%, transparent), 0 0 22px color-mix(in oklch, var(--ph) 30%, transparent);
+  transform: perspective(600px) translateZ(0); animation: ma-crt-retro-flicker 4s steps(40) infinite; }
+.ma-crt-retro .mcr-log { margin: 0; font: 400 clamp(7.5px, 1.6vw, 12px)/1.55 var(--ma-font-mono); color: var(--ph-dim); white-space: pre; overflow: hidden; }
+.ma-crt-retro .mcr-title { position: relative; margin: auto 0 0; font: 700 clamp(1.1rem, 0.55rem + 3.6vw, 3rem)/1 var(--ma-font-mono); letter-spacing: 0.02em; }
+.ma-crt-retro .mcr-title::before, .ma-crt-retro .mcr-title::after { content: attr(data-text); position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+.ma-crt-retro .mcr-line { margin: 0 0 4px; font-size: clamp(11px, 1.9vw, 15px); white-space: nowrap; overflow: hidden; }
+.ma-crt-retro .mcr-prompt { color: var(--ph-dim); }
+.ma-crt-retro .mcr-cursor { animation: ma-crt-retro-blink 1s steps(1) infinite; }
+/* scanlines + aperture grille */
+.ma-crt-retro .mcr-scan { position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(180deg, oklch(0 0 0 / 0.38) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, oklch(0.6 0.2 25 / 0.05) 0 1px, oklch(0.6 0.2 145 / 0.05) 1px 2px, oklch(0.6 0.2 260 / 0.05) 2px 3px); mix-blend-mode: multiply; }
+.ma-crt-retro .mcr-roll { position: absolute; left: 0; right: 0; height: 30%; top: -30%; pointer-events: none; background: linear-gradient(180deg, transparent, color-mix(in oklch, var(--ph) 7%, transparent) 50%, transparent); animation: ma-crt-retro-roll 7s linear infinite; }
+.ma-crt-retro .mcr-glass { position: absolute; inset: 0; pointer-events: none; border-radius: inherit; background: radial-gradient(60% 40% at 30% 18%, oklch(1 0 0 / 0.09), transparent 70%), radial-gradient(130% 120% at 50% 50%, transparent 60%, oklch(0 0 0 / 0.6)); }
+/* glitch: brief, controlled, channel-split slices */
+.ma-crt-retro .mcr-screen.is-glitch .mcr-content { animation: ma-crt-retro-jolt 320ms steps(6) 1; }
+.ma-crt-retro .mcr-screen.is-glitch .mcr-title::before { opacity: 0.85; color: oklch(0.7 0.25 25); text-shadow: none; animation: ma-crt-retro-slice-a 320ms steps(5) 1; }
+.ma-crt-retro .mcr-screen.is-glitch .mcr-title::after { opacity: 0.85; color: oklch(0.75 0.18 230); text-shadow: none; animation: ma-crt-retro-slice-b 320ms steps(5) 1; }
+@keyframes ma-crt-retro-slice-a { 0% { clip-path: inset(10% 0 70% 0); transform: translate(-6px, 0); } 25% { clip-path: inset(55% 0 20% 0); transform: translate(5px, 0); } 50% { clip-path: inset(30% 0 45% 0); transform: translate(-3px, 0); } 75% { clip-path: inset(80% 0 4% 0); transform: translate(7px, 0); } 100% { clip-path: inset(0 0 100% 0); } }
+@keyframes ma-crt-retro-slice-b { 0% { clip-path: inset(65% 0 10% 0); transform: translate(6px, 0); } 25% { clip-path: inset(5% 0 75% 0); transform: translate(-5px, 0); } 50% { clip-path: inset(40% 0 35% 0); transform: translate(4px, 0); } 75% { clip-path: inset(20% 0 60% 0); transform: translate(-7px, 0); } 100% { clip-path: inset(0 0 100% 0); } }
+@keyframes ma-crt-retro-jolt { 0% { transform: translate(0, 0) skewX(0); } 20% { transform: translate(-3px, 1px) skewX(-4deg); filter: brightness(1.4); } 40% { transform: translate(2px, -1px) skewX(2deg); } 60% { transform: translate(-1px, 0) skewX(0); filter: brightness(0.8); } 100% { transform: none; } }
+@keyframes ma-crt-retro-flicker { 0%, 100% { opacity: 1; } 47% { opacity: 0.96; } 50% { opacity: 0.9; } 53% { opacity: 0.98; } }
+@keyframes ma-crt-retro-blink { 50% { opacity: 0; } }
+@keyframes ma-crt-retro-roll { to { top: 100%; } }
+.ma-crt-retro .mcr-controls { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 6px 0; }
+.ma-crt-retro .mcr-badge { font: 700 11px/1 var(--ma-font-mono); letter-spacing: 0.2em; color: oklch(0.38 0.01 80); text-shadow: 0 1px 0 oklch(1 0 0 / 0.4); }
+.ma-crt-retro .mcr-phos { display: inline-flex; gap: 6px; }
+.ma-crt-retro .mcr-phos button { width: 38px; height: 24px; border: 0; border-radius: 5px; cursor: pointer; font: 700 10px/1 var(--ma-font-mono); color: oklch(0.3 0.01 80); background: linear-gradient(180deg, oklch(0.86 0.02 85), oklch(0.72 0.02 80)); box-shadow: 0 2px 0 oklch(0.45 0.01 80), inset 0 1px 0 oklch(1 0 0 / 0.6); transition: transform 60ms, box-shadow 60ms; }
+.ma-crt-retro .mcr-phos button[aria-pressed="true"] { transform: translateY(2px); box-shadow: 0 0 0 oklch(0.45 0.01 80), inset 0 1px 3px oklch(0 0 0 / 0.3); color: oklch(0.2 0.01 80); }
+.ma-crt-retro .mcr-phos button:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 2px; }
+.ma-crt-retro .mcr-power { width: 10px; height: 10px; border-radius: 50%; background: var(--ph); box-shadow: 0 0 8px var(--ph), inset 0 -1px 2px oklch(0 0 0 / 0.3); }
+@media (prefers-reduced-motion: reduce) { .ma-crt-retro .mcr-content, .ma-crt-retro .mcr-roll, .ma-crt-retro .mcr-cursor { animation: none; } .ma-crt-retro .mcr-roll { display: none; } }
+html[data-motion="reduced"] .ma-crt-retro .mcr-content, html[data-motion="reduced"] .ma-crt-retro .mcr-cursor { animation: none; }
+html[data-motion="reduced"] .ma-crt-retro .mcr-roll { display: none; }

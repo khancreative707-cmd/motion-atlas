@@ -1,0 +1,42 @@
+/* Deliberately stylistic palette (neo-brutalism is a look, not a theme), so raw colours are intended here */
+.ma-neo-brutalism { --nb-ink: #111; --nb-paper: #fff8e7; --nb-yellow: #ffd23f; --nb-pink: #ff6b9d; --nb-blue: #5ac8fa; --nb-green: #7ee081; --nb-lilac: #c3a6ff; --nb-sh: 4px;
+  min-height: 440px; display: grid; place-items: center; padding: clamp(18px, 4vw, 40px); color: var(--nb-ink); font-family: var(--ma-font-sans);
+  background-color: var(--nb-paper); background-image: radial-gradient(#111 1px, transparent 1.2px); background-size: 18px 18px; background-position: -9px -9px; }
+.ma-neo-brutalism .mnb-layout { display: grid; grid-template-columns: 1.3fr 1fr; gap: 22px; width: 100%; max-width: 760px; align-items: start; }
+@media (max-width: 640px) { .ma-neo-brutalism .mnb-layout { grid-template-columns: 1fr; } }
+.ma-neo-brutalism .mnb-card { background: var(--nb-lilac); border: 3px solid var(--nb-ink); border-radius: 14px; box-shadow: 8px 8px 0 var(--nb-ink); padding: 22px; display: flex; flex-direction: column; gap: 12px; transition: transform 120ms cubic-bezier(0.2, 0, 0, 1), box-shadow 120ms cubic-bezier(0.2, 0, 0, 1); }
+.ma-neo-brutalism .mnb-card:hover { transform: translate(-3px, -3px) rotate(-0.6deg); box-shadow: 11px 11px 0 var(--nb-ink); }
+.ma-neo-brutalism .mnb-card-head { display: flex; gap: 8px; flex-wrap: wrap; }
+.ma-neo-brutalism .mnb-badge { display: inline-block; padding: 4px 9px; border: 2px solid var(--nb-ink); border-radius: 999px; background: #fff; font: 800 11px/1 var(--ma-font-mono); letter-spacing: 0.04em; text-transform: uppercase; box-shadow: 2px 2px 0 var(--nb-ink); }
+.ma-neo-brutalism .mnb-badge-hot { background: var(--nb-yellow); animation: ma-neo-brutalism-wiggle 2.4s steps(1) infinite; }
+.ma-neo-brutalism .mnb-badge-blue { background: var(--nb-blue); }
+.ma-neo-brutalism .mnb-title { margin: 4px 0 0; font: 900 clamp(1.9rem, 1.4rem + 2.2vw, 2.8rem)/0.95 var(--ma-font-display); letter-spacing: -0.04em; }
+.ma-neo-brutalism .mnb-text { margin: 0; font: 500 var(--ma-text-base)/1.45 var(--ma-font-sans); max-width: 34ch; }
+.ma-neo-brutalism .mnb-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 6px; }
+/* the mechanical press: lift on hover, slam flat on press, no blur anywhere */
+.ma-neo-brutalism .mnb-btn { --sh: var(--nb-sh); appearance: none; display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px; border: 3px solid var(--nb-ink); border-radius: 10px; color: var(--nb-ink); font: 800 15px/1 var(--ma-font-sans); cursor: pointer;
+  box-shadow: var(--sh) var(--sh) 0 var(--nb-ink); transform: translate(0, 0); transition: transform 70ms cubic-bezier(0.2, 0, 0, 1), box-shadow 70ms cubic-bezier(0.2, 0, 0, 1); }
+.ma-neo-brutalism .mnb-btn:hover { --sh: 6px; transform: translate(-2px, -2px); }
+.ma-neo-brutalism .mnb-btn:active, .ma-neo-brutalism .mnb-btn.is-pressed { --sh: 0px; transform: translate(var(--nb-sh), var(--nb-sh)); transition-duration: 30ms; }
+.ma-neo-brutalism .mnb-btn:focus-visible, .ma-neo-brutalism .mnb-toggle:focus-visible { outline: 3px dashed var(--nb-ink); outline-offset: 4px; }
+.ma-neo-brutalism .mnb-btn-yellow { background: var(--nb-yellow); } .ma-neo-brutalism .mnb-btn-white { background: #fff; }
+.ma-neo-brutalism .mnb-btn-pink { background: var(--nb-pink); } .ma-neo-brutalism .mnb-btn-green { background: var(--nb-green); } .ma-neo-brutalism .mnb-btn-blue { background: var(--nb-blue); }
+.ma-neo-brutalism .mnb-sm { padding: 10px 14px; font-size: 13px; }
+.ma-neo-brutalism .mnb-icon { width: 42px; justify-content: center; padding: 10px 0; font-size: 16px; }
+.ma-neo-brutalism .mnb-heart { display: inline-block; color: #bbb; -webkit-text-stroke: 1.5px var(--nb-ink); transition: transform 160ms steps(3); }
+.ma-neo-brutalism .mnb-like[aria-pressed="true"] { background: var(--nb-pink); }
+.ma-neo-brutalism .mnb-like[aria-pressed="true"] .mnb-heart { color: #fff; transform: scale(1.25) rotate(-12deg); }
+.ma-neo-brutalism .mnb-count { font-family: var(--ma-font-mono); font-variant-numeric: tabular-nums; }
+.ma-neo-brutalism .mnb-side { display: flex; flex-direction: column; gap: 14px; }
+.ma-neo-brutalism .mnb-panel { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; background: #fff; border: 3px solid var(--nb-ink); border-radius: 12px; box-shadow: 5px 5px 0 var(--nb-ink); }
+.ma-neo-brutalism .mnb-panel-label { font: 800 15px/1 var(--ma-font-sans); }
+.ma-neo-brutalism .mnb-toggle { position: relative; width: 62px; height: 34px; flex: none; padding: 0; border: 3px solid var(--nb-ink); border-radius: 999px; background: #e9e4d4; cursor: pointer; box-shadow: 3px 3px 0 var(--nb-ink); transition: background 80ms steps(1); }
+.ma-neo-brutalism .mnb-toggle[aria-checked="true"] { background: var(--nb-green); }
+.ma-neo-brutalism .mnb-knob { position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border: 3px solid var(--nb-ink); border-radius: 50%; background: #fff; transition: transform 110ms cubic-bezier(0.3, 0, 0, 1.4); }
+.ma-neo-brutalism .mnb-toggle[aria-checked="true"] .mnb-knob { transform: translateX(28px); background: var(--nb-yellow); }
+.ma-neo-brutalism .mnb-toggle:active .mnb-knob { width: 28px; }
+.ma-neo-brutalism .mnb-toggle[aria-checked="true"]:active .mnb-knob { transform: translateX(22px); }
+.ma-neo-brutalism .mnb-btn-row { display: flex; gap: 12px; flex-wrap: wrap; }
+@keyframes ma-neo-brutalism-wiggle { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-4deg); } 75% { transform: rotate(3deg); } }
+@media (prefers-reduced-motion: reduce) { .ma-neo-brutalism .mnb-badge-hot { animation: none; } .ma-neo-brutalism .mnb-card:hover { transform: none; } }
+html[data-motion="reduced"] .ma-neo-brutalism .mnb-badge-hot { animation: none; }

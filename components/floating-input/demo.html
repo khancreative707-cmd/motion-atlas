@@ -1,0 +1,49 @@
+<div class="ma-floating-input">
+  <form class="mfi-card" novalidate aria-labelledby="mfi-title">
+    <header class="mfi-head">
+      <h3 class="mfi-title" id="mfi-title">Request early access</h3>
+      <p class="mfi-sub">Labels float out of the way, errors shake once, then explain themselves.</p>
+    </header>
+
+    <div class="mfi-grid">
+      <div class="mfi-field">
+        <input class="mfi-input" id="mfi-name" name="name" type="text" placeholder=" " autocomplete="name" />
+        <label class="mfi-label" for="mfi-name">Full name</label>
+        <span class="mfi-ring" aria-hidden="true"></span>
+      </div>
+
+      <div class="mfi-field" data-validate="email">
+        <input class="mfi-input" id="mfi-email" name="email" type="email" placeholder=" " autocomplete="email" inputmode="email" aria-describedby="mfi-email-msg" required />
+        <label class="mfi-label" for="mfi-email">Work email</label>
+        <span class="mfi-ring" aria-hidden="true"></span>
+        <svg class="mfi-ok" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg>
+        <p class="mfi-msg" id="mfi-email-msg"><span>Enter an email like name@company.com</span></p>
+      </div>
+
+      <div class="mfi-field mfi-has-btn">
+        <input class="mfi-input" id="mfi-pass" name="password" type="password" placeholder=" " autocomplete="new-password" aria-describedby="mfi-pass-hint" />
+        <label class="mfi-label" for="mfi-pass">Password</label>
+        <span class="mfi-ring" aria-hidden="true"></span>
+        <button class="mfi-eye" type="button" aria-label="Show password" aria-pressed="false" aria-controls="mfi-pass">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            <circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/>
+            <path class="mfi-slash" d="M4 4l16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" pathLength="1"/>
+          </svg>
+        </button>
+        <div class="mfi-meter" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <p class="mfi-hint" id="mfi-pass-hint">Strength: <span data-mfi-strength>—</span></p>
+      </div>
+
+      <div class="mfi-field mfi-area">
+        <textarea class="mfi-input" id="mfi-note" name="note" rows="1" placeholder=" " maxlength="280" aria-describedby="mfi-note-count"></textarea>
+        <label class="mfi-label" for="mfi-note">What are you building?</label>
+        <span class="mfi-ring" aria-hidden="true"></span>
+        <p class="mfi-count" id="mfi-note-count"><span data-mfi-count>0</span>/280</p>
+      </div>
+    </div>
+
+    <button class="mfi-submit" type="submit">Join the waitlist</button>
+    <p class="ma-sr-only" aria-live="polite" data-mfi-live></p>
+  </form>
+</div>

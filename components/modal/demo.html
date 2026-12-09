@@ -1,0 +1,61 @@
+<div class="ma-modal">
+  <div class="md-page">
+    <div class="md-card">
+      <div class="md-card-head">
+        <span class="md-logo" aria-hidden="true"></span>
+        <div>
+          <h3 class="md-card-title">Atlas Studio</h3>
+          <p class="md-card-sub">24 components · 3 themes · updated 2h ago</p>
+        </div>
+      </div>
+      <div class="md-people" aria-label="5 members">
+        <span class="md-av" style="--h:268" aria-hidden="true">AL</span><span class="md-av" style="--h:190" aria-hidden="true">GH</span><span class="md-av" style="--h:340" aria-hidden="true">KJ</span><span class="md-av" style="--h:80" aria-hidden="true">RF</span><span class="md-av md-more" aria-hidden="true">+1</span>
+        <span class="md-people-t">Ada and 4 others</span>
+      </div>
+      <div class="md-actions">
+        <button type="button" class="md-btn md-primary" data-open="edit">Edit profile</button>
+        <button type="button" class="md-btn md-danger-ghost" data-open="confirm">Delete project</button>
+      </div>
+      <p class="md-status" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <div class="md-layer" data-dialog="edit" hidden>
+    <div class="md-backdrop" data-close></div>
+    <div class="md-dialog" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="md-edit-title" aria-describedby="md-edit-desc">
+      <header class="md-head">
+        <div>
+          <h2 class="md-title" id="md-edit-title">Edit profile</h2>
+          <p class="md-desc" id="md-edit-desc">Changes are visible to everyone in Atlas Studio.</p>
+        </div>
+        <button type="button" class="md-x" data-close aria-label="Close"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+      </header>
+      <form class="md-form" novalidate>
+        <label class="md-field"><span class="md-label">Name</span><input class="md-input" name="name" value="Ada Lovelace" autocomplete="off" data-autofocus></label>
+        <label class="md-field"><span class="md-label">Handle</span><span class="md-prefix-wrap"><span class="md-prefix" aria-hidden="true">@</span><input class="md-input md-has-prefix" name="handle" value="ada" autocomplete="off"></span></label>
+        <fieldset class="md-seg">
+          <legend class="md-label">Visibility</legend>
+          <label><input type="radio" name="vis" value="team" checked><span>Team</span></label>
+          <label><input type="radio" name="vis" value="public"><span>Public</span></label>
+        </fieldset>
+        <footer class="md-foot">
+          <button type="button" class="md-btn md-ghost" data-close>Cancel</button>
+          <button type="submit" class="md-btn md-primary md-save"><span class="md-spin" aria-hidden="true"></span><span class="md-btn-t">Save changes</span></button>
+        </footer>
+      </form>
+    </div>
+  </div>
+
+  <div class="md-layer" data-dialog="confirm" data-static hidden>
+    <div class="md-backdrop" data-close></div>
+    <div class="md-dialog md-confirm" tabindex="-1" role="alertdialog" aria-modal="true" aria-labelledby="md-del-title" aria-describedby="md-del-desc">
+      <span class="md-warn" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 8v5M12 16.5v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M10.3 3.9L2.4 17.5A2 2 0 0 0 4.1 20.5h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
+      <h2 class="md-title" id="md-del-title">Delete Atlas Studio?</h2>
+      <p class="md-desc" id="md-del-desc">This permanently removes 24 components, 3 themes and every share link. This can't be undone.</p>
+      <footer class="md-foot md-foot-stack">
+        <button type="button" class="md-btn md-ghost" data-close data-autofocus>Cancel</button>
+        <button type="button" class="md-btn md-danger md-confirm-btn"><span class="md-spin" aria-hidden="true"></span><span class="md-btn-t">Delete project</span></button>
+      </footer>
+    </div>
+  </div>
+</div>

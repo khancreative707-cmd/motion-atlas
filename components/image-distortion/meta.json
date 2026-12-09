@@ -1,0 +1,14 @@
+{
+  "id": "image-distortion",
+  "title": "Image Distortion",
+  "section": "effects",
+  "description": "Shader-driven hover transitions between images: liquid noise displacement, chromatic RGB split along the pointer, and a blocky pixel dissolve. One fragment shader, three modes, a spring drives the progress.",
+  "tags": ["webgl", "shader", "hover", "transition", "displacement", "rgb-split", "pixelate"],
+  "heavy": true,
+  "stageHeight": 460,
+  "props": [
+    {"name": "mode", "default": "0", "desc": "0 liquid, 1 RGB split, 2 pixel dissolve (the tabs set it)."}
+  ],
+  "a11y": "Tabs follow the ARIA tabs pattern with arrow keys; the frame is a focusable button (Enter/Space cycles) with a live caption; reduced motion snaps transitions; CSS image fallback without WebGL.",
+  "usage": "Replace paint() with your own images: anything drawable to texImage2D (img, canvas, video frame) works, cover-fitted at 4:3. Hover drives progress 0→1 with a spring; click commits and cycles. Add modes by branching on the mode uniform in the fragment shader."
+}

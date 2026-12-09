@@ -1,0 +1,46 @@
+{
+  "name": "motion-atlas",
+  "version": "1.0.0",
+  "description": "A cinematic, code-first design & motion library: OKLCH tokens, spring physics, scroll-driven motion, shaders and accessible components. Copy-paste, zero dependencies.",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "thumbs": "node tools/thumbs.mjs",
+    "test": "node tools/test.mjs",
+    "test:site": "node tools/site-test.mjs"
+  },
+  "keywords": [
+    "design-system",
+    "motion",
+    "animation",
+    "spring",
+    "css",
+    "components",
+    "webgl",
+    "tokens"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "playwright": "^1.65.2"
+  },
+  "type": "module",
+  "bin": {
+    "motion-atlas": "cli/bin/atlas.js"
+  },
+  "files": [
+    "cli",
+    "components",
+    "css",
+    "js/core.js",
+    "fonts",
+    "tokens",
+    "registry.json"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/khancreative707-cmd/motion-atlas"
+  }
+}

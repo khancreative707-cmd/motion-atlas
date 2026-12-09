@@ -1,0 +1,35 @@
+<div class="ma-path-morph">
+  <div class="pm-grid">
+    <figure class="pm-card">
+      <div class="pm-stage">
+        <button type="button" class="pm-btn pm-play" data-morph="playpause" aria-pressed="false" aria-label="Play">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="pm-pp-a" d="M7 4L13.5 8L13.5 16L7 20Z"/><path class="pm-pp-b" d="M13.5 8L20 12L20 12L13.5 16Z"/></svg>
+        </button>
+      </div>
+      <figcaption><b>Play ↔ Pause</b><span>2 quads · 4 pts each</span></figcaption>
+    </figure>
+    <figure class="pm-card pm-sky" data-state="sun">
+      <div class="pm-stage">
+        <i class="pm-star" style="--x:26%;--y:30%"></i><i class="pm-star" style="--x:72%;--y:24%"></i><i class="pm-star" style="--x:64%;--y:74%"></i>
+        <button type="button" class="pm-btn pm-theme" data-morph="sunmoon" aria-pressed="false" aria-label="Switch to night">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><g class="pm-sm"><g class="pm-rays"></g><path class="pm-body" d=""/></g></svg>
+        </button>
+      </div>
+      <figcaption><b>Sun ↔ Moon</b><span>24 pts + 8 rays</span></figcaption>
+    </figure>
+    <figure class="pm-card pm-wide">
+      <div class="pm-stage">
+        <button type="button" class="pm-blob-btn" data-morph="blob" aria-label="Morph blob to next shape">
+          <svg viewBox="0 0 200 200" aria-hidden="true">
+            <defs>
+              <linearGradient id="ma-path-morph-blob" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--ma-brand)"/><stop offset="1" stop-color="var(--ma-accent)"/></linearGradient>
+              <radialGradient id="ma-path-morph-shine" cx="0.35" cy="0.3" r="0.6"><stop offset="0" stop-color="#fff" stop-opacity="0.35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+            </defs>
+            <path class="pm-blob" d=""/><path class="pm-blob-shine" d=""/>
+          </svg>
+        </button>
+      </div>
+      <figcaption><b>Blob</b><span>8 pts · Catmull-Rom · tap to morph</span></figcaption>
+    </figure>
+  </div>
+</div>

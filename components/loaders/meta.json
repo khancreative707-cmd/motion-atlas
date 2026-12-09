@@ -1,0 +1,16 @@
+{
+  "id": "loaders",
+  "title": "Loaders & Skeletons",
+  "section": "feedback",
+  "description": "A full kit of waiting states: shimmer skeletons that cross-fade into real content, six morphing geometric spinners, a spring-driven progress ring that lands on a drawn check, and a two-bar indeterminate line. All CSS except the ring, and all paused offscreen.",
+  "tags": ["skeleton", "shimmer", "spinner", "progress", "indeterminate", "loading", "clip-path"],
+  "heavy": false,
+  "stageHeight": 460,
+  "props": [
+    {"name": "aria-busy", "default": "true", "desc": "On .ld-card: true shows the skeleton, false cross-fades to the content."},
+    {"name": "--d", "default": "0–4", "desc": "Diagonal index on grid-spinner cells (delay = --d × 90ms)."},
+    {"name": "pathLength", "default": "100", "desc": "The ring uses pathLength=100 so stroke-dasharray equals the percentage."}
+  ],
+  "a11y": "The skeleton card uses aria-busy plus a polite status ('Loading article' → 'Article loaded'); skeleton shapes are aria-hidden. Spinners are role=img with labels, the ring and sync line are role=progressbar with live aria-valuenow. Reduced motion replaces sweeps, spins and morphs with a slow opacity breathe so 'busy' is still visible without movement.",
+  "usage": "Use the pieces independently: .ld-sk for any skeleton block, any spinner span, or the ring. The shimmer is a translateX'd pseudo-element (GPU-friendly) rather than an animated background-position. Toggle aria-busy on the wrapper when data arrives; for the ring, set the spring's target to your real progress."
+}

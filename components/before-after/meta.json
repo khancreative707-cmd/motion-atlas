@@ -1,0 +1,15 @@
+{
+  "id": "before-after",
+  "title": "Before / After Slider",
+  "section": "data",
+  "description": "A comparison slider that wipes a final render over its wireframe. The divider rides a stiff spring, so clicks glide and drags feel attached.",
+  "tags": ["comparison", "slider", "clip-path", "drag", "spring", "image"],
+  "heavy": false,
+  "stageHeight": 440,
+  "props": [
+    {"name": "--pos", "default": "50%", "desc": "Starting divider position, set on .ba-frame."},
+    {"name": "aria-valuenow", "default": "50", "desc": "Initial slider value on .ba-handle (0–100)."}
+  ],
+  "a11y": "The handle is role=slider with aria-valuenow/valuetext; Arrow keys move 2% (Shift 10%), PageUp/Down 10%, Home/End jump to the ends. touch-action:pan-y keeps vertical page scroll on phones. Reduced motion skips the intro peek and jumps instead of springing.",
+  "usage": "Put any two same-sized layers in .ba-before and .ba-after (images, video, SVG). The after layer is clipped with clip-path: inset(0 0 0 var(--pos)), so the whole thing is one CSS variable driven by a spring. Swap the tags' text for your own labels."
+}

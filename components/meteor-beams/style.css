@@ -1,0 +1,35 @@
+.ma-meteor-beams { position: relative; min-height: 440px; overflow: hidden; isolation: isolate; display: grid; place-items: center; padding: 40px clamp(16px, 4vw, 40px); background: var(--ma-canvas); }
+.ma-meteor-beams .mmb-grid { position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background-image: linear-gradient(var(--ma-border) 1px, transparent 1px), linear-gradient(90deg, var(--ma-border) 1px, transparent 1px); background-size: 44px 44px; background-position: center;
+  -webkit-mask-image: radial-gradient(ellipse 70% 65% at 50% 45%, #000 30%, transparent 80%); mask-image: radial-gradient(ellipse 70% 65% at 50% 45%, #000 30%, transparent 80%); }
+.ma-meteor-beams .mmb-sky { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+/* meteor: a bright head with a gradient tail, flying down-left */
+.ma-meteor-beams .mmb-meteor { position: absolute; top: var(--top); left: var(--l); width: 2px; height: 2px; border-radius: 50%; background: var(--ma-fg); box-shadow: 0 0 0 1px color-mix(in oklch, var(--ma-fg) 10%, transparent), 0 0 8px 1px color-mix(in oklch, var(--ma-accent) 70%, transparent); opacity: 0;
+  transform: rotate(215deg); animation: ma-meteor-beams-fall var(--t) linear var(--d) infinite; }
+.ma-meteor-beams .mmb-meteor::before { content: ""; position: absolute; top: 50%; left: 2px; width: 70px; height: 1px; transform: translateY(-50%); background: linear-gradient(90deg, color-mix(in oklch, var(--ma-fg) 80%, transparent), transparent); }
+@keyframes ma-meteor-beams-fall { 0% { transform: rotate(215deg) translateX(0); opacity: 0; } 6% { opacity: 1; } 70% { opacity: 1; } 100% { transform: rotate(215deg) translateX(-620px); opacity: 0; } }
+.ma-meteor-beams .mmb-cards { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 16px; width: 100%; max-width: 720px; }
+.ma-meteor-beams .mmb-card { position: relative; padding: 22px; border-radius: 18px; background: color-mix(in oklch, var(--ma-surface) 82%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: var(--ma-shadow-lg), var(--ma-highlight); display: flex; flex-direction: column; gap: 8px; }
+.ma-meteor-beams .mmb-card h4 { margin: 4px 0 0; font: 620 var(--ma-text-h5)/1.2 var(--ma-font-display); letter-spacing: -0.02em; color: var(--ma-fg); }
+.ma-meteor-beams .mmb-card p { margin: 0; font-size: var(--ma-text-sm); line-height: 1.5; color: var(--ma-fg-muted); }
+.ma-meteor-beams .mmb-row { margin-top: 8px; display: flex; justify-content: space-between; align-items: center; font-size: var(--ma-text-xs); color: var(--ma-fg-subtle); }
+.ma-meteor-beams .mmb-row code { font-family: var(--ma-font-mono); padding: 3px 7px; border-radius: 6px; background: var(--ma-elevated); color: var(--ma-fg-muted); box-shadow: inset 0 0 0 1px var(--ma-border); }
+.ma-meteor-beams .mmb-status { align-self: flex-start; display: inline-flex; align-items: center; gap: 7px; padding: 4px 10px 4px 8px; border-radius: 99px; font: 500 var(--ma-text-xs)/1 var(--ma-font-sans); color: var(--ma-success); background: color-mix(in oklch, var(--ma-success) 12%, transparent); box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--ma-success) 25%, transparent); }
+.ma-meteor-beams .mmb-status i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; box-shadow: 0 0 8px currentColor; }
+.ma-meteor-beams .mmb-status-alt { color: var(--ma-accent); background: var(--ma-accent-soft); box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--ma-accent) 25%, transparent); }
+/* border beam: SVG rect traced with a dash; pathLength=100 makes the dash maths size-independent */
+.ma-meteor-beams .mmb-beam { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.ma-meteor-beams .mmb-beam rect { x: 0.5px; y: 0.5px; width: calc(100% - 1px); height: calc(100% - 1px); rx: 17.5px; fill: none; stroke-width: 1px; }
+.ma-meteor-beams .mmb-track { stroke: var(--ma-border-strong); }
+.ma-meteor-beams .mmb-tail, .ma-meteor-beams .mmb-head { --c: var(--ma-brand); animation: ma-meteor-beams-trace 5s linear infinite; }
+.ma-meteor-beams .mmb-tail { stroke: var(--c); stroke-width: 1.5px; stroke-dasharray: 22 78; opacity: 0.55; filter: blur(0.6px); }
+.ma-meteor-beams .mmb-head { stroke: color-mix(in oklch, var(--c) 40%, white); stroke-width: 2px; stroke-linecap: round; stroke-dasharray: 5 95; animation-name: ma-meteor-beams-trace-head; filter: drop-shadow(0 0 4px var(--c)) drop-shadow(0 0 10px var(--c)); }
+.ma-meteor-beams .mmb-card-alt .mmb-tail, .ma-meteor-beams .mmb-card-alt .mmb-head { --c: var(--ma-accent); animation-delay: -3.4s; animation-duration: 6s; }
+@keyframes ma-meteor-beams-trace { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -100; } }
+@keyframes ma-meteor-beams-trace-head { from { stroke-dashoffset: -17; } to { stroke-dashoffset: -117; } }
+@media (prefers-reduced-motion: reduce) {
+  .ma-meteor-beams .mmb-meteor { display: none; }
+  .ma-meteor-beams .mmb-tail, .ma-meteor-beams .mmb-head { animation: none; }
+}
+html[data-motion="reduced"] .ma-meteor-beams .mmb-meteor { display: none; }
+html[data-motion="reduced"] .ma-meteor-beams .mmb-tail, html[data-motion="reduced"] .ma-meteor-beams .mmb-head { animation: none; }

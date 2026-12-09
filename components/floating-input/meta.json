@@ -1,0 +1,16 @@
+{
+  "id": "floating-input",
+  "title": "Floating Label Inputs",
+  "section": "inputs",
+  "description": "Text fields whose labels lift and shrink on a spring as you type, with a soft focus halo, an email field that shakes once and explains the error, a reveal-toggle password with a strength meter, and a textarea that grows with its content.",
+  "tags": ["form", "input", "floating-label", "validation", "password", "textarea", "autosize"],
+  "heavy": false,
+  "stageHeight": 480,
+  "props": [
+    {"name": "placeholder=\" \"", "default": "required", "desc": "A single-space placeholder drives the :placeholder-shown float, no JS needed for the label."},
+    {"name": "data-validate=\"email\"", "default": "-", "desc": "Marks a field for blur validation with shake + inline message."},
+    {"name": "maxlength (textarea)", "default": "280", "desc": "Feeds the live character counter; height caps at 180px then scrolls."}
+  ],
+  "a11y": "Real <label for> elements; errors linked with aria-describedby + aria-invalid and announced politely; password toggle is an aria-pressed button with a changing label; shake is skipped under reduced motion.",
+  "usage": "The float is pure CSS: wrap an input + label in .mfi-field and give the input placeholder=\" \". Mount the script for validation, password reveal, strength meter and textarea autosize, or lift just the pieces you need. Recolour focus with --ma-border-focus."
+}

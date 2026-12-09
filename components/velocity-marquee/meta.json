@@ -1,0 +1,16 @@
+{
+  "id": "velocity-marquee",
+  "title": "Velocity Marquee",
+  "section": "scroll",
+  "description": "Infinite marquee rows that idle slowly, then surge and skew with the speed of your scroll and flip direction when you scroll back. Hovering a row eases it almost to a stop.",
+  "tags": ["marquee", "velocity", "skew", "scroll", "infinite", "ticker"],
+  "heavy": false,
+  "stageHeight": 440,
+  "props": [
+    {"name": "data-speed", "default": "40 / -60 / 30", "desc": "Per-row idle speed in px/s; negative runs the other way."},
+    {"name": "data-boost", "default": "0.006", "desc": "How strongly scroll velocity multiplies speed."},
+    {"name": "data-skew", "default": "10", "desc": "Maximum skew in degrees at high velocity."}
+  ],
+  "a11y": "Text is duplicated with aria-hidden copies so screen readers read it once; the loop pauses offscreen; reduced motion stops idle drift and skew and only follows scroll.",
+  "usage": "Each `.mvm-row` holds one `.mvm-group` of content; the script clones it to fill the row, then advances a single translate per row in a rAF loop. Velocity comes from the inner scroller and is smoothed, so the surge and skew decay naturally. The scroller quietly recentres near its ends so it never runs out."
+}

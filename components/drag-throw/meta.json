@@ -1,0 +1,15 @@
+{
+  "id": "drag-throw",
+  "title": "Drag & Throw",
+  "section": "gestures",
+  "description": "Cards you can grab and fling. Release velocity is measured from the pointer and projected forward, edges rubber-band like iOS, and an optional grid snaps the landing spot.",
+  "tags": ["drag", "inertia", "velocity", "rubber-band", "snap", "pointer-events", "touch"],
+  "heavy": false,
+  "stageHeight": 460,
+  "props": [
+    {"name": "data-grid", "default": "40", "desc": "Snap grid size in px (when snapping is on)."},
+    {"name": "data-power", "default": "0.22", "desc": "How far a flick projects: seconds of velocity carried into the landing point."}
+  ],
+  "a11y": "Cards are focusable; arrow keys nudge (Shift = bigger steps); the snap toggle is a real switch; reduced motion lands instantly without glide.",
+  "usage": "Put `.mdt-item` elements inside `.mdt-stage` and call `mount(container)`. Drag uses pointer capture so it works with mouse, pen and touch (touch-action:none on items). On release, the script projects `position + velocity × power`, clamps it to the stage, optionally rounds it to the grid, and hands the remaining velocity to a spring for a natural glide."
+}

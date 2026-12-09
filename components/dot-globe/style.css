@@ -1,0 +1,19 @@
+.ma-dot-globe { position: relative; min-height: 460px; overflow: hidden; isolation: isolate; background: var(--ma-canvas); }
+.ma-dot-globe .mdg-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 1; cursor: grab; touch-action: pan-y; }
+.ma-dot-globe .mdg-canvas.is-drag { cursor: grabbing; }
+.ma-dot-globe .mdg-copy { position: absolute; z-index: 2; left: clamp(20px, 5vw, 56px); top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 14px; pointer-events: none; max-width: 46%; }
+.ma-dot-globe .mdg-kicker { display: inline-flex; align-items: center; gap: 8px; font: 600 var(--ma-text-xs)/1 var(--ma-font-sans); letter-spacing: var(--ma-tracking-wide); text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-dot-globe .mdg-kicker i { width: 6px; height: 6px; border-radius: 50%; background: var(--ma-success); box-shadow: 0 0 10px var(--ma-success); }
+.ma-dot-globe .mdg-title { margin: 0; font: 640 var(--ma-text-h2)/1.02 var(--ma-font-display); letter-spacing: -0.035em; color: var(--ma-fg); }
+.ma-dot-globe .mdg-stats { display: flex; gap: 28px; margin: 4px 0 0; }
+.ma-dot-globe .mdg-stats div { display: flex; flex-direction: column; gap: 4px; }
+.ma-dot-globe .mdg-stats dt { font-size: var(--ma-text-xs); color: var(--ma-fg-subtle); }
+.ma-dot-globe .mdg-stats dd { margin: 0; font: 600 var(--ma-text-h5)/1 var(--ma-font-mono); color: var(--ma-fg); font-variant-numeric: tabular-nums; }
+.ma-dot-globe .mdg-hint { position: absolute; z-index: 2; right: 16px; bottom: 14px; font: 500 var(--ma-text-xs)/1 var(--ma-font-mono); color: var(--ma-fg-subtle); pointer-events: none; }
+.ma-dot-globe .mdg-glow { display: none; }
+.ma-dot-globe.is-fallback .mdg-canvas { display: none; }
+.ma-dot-globe.is-fallback .mdg-glow { display: block; position: absolute; right: 8%; top: 50%; width: 320px; aspect-ratio: 1; transform: translateY(-50%); border-radius: 50%; background: radial-gradient(circle at 35% 35%, var(--ma-brand-soft), transparent 70%), radial-gradient(var(--ma-border-strong) 1px, transparent 1.5px) 0 0 / 10px 10px; }
+@media (max-width: 640px) {
+  .ma-dot-globe { min-height: 520px; }
+  .ma-dot-globe .mdg-copy { top: 24px; transform: none; max-width: none; right: 20px; }
+}

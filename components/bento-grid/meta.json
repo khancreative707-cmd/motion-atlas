@@ -1,0 +1,16 @@
+{
+  "id": "bento-grid",
+  "title": "Bento Grid",
+  "section": "foundations",
+  "description": "An asymmetric bento dashboard with gradient art, mini charts and stats, that re-flows into a masonry layout. Every card glides to its new home with a spring-sampled FLIP whose content is counter-scaled, so text never squashes mid-flight.",
+  "tags": ["layout", "bento", "masonry", "flip", "grid", "cards", "dashboard"],
+  "heavy": false,
+  "stageHeight": 560,
+  "props": [
+    {"name": "data-layout", "default": "bento", "desc": "bento | masonry. Switch it through flip() so cards animate."},
+    {"name": "--mh", "default": "160px", "desc": "Per-card height used in masonry mode."},
+    {"name": ".mbg-revenue / .mbg-aurora / .mbg-team", "default": "2×2 / 1×2 / 2×1", "desc": "Span classes; grid-auto-flow: dense backfills gaps."}
+  ],
+  "a11y": "Layout switch is a radiogroup (arrow keys toggle); cards are articles in DOM order regardless of layout. Reduced motion swaps layouts instantly with no FLIP.",
+  "usage": "Use the .mbg-grid rules as a template: 4 columns, 132px rows and span classes, collapsing to 2 columns under 640px. To animate any layout change, call flip(cards, () => { /* change classes */ }) from script.js: it measures before and after, then plays translate+scale with a counter-scaled inner wrapper (the first child of each card)."
+}

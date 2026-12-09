@@ -1,0 +1,16 @@
+{
+  "id": "css-3d",
+  "title": "CSS 3D Primitives",
+  "section": "spatial",
+  "description": "Three pure-CSS preserve-3d builds: a cube you can fling with inertia, an 8-item ring carousel that spins on a spring, and a layered card whose depth separates as it tilts. No WebGL, just transforms.",
+  "tags": ["3d", "preserve-3d", "cube", "carousel", "parallax", "perspective", "transform"],
+  "heavy": false,
+  "stageHeight": 440,
+  "props": [
+    {"name": "--s", "default": "108px", "desc": "Cube edge length."},
+    {"name": "--w / --r", "default": "96px / 1.42w", "desc": "Ring card width and radius."},
+    {"name": "translateZ per layer", "default": "26–90px", "desc": "Depth card layer separation."}
+  ],
+  "a11y": "Cube stage and ring are focusable (arrow keys rotate / step); ring has prev/next buttons, a live label and aria-hidden on off-front items; touch swipes the ring; reduced motion removes idle spin, inertia, sway and the ring spring.",
+  "usage": "Everything is driven by CSS variables (--rx/--ry, --idx) so you can wire your own input. The ring uses an ever-increasing --idx so it always takes the short way round; the radius rule of thumb is (w/2)/tan(π/n) plus a gap. The depth card needs transform-style: preserve-3d on the card and translateZ on each layer."
+}

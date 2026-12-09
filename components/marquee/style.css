@@ -1,0 +1,42 @@
+.ma-marquee { --mq-gap: clamp(20px, 3vw, 40px); position: relative; min-height: 420px; display: flex; flex-direction: column; justify-content: center; gap: 22px; padding: 26px 0; box-sizing: border-box; overflow: hidden; color: var(--ma-fg); font-family: var(--ma-font-sans);
+  background: radial-gradient(60% 50% at 50% 50%, var(--ma-brand-soft), transparent 75%); }
+.ma-marquee .mq-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 0 clamp(18px, 4vw, 40px); }
+.ma-marquee .mq-kicker { margin: 0; font: 600 11px/1.3 var(--ma-font-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-marquee .mq-controls { display: inline-flex; gap: 6px; }
+.ma-marquee .mq-btn { appearance: none; border: 0; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; padding: 8px 12px; border-radius: var(--ma-radius-pill); font: 500 12.5px/1 var(--ma-font-sans); color: var(--ma-fg-muted); background: var(--ma-elevated); box-shadow: inset 0 0 0 1px var(--ma-border), var(--ma-highlight); transition: color var(--ma-dur-fast) var(--ma-ease-out), box-shadow var(--ma-dur-base) var(--ma-ease-out), transform var(--ma-dur-base) var(--ma-spring-bouncy); }
+.ma-marquee .mq-btn:hover { color: var(--ma-fg); }
+.ma-marquee .mq-btn:active { transform: scale(0.95); }
+.ma-marquee .mq-btn[aria-pressed="true"] { color: var(--ma-fg); box-shadow: inset 0 0 0 1px var(--ma-brand), 0 0 0 3px var(--ma-brand-soft); }
+.ma-marquee .mq-btn svg { transition: transform var(--ma-dur-slow) var(--ma-ease-out); }
+.ma-marquee .mq-btn[data-mq="reverse"][aria-pressed="true"] svg { transform: scaleX(-1); }
+.ma-marquee .mq-i-play, .ma-marquee .mq-btn[aria-pressed="true"] .mq-i-pause { display: none; }
+.ma-marquee .mq-btn[aria-pressed="true"] .mq-i-play { display: block; }
+.ma-marquee :focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 2px; }
+
+.ma-marquee .mq-row { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); }
+.ma-marquee .mq-track { display: flex; width: max-content; animation: ma-marquee-scroll var(--mq-duration, 38s) linear infinite; will-change: transform; }
+.ma-marquee .mq-row[data-dir="reverse"] .mq-track { animation-direction: reverse; }
+.ma-marquee:not(.is-enhanced) .mq-row:hover .mq-track { animation-play-state: paused; }
+@keyframes ma-marquee-scroll { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
+.ma-marquee .mq-group { display: flex; align-items: center; gap: var(--mq-gap); padding-right: var(--mq-gap); flex-shrink: 0; }
+
+.ma-marquee .mq-row-text { padding-block: 4px; }
+.ma-marquee .mq-word { font: 650 clamp(2.6rem, 1.6rem + 4.4vw, 5.2rem)/1 var(--ma-font-display); letter-spacing: -0.045em; white-space: nowrap; }
+.ma-marquee .mq-outline { color: transparent; -webkit-text-stroke: 1.2px var(--ma-fg-subtle); }
+.ma-marquee .mq-spark { width: clamp(18px, 2.4vw, 30px); height: auto; color: var(--ma-brand); flex-shrink: 0; filter: drop-shadow(0 0 12px var(--ma-brand-soft)); }
+
+.ma-marquee .mq-row-logos { padding-block: 6px; border-block: 1px solid var(--ma-border); background: linear-gradient(180deg, transparent, var(--ma-brand-soft) 50%, transparent); }
+.ma-marquee .mq-logo { display: inline-flex; align-items: center; gap: 10px; padding: 12px 6px; color: var(--ma-fg-muted); font: 600 17px/1 var(--ma-font-sans); letter-spacing: -0.02em; white-space: nowrap; transition: color var(--ma-dur-base) var(--ma-ease-out); }
+.ma-marquee .mq-logo svg { width: 24px; height: 24px; }
+.ma-marquee .mq-logo:hover { color: var(--ma-fg); }
+.ma-marquee .mq-hint { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0; font: 500 12px/1 var(--ma-font-sans); color: var(--ma-fg-subtle); }
+.ma-marquee .mq-hint-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ma-accent); box-shadow: 0 0 10px var(--ma-accent); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ma-marquee .mq-track { animation: none; }
+  .ma-marquee .mq-row { overflow-x: auto; scrollbar-width: none; }
+}
+html[data-motion="reduced"] .ma-marquee .mq-track { animation: none; }
+html[data-motion="reduced"] .ma-marquee .mq-row { overflow-x: auto; scrollbar-width: none; }
+.ma-marquee .mq-h-touch { display: none; }
+@media (hover: none) { .ma-marquee .mq-h-touch { display: inline; } .ma-marquee .mq-h-fine { display: none; } }

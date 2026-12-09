@@ -1,0 +1,32 @@
+{
+  "id": "meteor-beams",
+  "title": "Meteors & Border Beams",
+  "section": "lighting",
+  "description": "Shooting stars streak across a fading grid while points of light trace the borders of the cards. Pure CSS + SVG: the beam is a dash on a pathLength-normalised rect, so it works at any card size.",
+  "tags": [
+    "meteor",
+    "shooting-star",
+    "beam",
+    "border",
+    "svg",
+    "stroke-dasharray",
+    "background"
+  ],
+  "heavy": false,
+  "script": false,
+  "stageHeight": 440,
+  "props": [
+    {
+      "name": "--c",
+      "default": "var(--ma-brand)",
+      "desc": "Beam colour on .mmb-tail/.mmb-head."
+    },
+    {
+      "name": "--l / --d / --t / --top",
+      "default": "inline",
+      "desc": "Per-meteor start x, delay, duration, start y."
+    }
+  ],
+  "a11y": "All light is aria-hidden decoration with no JS; reduced motion hides meteors and parks the beams as a static highlight.",
+  "usage": "Drop the .mmb-beam SVG as the first child of any positioned, rounded card and match the rect rx to its radius. Change the beam speed with animation-duration and its length with stroke-dasharray (values are percent of the perimeter). Generate meteors with random inline custom properties."
+}

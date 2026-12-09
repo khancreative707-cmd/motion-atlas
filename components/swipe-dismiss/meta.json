@@ -1,0 +1,15 @@
+{
+  "id": "swipe-dismiss",
+  "title": "Swipe to Dismiss",
+  "section": "gestures",
+  "description": "A stack of notifications you flick away left or right. A fast flick or a long drag dismisses with the throw's own momentum; anything short springs back into the stack.",
+  "tags": ["swipe", "dismiss", "velocity", "spring", "stack", "notification", "touch"],
+  "heavy": false,
+  "stageHeight": 440,
+  "props": [
+    {"name": "data-distance", "default": "0.38", "desc": "Fraction of card width that dismisses on release."},
+    {"name": "data-velocity", "default": "550", "desc": "Release speed (px/s) that dismisses regardless of distance."}
+  ],
+  "a11y": "Top card is focusable; ←/→ or Delete dismiss it; a live region announces what was cleared; reduced motion fades instead of flying.",
+  "usage": "List `.msd-card` items inside `.msd-stack` and call `mount(container)`. The top card follows the pointer horizontally with a little rotation; on release it compares distance and velocity to the thresholds, then either flies off carrying its velocity or springs home. The reset button restacks everything with a stagger."
+}

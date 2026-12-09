@@ -1,0 +1,16 @@
+{
+  "id": "path-morph",
+  "title": "Path Morphing",
+  "section": "svg",
+  "description": "Play ↔ pause, sun ↔ moon and a living blob, morphed by interpolating matched SVG point lists and driving the mix with a physical spring. Equal point counts mean shapes flow into each other instead of crossfading.",
+  "tags": ["svg", "morph", "spring", "path", "icon", "blob", "catmull-rom"],
+  "heavy": false,
+  "stageHeight": 420,
+  "props": [
+    {"name": "data-morph", "default": "playpause", "desc": "playpause | sunmoon | blob — which morph a button drives."},
+    {"name": "spring", "default": "{ stiffness: 260, damping: 20 }", "desc": "Spring for the 0→1 mix (any preset from core.js works; slight overshoot reads as weight)."},
+    {"name": "points", "default": "24", "desc": "Samples per shape for curved morphs; both shapes must share the count and start angle."}
+  ],
+  "a11y": "Morphing icons are real toggle buttons with aria-pressed and a label naming the next action; the blob is a button that cycles shapes. Reduced motion makes the spring jump straight to the end state and stops the blob's idle wobble.",
+  "usage": "Describe each state as an array of [x, y] points with the same length and winding, then render `lerp(a, b, t)` on every spring update — straight segments for polygon icons, a closed Catmull-Rom curve for organic ones. `mount(container)` wires up the three demos; copy `catmullRom()` and `mix()` from script.js to morph your own shapes."
+}

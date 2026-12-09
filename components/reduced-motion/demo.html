@@ -1,0 +1,51 @@
+<div class="ma-reduced-motion">
+  <div class="mrm-bar">
+    <button type="button" class="mrm-switch" role="switch" aria-checked="false">
+      <span class="mrm-switch-track" aria-hidden="true"><span class="mrm-switch-knob"></span></span>
+      <span class="mrm-switch-label">Simulate reduced motion</span>
+    </button>
+    <div class="mrm-bar-end">
+      <span class="mrm-system" title="What your operating system currently asks for">System: <b>no preference</b></span>
+      <button type="button" class="mrm-replay" aria-label="Replay entrance"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M13.5 8A5.5 5.5 0 1 1 11.9 4.1M13.5 2.5v3.2h-3.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="mrm-replay-label">Replay</span></button>
+    </div>
+  </div>
+
+  <div class="mrm-body">
+    <div class="mrm-stage">
+      <div class="mrm-card mrm-anim mrm-rise">
+        <div class="mrm-card-top">
+          <span class="mrm-app" aria-hidden="true"></span>
+          <div class="mrm-card-title"><b>Deploy complete</b><span>motion-atlas · production</span></div>
+          <span class="mrm-badge mrm-anim mrm-pop">Live</span>
+        </div>
+        <ul class="mrm-list">
+          <li class="mrm-anim mrm-slide" style="--i:0"><span class="mrm-tick" aria-hidden="true"></span>Build finished in 38s</li>
+          <li class="mrm-anim mrm-slide" style="--i:1"><span class="mrm-tick" aria-hidden="true"></span>Edge cache warmed in 12 regions</li>
+          <li class="mrm-anim mrm-slide" style="--i:2"><span class="mrm-tick" aria-hidden="true"></span>Lighthouse 100 · CLS 0</li>
+        </ul>
+      </div>
+    </div>
+
+    <aside class="mrm-explain">
+      <div class="mrm-timeline" aria-hidden="true">
+        <div class="mrm-tl-head"><span>timeline</span><span class="mrm-tl-total">1020ms</span></div>
+        <div class="mrm-tl-row"><span>card</span><span class="mrm-tl-track"><i class="mrm-tl-bar" style="--d:0;--l:700"></i></span></div>
+        <div class="mrm-tl-row"><span>item 1</span><span class="mrm-tl-track"><i class="mrm-tl-bar" style="--d:180;--l:600"></i></span></div>
+        <div class="mrm-tl-row"><span>item 2</span><span class="mrm-tl-track"><i class="mrm-tl-bar" style="--d:250;--l:600"></i></span></div>
+        <div class="mrm-tl-row"><span>item 3</span><span class="mrm-tl-track"><i class="mrm-tl-bar" style="--d:320;--l:600"></i></span></div>
+        <div class="mrm-tl-row"><span>badge</span><span class="mrm-tl-track"><i class="mrm-tl-bar mrm-tl-accent" style="--d:520;--l:500"></i></span></div>
+      </div>
+      <div class="mrm-compare">
+        <div class="mrm-col mrm-col-full">
+          <b>Full motion</b>
+          <ul><li>translate + scale</li><li>blur 8px → 0</li><li>spring easing</li><li>70ms stagger</li></ul>
+        </div>
+        <div class="mrm-col mrm-col-reduced">
+          <b>Reduced</b>
+          <ul><li>opacity only</li><li>no blur, no travel</li><li>160ms ease</li><li>no stagger</li></ul>
+        </div>
+      </div>
+      <p class="mrm-caption">Reduced motion is not <em>no</em> motion: keep the fade so state changes stay legible, drop the travel, scale and blur that can trigger vestibular discomfort.</p>
+    </aside>
+  </div>
+</div>

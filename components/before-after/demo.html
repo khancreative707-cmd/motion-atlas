@@ -1,0 +1,67 @@
+<div class="ma-before-after">
+  <figure class="ba-figure">
+    <div class="ba-frame" style="--pos:50%">
+      <div class="ba-layer ba-before" aria-hidden="true">
+        <svg viewBox="0 0 1200 675" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <pattern id="ba-grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="oklch(0.75 0.08 240 / .12)" stroke-width="1"/></pattern>
+            <pattern id="ba-grid-lg" width="200" height="200" patternUnits="userSpaceOnUse"><path d="M200 0H0V200" fill="none" stroke="oklch(0.75 0.08 240 / .22)" stroke-width="1"/></pattern>
+          </defs>
+          <rect width="1200" height="675" fill="oklch(0.2 0.03 250)"/>
+          <rect width="1200" height="675" fill="url(#ba-grid)"/>
+          <rect width="1200" height="675" fill="url(#ba-grid-lg)"/>
+          <g fill="none" stroke="oklch(0.85 0.09 230)" stroke-linejoin="round" stroke-linecap="round">
+            <circle cx="760" cy="400" r="90" stroke-dasharray="6 8" stroke-width="1.5"/>
+            <circle cx="760" cy="400" r="3" fill="oklch(0.85 0.09 230)"/>
+            <path d="M760 280V520M640 400H880" stroke-width="1" opacity=".35"/>
+            <path d="M0 430L120 360L210 395L330 300L430 370L540 320L650 380L760 330L880 290L990 350L1100 310L1200 360" stroke-width="1.5" opacity=".55"/>
+            <path d="M0 470L90 430L200 455L300 400L400 450L520 420L640 470L720 440L840 395L950 455L1060 425L1200 460" stroke-width="1.5" opacity=".8"/>
+            <path d="M0 490L140 470L260 500L380 480L470 510L600 495L700 515L820 490L960 505L1080 485L1200 500" stroke-width="2"/>
+            <path d="M0 520H1200" stroke-width="1.5" stroke-dasharray="2 6"/>
+            <path d="M0 610L1200 610M0 570L1200 570" stroke-width="1" opacity=".25"/>
+          </g>
+          <g fill="oklch(0.85 0.09 230)" font-family="ui-monospace, Menlo, monospace" font-size="18" opacity=".8">
+            <text x="40" y="612">SCENE_04 / LAYOUT</text>
+            <text x="40" y="640" opacity=".6">3 ridges · 1 light · horizon y=520</text>
+            <text x="790" y="300">SUN r=90</text>
+            <text x="1040" y="60">1200 × 675</text>
+          </g>
+          <g fill="oklch(0.85 0.09 230)">
+            <circle cx="330" cy="300" r="4"/><circle cx="880" cy="290" r="4"/><circle cx="1100" cy="310" r="4"/><circle cx="540" cy="320" r="4"/>
+          </g>
+        </svg>
+      </div>
+      <div class="ba-layer ba-after" aria-hidden="true">
+        <svg viewBox="0 0 1200 675" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="ba-sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="oklch(0.22 0.08 280)"/><stop offset=".45" stop-color="oklch(0.42 0.16 320)"/><stop offset=".75" stop-color="oklch(0.7 0.17 35)"/><stop offset="1" stop-color="oklch(0.85 0.13 70)"/>
+            </linearGradient>
+            <radialGradient id="ba-sun"><stop offset="0" stop-color="oklch(0.98 0.07 95)"/><stop offset=".55" stop-color="oklch(0.88 0.15 70)"/><stop offset="1" stop-color="oklch(0.78 0.18 45)"/></radialGradient>
+            <radialGradient id="ba-glow"><stop offset="0" stop-color="oklch(0.9 0.15 70 / .7)"/><stop offset="1" stop-color="oklch(0.9 0.15 70 / 0)"/></radialGradient>
+            <linearGradient id="ba-far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="oklch(0.5 0.12 320)"/><stop offset="1" stop-color="oklch(0.42 0.1 300)"/></linearGradient>
+            <linearGradient id="ba-mid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="oklch(0.34 0.1 295)"/><stop offset="1" stop-color="oklch(0.26 0.08 285)"/></linearGradient>
+            <linearGradient id="ba-lake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="oklch(0.62 0.15 40)"/><stop offset=".4" stop-color="oklch(0.36 0.12 315)"/><stop offset="1" stop-color="oklch(0.18 0.06 280)"/></linearGradient>
+          </defs>
+          <rect width="1200" height="675" fill="url(#ba-sky)"/>
+          <g fill="#fff"><circle cx="120" cy="70" r="1.6"/><circle cx="300" cy="40" r="1.2"/><circle cx="470" cy="110" r="1.4" opacity=".7"/><circle cx="610" cy="55" r="1"/><circle cx="900" cy="80" r="1.5"/><circle cx="1050" cy="35" r="1.2" opacity=".8"/><circle cx="1150" cy="130" r="1"/><circle cx="220" cy="150" r="1" opacity=".6"/></g>
+          <circle cx="760" cy="400" r="260" fill="url(#ba-glow)"/>
+          <circle cx="760" cy="400" r="90" fill="url(#ba-sun)"/>
+          <path d="M0 430L120 360L210 395L330 300L430 370L540 320L650 380L760 330L880 290L990 350L1100 310L1200 360V520H0Z" fill="url(#ba-far)" opacity=".85"/>
+          <path d="M0 470L90 430L200 455L300 400L400 450L520 420L640 470L720 440L840 395L950 455L1060 425L1200 460V520H0Z" fill="url(#ba-mid)"/>
+          <path d="M0 490L140 470L260 500L380 480L470 510L600 495L700 515L820 490L960 505L1080 485L1200 500V520H0Z" fill="oklch(0.18 0.05 280)"/>
+          <rect y="520" width="1200" height="155" fill="url(#ba-lake)"/>
+          <g fill="oklch(0.95 0.1 80)" opacity=".75"><rect x="700" y="532" width="120" height="3" rx="1.5"/><rect x="720" y="548" width="80" height="3" rx="1.5" opacity=".8"/><rect x="735" y="566" width="50" height="2.5" rx="1.25" opacity=".6"/><rect x="748" y="586" width="24" height="2" rx="1" opacity=".5"/></g>
+          <path d="M0 520H1200" stroke="oklch(1 0 0 / .25)" stroke-width="1"/>
+        </svg>
+      </div>
+      <span class="ba-tag ba-tag-l" aria-hidden="true">Wireframe</span>
+      <span class="ba-tag ba-tag-r" aria-hidden="true">Render</span>
+      <div class="ba-divider" aria-hidden="true"></div>
+      <div class="ba-handle" role="slider" tabindex="0" aria-label="Comparison position" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50% wireframe, 50% render">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+    </div>
+    <figcaption class="ba-cap"><span>Scene 04 — wireframe vs. final render</span><span class="ba-keys"><kbd>←</kbd><kbd>→</kbd> to compare</span></figcaption>
+  </figure>
+</div>

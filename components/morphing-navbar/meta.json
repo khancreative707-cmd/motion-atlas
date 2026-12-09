@@ -1,0 +1,15 @@
+{
+  "id": "morphing-navbar",
+  "title": "Morphing Navbar & Mega Menu",
+  "section": "navigation",
+  "description": "A full-bleed header that, as you scroll, lifts off the edge, shrinks, blurs the page behind it and settles into a floating glass pill — all driven by one eased --p variable. Its mega menu measures each panel and springs its height, so switching Products → Resources morphs the panel instead of snapping it.",
+  "tags": ["navbar", "header", "scroll", "mega-menu", "glass", "sticky", "disclosure"],
+  "heavy": false,
+  "stageHeight": 480,
+  "props": [
+    {"name": "RANGE", "default": "140", "desc": "Scroll distance (px) over which the bar morphs into the pill (script.js)."},
+    {"name": "--p", "default": "0 → 1", "desc": "Morph progress on .mmn-viewport; every header style interpolates from it, so you can restyle the pill purely in CSS."}
+  ],
+  "a11y": "Disclosure-pattern menu buttons with aria-expanded/aria-controls (hover-intent on mouse, click/Enter/Space everywhere); ArrowDown opens and focuses the first link, Up/Down move within, Esc closes and returns focus, focus leaving closes; inactive panels are inert; the scroll region is focusable and labelled; morph snaps instead of interpolating under reduced motion.",
+  "usage": "The demo scrolls its own .mmn-viewport; for a real site, listen to window scroll instead and keep the sticky header. Panels are any content with data-panel matching a trigger; heights are measured live (ResizeObserver), so you can change content freely. Under 640px the links collapse into a burger that opens the same mega container."
+}

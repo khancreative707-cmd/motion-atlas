@@ -1,0 +1,15 @@
+{
+  "id": "ambient-glow",
+  "title": "Ambient Glow",
+  "section": "lighting",
+  "description": "Media cards that light the page with their own colours: a duplicate, heavily blurred copy of the artwork sits behind each card, swelling and leaning toward the cursor on hover like a backlit screen.",
+  "tags": ["glow", "ambient", "blur", "media", "album", "hover", "spring"],
+  "heavy": false,
+  "stageHeight": 440,
+  "props": [
+    {"name": "--art", "default": "gradient", "desc": "The artwork (any background value); the glow reuses it automatically."},
+    {"name": "--go / --gs", "default": "0.55 / 0.92", "desc": "Resting glow opacity and scale."}
+  ],
+  "a11y": "Cards are focusable, focus brightens the glow and reveals the play affordance; no-op on touch and reduced motion (static glow), CSS hover fallback without JS.",
+  "usage": "Set --art on .mag-card to your image (url(...) works) and keep .mag-glow as the first child. The glow is one blurred layer, so it costs a single filtered paint; springs only update CSS variables. For video, draw frames to a canvas and use it in both layers."
+}

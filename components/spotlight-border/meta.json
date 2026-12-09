@@ -1,0 +1,11 @@
+{
+  "id": "spotlight-border",
+  "title": "Spotlight Border",
+  "section": "lighting",
+  "description": "A grid of cards lit by one shared torch: borders and surfaces brighten around the cursor and the light carries across the gaps between cards, Linear-style.",
+  "tags": ["spotlight", "border", "hover", "glow", "grid", "linear", "radial-gradient"],
+  "heavy": false,
+  "stageHeight": 420,
+  "a11y": "Purely decorative light on semantic articles; no focus traps; touch gets a slow automatic sweep, reduced motion a fixed light.",
+  "usage": "Put .msb-card items inside .msb-grid. The script writes --x/--y (card-relative px) for every card from one pointer, batched per frame; CSS does the rest via a masked radial-gradient ring (::before) and a soft wash (::after). Recolour with --ma-brand."
+}

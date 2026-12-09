@@ -1,0 +1,57 @@
+<div class="ma-code-block">
+  <div class="cb-window">
+    <div class="cb-bar">
+      <span class="cb-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+      <div class="cb-tabs" role="tablist" aria-label="Source files">
+        <button type="button" role="tab" class="cb-tab" id="cb-tab-html" aria-controls="cb-panel-html" aria-selected="true" tabindex="0" data-file="spring-button.html">HTML</button>
+        <button type="button" role="tab" class="cb-tab" id="cb-tab-css" aria-controls="cb-panel-css" aria-selected="false" tabindex="-1" data-file="spring-button.css">CSS</button>
+        <button type="button" role="tab" class="cb-tab" id="cb-tab-js" aria-controls="cb-panel-js" aria-selected="false" tabindex="-1" data-file="spring-button.js">JS</button>
+        <span class="cb-ind" aria-hidden="true"></span>
+      </div>
+      <span class="cb-file" aria-hidden="true">spring-button.html</span>
+      <button type="button" class="cb-copy" aria-label="Copy HTML code">
+        <svg class="cb-ic" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+          <g class="cb-ic-copy" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="7" y="7" width="9.5" height="9.5" rx="2.2"/><path d="M13 7V5.2A2.2 2.2 0 0 0 10.8 3H5.2A2.2 2.2 0 0 0 3 5.2v5.6A2.2 2.2 0 0 0 5.2 13H7"/></g>
+          <path class="cb-ic-check" d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/>
+        </svg>
+      </button>
+    </div>
+    <div class="cb-panel" role="tabpanel" id="cb-panel-html" aria-labelledby="cb-tab-html" tabindex="0">
+      <pre class="cb-pre"><code class="cb-code" data-lang="html">&lt;!-- A button that springs on press --&gt;
+&lt;button class=&quot;spring-btn&quot; data-stiffness=&quot;320&quot;&gt;
+  &lt;span class=&quot;label&quot;&gt;Ship it&lt;/span&gt;
+  &lt;svg class=&quot;icon&quot; viewBox=&quot;0 0 16 16&quot; aria-hidden=&quot;true&quot;&gt;
+    &lt;path d=&quot;M3 8h10M9 4l4 4-4 4&quot; /&gt;
+  &lt;/svg&gt;
+&lt;/button&gt;</code></pre>
+    </div>
+    <div class="cb-panel" role="tabpanel" id="cb-panel-css" aria-labelledby="cb-tab-css" tabindex="0" hidden>
+      <pre class="cb-pre"><code class="cb-code" data-lang="css">.spring-btn {
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: var(--ma-brand);
+  transition: transform 450ms var(--ma-spring-bouncy);
+}
+.spring-btn:active {
+  transform: scale(0.96);
+}
+@media (prefers-reduced-motion: reduce) {
+  .spring-btn { transition: none; }
+}</code></pre>
+    </div>
+    <div class="cb-panel" role="tabpanel" id="cb-panel-js" aria-labelledby="cb-tab-js" tabindex="0" hidden>
+      <pre class="cb-pre"><code class="cb-code" data-lang="js">import { spring, springs } from &quot;./core.js&quot;;
+
+const btn = document.querySelector(&quot;.spring-btn&quot;);
+const s = spring(1, {
+  ...springs.bouncy,
+  onUpdate: (v) =&gt; (btn.style.scale = v),
+});
+
+// press in fast, release with a bounce
+btn.addEventListener(&quot;pointerdown&quot;, () =&gt; s.set(0.94));
+btn.addEventListener(&quot;pointerup&quot;, () =&gt; s.set(1));</code></pre>
+    </div>
+  </div>
+  <div class="cb-toast" role="status" aria-live="polite" aria-atomic="true"><span class="cb-toast-ic" aria-hidden="true"><svg viewBox="0 0 16 16" width="12" height="12"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="cb-toast-t"></span></div>
+</div>

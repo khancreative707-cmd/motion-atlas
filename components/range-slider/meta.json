@@ -1,0 +1,17 @@
+{
+  "id": "range-slider",
+  "title": "Range Sliders",
+  "section": "inputs",
+  "description": "Single, dual-thumb and stepped sliders with a gradient track fill and a value bubble that tilts with your drag speed and springs upright. The price range drives a histogram above it, lighting the bars inside your selection.",
+  "tags": ["slider", "range", "dual-thumb", "histogram", "tooltip", "filter", "form"],
+  "heavy": false,
+  "stageHeight": 500,
+  "props": [
+    {"name": "data-min / data-max / data-step", "default": "0 / 100 / 1", "desc": "Range and snapping step."},
+    {"name": "data-values", "default": "64", "desc": "One value for a single slider, two comma-separated for a range."},
+    {"name": "data-gap", "default": "0", "desc": "Minimum distance between the two thumbs."},
+    {"name": "data-prefix / data-suffix", "default": "\"\"", "desc": "Formatting for the bubble, readout and aria-valuetext."}
+  ],
+  "a11y": "Each thumb is role=slider with aria-valuenow/min/max/valuetext (dual thumbs constrain each other's min/max); Arrow keys step, Shift×10, PageUp/Down 10%, Home/End jump; bubble shows on focus; tilt disabled under reduced motion.",
+  "usage": "Mark up a .mrs-slider with one or two .mrs-thumb elements and data attributes, then mount(). Add a [data-mrs-histo=name] container to get a histogram synced to the range, or .mrs-ticks inside the track for step dots. Read values from aria-valuenow, or adapt render() to emit change events."
+}

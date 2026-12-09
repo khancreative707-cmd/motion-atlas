@@ -1,0 +1,105 @@
+.ma-floating-input {
+  display: grid; place-items: center;
+  min-height: 480px; padding: clamp(16px, 4vw, 40px);
+  font-family: var(--ma-font-sans); color: var(--ma-fg);
+  background: radial-gradient(70% 60% at 50% 0%, var(--ma-brand-soft), transparent 70%);
+}
+.ma-floating-input .mfi-card {
+  width: min(100%, 560px); box-sizing: border-box;
+  container: mfi / inline-size;
+  display: flex; flex-direction: column; gap: 20px;
+  padding: clamp(18px, 3vw, 28px);
+  background: var(--ma-surface);
+  border: 1px solid var(--ma-border); border-radius: var(--ma-radius-xl);
+  box-shadow: var(--ma-shadow-lg), var(--ma-highlight);
+}
+.ma-floating-input .mfi-head { display: grid; gap: 4px; }
+.ma-floating-input .mfi-title { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.02em; }
+.ma-floating-input .mfi-sub { margin: 0; font-size: 13.5px; color: var(--ma-fg-subtle); line-height: 1.45; }
+.ma-floating-input .mfi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 12px; }
+.ma-floating-input .mfi-area { grid-column: 1 / -1; }
+@container mfi (max-width: 440px) { .ma-floating-input .mfi-grid { grid-template-columns: 1fr; } }
+
+.ma-floating-input .mfi-field { position: relative; }
+.ma-floating-input .mfi-input {
+  display: block; width: 100%; box-sizing: border-box;
+  height: 54px; padding: 22px 14px 8px;
+  font: 450 15px/1.4 var(--ma-font-sans); color: var(--ma-fg);
+  background: color-mix(in oklch, var(--ma-canvas) 55%, var(--ma-surface));
+  border: 1px solid var(--ma-border-strong); border-radius: 12px;
+  outline: none; appearance: none; -webkit-appearance: none;
+  transition: border-color var(--ma-dur-fast) var(--ma-ease-out), background-color var(--ma-dur-base) var(--ma-ease-out);
+}
+.ma-floating-input textarea.mfi-input { height: auto; min-height: 54px; resize: none; overflow: hidden; padding-top: 24px; transition: border-color var(--ma-dur-fast) var(--ma-ease-out), height var(--ma-dur-base) var(--ma-ease-out); }
+.ma-floating-input .mfi-has-btn .mfi-input { padding-right: 48px; }
+.ma-floating-input .mfi-input:hover { border-color: color-mix(in oklch, var(--ma-fg) 26%, transparent); }
+.ma-floating-input .mfi-input:focus { border-color: var(--ma-border-focus); background: var(--ma-surface); }
+
+.ma-floating-input .mfi-label {
+  position: absolute; left: 15px; top: 17px;
+  font: 450 15px/20px var(--ma-font-sans); color: var(--ma-fg-subtle);
+  pointer-events: none; transform-origin: 0 0; white-space: nowrap;
+  transition: transform var(--ma-dur-slow) var(--ma-spring-snappy), color var(--ma-dur-fast) var(--ma-ease-out);
+}
+.ma-floating-input .mfi-input:focus + .mfi-label,
+.ma-floating-input .mfi-input:not(:placeholder-shown) + .mfi-label { transform: translateY(-10px) scale(0.76); color: var(--ma-fg-muted); }
+.ma-floating-input .mfi-input:focus + .mfi-label { color: var(--ma-border-focus); }
+
+/* soft focus halo */
+.ma-floating-input .mfi-ring {
+  position: absolute; inset: -1px; height: 54px; border-radius: 12px; pointer-events: none;
+  box-shadow: 0 0 0 4px var(--ma-brand-soft); opacity: 0; transform: scale(0.98);
+  transition: opacity var(--ma-dur-base) var(--ma-ease-out), transform var(--ma-dur-slow) var(--ma-spring-snappy);
+}
+.ma-floating-input .mfi-area .mfi-ring { height: auto; bottom: 22px; }
+.ma-floating-input .mfi-input:focus ~ .mfi-ring { opacity: 1; transform: none; }
+
+/* validation */
+.ma-floating-input .mfi-msg { display: grid; grid-template-rows: 0fr; margin: 0; font-size: 12.5px; color: var(--ma-danger); transition: grid-template-rows var(--ma-dur-slow) var(--ma-ease-out), opacity var(--ma-dur-base); opacity: 0; }
+.ma-floating-input .mfi-msg > span { overflow: hidden; padding-left: 2px; }
+.ma-floating-input .mfi-field.is-invalid .mfi-msg { grid-template-rows: 1fr; opacity: 1; }
+.ma-floating-input .mfi-field.is-invalid .mfi-msg > span { padding-top: 6px; }
+.ma-floating-input .mfi-field.is-invalid .mfi-input { border-color: var(--ma-danger); }
+.ma-floating-input .mfi-field.is-invalid .mfi-label { color: var(--ma-danger); }
+.ma-floating-input .mfi-field.is-invalid .mfi-ring { box-shadow: 0 0 0 4px color-mix(in oklch, var(--ma-danger) 18%, transparent); }
+.ma-floating-input .mfi-field.is-shake { animation: ma-floating-input-shake 420ms var(--ma-ease-out); }
+@keyframes ma-floating-input-shake { 0%, 100% { transform: none; } 15% { transform: translateX(-7px); } 30% { transform: translateX(6px); } 45% { transform: translateX(-4px); } 60% { transform: translateX(3px); } 75% { transform: translateX(-1px); } }
+.ma-floating-input .mfi-ok { position: absolute; right: 14px; top: 19px; color: var(--ma-success); opacity: 0; transition: opacity var(--ma-dur-base); }
+.ma-floating-input .mfi-ok path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 420ms var(--ma-ease-out); }
+.ma-floating-input .mfi-field.is-valid .mfi-ok { opacity: 1; }
+.ma-floating-input .mfi-field.is-valid .mfi-ok path { stroke-dashoffset: 0; }
+.ma-floating-input [data-validate="email"] .mfi-input { padding-right: 38px; }
+
+/* password */
+.ma-floating-input .mfi-eye {
+  position: absolute; right: 7px; top: 7px; width: 40px; height: 40px; display: grid; place-items: center;
+  border: 0; border-radius: 9px; background: transparent; color: var(--ma-fg-subtle); cursor: pointer;
+  transition: color var(--ma-dur-fast), background-color var(--ma-dur-fast), transform var(--ma-dur-slow) var(--ma-spring-bouncy);
+}
+.ma-floating-input .mfi-eye:hover { color: var(--ma-fg); background: color-mix(in oklch, var(--ma-fg) 7%, transparent); }
+.ma-floating-input .mfi-eye:active { transform: scale(0.9); }
+.ma-floating-input .mfi-eye:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 0; }
+.ma-floating-input .mfi-slash { stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset var(--ma-dur-slow) var(--ma-ease-out); }
+.ma-floating-input .mfi-eye[aria-pressed="true"] .mfi-slash { stroke-dashoffset: 1; }
+.ma-floating-input .mfi-eye[aria-pressed="true"] { color: var(--ma-fg); }
+.ma-floating-input .mfi-meter { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-top: 8px; }
+.ma-floating-input .mfi-meter i { height: 3px; border-radius: 2px; background: var(--ma-border-strong); position: relative; overflow: hidden; }
+.ma-floating-input .mfi-meter i::after { content: ""; position: absolute; inset: 0; background: var(--mfi-c, var(--ma-brand)); transform: scaleX(0); transform-origin: 0 50%; transition: transform var(--ma-dur-slow) var(--ma-ease-out), background-color var(--ma-dur-base); }
+.ma-floating-input .mfi-meter i.on::after { transform: scaleX(1); }
+.ma-floating-input .mfi-hint, .ma-floating-input .mfi-count { margin: 6px 0 0; font-size: 12px; color: var(--ma-fg-subtle); }
+.ma-floating-input .mfi-count { text-align: right; font-variant-numeric: tabular-nums; }
+
+.ma-floating-input .mfi-submit {
+  justify-self: start; height: 44px; padding: 0 20px; border: 0; border-radius: 11px; cursor: pointer;
+  font: 560 14px/1 var(--ma-font-sans); color: var(--ma-fg-on-brand); background: var(--ma-brand);
+  box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.22), 0 10px 24px -10px color-mix(in oklch, var(--ma-brand) 85%, transparent);
+  transition: transform var(--ma-dur-slow) var(--ma-spring-bouncy), background-color var(--ma-dur-fast);
+}
+.ma-floating-input .mfi-submit:hover { background: var(--ma-brand-hover); }
+.ma-floating-input .mfi-submit:active { transform: scale(0.97); }
+.ma-floating-input .mfi-submit:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ma-floating-input .mfi-field.is-shake { animation: none; }
+}
+html[data-motion="reduced"] .ma-floating-input .mfi-field.is-shake { animation: none; }

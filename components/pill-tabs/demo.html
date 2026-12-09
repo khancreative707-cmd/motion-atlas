@@ -1,0 +1,55 @@
+<div class="ma-pill-tabs">
+  <section class="mpt-block">
+    <p class="mpt-eyebrow" aria-hidden="true">Pill tabs</p>
+    <div class="mpt-pills" role="tablist" aria-label="Project views" data-mpt-tabs data-mode="pill">
+      <span class="mpt-ind" aria-hidden="true"></span>
+      <button class="mpt-tab" role="tab" id="mpt-t1" aria-controls="mpt-p1" aria-selected="true" tabindex="0">Overview</button>
+      <button class="mpt-tab" role="tab" id="mpt-t2" aria-controls="mpt-p2" aria-selected="false" tabindex="-1">Usage</button>
+      <button class="mpt-tab" role="tab" id="mpt-t3" aria-controls="mpt-p3" aria-selected="false" tabindex="-1">Logs</button>
+      <button class="mpt-tab" role="tab" id="mpt-t4" aria-controls="mpt-p4" aria-selected="false" tabindex="-1">Team</button>
+    </div>
+    <div class="mpt-panels">
+      <div class="mpt-panel" role="tabpanel" id="mpt-p1" aria-labelledby="mpt-t1" tabindex="0">
+        <div class="mpt-stat"><b>99.98%</b><span>uptime, 30 days</span></div><div class="mpt-stat"><b>42 ms</b><span>median latency</span></div><div class="mpt-stat"><b>1.2M</b><span>requests today</span></div>
+      </div>
+      <div class="mpt-panel" role="tabpanel" id="mpt-p2" aria-labelledby="mpt-t2" tabindex="0" hidden>
+        <div class="mpt-bars" aria-label="Usage this week, rising toward Friday" role="img"><i style="--h:.42"></i><i style="--h:.55"></i><i style="--h:.48"></i><i style="--h:.7"></i><i style="--h:.92"></i><i style="--h:.6"></i><i style="--h:.38"></i></div>
+      </div>
+      <div class="mpt-panel" role="tabpanel" id="mpt-p3" aria-labelledby="mpt-t3" tabindex="0" hidden>
+        <ul class="mpt-logs"><li><i class="ok"></i><code>200</code> GET /api/projects<span>12ms</span></li><li><i class="ok"></i><code>201</code> POST /api/deploys<span>184ms</span></li><li><i class="warn"></i><code>429</code> GET /api/search<span>3ms</span></li></ul>
+      </div>
+      <div class="mpt-panel" role="tabpanel" id="mpt-p4" aria-labelledby="mpt-t4" tabindex="0" hidden>
+        <div class="mpt-team"><span style="--h:268">AK</span><span style="--h:190">MR</span><span style="--h:20">JS</span><span style="--h:150">LP</span><em>4 members · 1 pending invite</em></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="mpt-row">
+    <section class="mpt-block">
+      <p class="mpt-eyebrow" aria-hidden="true">Underline</p>
+      <div class="mpt-under" role="tablist" aria-label="Editor" data-mpt-tabs data-mode="line">
+        <span class="mpt-ind" aria-hidden="true"></span>
+        <button class="mpt-tab" role="tab" id="mpt-u1" aria-controls="mpt-up" aria-selected="true" tabindex="0">Code</button>
+        <button class="mpt-tab" role="tab" id="mpt-u2" aria-controls="mpt-up" aria-selected="false" tabindex="-1">Preview</button>
+        <button class="mpt-tab" role="tab" id="mpt-u3" aria-controls="mpt-up" aria-selected="false" tabindex="-1">Console</button>
+      </div>
+      <div class="mpt-uppanel" role="tabpanel" id="mpt-up" aria-labelledby="mpt-u1" data-mpt-shared tabindex="0">
+        <p data-for="mpt-u1"><code>export const spring = …</code></p>
+        <p data-for="mpt-u2" hidden>Rendering preview at 60fps.</p>
+        <p data-for="mpt-u3" hidden>&gt; 0 errors, 2 warnings</p>
+      </div>
+    </section>
+
+    <section class="mpt-block">
+      <p class="mpt-eyebrow" id="mpt-seg-label">Segmented control</p>
+      <div class="mpt-seg" role="radiogroup" aria-labelledby="mpt-seg-label" data-mpt-seg>
+        <span class="mpt-ind" aria-hidden="true"></span>
+        <button class="mpt-opt" role="radio" aria-checked="false" tabindex="-1">Day</button>
+        <button class="mpt-opt" role="radio" aria-checked="true" tabindex="0">Week</button>
+        <button class="mpt-opt" role="radio" aria-checked="false" tabindex="-1">Month</button>
+        <button class="mpt-opt" role="radio" aria-checked="false" tabindex="-1">Year</button>
+      </div>
+      <p class="mpt-seg-out" aria-live="polite" data-mpt-seg-out>Showing this week</p>
+    </section>
+  </div>
+</div>

@@ -1,0 +1,60 @@
+.ma-otp-input {
+  display: grid; place-items: center; min-height: 420px; padding: clamp(16px, 4vw, 40px);
+  font-family: var(--ma-font-sans); color: var(--ma-fg);
+  background: radial-gradient(60% 55% at 50% 0%, var(--ma-brand-soft), transparent 70%);
+}
+.ma-otp-input .mot-card {
+  width: min(100%, 440px); min-width: 0; box-sizing: border-box; text-align: center; container-type: inline-size;
+  display: flex; flex-direction: column; align-items: center;
+  padding: clamp(22px, 4vw, 34px) clamp(16px, 4vw, 32px);
+  background: var(--ma-surface); border: 1px solid var(--ma-border); border-radius: var(--ma-radius-xl);
+  box-shadow: var(--ma-shadow-lg), var(--ma-highlight);
+}
+.ma-otp-input .mot-icon {
+  display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 14px; border-radius: 14px;
+  color: var(--ma-brand); background: var(--ma-brand-soft); box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--ma-brand) 30%, transparent);
+}
+.ma-otp-input .mot-title { margin: 0 0 6px; font-size: 19px; font-weight: 600; letter-spacing: -0.02em; }
+.ma-otp-input .mot-sub { margin: 0 0 22px; font-size: 13.5px; line-height: 1.5; color: var(--ma-fg-subtle); max-width: 32ch; }
+.ma-otp-input .mot-sub b { color: var(--ma-fg-muted); font-weight: 550; }
+.ma-otp-input .mot-sub code { font-family: var(--ma-font-mono); font-size: 12.5px; color: var(--ma-fg); padding: 1px 6px; border-radius: 6px; background: color-mix(in oklch, var(--ma-fg) 8%, transparent); }
+
+.ma-otp-input .mot-boxes { --g: clamp(5px, 2cqi, 9px); --s: clamp(30px, calc((100cqi - 6 * var(--g) - 10px) / 6), 52px); display: flex; align-items: center; gap: var(--g); }
+.ma-otp-input .mot-dash { width: 10px; height: 2px; border-radius: 2px; background: var(--ma-border-strong); }
+.ma-otp-input .mot-box {
+  box-sizing: border-box; width: var(--s); height: calc(var(--s) * 1.18); padding: 0;
+  font: 600 calc(var(--s) * 0.46)/1 var(--ma-font-mono); text-align: center; color: var(--ma-fg); caret-color: var(--ma-brand);
+  background: color-mix(in oklch, var(--ma-canvas) 55%, var(--ma-surface));
+  border: 1px solid var(--ma-border-strong); border-radius: 12px; outline: none;
+  transition: border-color var(--ma-dur-fast) var(--ma-ease-out), box-shadow var(--ma-dur-base) var(--ma-ease-out), transform var(--ma-dur-slow) var(--ma-spring-bouncy), background-color var(--ma-dur-base);
+}
+.ma-otp-input .mot-box:hover { border-color: color-mix(in oklch, var(--ma-fg) 26%, transparent); }
+.ma-otp-input .mot-box:focus { border-color: var(--ma-border-focus); box-shadow: 0 0 0 4px var(--ma-brand-soft); background: var(--ma-surface); }
+.ma-otp-input .mot-box.is-filled { animation: ma-otp-input-pop 320ms var(--ma-ease-out); }
+@keyframes ma-otp-input-pop { 0% { transform: scale(1); } 40% { transform: scale(1.08) translateY(-2px); } 100% { transform: none; } }
+
+.ma-otp-input [data-state="error"] .mot-box { border-color: var(--ma-danger); color: var(--ma-danger); box-shadow: 0 0 0 3px color-mix(in oklch, var(--ma-danger) 14%, transparent); }
+.ma-otp-input [data-state="error"] { animation: ma-otp-input-shake 460ms var(--ma-ease-out); }
+@keyframes ma-otp-input-shake { 0%, 100% { transform: none; } 15% { transform: translateX(-9px); } 30% { transform: translateX(8px); } 45% { transform: translateX(-5px); } 60% { transform: translateX(4px); } 75% { transform: translateX(-2px); } }
+.ma-otp-input [data-state="success"] .mot-box {
+  border-color: var(--ma-success); color: var(--ma-success);
+  background: color-mix(in oklch, var(--ma-success) 10%, var(--ma-surface));
+  animation: ma-otp-input-wave 560ms var(--ma-ease-out) both; animation-delay: calc(var(--i) * 55ms);
+}
+@keyframes ma-otp-input-wave { 0% { transform: none; } 35% { transform: translateY(-7px) scale(1.04); box-shadow: 0 10px 20px -8px color-mix(in oklch, var(--ma-success) 60%, transparent); } 100% { transform: none; box-shadow: 0 0 0 3px color-mix(in oklch, var(--ma-success) 14%, transparent); } }
+.ma-otp-input [data-state="checking"] .mot-box { border-color: var(--ma-border-focus); animation: ma-otp-input-pulse 900ms var(--ma-ease-in-out) infinite; animation-delay: calc(var(--i) * 80ms); }
+@keyframes ma-otp-input-pulse { 50% { background: var(--ma-brand-soft); } }
+
+.ma-otp-input .mot-status { min-height: 20px; margin: 14px 0 6px; font-size: 13px; color: var(--ma-fg-subtle); transition: color var(--ma-dur-base); }
+.ma-otp-input .mot-status.is-error { color: var(--ma-danger); }
+.ma-otp-input .mot-status.is-success { color: var(--ma-success); }
+.ma-otp-input .mot-actions { display: flex; align-items: center; gap: 10px; }
+.ma-otp-input .mot-sep { width: 3px; height: 3px; border-radius: 50%; background: var(--ma-fg-subtle); }
+.ma-otp-input .mot-link { padding: 6px 4px; border: 0; background: none; cursor: pointer; font: 550 13px/1 var(--ma-font-sans); color: var(--ma-fg-muted); border-radius: 6px; transition: color var(--ma-dur-fast); }
+.ma-otp-input .mot-link:hover { color: var(--ma-fg); }
+.ma-otp-input .mot-link:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ma-otp-input .mot-box, .ma-otp-input [data-state] { animation: none !important; }
+}
+html[data-motion="reduced"] .ma-otp-input .mot-box, html[data-motion="reduced"] .ma-otp-input [data-state] { animation: none !important; }

@@ -1,0 +1,38 @@
+<div class="ma-scroll-reveal">
+  <div class="msr-viewport" tabindex="0" aria-label="Scroll to reveal content">
+    <header class="msr-intro"><span class="msr-kicker">IntersectionObserver · root = scroller</span><h3>Four ways to arrive</h3><p>Scroll inside. Each group reveals with its own staggered motion, and re-arms when it leaves below.</p></header>
+    <section class="msr-group" data-reveal-group>
+      <div class="msr-label" data-reveal="up"><b>Blur in</b><code>filter: blur → 0</code></div>
+      <div class="msr-cards">
+        <article class="msr-card" data-reveal="blur" style="--i:0;--h:268"><span class="msr-icon"></span><strong>Focus</strong><span class="msr-line"></span><span class="msr-line msr-short"></span></article>
+        <article class="msr-card" data-reveal="blur" style="--i:1;--h:292"><span class="msr-icon"></span><strong>Clarity</strong><span class="msr-line"></span><span class="msr-line msr-short"></span></article>
+        <article class="msr-card" data-reveal="blur" style="--i:2;--h:316"><span class="msr-icon"></span><strong>Depth</strong><span class="msr-line"></span><span class="msr-line msr-short"></span></article>
+      </div>
+    </section>
+    <section class="msr-group" data-reveal-group>
+      <div class="msr-label" data-reveal="up"><b>Slide up</b><code>translateY 28px → 0</code></div>
+      <div class="msr-cards">
+        <article class="msr-card" data-reveal="up" style="--i:0;--h:190"><span class="msr-icon"></span><strong>Lift</strong><span class="msr-line"></span><span class="msr-line msr-short"></span></article>
+        <article class="msr-card" data-reveal="up" style="--i:1;--h:214"><span class="msr-icon"></span><strong>Rise</strong><span class="msr-line"></span><span class="msr-line msr-short"></span></article>
+        <article class="msr-card" data-reveal="up" style="--i:2;--h:238"><span class="msr-icon"></span><strong>Arrive</strong><span class="msr-line"></span><span class="msr-line msr-short"></span></article>
+      </div>
+    </section>
+    <section class="msr-group" data-reveal-group>
+      <div class="msr-label" data-reveal="up"><b>Clip-path wipe</b><code>inset(0 100% 0 0) → 0</code></div>
+      <div class="msr-cards">
+        <article class="msr-card" data-reveal="wipe" style="--i:0;--h:330"><span class="msr-icon"></span><strong>Reveal</strong><span class="msr-line"></span><span class="msr-line msr-short"></span></article>
+        <article class="msr-card" data-reveal="wipe" style="--i:1;--h:354"><span class="msr-icon"></span><strong>Sweep</strong><span class="msr-line"></span><span class="msr-line msr-short"></span></article>
+        <article class="msr-card" data-reveal="wipe" style="--i:2;--h:378"><span class="msr-icon"></span><strong>Unveil</strong><span class="msr-line"></span><span class="msr-line msr-short"></span></article>
+      </div>
+    </section>
+    <section class="msr-group" data-reveal-group>
+      <div class="msr-label" data-reveal="up"><b>Scale</b><code>scale .85 → 1</code></div>
+      <div class="msr-cards">
+        <article class="msr-card" data-reveal="scale" style="--i:0;--h:150"><span class="msr-icon"></span><strong>Bloom</strong><span class="msr-line"></span><span class="msr-line msr-short"></span></article>
+        <article class="msr-card" data-reveal="scale" style="--i:1;--h:174"><span class="msr-icon"></span><strong>Grow</strong><span class="msr-line"></span><span class="msr-line msr-short"></span></article>
+        <article class="msr-card" data-reveal="scale" style="--i:2;--h:198"><span class="msr-icon"></span><strong>Settle</strong><span class="msr-line"></span><span class="msr-line msr-short"></span></article>
+      </div>
+    </section>
+    <footer class="msr-end" data-reveal="blur"><span>✓</span> That's every variant. Scroll up and back down to replay.</footer>
+  </div>
+</div>

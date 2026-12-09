@@ -1,0 +1,16 @@
+{
+  "id": "animated-icons",
+  "title": "Animated Icons",
+  "section": "svg",
+  "description": "Eight micro-animated SVG icon buttons — menu to close, ringing bell, trash lid, drawn checkmark, popping heart, copy to check, search to close, download to saved. Every state change is a transform or a stroke draw, so they stay crisp at any size.",
+  "tags": ["icons", "svg", "micro-interaction", "toggle", "stroke", "button"],
+  "heavy": false,
+  "stageHeight": 440,
+  "props": [
+    {"name": "data-icon", "default": "menu", "desc": "menu | bell | trash | check | heart | copy | search | download — picks the icon styles."},
+    {"name": "aria-pressed", "default": "false", "desc": "The state; CSS animates purely from this attribute."},
+    {"name": "data-on / data-off", "default": "label text", "desc": "Labels the script swaps into the caption and aria-label."}
+  ],
+  "a11y": "Each icon is a real <button> with aria-pressed and a live aria-label that names the current action; SVGs are aria-hidden; reduced motion keeps the end states but removes swings, pops and bursts.",
+  "usage": "Copy a single <button data-icon=…> with its SVG and the matching CSS block; the animation is driven entirely by `[aria-pressed=\"true\"]`, so any framework that toggles that attribute works. The tiny script only flips the attribute, swaps the label and auto-reverts the copy icon after 1.6s."
+}

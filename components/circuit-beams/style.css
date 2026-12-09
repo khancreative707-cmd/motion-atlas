@@ -1,0 +1,42 @@
+.ma-circuit-beams { position: relative; min-height: 440px; height: 100%; overflow: hidden; isolation: isolate; color: var(--ma-fg); font-family: var(--ma-font-sans);
+  background: radial-gradient(40% 45% at 50% 50%, var(--ma-brand-soft), transparent 75%), var(--ma-canvas);
+  background-image: radial-gradient(40% 45% at 50% 50%, var(--ma-brand-soft), transparent 75%), radial-gradient(circle at 1px 1px, var(--ma-border) 1px, transparent 0); background-size: auto, 20px 20px; }
+.ma-circuit-beams .cb-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.ma-circuit-beams .cb-trace { fill: none; stroke: var(--ma-border-strong); stroke-width: 1.25; }
+.ma-circuit-beams .cb-pad { fill: var(--ma-canvas); stroke: var(--ma-border-strong); stroke-width: 1.25; }
+.ma-circuit-beams .cb-tail, .ma-circuit-beams .cb-head { fill: none; stroke: url(#ma-circuit-beams-grad); stroke-linecap: round; animation: ma-circuit-beams-run var(--dur, 3s) cubic-bezier(0.55, 0.1, 0.35, 1) var(--delay, 0s) infinite; }
+.ma-circuit-beams .cb-tail { stroke-width: 2.4; opacity: 0.7; stroke-dasharray: 0.3 1.3; --from: 0.3; --to: -1; }
+.ma-circuit-beams .cb-head { stroke-width: 2.8; stroke-dasharray: 0.05 1.3; --from: 0.05; --to: -1.25; }
+.ma-circuit-beams .cb-glow { stroke-width: 9; opacity: 0.28; }
+.ma-circuit-beams [data-flow="out"] { animation-direction: reverse; }
+@keyframes ma-circuit-beams-run { from { stroke-dashoffset: var(--from); } to { stroke-dashoffset: var(--to); } }
+/* for reversed flow the head must lead the other way */
+.ma-circuit-beams .cb-head[data-flow="out"] { --from: 0.3; --to: -1; }
+.ma-circuit-beams .cb-glow[data-flow="out"] { --from: 0.3; --to: -1; }
+
+.ma-circuit-beams .cb-kicker { position: absolute; top: 18px; left: 50%; transform: translateX(-50%); margin: 0; font: 600 11px/1 var(--ma-font-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ma-fg-subtle); white-space: nowrap; }
+.ma-circuit-beams .cb-kicker span { color: var(--ma-success); }
+.ma-circuit-beams .cb-nodes { list-style: none; margin: 0; padding: 0; }
+.ma-circuit-beams .cb-node { position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 7px; z-index: 1; }
+.ma-circuit-beams .cb-node-ico { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; color: var(--ma-fg); background: linear-gradient(180deg, var(--ma-elevated), var(--ma-surface)); box-shadow: inset 0 0 0 1px var(--ma-border-strong), var(--ma-shadow-md), var(--ma-highlight); transition: transform var(--ma-dur-slow) var(--ma-spring-bouncy), box-shadow var(--ma-dur-base) var(--ma-ease-out); }
+.ma-circuit-beams .cb-node:hover .cb-node-ico { transform: translateY(-2px) scale(1.05); box-shadow: inset 0 0 0 1px var(--ma-brand), var(--ma-shadow-glow); }
+.ma-circuit-beams .cb-node-ico svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.ma-circuit-beams .cb-node-label { font: 500 11px/1 var(--ma-font-mono); color: var(--ma-fg-subtle); position: absolute; top: calc(100% + 7px); white-space: nowrap; }
+.ma-circuit-beams .cb-hub { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 84px; height: 84px; border-radius: 26px; display: grid; place-items: center; z-index: 1; color: var(--ma-fg-on-brand);
+  background: linear-gradient(145deg, oklch(0.62 0.21 var(--ma-hue)), oklch(0.5 0.2 var(--ma-hue))); box-shadow: var(--ma-shadow-glow), inset 0 1px 0 oklch(1 0 0 / 0.3), inset 0 -10px 24px oklch(0 0 0 / 0.2); }
+.ma-circuit-beams .cb-hub svg { width: 38px; height: 38px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
+.ma-circuit-beams .cb-hub-ring { position: absolute; inset: -10px; border-radius: 34px; border: 1px solid var(--ma-brand); opacity: 0; animation: ma-circuit-beams-ring 2.8s var(--ma-ease-out) infinite; }
+@keyframes ma-circuit-beams-ring { 0% { opacity: 0.6; transform: scale(0.9); } 100% { opacity: 0; transform: scale(1.35); } }
+.ma-circuit-beams .cb-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 520px) {
+  .ma-circuit-beams .cb-node-ico { width: 40px; height: 40px; border-radius: 12px; }
+  .ma-circuit-beams .cb-node-ico svg { width: 19px; height: 19px; }
+  .ma-circuit-beams .cb-hub { width: 68px; height: 68px; border-radius: 22px; }
+  .ma-circuit-beams .cb-hub svg { width: 30px; height: 30px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ma-circuit-beams .cb-pulses, .ma-circuit-beams .cb-hub-ring { display: none; }
+  .ma-circuit-beams .cb-trace { stroke: color-mix(in oklch, var(--ma-brand) 55%, transparent); }
+}
+html[data-motion="reduced"] .ma-circuit-beams .cb-pulses, html[data-motion="reduced"] .ma-circuit-beams .cb-hub-ring { display: none; }
+html[data-motion="reduced"] .ma-circuit-beams .cb-trace { stroke: color-mix(in oklch, var(--ma-brand) 55%, transparent); }

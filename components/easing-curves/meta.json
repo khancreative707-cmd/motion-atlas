@@ -1,0 +1,15 @@
+{
+  "id": "easing-curves",
+  "title": "Easing Curves",
+  "section": "physics",
+  "description": "Every --ma-ease-* token drawn as its exact cubic-bézier, with handles. Press play and a dot rides each curve while a runner below moves with the real CSS easing, so you can feel the difference side by side.",
+  "tags": ["easing", "cubic-bezier", "tokens", "svg", "timing", "copy"],
+  "heavy": false,
+  "stageHeight": 520,
+  "props": [
+    {"name": "data-token", "default": "--ma-ease-out", "desc": "Any card reads its curve live from this custom property, so it also works for your own tokens."},
+    {"name": "duration", "default": "1200ms", "desc": "0.6s / 1.2s / 2s race length."}
+  ],
+  "a11y": "Real buttons for play, duration (radiogroup) and copy; curves are decorative with the value printed as text. Reduced motion jumps runners to the finish without animating.",
+  "usage": "Read any token with getComputedStyle(el).getPropertyValue('--ma-ease-out') and pass it straight to element.animate({ easing }) or a CSS transition. bezier(x1,y1,x2,y2) in script.js evaluates a curve in JS when you need the eased value itself. Rule of thumb: ease-out for entrances, in-out for elements moving on screen, back-out and anticipate for playful, physical accents."
+}

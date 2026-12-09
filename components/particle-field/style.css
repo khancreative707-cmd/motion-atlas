@@ -1,0 +1,10 @@
+.ma-particle-field { position: relative; min-height: 440px; overflow: hidden; isolation: isolate; background: radial-gradient(70% 60% at 50% 50%, color-mix(in oklch, var(--ma-brand) 8%, transparent), transparent 70%), var(--ma-canvas); }
+.ma-particle-field .mpf-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; }
+.ma-particle-field .mpf-ui { position: absolute; left: 16px; right: 16px; bottom: 14px; display: flex; justify-content: space-between; align-items: center; pointer-events: none; }
+.ma-particle-field .mpf-seg { display: inline-flex; padding: 3px; gap: 2px; border-radius: var(--ma-radius-pill); background: color-mix(in oklch, var(--ma-surface) 80%, transparent); border: 1px solid var(--ma-border); box-shadow: var(--ma-highlight); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); pointer-events: auto; }
+.ma-particle-field .mpf-seg button { border: 0; cursor: pointer; padding: 7px 14px; border-radius: var(--ma-radius-pill); font: 500 var(--ma-text-xs)/1 var(--ma-font-sans); color: var(--ma-fg-muted); background: transparent; transition: background var(--ma-dur-base) var(--ma-ease-out), color var(--ma-dur-base) var(--ma-ease-out); }
+.ma-particle-field .mpf-seg button[aria-pressed="true"] { background: var(--ma-elevated); color: var(--ma-fg); box-shadow: var(--ma-shadow-sm), var(--ma-highlight); }
+.ma-particle-field .mpf-seg button:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 1px; }
+.ma-particle-field .mpf-count { font: 500 var(--ma-text-xs)/1 var(--ma-font-mono); color: var(--ma-fg-subtle); font-variant-numeric: tabular-nums; }
+.ma-particle-field.is-fallback .mpf-canvas { display: none; }
+.ma-particle-field.is-fallback::before { content: "ATLAS"; position: absolute; inset: 0; display: grid; place-items: center; font: 800 clamp(3rem, 14vw, 9rem)/1 var(--ma-font-display); letter-spacing: -0.04em; color: transparent; background: radial-gradient(var(--ma-brand) 1.2px, transparent 1.6px) 0 0 / 6px 6px; -webkit-background-clip: text; background-clip: text; }

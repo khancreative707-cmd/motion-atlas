@@ -1,0 +1,55 @@
+.ma-neumorphism {
+  --nm-base: oklch(0.255 0.008 var(--ma-hue)); --nm-hi: oklch(1 0 0 / 0.07); --nm-lo: oklch(0 0 0 / 0.6); --nm-ink: oklch(0.86 0.01 var(--ma-hue)); --nm-ink-2: oklch(0.62 0.01 var(--ma-hue));
+  --nm-accent: oklch(0.7 0.19 45); --nm-lcd: oklch(0.2 0.03 160); --nm-lcd-ink: oklch(0.86 0.17 150);
+  --nm-out: -6px -6px 14px var(--nm-hi), 7px 7px 16px var(--nm-lo); --nm-out-sm: -3px -3px 7px var(--nm-hi), 4px 4px 9px var(--nm-lo); --nm-in: inset 4px 4px 9px var(--nm-lo), inset -3px -3px 8px var(--nm-hi);
+  min-height: 440px; display: grid; place-items: center; padding: clamp(16px, 4vw, 40px); background: var(--nm-base); color: var(--nm-ink); font-family: var(--ma-font-sans);
+}
+[data-theme="light"] .ma-neumorphism {
+  --nm-base: oklch(0.93 0.006 var(--ma-hue)); --nm-hi: oklch(1 0 0 / 0.95); --nm-lo: oklch(0.62 0.02 var(--ma-hue) / 0.42); --nm-ink: oklch(0.3 0.01 var(--ma-hue)); --nm-ink-2: oklch(0.55 0.01 var(--ma-hue));
+  --nm-lcd: oklch(0.82 0.06 120); --nm-lcd-ink: oklch(0.28 0.05 140);
+}
+.ma-neumorphism .mnm-device { width: min(100%, 560px); padding: clamp(16px, 3vw, 26px); border-radius: 28px; background: var(--nm-base); box-shadow: var(--nm-out), inset 0 1px 0 var(--nm-hi); display: flex; flex-direction: column; gap: 18px; }
+.ma-neumorphism .mnm-top { display: flex; justify-content: space-between; align-items: center; }
+.ma-neumorphism .mnm-brand { font: 700 12px/1 var(--ma-font-mono); letter-spacing: 0.12em; }
+.ma-neumorphism .mnm-brand em { font-style: normal; font-weight: 500; color: var(--nm-ink-2); margin-left: 6px; letter-spacing: 0.04em; }
+.ma-neumorphism .mnm-leds { display: inline-flex; gap: 10px; padding: 6px 10px; border-radius: 99px; box-shadow: var(--nm-in); }
+.ma-neumorphism .mnm-led { width: 7px; height: 7px; border-radius: 50%; background: oklch(0.4 0.02 0); box-shadow: inset 0 1px 1px oklch(0 0 0 / 0.4); }
+.ma-neumorphism .mnm-led-r { background: oklch(0.65 0.22 25); box-shadow: 0 0 8px oklch(0.65 0.22 25), inset 0 -1px 1px oklch(0 0 0 / 0.3); }
+.ma-neumorphism .mnm-led-a { background: oklch(0.8 0.16 75); box-shadow: 0 0 8px oklch(0.8 0.16 75); }
+.ma-neumorphism .mnm-led-g { background: oklch(0.78 0.18 150); box-shadow: 0 0 8px oklch(0.78 0.18 150); }
+.ma-neumorphism .mnm-led.is-blink { animation: ma-neumorphism-blink 1.2s steps(1) infinite; }
+.ma-neumorphism .mnm-led.is-flash { animation: ma-neumorphism-flash 240ms var(--ma-ease-out); }
+@keyframes ma-neumorphism-blink { 50% { opacity: 0.2; box-shadow: none; } }
+@keyframes ma-neumorphism-flash { 0% { filter: brightness(2.2); transform: scale(1.35); } }
+.ma-neumorphism .mnm-main { display: grid; grid-template-columns: 1fr auto; gap: clamp(16px, 4vw, 28px); align-items: center; }
+.ma-neumorphism .mnm-left { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.ma-neumorphism .mnm-lcd { display: flex; justify-content: space-between; align-items: baseline; padding: 10px 14px; border-radius: 12px; background: var(--nm-lcd); color: var(--nm-lcd-ink); box-shadow: var(--nm-in), inset 0 0 22px oklch(0 0 0 / 0.25); font-family: var(--ma-font-mono); text-shadow: 0 0 8px color-mix(in oklch, var(--nm-lcd-ink) 55%, transparent); }
+.ma-neumorphism .mnm-lcd-label { font-size: 11px; letter-spacing: 0.14em; opacity: 0.8; }
+.ma-neumorphism .mnm-lcd-val { font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.ma-neumorphism .mnm-keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(8px, 2vw, 12px); }
+.ma-neumorphism .mnm-key { position: relative; aspect-ratio: 1; border: 0; border-radius: 14px; background: var(--nm-base); color: var(--nm-ink-2); font: 600 13px/1 var(--ma-font-mono); cursor: pointer;
+  box-shadow: var(--nm-out-sm), inset 0 1px 0 var(--nm-hi); transition: box-shadow 140ms var(--ma-ease-out), transform 140ms var(--ma-ease-out), color 140ms; -webkit-tap-highlight-color: transparent; }
+.ma-neumorphism .mnm-key::after { content: ""; position: absolute; top: 7px; right: 7px; width: 4px; height: 4px; border-radius: 50%; background: color-mix(in oklch, var(--nm-ink-2) 40%, transparent); transition: background 120ms, box-shadow 120ms; }
+.ma-neumorphism .mnm-key:active { box-shadow: var(--nm-in); transform: scale(0.97); transition-duration: 50ms; }
+.ma-neumorphism .mnm-key[aria-pressed="true"] { box-shadow: var(--nm-in); color: var(--nm-ink); }
+.ma-neumorphism .mnm-key[aria-pressed="true"]::after { background: oklch(0.78 0.18 150); box-shadow: 0 0 6px oklch(0.78 0.18 150); }
+.ma-neumorphism .mnm-key-accent { background: var(--nm-accent); color: oklch(0.99 0 0); box-shadow: -3px -3px 7px var(--nm-hi), 4px 4px 9px var(--nm-lo), inset 0 1px 0 oklch(1 0 0 / 0.35), inset 0 -2px 4px oklch(0 0 0 / 0.15); }
+.ma-neumorphism .mnm-key-accent[aria-pressed="true"] { color: oklch(0.99 0 0); box-shadow: inset 3px 3px 8px oklch(0 0 0 / 0.35), inset -2px -2px 6px oklch(1 0 0 / 0.25); }
+.ma-neumorphism .mnm-key-accent[aria-pressed="true"]::after { background: oklch(0.99 0 0); box-shadow: 0 0 6px oklch(1 0 0); }
+.ma-neumorphism .mnm-key:focus-visible, .ma-neumorphism .mnm-knob:focus-visible, .ma-neumorphism .mnm-switch:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 3px; }
+.ma-neumorphism .mnm-right { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.ma-neumorphism .mnm-knob-wrap { position: relative; width: clamp(104px, 24vw, 132px); aspect-ratio: 1; display: grid; place-items: center; }
+.ma-neumorphism .mnm-ticks { position: absolute; inset: 0; border-radius: 50%;
+  background: repeating-conic-gradient(from -135deg, var(--nm-ink-2) 0 1.2deg, transparent 1.2deg 13.5deg); -webkit-mask: radial-gradient(closest-side, transparent 84%, #000 85% 98%, transparent 99%), conic-gradient(from -136deg, #000 0 272deg, transparent 0); -webkit-mask-composite: source-in; mask: radial-gradient(closest-side, transparent 84%, #000 85% 98%, transparent 99%) intersect, conic-gradient(from -136deg, #000 0 272deg, transparent 0); opacity: 0.55; }
+.ma-neumorphism .mnm-knob { position: relative; width: 74%; aspect-ratio: 1; border-radius: 50%; background: var(--nm-base); box-shadow: var(--nm-out), inset 0 1px 0 var(--nm-hi); cursor: grab; touch-action: none; outline: none; }
+.ma-neumorphism .mnm-knob.is-drag { cursor: grabbing; }
+.ma-neumorphism .mnm-cap { position: absolute; inset: 12%; border-radius: 50%; background: radial-gradient(circle at 35% 30%, color-mix(in oklch, var(--nm-hi) 60%, var(--nm-base)), var(--nm-base) 60%); box-shadow: inset 2px 2px 5px var(--nm-hi), inset -3px -3px 6px var(--nm-lo); transform: rotate(calc(-135deg + var(--v) * 270deg)); }
+.ma-neumorphism .mnm-mark { position: absolute; left: 50%; top: 9%; width: 5px; height: 16%; margin-left: -2.5px; border-radius: 3px; background: var(--nm-accent); box-shadow: 0 0 8px color-mix(in oklch, var(--nm-accent) 60%, transparent); }
+.ma-neumorphism .mnm-caption { font: 500 10px/1 var(--ma-font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--nm-ink-2); }
+.ma-neumorphism .mnm-switch-row { display: flex; align-items: center; gap: 10px; margin-top: 6px; font: 600 11px/1 var(--ma-font-mono); letter-spacing: 0.12em; color: var(--nm-ink-2); }
+.ma-neumorphism .mnm-switch { position: relative; width: 52px; height: 28px; padding: 0; border: 0; border-radius: 99px; background: var(--nm-base); box-shadow: var(--nm-in); cursor: pointer; }
+.ma-neumorphism .mnm-switch span { position: absolute; top: 4px; left: 4px; width: 20px; height: 20px; border-radius: 50%; background: var(--nm-base); box-shadow: var(--nm-out-sm); transition: transform var(--ma-dur-slow) var(--ma-spring-snappy), background var(--ma-dur-base); }
+.ma-neumorphism .mnm-switch[aria-checked="true"] span { transform: translateX(24px); background: var(--nm-accent); }
+@media (max-width: 420px) { .ma-neumorphism .mnm-main { grid-template-columns: 1fr; } .ma-neumorphism .mnm-right { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 14px 18px; } .ma-neumorphism .mnm-caption { display: none; } }
+@media (prefers-reduced-motion: reduce) { .ma-neumorphism .mnm-led.is-blink, .ma-neumorphism .mnm-led.is-flash { animation: none; } }
+html[data-motion="reduced"] .ma-neumorphism .mnm-led.is-blink, html[data-motion="reduced"] .ma-neumorphism .mnm-led.is-flash { animation: none; }

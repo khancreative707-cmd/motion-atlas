@@ -1,0 +1,15 @@
+{
+  "id": "magnetic-button",
+  "title": "Magnetic Button",
+  "section": "gestures",
+  "description": "Buttons that pull toward the cursor within a radius, then spring home when it leaves. Inner label moves further than the shell for parallax depth.",
+  "tags": ["cursor", "spring", "button", "hover", "micro-interaction"],
+  "heavy": false,
+  "stageHeight": 360,
+  "props": [
+    {"name": "data-strength", "default": "0.35", "desc": "How far the button follows the cursor (0–1)."},
+    {"name": "data-radius", "default": "120", "desc": "Activation distance in px around the button."}
+  ],
+  "a11y": "Real <button>s; no-op on touch and with reduced motion; focus ring preserved.",
+  "usage": "Add `data-magnetic` to any element, then call `mount(container)`. The script uses the shared spring from core.js so the return is physically damped, not a CSS transition."
+}

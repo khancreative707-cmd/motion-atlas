@@ -1,0 +1,30 @@
+.ma-scramble-text { min-height: 440px; display: grid; place-items: center; padding: 28px 16px; box-sizing: border-box; font-family: var(--ma-font-mono); color: var(--ma-fg);
+  background: radial-gradient(70% 60% at 50% 0%, var(--ma-brand-soft), transparent 70%); }
+.ma-scramble-text .sc-panel { width: min(100%, 620px); box-sizing: border-box; padding: 22px clamp(16px, 4vw, 28px) 18px; border-radius: var(--ma-radius-xl); background: linear-gradient(180deg, var(--ma-elevated), var(--ma-surface)); border: 1px solid var(--ma-border); box-shadow: var(--ma-shadow-lg), var(--ma-highlight); font-variant-numeric: tabular-nums; position: relative; overflow: hidden; }
+.ma-scramble-text .sc-panel::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(180deg, transparent 0 3px, oklch(1 0 0 / 0.018) 3px 4px); }
+.ma-scramble-text .sc-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 22px; }
+.ma-scramble-text .sc-status { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; letter-spacing: 0.14em; color: var(--ma-fg-subtle); }
+.ma-scramble-text .sc-led { width: 7px; height: 7px; border-radius: 50%; background: var(--ma-success); box-shadow: 0 0 0 3px color-mix(in oklch, var(--ma-success) 22%, transparent), 0 0 12px var(--ma-success); animation: ma-scramble-text-blink 2.4s var(--ma-ease-in-out) infinite; }
+@keyframes ma-scramble-text-blink { 50% { opacity: 0.45; } }
+.ma-scramble-text .sc-seg { display: inline-flex; gap: 2px; padding: 3px; border-radius: var(--ma-radius-pill); background: var(--ma-canvas); box-shadow: inset 0 0 0 1px var(--ma-border); }
+.ma-scramble-text .sc-seg button { appearance: none; border: 0; background: transparent; color: var(--ma-fg-subtle); font: 500 12px/1 var(--ma-font-mono); padding: 7px 10px; border-radius: var(--ma-radius-pill); cursor: pointer; transition: color var(--ma-dur-fast) var(--ma-ease-out), background var(--ma-dur-base) var(--ma-ease-out); }
+.ma-scramble-text .sc-seg button:hover { color: var(--ma-fg); }
+.ma-scramble-text .sc-seg button[aria-pressed="true"] { color: var(--ma-fg); background: var(--ma-elevated); box-shadow: var(--ma-shadow-sm), inset 0 0 0 1px var(--ma-border-strong); }
+.ma-scramble-text .sc-title { margin: 0; font: 600 clamp(1.15rem, 0.8rem + 2.2vw, 2.1rem)/1.15 var(--ma-font-mono); letter-spacing: -0.02em; outline: none; cursor: default; }
+.ma-scramble-text .sc-sub { margin: 10px 0 22px; font-size: 13px; color: var(--ma-fg-muted); }
+.ma-scramble-text .sc-rows { margin: 0; border-top: 1px solid var(--ma-border); }
+.ma-scramble-text .sc-row { display: flex; justify-content: space-between; gap: 16px; padding: 11px 6px; border-bottom: 1px solid var(--ma-border); font-size: 13px; border-radius: 6px; cursor: default; transition: background var(--ma-dur-base) var(--ma-ease-out); outline: none; }
+.ma-scramble-text .sc-row:hover, .ma-scramble-text .sc-row:focus-visible { background: var(--ma-brand-soft); }
+.ma-scramble-text .sc-row dt { color: var(--ma-fg-subtle); }
+.ma-scramble-text .sc-row dd { margin: 0; color: var(--ma-fg); white-space: pre; }
+.ma-scramble-text .sc-ok { color: var(--ma-success) !important; }
+.ma-scramble-text .sc-dud { color: var(--ma-brand); opacity: 0.85; }
+.ma-scramble-text .sc-ok .sc-dud { color: var(--ma-fg-subtle); }
+.ma-scramble-text .sc-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; font-size: 11px; color: var(--ma-fg-subtle); letter-spacing: 0.06em; }
+.ma-scramble-text .sc-foot b { color: var(--ma-fg-muted); font-weight: 600; }
+.ma-scramble-text .sc-rerun { appearance: none; border: 0; cursor: pointer; font: 500 12px/1 var(--ma-font-mono); color: var(--ma-fg); padding: 8px 12px; border-radius: var(--ma-radius-pill); background: var(--ma-elevated); box-shadow: inset 0 0 0 1px var(--ma-border-strong), var(--ma-highlight); transition: transform var(--ma-dur-base) var(--ma-spring-bouncy); }
+.ma-scramble-text .sc-rerun:active { transform: scale(0.95); }
+.ma-scramble-text :focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 2px; }
+.ma-scramble-text .sc-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .ma-scramble-text .sc-led { animation: none; } }
+html[data-motion="reduced"] .ma-scramble-text .sc-led { animation: none; }

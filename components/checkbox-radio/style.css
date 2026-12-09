@@ -1,0 +1,92 @@
+.ma-checkbox-radio {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 16px;
+  align-content: center; min-height: 460px; padding: clamp(16px, 3.5vw, 36px); box-sizing: border-box;
+  font-family: var(--ma-font-sans); color: var(--ma-fg);
+}
+.ma-checkbox-radio .mcr-panel {
+  margin: 0; min-width: 0; padding: 18px 14px 14px;
+  border: 1px solid var(--ma-border); border-radius: var(--ma-radius-lg);
+  background: var(--ma-surface); box-shadow: var(--ma-shadow-md), var(--ma-highlight);
+}
+.ma-checkbox-radio .mcr-legend { float: left; width: 100%; padding: 0 6px 10px; font: 600 10.5px/1 var(--ma-font-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-checkbox-radio .mcr-legend + * { clear: both; }
+.ma-checkbox-radio .mcr-input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.ma-checkbox-radio .mcr-text { display: grid; gap: 1px; min-width: 0; }
+.ma-checkbox-radio .mcr-text b { font-size: 14px; font-weight: 550; letter-spacing: -0.01em; }
+.ma-checkbox-radio .mcr-text small { font-size: 12.5px; color: var(--ma-fg-subtle); line-height: 1.4; }
+
+/* ---- checkbox ---- */
+.ma-checkbox-radio .mcr-list { list-style: none; margin: 4px 0 0; padding: 0 0 0 22px; position: relative; }
+.ma-checkbox-radio .mcr-list::before { content: ""; position: absolute; left: 20px; top: 4px; bottom: 22px; width: 1px; background: var(--ma-border); }
+.ma-checkbox-radio .mcr-check {
+  position: relative; display: flex; align-items: flex-start; gap: 12px; padding: 9px 10px; border-radius: 10px; cursor: pointer;
+  transition: background-color var(--ma-dur-fast) var(--ma-ease-out);
+}
+.ma-checkbox-radio .mcr-check:hover { background: color-mix(in oklch, var(--ma-fg) 4.5%, transparent); }
+.ma-checkbox-radio .mcr-parent { padding-block: 10px; }
+.ma-checkbox-radio .mcr-check.is-disabled { cursor: not-allowed; opacity: 0.5; }
+.ma-checkbox-radio .mcr-check.is-disabled:hover { background: none; }
+.ma-checkbox-radio .mcr-box {
+  flex: none; display: grid; place-items: center; width: 20px; height: 20px; margin-top: 1px; border-radius: 6px;
+  color: var(--ma-fg-on-brand);
+  background: color-mix(in oklch, var(--ma-canvas) 50%, var(--ma-surface));
+  box-shadow: inset 0 0 0 1.5px var(--ma-border-strong);
+  transition: background-color var(--ma-dur-base) var(--ma-ease-out), box-shadow var(--ma-dur-base) var(--ma-ease-out), transform var(--ma-dur-slow) var(--ma-spring-bouncy);
+}
+.ma-checkbox-radio .mcr-check:hover .mcr-box { box-shadow: inset 0 0 0 1.5px color-mix(in oklch, var(--ma-fg) 36%, transparent); }
+.ma-checkbox-radio .mcr-check:active .mcr-box { transform: scale(0.86); transition-duration: var(--ma-dur-instant); }
+.ma-checkbox-radio .mcr-box path { fill: none; stroke: currentColor; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 240ms var(--ma-ease-in); }
+.ma-checkbox-radio .mcr-input:checked + .mcr-box,
+.ma-checkbox-radio .mcr-input:indeterminate + .mcr-box { background: var(--ma-brand); box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--ma-brand) 70%, black), 0 3px 10px -3px color-mix(in oklch, var(--ma-brand) 80%, transparent); }
+.ma-checkbox-radio .mcr-input:checked + .mcr-box .mcr-tick { stroke-dashoffset: 0; transition: stroke-dashoffset 360ms var(--ma-ease-out) 60ms; }
+.ma-checkbox-radio .mcr-input:indeterminate + .mcr-box .mcr-tick { stroke-dashoffset: 1; }
+.ma-checkbox-radio .mcr-input:indeterminate + .mcr-box .mcr-dash { stroke-dashoffset: 0; transition: stroke-dashoffset 300ms var(--ma-ease-out) 60ms; }
+.ma-checkbox-radio .mcr-input:checked + .mcr-box { animation: ma-checkbox-radio-pop 420ms var(--ma-ease-out); }
+@keyframes ma-checkbox-radio-pop { 0% { transform: scale(0.86); } 45% { transform: scale(1.12); } 100% { transform: none; } }
+.ma-checkbox-radio .mcr-input:focus-visible + .mcr-box,
+.ma-checkbox-radio .mcr-input:focus-visible + .mcr-dot { outline: 2px solid var(--ma-border-focus); outline-offset: 2px; }
+.ma-checkbox-radio .mcr-input:checked ~ .mcr-text b { color: var(--ma-fg); }
+
+/* ---- radio cards ---- */
+.ma-checkbox-radio .mcr-cards { position: relative; display: grid; gap: 8px; isolation: isolate; }
+.ma-checkbox-radio .mcr-slider {
+  position: absolute; left: 0; right: 0; top: 0; height: var(--h, 0px); z-index: -1; border-radius: 12px;
+  transform: translateY(var(--y, 0px));
+  background: linear-gradient(180deg, color-mix(in oklch, var(--ma-brand) 14%, var(--ma-surface)), color-mix(in oklch, var(--ma-brand) 6%, var(--ma-surface)));
+  box-shadow: inset 0 0 0 1.5px var(--ma-brand), 0 10px 30px -14px color-mix(in oklch, var(--ma-brand) 80%, transparent);
+  transition: transform 560ms var(--ma-spring-snappy), height 560ms var(--ma-spring-snappy), opacity var(--ma-dur-base);
+  opacity: 0;
+}
+.ma-checkbox-radio .mcr-slider.is-ready { opacity: 1; }
+.ma-checkbox-radio .mcr-card {
+  position: relative; display: flex; align-items: center; gap: 12px; padding: 13px 14px; border-radius: 12px; cursor: pointer;
+  box-shadow: inset 0 0 0 1px var(--ma-border);
+  transition: box-shadow var(--ma-dur-base) var(--ma-ease-out), background-color var(--ma-dur-fast);
+}
+.ma-checkbox-radio .mcr-card:hover { background: color-mix(in oklch, var(--ma-fg) 3.5%, transparent); }
+.ma-checkbox-radio .mcr-card:has(.mcr-input:checked) { box-shadow: inset 0 0 0 1px transparent; background: transparent; }
+.ma-checkbox-radio .mcr-card .mcr-text { flex: 1; }
+.ma-checkbox-radio .mcr-dot {
+  flex: none; width: 18px; height: 18px; border-radius: 50%; position: relative;
+  box-shadow: inset 0 0 0 1.5px var(--ma-border-strong);
+  transition: box-shadow var(--ma-dur-base) var(--ma-ease-out);
+}
+.ma-checkbox-radio .mcr-dot::after { content: ""; position: absolute; inset: 4.5px; border-radius: 50%; background: var(--ma-fg-on-brand); transform: scale(0); transition: transform 420ms var(--ma-spring-bouncy); }
+.ma-checkbox-radio .mcr-input:checked + .mcr-dot { box-shadow: inset 0 0 0 9px var(--ma-brand); }
+.ma-checkbox-radio .mcr-input:checked + .mcr-dot::after { transform: scale(1); }
+.ma-checkbox-radio .mcr-price { font: 600 15px/1 var(--ma-font-sans); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; white-space: nowrap; }
+.ma-checkbox-radio .mcr-price small { font-size: 11.5px; font-weight: 500; color: var(--ma-fg-subtle); }
+.ma-checkbox-radio .mcr-foot { margin: 12px 4px 0; font-size: 12.5px; color: var(--ma-fg-subtle); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ma-checkbox-radio .mcr-input:checked + .mcr-box { animation: none; }
+  .ma-checkbox-radio .mcr-slider { transition-duration: 1ms; }
+}
+html[data-motion="reduced"] .ma-checkbox-radio .mcr-input:checked + .mcr-box { animation: none; }
+html[data-motion="reduced"] .ma-checkbox-radio .mcr-slider { transition-duration: 1ms; }
+
+.ma-checkbox-radio .mcr-addons { display: grid; gap: 2px; margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--ma-border-strong); }
+.ma-checkbox-radio .mcr-inline { align-items: center; }
+.ma-checkbox-radio .mcr-inline .mcr-box { margin-top: 0; }
+.ma-checkbox-radio .mcr-inline .mcr-text { flex: 1; }
+.ma-checkbox-radio .mcr-extra { font-size: 12.5px; font-variant-numeric: tabular-nums; color: var(--ma-fg-subtle); }

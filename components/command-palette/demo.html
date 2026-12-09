@@ -1,0 +1,34 @@
+<div class="ma-command-palette">
+  <div class="mcp-app" data-mcp-app>
+    <header class="mcp-top">
+      <span class="mcp-brand"><i aria-hidden="true"></i>Atlas</span>
+      <button class="mcp-fake-search" type="button" data-mcp-open aria-haspopup="dialog">
+        <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><circle cx="9" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M13.2 13.2L17 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <span>Search…</span><kbd><span data-mcp-mod>⌘</span>K</kbd>
+      </button>
+      <span class="mcp-avatar" aria-hidden="true">K</span>
+    </header>
+    <div class="mcp-hero">
+      <div class="mcp-keys" aria-hidden="true"><kbd class="mcp-bigkey" data-mcp-mod>⌘</kbd><kbd class="mcp-bigkey">K</kbd></div>
+      <p class="mcp-hero-title">Everything, one keystroke away</p>
+      <button class="mcp-open" type="button" data-mcp-open aria-haspopup="dialog">Open command palette</button>
+      <p class="mcp-hero-sub">Shortcut works while your pointer or focus is inside this demo.</p>
+    </div>
+  </div>
+
+  <div class="mcp-layer" data-mcp-layer>
+    <div class="mcp-backdrop" data-mcp-backdrop></div>
+    <div class="mcp-dialog" role="dialog" aria-modal="true" aria-label="Command palette" data-mcp-dialog>
+      <div class="mcp-search">
+        <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><circle cx="9" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M13.2 13.2L17 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input class="mcp-input" type="text" role="combobox" aria-expanded="true" aria-controls="mcp-list" aria-autocomplete="list" aria-label="Search commands" placeholder="Type a command or search…" autocomplete="off" spellcheck="false" data-mcp-input />
+        <button class="mcp-esc" type="button" data-mcp-close aria-label="Close command palette">esc</button>
+      </div>
+      <div class="mcp-list" id="mcp-list" role="listbox" aria-label="Commands" data-mcp-list></div>
+      <div class="mcp-foot" aria-hidden="true">
+        <span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> run</span><span class="mcp-foot-end"><kbd>esc</kbd> close</span>
+      </div>
+    </div>
+  </div>
+  <div class="mcp-toast" role="status" aria-live="polite" data-mcp-toast></div>
+</div>

@@ -1,0 +1,16 @@
+{
+  "id": "spring-lab",
+  "title": "Spring Lab",
+  "section": "physics",
+  "description": "A playground for real spring physics: pick a preset or tune stiffness, damping and mass, tap the track and feel the ball squash and settle, while a live plot traces the exact step response with a moving playhead.",
+  "tags": ["spring", "physics", "easing", "linear()", "canvas", "playground"],
+  "heavy": false,
+  "stageHeight": 500,
+  "props": [
+    {"name": "stiffness", "default": "420", "desc": "Spring constant: higher is faster and tighter."},
+    {"name": "damping", "default": "32", "desc": "Friction: lower is bouncier, higher settles without overshoot."},
+    {"name": "mass", "default": "1", "desc": "Inertia: heavier feels slower and more deliberate."}
+  ],
+  "a11y": "The track is a focusable slider (arrow keys nudge, Home/End jump, Enter flips sides); presets are a radiogroup. With reduced motion the ball jumps straight to its target and the plot stays as a static reference.",
+  "usage": "Uses spring() from core.js: spring(0, { stiffness, damping, mass, onUpdate }).set(target). When you like a feel, press Copy CSS linear(): springToLinear() samples the same spring into a CSS linear() easing plus its natural duration, so you can ship it in a plain transition with no JS."
+}

@@ -1,0 +1,89 @@
+.ma-range-slider {
+  display: grid; place-items: center; min-height: 500px; padding: clamp(16px, 4vw, 40px); box-sizing: border-box;
+  font-family: var(--ma-font-sans); color: var(--ma-fg);
+}
+.ma-range-slider .mrs-card {
+  width: min(100%, 520px); box-sizing: border-box; display: grid; gap: 26px;
+  padding: clamp(18px, 3.5vw, 28px);
+  background: var(--ma-surface); border: 1px solid var(--ma-border); border-radius: var(--ma-radius-xl);
+  box-shadow: var(--ma-shadow-lg), var(--ma-highlight);
+}
+.ma-range-slider .mrs-block { display: grid; gap: 10px; }
+.ma-range-slider .mrs-block + .mrs-block { padding-top: 22px; border-top: 1px solid var(--ma-border); }
+.ma-range-slider .mrs-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.ma-range-slider .mrs-label { font-size: 13.5px; font-weight: 550; }
+.ma-range-slider .mrs-out { font: 500 13px/1 var(--ma-font-mono); color: var(--ma-fg-muted); font-variant-numeric: tabular-nums; }
+
+.ma-range-slider .mrs-slider { position: relative; height: 32px; padding: 0 12px; touch-action: none; cursor: pointer; user-select: none; -webkit-user-select: none; }
+.ma-range-slider .mrs-rail { position: relative; height: 100%; }
+.ma-range-slider .mrs-track {
+  position: absolute; left: -12px; right: -12px; top: 50%; height: 6px; margin-top: -3px; border-radius: 99px;
+  background: color-mix(in oklch, var(--ma-fg) 11%, transparent); box-shadow: inset 0 1px 2px oklch(0 0 0 / 0.25);
+}
+.ma-range-slider .mrs-fill {
+  position: absolute; top: 0; bottom: 0; border-radius: inherit;
+  left: calc(12px + var(--a, 0) * (100% - 24px));
+  width: calc((var(--b, 0) - var(--a, 0)) * (100% - 24px));
+  background: linear-gradient(90deg, color-mix(in oklch, var(--ma-brand) 75%, var(--ma-accent)), var(--ma-brand));
+  box-shadow: 0 0 14px -2px color-mix(in oklch, var(--ma-brand) 60%, transparent);
+}
+.ma-range-slider .mrs-slider:not(.mrs-dual) .mrs-fill { left: 0; width: calc(12px + var(--b, 0) * (100% - 24px)); }
+
+.ma-range-slider .mrs-thumb {
+  position: absolute; top: 50%; left: calc(var(--p, 0) * 100%); width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%;
+  background: oklch(0.99 0 0); cursor: grab; outline: none; z-index: 1;
+  box-shadow: 0 0 0 1px oklch(0 0 0 / 0.08), 0 2px 6px -1px oklch(0 0 0 / 0.35), 0 0 0 0 var(--ma-brand-soft);
+  transition: box-shadow var(--ma-dur-base) var(--ma-ease-out), transform var(--ma-dur-slow) var(--ma-spring-bouncy);
+}
+.ma-range-slider .mrs-thumb::after { content: ""; position: absolute; inset: 7px; border-radius: 50%; background: var(--ma-brand); transform: scale(0); transition: transform var(--ma-dur-slow) var(--ma-spring-bouncy); }
+.ma-range-slider .mrs-thumb:hover, .ma-range-slider .mrs-thumb.is-active { box-shadow: 0 0 0 1px oklch(0 0 0 / 0.08), 0 2px 8px -1px oklch(0 0 0 / 0.4), 0 0 0 7px var(--ma-brand-soft); }
+.ma-range-slider .mrs-thumb.is-active::after, .ma-range-slider .mrs-thumb:focus-visible::after { transform: scale(1); }
+.ma-range-slider .mrs-thumb:focus-visible { box-shadow: 0 0 0 2px var(--ma-surface), 0 0 0 4px var(--ma-border-focus), 0 2px 8px -1px oklch(0 0 0 / 0.4); }
+.ma-range-slider .mrs-thumb.is-drag { cursor: grabbing; transform: scale(1.12); z-index: 2; }
+
+.ma-range-slider .mrs-tip {
+  position: absolute; left: 50%; bottom: calc(100% + 10px);
+  min-width: 34px; padding: 5px 8px; box-sizing: border-box; border-radius: 8px; text-align: center; white-space: nowrap;
+  font: 600 12px/1 var(--ma-font-mono); font-variant-numeric: tabular-nums;
+  color: var(--ma-canvas); background: var(--ma-fg);
+  box-shadow: var(--ma-shadow-md);
+  transform-origin: 50% calc(100% + 10px);
+  transform: translateX(-50%) translateY(6px) scale(0.6) rotate(var(--tilt, 0deg));
+  opacity: 0; pointer-events: none;
+  transition: opacity 180ms var(--ma-ease-out), transform 420ms var(--ma-spring-bouncy);
+}
+.ma-range-slider .mrs-tip::after { content: ""; position: absolute; left: 50%; top: 100%; margin-left: -5px; border: 5px solid transparent; border-top-color: var(--ma-fg); }
+.ma-range-slider .mrs-thumb:hover .mrs-tip,
+.ma-range-slider .mrs-thumb.is-active .mrs-tip,
+.ma-range-slider .mrs-thumb:focus-visible .mrs-tip { opacity: 1; transform: translateX(-50%) rotate(var(--tilt, 0deg)); }
+.ma-range-slider .mrs-thumb.is-drag .mrs-tip { transition: opacity 180ms var(--ma-ease-out), transform 0ms; }
+
+/* histogram */
+.ma-range-slider .mrs-histo { display: flex; align-items: flex-end; gap: 2px; height: 64px; padding: 0 12px; margin-bottom: -6px; }
+.ma-range-slider .mrs-histo i {
+  flex: 1; height: calc(var(--v) * 100%); min-height: 2px; border-radius: 2px 2px 1px 1px;
+  background: color-mix(in oklch, var(--ma-fg) 14%, transparent);
+  transform-origin: 50% 100%;
+  transition: background-color 260ms var(--ma-ease-out), transform 420ms var(--ma-spring-bouncy);
+}
+.ma-range-slider .mrs-histo i.in { background: linear-gradient(180deg, var(--ma-brand), color-mix(in oklch, var(--ma-brand) 55%, transparent)); }
+.ma-range-slider .mrs-histo i.edge { transform: scaleY(1.06); }
+.ma-range-slider .mrs-scale { display: flex; justify-content: space-between; padding: 0 4px; font: 500 11px/1 var(--ma-font-mono); color: var(--ma-fg-subtle); }
+
+/* stepped */
+.ma-range-slider .mrs-ticks { position: absolute; inset: 0 12px; }
+.ma-range-slider .mrs-ticks i { position: absolute; top: 50%; width: 4px; height: 4px; margin: -2px 0 0 -2px; border-radius: 50%; left: calc(var(--t) * 100%); background: color-mix(in oklch, var(--ma-fg) 30%, transparent); transition: background-color 200ms; }
+.ma-range-slider .mrs-ticks i.on { background: oklch(1 0 0 / 0.75); }
+.ma-range-slider .mrs-stepped .mrs-thumb { transition: box-shadow var(--ma-dur-base) var(--ma-ease-out), transform var(--ma-dur-slow) var(--ma-spring-bouncy), left 320ms var(--ma-spring-snappy); }
+.ma-range-slider .mrs-stepped .mrs-fill { transition: width 320ms var(--ma-spring-snappy); }
+.ma-range-slider .mrs-sample {
+  margin: 2px 0 0; font-size: clamp(18px, 4.6vw, 24px); letter-spacing: -0.02em; line-height: 1.2;
+  font-weight: var(--wt, 500); color: var(--ma-fg);
+  transition: font-weight 320ms var(--ma-ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ma-range-slider .mrs-tip { --tilt: 0deg !important; }
+  .ma-range-slider .mrs-stepped .mrs-thumb, .ma-range-slider .mrs-stepped .mrs-fill { transition-duration: 1ms; }
+}
+html[data-motion="reduced"] .ma-range-slider .mrs-tip { --tilt: 0deg !important; }

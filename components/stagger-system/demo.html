@@ -1,0 +1,74 @@
+<div class="ma-stagger-system" data-layout="grid">
+  <div class="mss2-controls">
+    <div class="mss2-group"><span class="mss2-k">From</span>
+      <div class="mss2-seg" role="radiogroup" aria-label="Stagger origin" data-ctl="from">
+        <button type="button" role="radio" aria-checked="false" data-v="start">Start</button>
+        <button type="button" role="radio" aria-checked="true" data-v="center">Center</button>
+        <button type="button" role="radio" aria-checked="false" data-v="end">End</button>
+        <button type="button" role="radio" aria-checked="false" data-v="random">Random</button>
+      </div>
+    </div>
+    <div class="mss2-group"><span class="mss2-k">Enter</span>
+      <div class="mss2-seg" role="radiogroup" aria-label="Entrance direction" data-ctl="dir">
+        <button type="button" role="radio" aria-checked="true" data-v="up" aria-label="up">↑</button>
+        <button type="button" role="radio" aria-checked="false" data-v="down" aria-label="down">↓</button>
+        <button type="button" role="radio" aria-checked="false" data-v="left" aria-label="left">←</button>
+        <button type="button" role="radio" aria-checked="false" data-v="right" aria-label="right">→</button>
+        <button type="button" role="radio" aria-checked="false" data-v="scale" aria-label="scale">Scale</button>
+      </div>
+    </div>
+    <label class="mss2-group mss2-delay"><span class="mss2-k">Step</span><input type="range" min="10" max="120" step="5" value="45" aria-label="Delay between items in ms"><output>45ms</output></label>
+    <div class="mss2-group mss2-end">
+      <div class="mss2-seg" role="radiogroup" aria-label="Layout" data-ctl="layout">
+        <button type="button" role="radio" aria-checked="true" data-v="grid">Grid</button>
+        <button type="button" role="radio" aria-checked="false" data-v="list">List</button>
+      </div>
+      <button type="button" class="mss2-replay"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M13.5 8A5.5 5.5 0 1 1 11.9 4.1M13.5 2.5v3.2h-3.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Replay</span></button>
+    </div>
+  </div>
+  <div class="mss2-stage">
+    <div class="mss2-grid" aria-label="Stagger grid demo">
+      <div class="mss2-tile" style="--n:0"><i class="mss2-ms">0</i></div>
+      <div class="mss2-tile" style="--n:1"><i class="mss2-ms">0</i></div>
+      <div class="mss2-tile" style="--n:2"><i class="mss2-ms">0</i></div>
+      <div class="mss2-tile" style="--n:3"><i class="mss2-ms">0</i></div>
+      <div class="mss2-tile" style="--n:4"><i class="mss2-ms">0</i></div>
+      <div class="mss2-tile" style="--n:5"><i class="mss2-ms">0</i></div>
+      <div class="mss2-tile" style="--n:6"><i class="mss2-ms">0</i></div>
+      <div class="mss2-tile" style="--n:7"><i class="mss2-ms">0</i></div>
+      <div class="mss2-tile" style="--n:8"><i class="mss2-ms">0</i></div>
+      <div class="mss2-tile" style="--n:9"><i class="mss2-ms">0</i></div>
+      <div class="mss2-tile" style="--n:10"><i class="mss2-ms">0</i></div>
+      <div class="mss2-tile" style="--n:11"><i class="mss2-ms">0</i></div>
+      <div class="mss2-tile" style="--n:12"><i class="mss2-ms">0</i></div>
+      <div class="mss2-tile" style="--n:13"><i class="mss2-ms">0</i></div>
+      <div class="mss2-tile" style="--n:14"><i class="mss2-ms">0</i></div>
+      <div class="mss2-tile" style="--n:15"><i class="mss2-ms">0</i></div>
+      <div class="mss2-tile" style="--n:16"><i class="mss2-ms">0</i></div>
+      <div class="mss2-tile" style="--n:17"><i class="mss2-ms">0</i></div>
+      <div class="mss2-tile" style="--n:18"><i class="mss2-ms">0</i></div>
+      <div class="mss2-tile" style="--n:19"><i class="mss2-ms">0</i></div>
+      <div class="mss2-tile" style="--n:20"><i class="mss2-ms">0</i></div>
+      <div class="mss2-tile" style="--n:21"><i class="mss2-ms">0</i></div>
+      <div class="mss2-tile" style="--n:22"><i class="mss2-ms">0</i></div>
+      <div class="mss2-tile" style="--n:23"><i class="mss2-ms">0</i></div>
+      <div class="mss2-tile" style="--n:24"><i class="mss2-ms">0</i></div>
+      <div class="mss2-tile" style="--n:25"><i class="mss2-ms">0</i></div>
+      <div class="mss2-tile" style="--n:26"><i class="mss2-ms">0</i></div>
+      <div class="mss2-tile" style="--n:27"><i class="mss2-ms">0</i></div>
+      <div class="mss2-tile" style="--n:28"><i class="mss2-ms">0</i></div>
+      <div class="mss2-tile" style="--n:29"><i class="mss2-ms">0</i></div>
+      <div class="mss2-tile" style="--n:30"><i class="mss2-ms">0</i></div>
+      <div class="mss2-tile" style="--n:31"><i class="mss2-ms">0</i></div>
+    </div>
+    <ul class="mss2-list" aria-label="Stagger list demo">
+      <li class="mss2-item"><span class="mss2-av" style="--h:20">AC</span><span class="mss2-txt"><b>Ava Chen</b><span>Approved the motion spec</span></span><span class="mss2-ago">2m</span><i class="mss2-ms">0</i></li>
+      <li class="mss2-item"><span class="mss2-av" style="--h:160">JP</span><span class="mss2-txt"><b>Jonah Park</b><span>Commented on Spring Lab</span></span><span class="mss2-ago">8m</span><i class="mss2-ms">0</i></li>
+      <li class="mss2-item"><span class="mss2-av" style="--h:268">MO</span><span class="mss2-txt"><b>Mira Osei</b><span>Pushed 3 commits to main</span></span><span class="mss2-ago">14m</span><i class="mss2-ms">0</i></li>
+      <li class="mss2-item"><span class="mss2-av" style="--h:200">LS</span><span class="mss2-txt"><b>Leo Santos</b><span>Shipped easing tokens v2</span></span><span class="mss2-ago">31m</span><i class="mss2-ms">0</i></li>
+      <li class="mss2-item"><span class="mss2-av" style="--h:330">IN</span><span class="mss2-txt"><b>Iris Novak</b><span>Requested review on bento</span></span><span class="mss2-ago">1h</span><i class="mss2-ms">0</i></li>
+      <li class="mss2-item"><span class="mss2-av" style="--h:90">SO</span><span class="mss2-txt"><b>Sam Okafor</b><span>Merged reduced-motion fix</span></span><span class="mss2-ago">2h</span><i class="mss2-ms">0</i></li>
+    </ul>
+  </div>
+  <p class="mss2-foot"><span class="mss2-total">Total choreography <b>0ms</b></span><span class="mss2-hint">delay = distance from origin × step</span></p>
+</div>

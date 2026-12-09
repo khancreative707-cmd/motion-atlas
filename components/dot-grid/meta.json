@@ -1,0 +1,16 @@
+{
+  "id": "dot-grid",
+  "title": "Interactive Dot Grid",
+  "section": "backgrounds",
+  "description": "A canvas field of dots that swell, glow and lean away from the pointer, with ripples that roll outward on click or tap. On touch devices soft idle ripples keep the field breathing.",
+  "tags": ["canvas", "background", "dots", "proximity", "ripple", "pointer"],
+  "heavy": true,
+  "stageHeight": 440,
+  "props": [
+    {"name": "data-gap", "default": "22", "desc": "Spacing between dots in CSS px."},
+    {"name": "data-radius", "default": "120", "desc": "Pointer influence radius in px."},
+    {"name": "data-repel", "default": "12", "desc": "Max px a dot leans away from the pointer."}
+  ],
+  "a11y": "The canvas is decorative (aria-hidden) and the overlaid copy is real text; reduced motion draws a single static field with no tracking or ripples; the loop sleeps off-screen and when the field has settled.",
+  "usage": "Drop the root anywhere as a background layer and call `mount(container)`; the canvas sizes itself with a ResizeObserver and caps devicePixelRatio at 1.5. Colours come from the --ma-fg-subtle, --ma-brand and --ma-accent tokens (re-read when the theme changes), and dots are drawn in colour buckets so ~1,000 dots cost a few dozen fills per frame."
+}

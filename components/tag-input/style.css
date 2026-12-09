@@ -1,0 +1,85 @@
+.ma-tag-input {
+  display: flex; justify-content: center; align-items: flex-start;
+  min-height: 460px; padding: clamp(28px, 8vw, 92px) clamp(16px, 4vw, 40px) 200px; box-sizing: border-box;
+  font-family: var(--ma-font-sans); color: var(--ma-fg);
+  background: radial-gradient(60% 50% at 50% 0%, var(--ma-accent-soft), transparent 70%);
+}
+.ma-tag-input .mti-card {
+  width: min(100%, 520px); box-sizing: border-box; padding: clamp(16px, 3vw, 22px);
+  background: var(--ma-surface); border: 1px solid var(--ma-border); border-radius: var(--ma-radius-xl);
+  box-shadow: var(--ma-shadow-lg), var(--ma-highlight);
+}
+.ma-tag-input .mti-top { display: flex; justify-content: space-between; align-items: baseline; margin: 0 2px 10px; }
+.ma-tag-input .mti-label { font-size: 13.5px; font-weight: 600; }
+.ma-tag-input .mti-count { font: 500 11.5px/1 var(--ma-font-mono); color: var(--ma-fg-subtle); font-variant-numeric: tabular-nums; }
+
+.ma-tag-input .mti-field {
+  position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+  min-height: 48px; padding: 7px; box-sizing: border-box; cursor: text;
+  background: color-mix(in oklch, var(--ma-canvas) 55%, var(--ma-surface));
+  border: 1px solid var(--ma-border-strong); border-radius: 14px;
+  transition: border-color var(--ma-dur-fast) var(--ma-ease-out), box-shadow var(--ma-dur-base) var(--ma-ease-out);
+}
+.ma-tag-input .mti-field:hover { border-color: color-mix(in oklch, var(--ma-fg) 26%, transparent); }
+.ma-tag-input .mti-field:focus-within { border-color: var(--ma-border-focus); box-shadow: 0 0 0 4px var(--ma-brand-soft); }
+.ma-tag-input .mti-chips { display: contents; list-style: none; }
+.ma-tag-input .mti-chip {
+  --c: var(--ma-brand);
+  display: inline-flex; align-items: center; gap: 4px; height: 30px; padding: 0 4px 0 10px; box-sizing: border-box; border-radius: 9px;
+  font: 550 13px/1 var(--ma-font-sans); letter-spacing: -0.005em; white-space: nowrap;
+  color: var(--ma-fg);
+  background: color-mix(in oklch, var(--c) 14%, var(--ma-surface));
+  box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--c) 32%, transparent), var(--ma-highlight);
+  transition: background-color var(--ma-dur-base), box-shadow var(--ma-dur-base);
+}
+.ma-tag-input .mti-chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--c); margin-right: 3px; box-shadow: 0 0 8px var(--c); }
+.ma-tag-input .mti-chip.is-new { animation: ma-tag-input-in 460ms var(--ma-spring-bouncy) both; }
+.ma-tag-input .mti-chip.is-leaving { animation: ma-tag-input-out 220ms var(--ma-ease-in) both; pointer-events: none; }
+.ma-tag-input .mti-chip.is-armed { background: color-mix(in oklch, var(--ma-danger) 20%, var(--ma-surface)); box-shadow: inset 0 0 0 1px var(--ma-danger); }
+.ma-tag-input .mti-chip.is-dupe { animation: ma-tag-input-nudge 420ms var(--ma-ease-out); }
+@keyframes ma-tag-input-in { from { opacity: 0; transform: scale(0.5); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes ma-tag-input-out { to { opacity: 0; transform: scale(0.6); filter: blur(3px); } }
+@keyframes ma-tag-input-nudge { 0%, 100% { transform: none; } 20% { transform: translateX(-4px) rotate(-2deg); } 45% { transform: translateX(4px) rotate(2deg); } 70% { transform: translateX(-2px); } }
+.ma-tag-input .mti-x {
+  display: grid; place-items: center; width: 22px; height: 22px; padding: 0; border: 0; border-radius: 6px; cursor: pointer;
+  color: var(--ma-fg-subtle); background: transparent;
+  transition: color var(--ma-dur-fast), background-color var(--ma-dur-fast), transform var(--ma-dur-slow) var(--ma-spring-bouncy);
+}
+.ma-tag-input .mti-x:hover { color: var(--ma-fg); background: color-mix(in oklch, var(--ma-fg) 10%, transparent); }
+.ma-tag-input .mti-x:active { transform: scale(0.85); }
+.ma-tag-input .mti-x:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 0; }
+
+.ma-tag-input .mti-input {
+  flex: 1 0 120px; min-width: 0; height: 30px; padding: 0 6px; border: 0; outline: none; background: transparent;
+  font: 450 14.5px/1 var(--ma-font-sans); color: var(--ma-fg);
+}
+.ma-tag-input .mti-input::placeholder { color: var(--ma-fg-subtle); }
+
+.ma-tag-input .mti-list {
+  position: absolute; left: -1px; right: -1px; top: calc(100% + 8px); z-index: 5;
+  margin: 0; padding: 5px; list-style: none; max-height: 200px; overflow: auto; overscroll-behavior: contain;
+  background: var(--ma-elevated); border: 1px solid var(--ma-border-strong); border-radius: 14px;
+  box-shadow: var(--ma-shadow-xl), var(--ma-highlight);
+  transform-origin: 50% 0; opacity: 0; visibility: hidden; transform: translateY(-6px) scale(0.98);
+  transition: opacity var(--ma-dur-fast) var(--ma-ease-out), transform var(--ma-dur-slow) var(--ma-spring-snappy), visibility 0s linear var(--ma-dur-slow);
+}
+.ma-tag-input .mti-list.is-open { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.ma-tag-input .mti-opt {
+  display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 9px; cursor: pointer;
+  font-size: 13.5px; color: var(--ma-fg-muted);
+}
+.ma-tag-input .mti-opt i { width: 8px; height: 8px; border-radius: 3px; flex: none; background: var(--c); }
+.ma-tag-input .mti-opt mark { background: none; color: var(--ma-fg); font-weight: 650; }
+.ma-tag-input .mti-opt small { margin-left: auto; font: 500 11px/1 var(--ma-font-mono); color: var(--ma-fg-subtle); }
+.ma-tag-input .mti-opt[aria-selected="true"] { color: var(--ma-fg); background: color-mix(in oklch, var(--ma-fg) 8%, transparent); }
+.ma-tag-input .mti-empty { padding: 10px; font-size: 13px; color: var(--ma-fg-subtle); }
+
+.ma-tag-input .mti-hint { margin: 10px 2px 0; font-size: 12px; color: var(--ma-fg-subtle); }
+.ma-tag-input kbd { font: 500 11px/1 var(--ma-font-mono); padding: 2px 5px; border-radius: 5px; color: var(--ma-fg-muted); background: color-mix(in oklch, var(--ma-fg) 7%, transparent); box-shadow: inset 0 -1px 0 var(--ma-border-strong); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ma-tag-input .mti-chip.is-new, .ma-tag-input .mti-chip.is-dupe { animation: none; }
+  .ma-tag-input .mti-chip.is-leaving { animation-duration: 1ms; }
+}
+html[data-motion="reduced"] .ma-tag-input .mti-chip.is-new, html[data-motion="reduced"] .ma-tag-input .mti-chip.is-dupe { animation: none; }
+html[data-motion="reduced"] .ma-tag-input .mti-chip.is-leaving { animation-duration: 1ms; }

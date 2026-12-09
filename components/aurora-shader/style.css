@@ -1,0 +1,15 @@
+.ma-aurora-shader { position: relative; min-height: 440px; height: 100%; overflow: hidden; isolation: isolate; display: grid; place-items: center; background: var(--ma-canvas); }
+.ma-aurora-shader .mas-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; }
+.ma-aurora-shader .mas-grain { position: absolute; inset: 0; background-image: var(--ma-noise); opacity: 0.09; mix-blend-mode: overlay; pointer-events: none; z-index: 1; }
+.ma-aurora-shader .mas-content { position: relative; z-index: 2; text-align: center; padding: 32px 24px; max-width: 560px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.ma-aurora-shader .mas-content::before { content: ""; position: absolute; inset: -30% -25%; z-index: -1; background: radial-gradient(closest-side, color-mix(in oklch, var(--ma-canvas) 62%, transparent), transparent); pointer-events: none; }
+.ma-aurora-shader .mas-pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: var(--ma-radius-pill); font: 500 var(--ma-text-xs)/1 var(--ma-font-sans); color: var(--ma-fg-muted); background: color-mix(in oklch, var(--ma-surface) 45%, transparent); border: 1px solid var(--ma-border-strong); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: var(--ma-highlight); }
+.ma-aurora-shader .mas-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ma-success); box-shadow: 0 0 8px var(--ma-success); }
+.ma-aurora-shader .mas-title { margin: 0; font: 640 var(--ma-text-h1)/1.02 var(--ma-font-display); letter-spacing: -0.04em; color: var(--ma-fg); text-wrap: balance; }
+.ma-aurora-shader .mas-sub { margin: 0; font-size: var(--ma-text-base); line-height: 1.5; color: var(--ma-fg-muted); max-width: 40ch; text-wrap: balance; }
+/* CSS fallback (no WebGL / reduced motion keeps the shader still) */
+.ma-aurora-shader.is-fallback .mas-canvas { display: none; }
+.ma-aurora-shader.is-fallback::before { content: ""; position: absolute; inset: -20%; z-index: 0; background: var(--ma-gradient-aurora); filter: blur(30px) saturate(130%); animation: ma-aurora-shader-drift 18s var(--ma-ease-in-out) infinite alternate; }
+@keyframes ma-aurora-shader-drift { 0% { transform: translate3d(-4%, -2%, 0) rotate(0deg) scale(1); } 100% { transform: translate3d(5%, 3%, 0) rotate(8deg) scale(1.12); } }
+@media (prefers-reduced-motion: reduce) { .ma-aurora-shader.is-fallback::before { animation: none; } }
+html[data-motion="reduced"] .ma-aurora-shader.is-fallback::before { animation: none; }

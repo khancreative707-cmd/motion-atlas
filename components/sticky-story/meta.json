@@ -1,0 +1,15 @@
+{
+  "id": "sticky-story",
+  "title": "Sticky Story",
+  "section": "scroll",
+  "description": "Scrollytelling in a box: a pinned panel morphs through four states (scattered, organised, measured, shipped) as each block of text crosses the middle of the viewport.",
+  "tags": ["scrollytelling", "sticky", "intersection-observer", "morph", "storytelling"],
+  "heavy": false,
+  "stageHeight": 440,
+  "props": [
+    {"name": "data-step", "default": "1", "desc": "Set on the root by the script; style anything off it."},
+    {"name": "rootMargin", "default": "-45% 0px -45% 0px", "desc": "The trigger band: a step activates when it crosses the middle 10% of the scroller."}
+  ],
+  "a11y": "Text is the real content and stays in reading order; the visual is aria-hidden with a live caption; reduced motion swaps states without movement.",
+  "usage": "Write your story as `.mst-step` blocks and call `mount(container)`. An IntersectionObserver rooted on the inner scroller picks the step under the centre line and writes `data-step` on the root; the nine `.mst-bit` shapes get per-step positions from a small layout table in script.js and glide between them with staggered CSS transitions."
+}

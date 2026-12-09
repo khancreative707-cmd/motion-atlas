@@ -1,0 +1,2995 @@
+[
+ {
+  "id": "ambient-glow",
+  "title": "Ambient Glow",
+  "section": "lighting",
+  "description": "Media cards that light the page with their own colours: a duplicate, heavily blurred copy of the artwork sits behind each card, swelling and leaning toward the cursor on hover like a backlit screen.",
+  "tags": [
+   "glow",
+   "ambient",
+   "blur",
+   "media",
+   "album",
+   "hover",
+   "spring"
+  ],
+  "heavy": false,
+  "stageHeight": 440,
+  "props": [
+   {
+    "name": "--art",
+    "default": "gradient",
+    "desc": "The artwork (any background value); the glow reuses it automatically."
+   },
+   {
+    "name": "--go / --gs",
+    "default": "0.55 / 0.92",
+    "desc": "Resting glow opacity and scale."
+   }
+  ],
+  "a11y": "Cards are focusable, focus brightens the glow and reveals the play affordance; no-op on touch and reduced motion (static glow), CSS hover fallback without JS.",
+  "usage": "Set --art on .mag-card to your image (url(...) works) and keep .mag-glow as the first child. The glow is one blurred layer, so it costs a single filtered paint; springs only update CSS variables. For video, draw frames to a canvas and use it in both layers.",
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/ambient-glow.jpg"
+ },
+ {
+  "id": "animated-icons",
+  "title": "Animated Icons",
+  "section": "svg",
+  "description": "Eight micro-animated SVG icon buttons — menu to close, ringing bell, trash lid, drawn checkmark, popping heart, copy to check, search to close, download to saved. Every state change is a transform or a stroke draw, so they stay crisp at any size.",
+  "tags": [
+   "icons",
+   "svg",
+   "micro-interaction",
+   "toggle",
+   "stroke",
+   "button"
+  ],
+  "heavy": false,
+  "stageHeight": 440,
+  "props": [
+   {
+    "name": "data-icon",
+    "default": "menu",
+    "desc": "menu | bell | trash | check | heart | copy | search | download — picks the icon styles."
+   },
+   {
+    "name": "aria-pressed",
+    "default": "false",
+    "desc": "The state; CSS animates purely from this attribute."
+   },
+   {
+    "name": "data-on / data-off",
+    "default": "label text",
+    "desc": "Labels the script swaps into the caption and aria-label."
+   }
+  ],
+  "a11y": "Each icon is a real <button> with aria-pressed and a live aria-label that names the current action; SVGs are aria-hidden; reduced motion keeps the end states but removes swings, pops and bursts.",
+  "usage": "Copy a single <button data-icon=…> with its SVG and the matching CSS block; the animation is driven entirely by `[aria-pressed=\"true\"]`, so any framework that toggles that attribute works. The tiny script only flips the attribute, swaps the label and auto-reverts the copy icon after 1.6s.",
+  "script": true,
+  "react": true,
+  "usesCore": false,
+  "thumb": "thumbs/animated-icons.jpg"
+ },
+ {
+  "id": "aurora-shader",
+  "title": "Aurora Shader",
+  "section": "effects",
+  "description": "A single fragment shader of domain-warped fbm noise that drifts like northern lights. Colours are derived live from --ma-hue and --ma-hue-accent, so it re-tints with your brand.",
+  "tags": [
+   "webgl",
+   "shader",
+   "gradient",
+   "mesh",
+   "noise",
+   "hero",
+   "background"
+  ],
+  "heavy": true,
+  "stageHeight": 440,
+  "props": [
+   {
+    "name": "--ma-hue",
+    "default": "268",
+    "desc": "Primary aurora hue (read when mounted and on theme change)."
+   },
+   {
+    "name": "--ma-hue-accent",
+    "default": "190",
+    "desc": "Secondary hue blended through the curtains."
+   }
+  ],
+  "a11y": "Canvas is aria-hidden decoration; content stays real text; reduced motion renders one still frame; animated CSS gradient fallback without WebGL.",
+  "usage": "Place it as a hero background and put your content inside .mas-content. It renders at ~0.6x resolution (soft by nature) and pauses offscreen. Pointer movement nudges the noise field gently on desktop; slow it down via the 0.06 time factor in the shader.",
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/aurora-shader.jpg"
+ },
+ {
+  "id": "before-after",
+  "title": "Before / After Slider",
+  "section": "data",
+  "description": "A comparison slider that wipes a final render over its wireframe. The divider rides a stiff spring, so clicks glide and drags feel attached.",
+  "tags": [
+   "comparison",
+   "slider",
+   "clip-path",
+   "drag",
+   "spring",
+   "image"
+  ],
+  "heavy": false,
+  "stageHeight": 440,
+  "props": [
+   {
+    "name": "--pos",
+    "default": "50%",
+    "desc": "Starting divider position, set on .ba-frame."
+   },
+   {
+    "name": "aria-valuenow",
+    "default": "50",
+    "desc": "Initial slider value on .ba-handle (0–100)."
+   }
+  ],
+  "a11y": "The handle is role=slider with aria-valuenow/valuetext; Arrow keys move 2% (Shift 10%), PageUp/Down 10%, Home/End jump to the ends. touch-action:pan-y keeps vertical page scroll on phones. Reduced motion skips the intro peek and jumps instead of springing.",
+  "usage": "Put any two same-sized layers in .ba-before and .ba-after (images, video, SVG). The after layer is clipped with clip-path: inset(0 0 0 var(--pos)), so the whole thing is one CSS variable driven by a spring. Swap the tags' text for your own labels.",
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/before-after.jpg"
+ },
+ {
+  "id": "bento-grid",
+  "title": "Bento Grid",
+  "section": "foundations",
+  "description": "An asymmetric bento dashboard with gradient art, mini charts and stats, that re-flows into a masonry layout. Every card glides to its new home with a spring-sampled FLIP whose content is counter-scaled, so text never squashes mid-flight.",
+  "tags": [
+   "layout",
+   "bento",
+   "masonry",
+   "flip",
+   "grid",
+   "cards",
+   "dashboard"
+  ],
+  "heavy": false,
+  "stageHeight": 560,
+  "props": [
+   {
+    "name": "data-layout",
+    "default": "bento",
+    "desc": "bento | masonry. Switch it through flip() so cards animate."
+   },
+   {
+    "name": "--mh",
+    "default": "160px",
+    "desc": "Per-card height used in masonry mode."
+   },
+   {
+    "name": ".mbg-revenue / .mbg-aurora / .mbg-team",
+    "default": "2×2 / 1×2 / 2×1",
+    "desc": "Span classes; grid-auto-flow: dense backfills gaps."
+   }
+  ],
+  "a11y": "Layout switch is a radiogroup (arrow keys toggle); cards are articles in DOM order regardless of layout. Reduced motion swaps layouts instantly with no FLIP.",
+  "usage": "Use the .mbg-grid rules as a template: 4 columns, 132px rows and span classes, collapsing to 2 columns under 640px. To animate any layout change, call flip(cards, () => { /* change classes */ }) from script.js: it measures before and after, then plays translate+scale with a counter-scaled inner wrapper (the first child of each card).",
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/bento-grid.jpg"
+ },
+ {
+  "id": "blend-cursor",
+  "title": "Blend-Mode Cursor",
+  "section": "cursors",
+  "description": "A white disc with mix-blend-mode: difference that inverts whatever it passes over — it swells into a lens over the big type and into a soft ring over links. One element, no canvas, and it reads in both themes.",
+  "tags": [
+   "cursor",
+   "mix-blend-mode",
+   "difference",
+   "typography",
+   "invert",
+   "hover"
+  ],
+  "heavy": false,
+  "stageHeight": 440,
+  "props": [
+   {
+    "name": "data-blend",
+    "default": "lens | link",
+    "desc": "On any element: lens grows the disc to 150px, link to 64px."
+   },
+   {
+    "name": "data-size",
+    "default": "22",
+    "desc": "Resting diameter of the disc in px."
+   },
+   {
+    "name": "data-follow",
+    "default": "16",
+    "desc": "Follow stiffness; lower is lazier."
+   }
+  ],
+  "a11y": "Purely decorative (aria-hidden); links stay real links with focus rings; the native cursor is hidden only inside the stage; touch shows an auto-moving ghost lens; reduced motion snaps size and position without easing.",
+  "usage": "Give the stage `isolation: isolate` and a solid background, drop the `.bc-cursor` inside it and call `mount(container)`. The disc is always 150px and only its scale changes, so growth is a compositor-only transform; `mix-blend-mode: difference` against a white fill is what inverts the text beneath.",
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/blend-cursor.jpg"
+ },
+ {
+  "id": "bottom-sheet",
+  "title": "Bottom Sheet & Drawer",
+  "section": "overlays",
+  "description": "A mobile bottom sheet with peek, half and full snap points that projects your release velocity to pick a snap or flick it closed, and a left navigation drawer you can drag shut. Both ride real springs, so a fast throw keeps its momentum.",
+  "tags": [
+   "bottom-sheet",
+   "drawer",
+   "snap-points",
+   "drag",
+   "velocity",
+   "spring",
+   "mobile"
+  ],
+  "heavy": false,
+  "stageHeight": 520,
+  "props": [
+   {
+    "name": "SNAPS",
+    "default": "0.3 / 0.56 / 1",
+    "desc": "Snap heights as fractions of the container, in script.js."
+   },
+   {
+    "name": "dismiss velocity",
+    "default": "1100 px/s",
+    "desc": "Downward flick speed that closes the sheet from any snap."
+   },
+   {
+    "name": "width",
+    "default": "min(290px, 84%)",
+    "desc": "Drawer width on .bs-drawer."
+   }
+  ],
+  "a11y": "Both panels are aria-modal dialogs rendered inside the demo, with the app behind made inert, Tab trapped, Esc to close and focus returned to the opener. The grab handle is a real button: Enter/Space cycles snap points, Arrow Up/Down resizes, and its label states the current height. Reduced motion snaps without animating.",
+  "usage": "Call mount(root). The sheet's translateY is one spring; dragging writes it directly (with rubber-banding past full), and release projects value + velocity × 160ms to the nearest snap, or closes below the peek. Swap the list for your content; only the header area starts a drag so inner scrolling keeps working.",
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/bottom-sheet.jpg"
+ },
+ {
+  "id": "buttons",
+  "title": "Button Set",
+  "section": "inputs",
+  "description": "A complete, quietly confident button system: primary, secondary, outline and ghost, a beam-bordered shimmer, liquid-fill hover, a split button with menu, icon buttons, sizes and a loading-to-success morph that collapses to a spinner and draws a check.",
+  "tags": [
+   "button",
+   "split-button",
+   "menu",
+   "loading",
+   "success",
+   "shimmer",
+   "micro-interaction"
+  ],
+  "heavy": false,
+  "stageHeight": 480,
+  "props": [
+   {
+    "name": "class mbt-primary | mbt-secondary | mbt-outline | mbt-ghost",
+    "default": "mbt-primary",
+    "desc": "Visual variant on any .mbt-btn."
+   },
+   {
+    "name": "class mbt-sm | mbt-lg | mbt-pill",
+    "default": "medium",
+    "desc": "Size and shape modifiers."
+   },
+   {
+    "name": "data-state (on .mbt-morph)",
+    "default": "idle",
+    "desc": "idle | loading | success — the script drives this, or set it yourself."
+   },
+   {
+    "name": "data-label (menu items)",
+    "default": "-",
+    "desc": "Text the split button's main action adopts when that item is chosen."
+   }
+  ],
+  "a11y": "Native buttons; split menu is role=menu with menuitemradio, arrow/Home/End/Esc and focus return; icon buttons are labelled, like is aria-pressed; morph sets aria-busy and announces via a live region; motion collapses under reduced motion.",
+  "usage": "Copy the markup for the variants you need — every style is a class on a plain <button>. Mount the script for the interactive pieces (liquid entry point, split menu, morph). To wire the morph to real work, set data-state to \"loading\" before your request and \"success\" when it resolves; tint everything with --ma-hue.",
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/buttons.jpg"
+ },
+ {
+  "id": "checkbox-radio",
+  "title": "Checkboxes & Radio Cards",
+  "section": "inputs",
+  "description": "Checkboxes whose ticks draw themselves with a tiny pop, a parent that settles into an indeterminate dash when only some children are on, and radio cards where one highlight glides on a spring to the chosen option.",
+  "tags": [
+   "checkbox",
+   "radio",
+   "indeterminate",
+   "tri-state",
+   "form",
+   "svg",
+   "stroke"
+  ],
+  "heavy": false,
+  "stageHeight": 460,
+  "props": [
+   {
+    "name": "aria-controls (parent checkbox)",
+    "default": "child ids",
+    "desc": "List the child checkbox ids; the script keeps checked / indeterminate in sync."
+   },
+   {
+    "name": ".mcr-slider",
+    "default": "-",
+    "desc": "Optional moving highlight inside .mcr-cards; remove it for static cards."
+   }
+  ],
+  "a11y": "Native checkbox and radio inputs (visually hidden, still focusable), so Space toggles and arrow keys move between radios; the parent uses the real indeterminate property (announced as mixed); grouped with fieldset/legend; draw and slide animations shorten under reduced motion.",
+  "usage": "Keep the native input as the first child of each label, followed by .mcr-box (checkbox) or .mcr-dot (radio): all visuals key off :checked and :indeterminate, so they work without JS. Mount the script only for the tri-state parent and the sliding radio highlight.",
+  "script": true,
+  "react": true,
+  "usesCore": false,
+  "thumb": "thumbs/checkbox-radio.jpg"
+ },
+ {
+  "id": "circuit-beams",
+  "title": "Circuit Beams",
+  "section": "backgrounds",
+  "description": "Integration nodes wired to a central hub by hairline circuit traces, with gradient light pulses racing along each path. Traces are routed from the real node positions, so the board re-wires itself cleanly at any width.",
+  "tags": [
+   "svg",
+   "beams",
+   "circuit",
+   "integrations",
+   "stroke-dashoffset",
+   "gradient",
+   "hero"
+  ],
+  "heavy": false,
+  "stageHeight": 440,
+  "props": [
+   {
+    "name": "data-node",
+    "default": "",
+    "desc": "Marks an element as a node; the script routes a trace from it to [data-hub]."
+   },
+   {
+    "name": "data-flow",
+    "default": "in",
+    "desc": "in | out — direction the pulse travels on that node's trace."
+   },
+   {
+    "name": "data-dur",
+    "default": "3",
+    "desc": "Seconds for one pulse to cross its trace."
+   }
+  ],
+  "a11y": "Traces and pulses are a decorative aria-hidden SVG; nodes are labelled list items; reduced motion hides the moving pulses and leaves tinted static traces.",
+  "usage": "Position any number of `[data-node]` elements and one `[data-hub]` inside the root, then call `mount(container)`. A ResizeObserver measures them and writes orthogonal traces with rounded corners; each pulse is a `pathLength=1` stroke whose dashoffset is animated purely in CSS, with a long dim tail and a short bright head sharing one timeline.",
+  "script": true,
+  "react": true,
+  "usesCore": false,
+  "thumb": "thumbs/circuit-beams.jpg"
+ },
+ {
+  "id": "code-block",
+  "title": "Code Block",
+  "section": "data",
+  "description": "A tabbed code window with a tiny syntax tokenizer, a sliding tab indicator, and a copy button whose icon morphs into a drawn check while a toast springs up. Clipboard failures fall back gracefully instead of silently.",
+  "tags": [
+   "code",
+   "syntax",
+   "tabs",
+   "clipboard",
+   "copy",
+   "toast",
+   "docs"
+  ],
+  "heavy": false,
+  "stageHeight": 440,
+  "props": [
+   {
+    "name": "data-lang",
+    "default": "html",
+    "desc": "Tokenizer for a .cb-code block: html | css | js."
+   },
+   {
+    "name": "data-file",
+    "default": "—",
+    "desc": "Filename shown in the bar when that tab is active."
+   }
+  ],
+  "a11y": "APG tabs: role=tablist/tab/tabpanel with roving tabindex, Arrow/Home/End keys and automatic activation; panels are focusable so code can be scrolled by keyboard. The copy button is labelled per language and announces 'Copied' through a role=status toast. Reduced motion removes the panel and toast motion.",
+  "usage": "Put raw, HTML-escaped source in each <code data-lang>, then mount(root). Highlighting runs once at mount from textContent, and copying uses that original text, never the decorated HTML. Clipboard order: navigator.clipboard → execCommand('copy') → select the code and tell the user to press ⌘C/Ctrl+C.",
+  "script": true,
+  "react": true,
+  "usesCore": false,
+  "thumb": "thumbs/code-block.jpg"
+ },
+ {
+  "id": "color-system",
+  "title": "Color System",
+  "section": "foundations",
+  "description": "The whole OKLCH token palette as live swatches. Drag one hue slider and every surface, border and brand tone re-tints in perceptually even steps; flip between dark, light, dim and high-contrast themes.",
+  "tags": [
+   "tokens",
+   "oklch",
+   "theme",
+   "palette",
+   "design-system",
+   "copy"
+  ],
+  "heavy": false,
+  "stageHeight": 520,
+  "props": [
+   {
+    "name": "--ma-hue",
+    "default": "268",
+    "desc": "Brand hue in degrees; every semantic token derives from it."
+   },
+   {
+    "name": "data-theme",
+    "default": "dark",
+    "desc": "dark | light | dim | contrast. Set on any element to theme just that subtree."
+   }
+  ],
+  "a11y": "Theme picker is a radiogroup (arrow keys switch), swatches are buttons that copy their var name and announce it through a polite live region; transitions drop to ~1ms with reduced motion.",
+  "usage": "Every colour is a semantic token (--ma-canvas, --ma-fg-muted, --ma-brand…) computed in OKLCH from --ma-hue. Put data-theme=\"light\" (or dim/contrast) on any wrapper and set --ma-hue on that same element to re-tint only that subtree, which is exactly what this demo does. Click a swatch to copy var(--ma-token).",
+  "script": true,
+  "react": true,
+  "usesCore": false,
+  "thumb": "thumbs/color-system.jpg"
+ },
+ {
+  "id": "command-palette",
+  "title": "Command Palette",
+  "section": "navigation",
+  "description": "A ⌘K / Ctrl+K palette that scales in over a blurred backdrop, ranks commands with a fuzzy matcher that favours word starts and runs, highlights the matched letters, and glides a single selection pill between results on a spring.",
+  "tags": [
+   "command",
+   "cmdk",
+   "search",
+   "fuzzy",
+   "keyboard",
+   "dialog",
+   "spotlight"
+  ],
+  "heavy": false,
+  "stageHeight": 480,
+  "props": [
+   {
+    "name": "GROUPS",
+    "default": "4 groups / 12 commands",
+    "desc": "[group, [[label, icon, shortcut keys, keywords]]] — keywords also match, ranked lower."
+   },
+   {
+    "name": "data-mcp-open",
+    "default": "-",
+    "desc": "Put on any button to open the palette and get focus back to it on close."
+   }
+  ],
+  "a11y": "role=dialog aria-modal with a focus trap and focus restore; the search is a combobox over a grouped listbox using aria-activedescendant (↑/↓, Ctrl+Home/End, Enter); Esc, backdrop or the esc button close; the page behind is made inert; the shortcut only fires while pointer or focus is inside the demo; motion collapses to a fade under reduced motion.",
+  "usage": "The palette renders inside its own root (absolutely over the stage), so it can live in any container; move .mcp-layer to a fixed position for full-page use. Replace GROUPS with your commands and run(i) with your router/actions. The fuzzy() helper is standalone if you only want the ranking.",
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/command-palette.jpg"
+ },
+ {
+  "id": "contextual-cursor",
+  "title": "Contextual Cursor",
+  "section": "cursors",
+  "description": "A custom cursor that quietly morphs into a View, Play or Drag badge depending on what it is over, easing between shapes with a spring. It only exists inside its stage, so the rest of the page keeps the native pointer.",
+  "tags": [
+   "cursor",
+   "hover",
+   "badge",
+   "portfolio",
+   "drag",
+   "morph"
+  ],
+  "heavy": false,
+  "stageHeight": 460,
+  "props": [
+   {
+    "name": "data-cursor",
+    "default": "",
+    "desc": "view | play | drag on any element inside the root picks the badge shown over it."
+   },
+   {
+    "name": "data-cursor-label",
+    "default": "",
+    "desc": "Optional custom text for the badge on that element."
+   },
+   {
+    "name": "data-follow",
+    "default": "22",
+    "desc": "Follow stiffness of the cursor (higher = tighter)."
+   }
+  ],
+  "a11y": "Purely a pointer enhancement: targets stay real links/buttons with visible focus rings, the native cursor is hidden only while the pointer is inside the stage, touch devices get an auto-playing ghost preview, and reduced motion shows a static badge.",
+  "usage": "Tag elements with `data-cursor=\"view|play|drag\"` and call `mount(container)`. The script appends nothing outside the root: one absolutely-positioned cursor is lerped toward the pointer in a visibility-paused rAF loop, and its shape is pure CSS keyed off `data-type`, so adding a new badge is one CSS rule.",
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/contextual-cursor.jpg"
+ },
+ {
+  "id": "counters",
+  "title": "Animated Counters & KPIs",
+  "section": "data",
+  "description": "KPI cards whose numbers count up on a real spring with tabular figures, a rolling-digit odometer that ticks live, and sparklines that draw themselves in. Everything waits until the cards are actually on screen.",
+  "tags": [
+   "kpi",
+   "counter",
+   "odometer",
+   "sparkline",
+   "spring",
+   "dashboard",
+   "tabular-nums"
+  ],
+  "heavy": false,
+  "stageHeight": 440,
+  "props": [
+   {
+    "name": "data-to",
+    "default": "—",
+    "desc": "Final value on a .ct-card."
+   },
+   {
+    "name": "data-from",
+    "default": "0",
+    "desc": "Start value (count down by setting it above data-to)."
+   },
+   {
+    "name": "data-format",
+    "default": "—",
+    "desc": "currency | percent, or use data-suffix for units."
+   },
+   {
+    "name": "data-decimals",
+    "default": "0",
+    "desc": "Fixed decimal places while counting."
+   },
+   {
+    "name": "data-points",
+    "default": "—",
+    "desc": "Comma-separated sparkline values; data-hue tints it."
+   }
+  ],
+  "a11y": "The animating digits are aria-hidden; each value has a visually hidden final figure for screen readers, so nothing is announced mid-count. Replay is a real button. Reduced motion shows final values, drawn lines and static digits with no rolling.",
+  "usage": "Give each card a data-to (and optional format) and call mount(root). Counting is one spring from 0 to 1 that interpolates from→to, so overshoot is proportional at any magnitude. The odometer builds one 0–9 reel per digit and moves it with translateY on a spring-shaped CSS linear() curve, staggered left to right.",
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/counters.jpg"
+ },
+ {
+  "id": "coverflow",
+  "title": "Coverflow Carousel",
+  "section": "data",
+  "description": "A 3D coverflow driven by one spring: drag or swipe and it projects your flick velocity to the nearest cover, rubber-bands at the ends, and settles with a soft overshoot. Arrows, dots, keys and trackpad all steer the same value.",
+  "tags": [
+   "carousel",
+   "coverflow",
+   "3d",
+   "swipe",
+   "spring",
+   "momentum",
+   "gallery"
+  ],
+  "heavy": false,
+  "stageHeight": 460,
+  "props": [
+   {
+    "name": "--w",
+    "default": "210px",
+    "desc": "Cover size on .cf-carousel (150px under 560px)."
+   },
+   {
+    "name": "aria-current",
+    "default": "slide 4",
+    "desc": "Put it on a .cf-dot to choose the starting cover."
+   }
+  ],
+  "a11y": "APG carousel pattern: section with aria-roledescription=carousel, slides as labelled groups ('3 of 7: …'), labelled prev/next buttons and dots with aria-current, a focusable stage for Arrow/Home/End, and a polite live region naming the current album. Reduced motion removes the 3D rotation and jumps between covers.",
+  "usage": "Put any content in .cf-cover and call mount(root). Every cover's transform is a pure function of one continuous position, so dragging writes the position directly and releasing hands the spring the drag velocity; tune spacing and rotation in layout().",
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/coverflow.jpg"
+ },
+ {
+  "id": "crt-retro",
+  "title": "CRT Terminal",
+  "section": "styles",
+  "description": "A retro-futurist CRT: curved tube (elliptical radius + vignette), scanlines and aperture grille, phosphor glow text, a rolling refresh band and a controlled channel-split glitch on hover and at rare intervals.",
+  "tags": [
+   "crt",
+   "retro",
+   "terminal",
+   "scanlines",
+   "glitch",
+   "phosphor",
+   "typewriter"
+  ],
+  "heavy": false,
+  "stageHeight": 460,
+  "props": [
+   {
+    "name": "data-phosphor",
+    "default": "green",
+    "desc": "green (P1), amber (P3) or white (P4)."
+   },
+   {
+    "name": "--ph",
+    "default": "phosphor colour",
+    "desc": "Text and glow colour."
+   }
+  ],
+  "a11y": "Screen is focusable (focus triggers one glitch), log is aria-hidden, phosphor buttons use aria-pressed; timers and typing stop offscreen; reduced motion removes flicker, roll, blink, typing and glitches.",
+  "usage": "Put any content in .mcr-content; overlays (.mcr-scan, .mcr-roll, .mcr-glass) sit on top with pointer-events none. Trigger a glitch by toggling .is-glitch on .mcr-screen for ~320ms; keep them rare so they read as character, not noise.",
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/crt-retro.jpg"
+ },
+ {
+  "id": "css-3d",
+  "title": "CSS 3D Primitives",
+  "section": "spatial",
+  "description": "Three pure-CSS preserve-3d builds: a cube you can fling with inertia, an 8-item ring carousel that spins on a spring, and a layered card whose depth separates as it tilts. No WebGL, just transforms.",
+  "tags": [
+   "3d",
+   "preserve-3d",
+   "cube",
+   "carousel",
+   "parallax",
+   "perspective",
+   "transform"
+  ],
+  "heavy": false,
+  "stageHeight": 440,
+  "props": [
+   {
+    "name": "--s",
+    "default": "108px",
+    "desc": "Cube edge length."
+   },
+   {
+    "name": "--w / --r",
+    "default": "96px / 1.42w",
+    "desc": "Ring card width and radius."
+   },
+   {
+    "name": "translateZ per layer",
+    "default": "26–90px",
+    "desc": "Depth card layer separation."
+   }
+  ],
+  "a11y": "Cube stage and ring are focusable (arrow keys rotate / step); ring has prev/next buttons, a live label and aria-hidden on off-front items; touch swipes the ring; reduced motion removes idle spin, inertia, sway and the ring spring.",
+  "usage": "Everything is driven by CSS variables (--rx/--ry, --idx) so you can wire your own input. The ring uses an ever-increasing --idx so it always takes the short way round; the radius rule of thumb is (w/2)/tan(π/n) plus a gap. The depth card needs transform-style: preserve-3d on the card and translateZ on each layer.",
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/css-3d.jpg"
+ },
+ {
+  "id": "data-table",
+  "title": "Interactive Data Table",
+  "section": "data",
+  "description": "A services table that sorts with FLIP-animated row reordering, filters as you type, and selects rows with a bulk-action bar. Tabular numbers, status pills and latency bars keep it scannable; under 640px the rows reflow into cards.",
+  "tags": [
+   "table",
+   "sort",
+   "filter",
+   "flip",
+   "selection",
+   "responsive",
+   "container-query"
+  ],
+  "heavy": false,
+  "stageHeight": 480,
+  "props": [
+   {
+    "name": "data-<key>",
+    "default": "—",
+    "desc": "Each <tr> carries its raw sort values (data-name, data-status, data-requests, data-latency, data-cost)."
+   },
+   {
+    "name": "data-s",
+    "default": "healthy",
+    "desc": "Status pill variant: healthy | degraded | down | paused."
+   },
+   {
+    "name": "--l",
+    "default": "0–1",
+    "desc": "Latency bar fill on the p95 cell."
+   }
+  ],
+  "a11y": "A real <table> with a caption, row headers and aria-sort on column headers; sort controls are buttons; row checkboxes are labelled, the select-all shows indeterminate; filter and sort results are announced in a polite live region; the scroll area is a focusable labelled region. Reduced motion reorders instantly.",
+  "usage": "Render your rows with their raw values in data-* attributes and call mount(root). Sorting records every row's rect, reorders the DOM, then plays each row back from its old position with a spring-shaped linear() easing. The container query switches to the card layout based on the table's own width, not the viewport.",
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/data-table.jpg"
+ },
+ {
+  "id": "dot-globe",
+  "title": "Dot Globe",
+  "section": "spatial",
+  "description": "A Canvas 2D dot-matrix globe: Fibonacci-sphere points with a noise-generated land mask, depth-shaded, great-circle arcs that draw themselves between cities, and drag-to-spin with inertia.",
+  "tags": [
+   "globe",
+   "canvas",
+   "3d",
+   "fibonacci",
+   "arcs",
+   "map",
+   "drag",
+   "inertia"
+  ],
+  "heavy": true,
+  "stageHeight": 460,
+  "props": [
+   {
+    "name": "CITIES / ROUTES",
+    "default": "12 / 12",
+    "desc": "Lat-lon pairs and index pairs for arcs."
+   },
+   {
+    "name": "N",
+    "default": "2400 (1300 small)",
+    "desc": "Dot count on the sphere."
+   }
+  ],
+  "a11y": "Canvas has role=img with a description; copy stays real text; touch-action pan-y keeps page scroll; reduced motion renders a single still frame (drag still redraws).",
+  "usage": "Replace CITIES and ROUTES with your own data. Dots are batched into five brightness buckets so each frame is five fills plus the arcs; DPR is capped at 1.5 and the loop pauses offscreen. Colours come from --ma-fg, --ma-brand and --ma-accent and refresh on theme change.",
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/dot-globe.jpg"
+ },
+ {
+  "id": "dot-grid",
+  "title": "Interactive Dot Grid",
+  "section": "backgrounds",
+  "description": "A canvas field of dots that swell, glow and lean away from the pointer, with ripples that roll outward on click or tap. On touch devices soft idle ripples keep the field breathing.",
+  "tags": [
+   "canvas",
+   "background",
+   "dots",
+   "proximity",
+   "ripple",
+   "pointer"
+  ],
+  "heavy": true,
+  "stageHeight": 440,
+  "props": [
+   {
+    "name": "data-gap",
+    "default": "22",
+    "desc": "Spacing between dots in CSS px."
+   },
+   {
+    "name": "data-radius",
+    "default": "120",
+    "desc": "Pointer influence radius in px."
+   },
+   {
+    "name": "data-repel",
+    "default": "12",
+    "desc": "Max px a dot leans away from the pointer."
+   }
+  ],
+  "a11y": "The canvas is decorative (aria-hidden) and the overlaid copy is real text; reduced motion draws a single static field with no tracking or ripples; the loop sleeps off-screen and when the field has settled.",
+  "usage": "Drop the root anywhere as a background layer and call `mount(container)`; the canvas sizes itself with a ResizeObserver and caps devicePixelRatio at 1.5. Colours come from the --ma-fg-subtle, --ma-brand and --ma-accent tokens (re-read when the theme changes), and dots are drawn in colour buckets so ~1,000 dots cost a few dozen fills per frame.",
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/dot-grid.jpg"
+ },
+ {
+  "id": "drag-throw",
+  "title": "Drag & Throw",
+  "section": "gestures",
+  "description": "Cards you can grab and fling. Release velocity is measured from the pointer and projected forward, edges rubber-band like iOS, and an optional grid snaps the landing spot.",
+  "tags": [
+   "drag",
+   "inertia",
+   "velocity",
+   "rubber-band",
+   "snap",
+   "pointer-events",
+   "touch"
+  ],
+  "heavy": false,
+  "stageHeight": 460,
+  "props": [
+   {
+    "name": "data-grid",
+    "default": "40",
+    "desc": "Snap grid size in px (when snapping is on)."
+   },
+   {
+    "name": "data-power",
+    "default": "0.22",
+    "desc": "How far a flick projects: seconds of velocity carried into the landing point."
+   }
+  ],
+  "a11y": "Cards are focusable; arrow keys nudge (Shift = bigger steps); the snap toggle is a real switch; reduced motion lands instantly without glide.",
+  "usage": "Put `.mdt-item` elements inside `.mdt-stage` and call `mount(container)`. Drag uses pointer capture so it works with mouse, pen and touch (touch-action:none on items). On release, the script projects `position + velocity × power`, clamps it to the stage, optionally rounds it to the grid, and hands the remaining velocity to a spring for a natural glide.",
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/drag-throw.jpg"
+ },
+ {
+  "id": "easing-curves",
+  "title": "Easing Curves",
+  "section": "physics",
+  "description": "Every --ma-ease-* token drawn as its exact cubic-bézier, with handles. Press play and a dot rides each curve while a runner below moves with the real CSS easing, so you can feel the difference side by side.",
+  "tags": [
+   "easing",
+   "cubic-bezier",
+   "tokens",
+   "svg",
+   "timing",
+   "copy"
+  ],
+  "heavy": false,
+  "stageHeight": 520,
+  "props": [
+   {
+    "name": "data-token",
+    "default": "--ma-ease-out",
+    "desc": "Any card reads its curve live from this custom property, so it also works for your own tokens."
+   },
+   {
+    "name": "duration",
+    "default": "1200ms",
+    "desc": "0.6s / 1.2s / 2s race length."
+   }
+  ],
+  "a11y": "Real buttons for play, duration (radiogroup) and copy; curves are decorative with the value printed as text. Reduced motion jumps runners to the finish without animating.",
+  "usage": "Read any token with getComputedStyle(el).getPropertyValue('--ma-ease-out') and pass it straight to element.animate({ easing }) or a CSS transition. bezier(x1,y1,x2,y2) in script.js evaluates a curve in JS when you need the eased value itself. Rule of thumb: ease-out for entrances, in-out for elements moving on screen, back-out and anticipate for playful, physical accents.",
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/easing-curves.jpg"
+ },
+ {
+  "id": "elastic-cursor",
+  "title": "Elastic Cursor",
+  "section": "cursors",
+  "description": "A lagging ring that stretches and rotates along its own velocity like a drop of liquid, with a precise dot at the true pointer. Over buttons it lets go of the pointer and snaps around the control, which leans magnetically toward you.",
+  "tags": [
+   "cursor",
+   "follower",
+   "velocity",
+   "stretch",
+   "magnetic",
+   "snap"
+  ],
+  "heavy": false,
+  "stageHeight": 420,
+  "props": [
+   {
+    "name": "data-snap",
+    "default": "",
+    "desc": "On a button/link: the ring wraps it on hover and the element is pulled toward the pointer."
+   },
+   {
+    "name": "data-stretch",
+    "default": "0.55",
+    "desc": "Maximum squash-and-stretch amount from velocity."
+   },
+   {
+    "name": "data-lag",
+    "default": "10",
+    "desc": "Ring follow stiffness (lower = more lag and more stretch)."
+   }
+  ],
+  "a11y": "Decorative aria-hidden cursor; real buttons keep focus rings; native cursor hidden only inside the stage; touch devices see a ghost demo tracing a figure-eight and snapping to buttons; reduced motion removes lag, stretch and magnetic pull.",
+  "usage": "Add `data-snap` to any interactive element inside the root and call `mount(container)`. One rAF loop (paused off-screen) lerps the ring, derives velocity from its own movement, and writes a single transform: translate, rotate to the heading, then scaleX/scaleY for the stretch. Snap size and radius come from the element's own box, so it adapts to any button.",
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/elastic-cursor.jpg"
+ },
+ {
+  "id": "expand-card",
+  "title": "Expandable Cards",
+  "section": "data",
+  "description": "An accordion that opens to any height with the grid-template-rows 0fr → 1fr trick, plus cards that grow into a stage-filling dialog with a counter-scaled FLIP so text never squashes mid-flight.",
+  "tags": [
+   "accordion",
+   "flip",
+   "shared-layout",
+   "dialog",
+   "height-auto",
+   "spring"
+  ],
+  "heavy": false,
+  "stageHeight": 480,
+  "props": [
+   {
+    "name": "data-open",
+    "default": "false",
+    "desc": "Set on .xc-item to start a panel expanded."
+   },
+   {
+    "name": "data-card",
+    "default": "0",
+    "desc": "Index into the card content table used to fill the dialog."
+   }
+  ],
+  "a11y": "Accordion headers are buttons with aria-expanded/aria-controls and Arrow/Home/End navigation; closed panels are visibility:hidden. The dialog is aria-modal, traps Tab, closes on Esc or backdrop, makes the page behind inert, and returns focus to the card. Reduced motion jumps instead of animating.",
+  "usage": "Drop in the markup and call mount(root). For the accordion alone you need no JS beyond toggling data-open and aria-expanded: the CSS grid-row trick animates height:auto. The card dialog measures the card and the final sheet, then drives one spring from 0 to 1, scaling the sheet and inversely scaling its content every frame.",
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/expand-card.jpg"
+ },
+ {
+  "id": "file-upload",
+  "title": "Drag & Drop Uploader",
+  "section": "inputs",
+  "description": "A drop zone whose stacked sheets fan out on hover and whose border ignites into a rotating conic glow while you drag files over it. Each file gets a real image thumbnail, a bursty progress bar with a sheen, and a check that draws itself on completion.",
+  "tags": [
+   "upload",
+   "drag-and-drop",
+   "dropzone",
+   "progress",
+   "file",
+   "thumbnail"
+  ],
+  "heavy": false,
+  "stageHeight": 480,
+  "props": [
+   {
+    "name": "accept / multiple (on input)",
+    "default": "image/*,application/pdf,.zip,.fig",
+    "desc": "Standard file input attributes; the picker and drop share one pipeline."
+   },
+   {
+    "name": "it.speed",
+    "default": "random",
+    "desc": "Fake upload speed. Replace tick() with XHR/fetch progress events for real uploads."
+   }
+  ],
+  "a11y": "The picker is reachable via a real 'browse' button (the zone also opens it on click); each row has a labelled role=progressbar and a remove/cancel button whose label reflects state; focus moves to the next row on removal; add/complete/remove announced via aria-live; glow and sheen stop under reduced motion.",
+  "usage": "Mount the script on the markup. Thumbnails use URL.createObjectURL and every URL is revoked on remove and on cleanup. To upload for real, swap the fake tick for your request's progress events and call finish(it) when it resolves. Sample files are generated on a canvas, so the demo needs no network.",
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/file-upload.jpg"
+ },
+ {
+  "id": "film-grain",
+  "title": "Film Grain",
+  "section": "effects",
+  "description": "Cinematic grain from an SVG feTurbulence tile, jittered in hard steps so it reads like real 24fps film stock, over a letterboxed gradient scene. Intensity slider plus a static grain utility.",
+  "tags": [
+   "grain",
+   "noise",
+   "svg",
+   "feTurbulence",
+   "cinematic",
+   "texture",
+   "overlay"
+  ],
+  "heavy": false,
+  "stageHeight": 460,
+  "props": [
+   {
+    "name": "--grain",
+    "default": "0.5",
+    "desc": "Grain intensity 0–1 (the slider writes it)."
+   },
+   {
+    "name": ".mfg-static-grain",
+    "default": "—",
+    "desc": "Utility class: a still grain overlay for any positioned element."
+   }
+  ],
+  "a11y": "Grain is aria-hidden; real range input and pressed-state buttons; reduced motion switches to static grain and stops the flicker.",
+  "usage": "Put .mfg-grain as the last child of any positioned, overflow-hidden container. It costs one composited transform animation (steps(8)), no JS. Set --grain from 0 to 1; use .mfg-static-grain when you only want texture.",
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/film-grain.jpg"
+ },
+ {
+  "id": "flip-grid",
+  "title": "FLIP Grid",
+  "section": "transitions",
+  "description": "A filterable grid where every card glides to its new place instead of jumping, using FLIP with the Web Animations API. Tap a card and it expands into a full-stage detail view, then folds back into its slot.",
+  "tags": [
+   "flip",
+   "layout-animation",
+   "filter",
+   "web-animations",
+   "shared-element",
+   "grid"
+  ],
+  "heavy": false,
+  "stageHeight": 480,
+  "props": [
+   {
+    "name": "data-cat",
+    "default": "—",
+    "desc": "Category on each card; chips filter by it."
+   },
+   {
+    "name": "data-duration",
+    "default": "560",
+    "desc": "Layout animation length in ms."
+   }
+  ],
+  "a11y": "Chips are a radiogroup-like set of toggle buttons with aria-pressed; cards are buttons; the detail view is a dialog that traps focus loosely, closes on Esc and returns focus to its card; reduced motion swaps instantly.",
+  "usage": "Call `mount(container)`. Filtering records every card's rect (First), changes the DOM (Last), then animates the inverted transform back to zero (Invert, Play). Leaving cards are lifted to absolute positions and faded out. The detail view runs the same trick between a card's artwork and the large hero artwork.",
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/flip-grid.jpg"
+ },
+ {
+  "id": "floating-dock",
+  "title": "Magnifying Dock",
+  "section": "navigation",
+  "description": "A macOS-style dock where icons swell by their distance to the pointer on a cosine falloff, each on its own spring, so the wave rolls smoothly as you sweep across. Clicking bounces the app, lights its running dot and springs its window open.",
+  "tags": [
+   "dock",
+   "macos",
+   "magnify",
+   "spring",
+   "toolbar",
+   "navigation",
+   "glass"
+  ],
+  "heavy": false,
+  "stageHeight": 440,
+  "props": [
+   {
+    "name": "--mfd-base",
+    "default": "clamp(30px, 7.6vw, 50px)",
+    "desc": "Resting icon size; everything in the dock scales from it."
+   },
+   {
+    "name": "MAX",
+    "default": "1.85",
+    "desc": "Peak magnification under the pointer (script.js)."
+   },
+   {
+    "name": "REACH",
+    "default": "3.2",
+    "desc": "How many icon-widths the magnification wave spreads."
+   },
+   {
+    "name": "data-running",
+    "default": "-",
+    "desc": "Shows the running dot under an app."
+   }
+  ],
+  "a11y": "role=toolbar with roving tabindex (Arrow keys, Home/End); every icon is a named button whose label notes when it is open; tooltips also show on keyboard focus and keyboard focus magnifies like the pointer; magnification is off on touch (tap bounces instead) and both effects are off under reduced motion.",
+  "usage": "Each .mfd-item sets its size from --s, which the script springs per icon from the pointer's distance. Swap the icon art by changing --g (any gradient) and the inline SVG glyph. On touch devices the dock stays at rest size and taps bounce; wire open() to your router.",
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/floating-dock.jpg"
+ },
+ {
+  "id": "floating-input",
+  "title": "Floating Label Inputs",
+  "section": "inputs",
+  "description": "Text fields whose labels lift and shrink on a spring as you type, with a soft focus halo, an email field that shakes once and explains the error, a reveal-toggle password with a strength meter, and a textarea that grows with its content.",
+  "tags": [
+   "form",
+   "input",
+   "floating-label",
+   "validation",
+   "password",
+   "textarea",
+   "autosize"
+  ],
+  "heavy": false,
+  "stageHeight": 480,
+  "props": [
+   {
+    "name": "placeholder=\" \"",
+    "default": "required",
+    "desc": "A single-space placeholder drives the :placeholder-shown float, no JS needed for the label."
+   },
+   {
+    "name": "data-validate=\"email\"",
+    "default": "-",
+    "desc": "Marks a field for blur validation with shake + inline message."
+   },
+   {
+    "name": "maxlength (textarea)",
+    "default": "280",
+    "desc": "Feeds the live character counter; height caps at 180px then scrolls."
+   }
+  ],
+  "a11y": "Real <label for> elements; errors linked with aria-describedby + aria-invalid and announced politely; password toggle is an aria-pressed button with a changing label; shake is skipped under reduced motion.",
+  "usage": "The float is pure CSS: wrap an input + label in .mfi-field and give the input placeholder=\" \". Mount the script for validation, password reveal, strength meter and textarea autosize, or lift just the pieces you need. Recolour focus with --ma-border-focus.",
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/floating-input.jpg"
+ },
+ {
+  "id": "fluid-cursor",
+  "title": "Fluid Cursor",
+  "section": "effects",
+  "description": "A real stable-fluids ink simulation (advection, vorticity, pressure projection) that your cursor stirs. Low-res velocity grid keeps it smooth even on mid-range phones.",
+  "tags": [
+   "webgl",
+   "fluid",
+   "ink",
+   "cursor",
+   "simulation",
+   "shader"
+  ],
+  "heavy": true,
+  "stageHeight": 440,
+  "props": [],
+  "a11y": "Decorative canvas with role=img label; touch-action pan-y keeps page scroll; reduced motion renders one settled still frame; CSS gradient fallback without WebGL2.",
+  "usage": "Drop the markup in a positioned container and call `mount(container)`. Ink hues orbit --ma-hue, and the background follows --ma-canvas so it works in light theme. Tune curl (24), dissipation (0.32) and the sim resolution (128 / 96 on small screens) at the top of step().",
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/fluid-cursor.jpg"
+ },
+ {
+  "id": "glass-panel",
+  "title": "Glass Panel 2.0",
+  "section": "lighting",
+  "description": "Glassmorphism done properly: heavy blur with saturation boost over drifting colour, a specular gradient edge, a faint chromatic refraction rim, grain, and a highlight that tracks your pointer.",
+  "tags": [
+   "glassmorphism",
+   "backdrop-filter",
+   "blur",
+   "specular",
+   "lighting",
+   "frosted"
+  ],
+  "heavy": false,
+  "stageHeight": 440,
+  "props": [
+   {
+    "name": "--mx / --my",
+    "default": "20% / 0%",
+    "desc": "Light position inside each panel (set by pointer)."
+   },
+   {
+    "name": "--hl",
+    "default": "0.55",
+    "desc": "Highlight strength."
+   }
+  ],
+  "a11y": "Real buttons and a labelled progressbar; text uses semantic tokens so contrast holds in light theme; blob drift and chip float stop under reduced motion.",
+  "usage": "Add .mgp-glass to any panel over a colourful background; the ::before draws the specular edge (masked ring) and ::after the sheen + grain. The script is optional and only writes pointer coordinates per panel, batched in one rAF.",
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/glass-panel.jpg"
+ },
+ {
+  "id": "gooey-blobs",
+  "title": "Gooey Blobs",
+  "section": "styles",
+  "description": "Liquid morphism with an SVG feColorMatrix threshold: droplets you can tear off a mother blob and drop back in, and a menu button that splits into four bubbles and melts back together.",
+  "tags": [
+   "gooey",
+   "metaball",
+   "svg-filter",
+   "feColorMatrix",
+   "liquid",
+   "menu",
+   "drag"
+  ],
+  "heavy": false,
+  "stageHeight": 440,
+  "props": [
+   {
+    "name": "stdDeviation",
+    "default": "10",
+    "desc": "Blur radius in the filter: higher = stickier goo."
+   },
+   {
+    "name": "--goo-a / --goo-b",
+    "default": "brand hues",
+    "desc": "Gradient colours of the droplets."
+   }
+  ],
+  "a11y": "Droplets are decorative; the menu uses real buttons with aria-expanded, hidden items are removed from tab order, Escape closes; icons sit on an unfiltered layer so they stay crisp; reduced motion stops idle drift.",
+  "usage": "Apply filter:url(#ma-gooey-blobs-goo) to a container holding only solid shapes, and put text/icons in a sibling layer at the same positions. The alpha matrix row (22 −10) sets the threshold; feComposite atop keeps original colours. Drag uses pointer capture and the core spring for the wobble.",
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/gooey-blobs.jpg"
+ },
+ {
+  "id": "gooey-morph-text",
+  "title": "Gooey Morph Text",
+  "section": "text",
+  "description": "Words that melt into one another: two layers cross-blur while an SVG alpha-threshold filter snaps the blur back into crisp, liquid letterforms. Pauses between words so each one gets a beat to land.",
+  "tags": [
+   "typography",
+   "morph",
+   "svg filter",
+   "gooey",
+   "feColorMatrix",
+   "loop"
+  ],
+  "heavy": false,
+  "stageHeight": 420,
+  "props": [
+   {
+    "name": "data-words",
+    "default": "Design,Motion,Physics,Craft,Feeling",
+    "desc": "Comma-separated words to cycle through."
+   },
+   {
+    "name": "data-morph",
+    "default": "1.1",
+    "desc": "Seconds spent melting from one word to the next."
+   },
+   {
+    "name": "data-hold",
+    "default": "1.6",
+    "desc": "Seconds each word rests before the next morph."
+   }
+  ],
+  "a11y": "An aria-live polite label announces only the settled word; the two morphing layers are aria-hidden. Reduced motion swaps the melt for a plain crossfade; the cycle pauses off-screen and has a pause button.",
+  "usage": "Keep the inline SVG <filter> in the page and point the text wrapper at it with `filter: url(#id)`. The script drives blur and opacity on two stacked spans; the feColorMatrix row `0 0 0 36 -15` turns any soft edge into a hard one, which is what makes it look liquid. Change the threshold (−15) and gain (36) to make the goo thicker or thinner.",
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/gooey-morph-text.jpg"
+ },
+ {
+  "id": "gradients",
+  "title": "Procedural Gradients",
+  "section": "foundations",
+  "description": "Four gradient recipes with zero images: a drifting mesh, a conic border that orbits a card via a registered @property angle, a pointer spotlight that lights up a dot grid, and a multi-stop aurora.",
+  "tags": [
+   "gradient",
+   "mesh",
+   "conic",
+   "@property",
+   "spotlight",
+   "aurora",
+   "background"
+  ],
+  "heavy": false,
+  "stageHeight": 440,
+  "props": [
+   {
+    "name": "--ma-hue / --ma-hue-accent",
+    "default": "268 / 190",
+    "desc": "All four recipes are tinted from the brand and accent hues."
+   },
+   {
+    "name": "--mx / --my",
+    "default": "50% / 45%",
+    "desc": "Spotlight centre; set by the script, or by you for a static highlight."
+   }
+  ],
+  "a11y": "Purely decorative (aria-hidden art, text captions). Reduced motion freezes the mesh, aurora and conic ring and parks the spotlight in the centre.",
+  "usage": "Copy any tile's block from style.css. The mesh and aurora are only transforms on soft radial/linear layers, so they stay cheap on phones. The conic border needs the @property --ma-gradients-angle registration so the angle can animate. The spotlight just needs --mx/--my updated on pointermove.",
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/gradients.jpg"
+ },
+ {
+  "id": "holo-card",
+  "title": "Holo Card",
+  "section": "effects",
+  "description": "Trading-card foil: layered rainbow gradients in color-dodge, a sparkle field and an overlay glare that all track the light as the card tilts, then spring back home.",
+  "tags": [
+   "holographic",
+   "iridescent",
+   "foil",
+   "tilt",
+   "blend-mode",
+   "spring"
+  ],
+  "heavy": false,
+  "stageHeight": 460,
+  "props": [
+   {
+    "name": "--o",
+    "default": "0",
+    "desc": "Foil intensity 0–1 (driven by hover)."
+   },
+   {
+    "name": "--mx / --my",
+    "default": "50%",
+    "desc": "Light position on the card."
+   }
+  ],
+  "a11y": "Cards are focusable articles with labels; arrow keys tilt them; touch tilts only while pressed so scrolling is never hijacked; reduced motion drops the 3D tilt and idle shimmer.",
+  "usage": "Wrap any card markup in .mhc-card and add the .mhc-foil, .mhc-sparkle and .mhc-glare layers last. The script only writes CSS variables, so you can restyle the foil gradients freely. Change the 26deg factor in rig() for a stronger tilt.",
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/holo-card.jpg"
+ },
+ {
+  "id": "horizontal-scroll",
+  "title": "Horizontal Scroll",
+  "section": "scroll",
+  "description": "Scroll down, move sideways: a pinned track translates a gallery of gradient cards horizontally while the page scrolls vertically, with a little inner parallax on every card.",
+  "tags": [
+   "horizontal",
+   "sticky",
+   "gallery",
+   "scroll",
+   "parallax",
+   "pinned"
+  ],
+  "heavy": false,
+  "stageHeight": 440,
+  "props": [
+   {
+    "name": "data-parallax",
+    "default": "0.12",
+    "desc": "How much each card's artwork drifts against the track (0 disables)."
+   }
+  ],
+  "a11y": "Cards are real links in DOM order, so Tab moves through them and the script scrolls the focused one into view; reduced motion removes the inner parallax.",
+  "usage": "A tall `.mhs-section` holds a `position:sticky` frame; the script sets the section's height to viewport height + overflow width, then maps vertical progress to translateX on `.mhs-track`. Add or remove `.mhs-card` items freely; heights recompute with a ResizeObserver.",
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/horizontal-scroll.jpg"
+ },
+ {
+  "id": "image-distortion",
+  "title": "Image Distortion",
+  "section": "effects",
+  "description": "Shader-driven hover transitions between images: liquid noise displacement, chromatic RGB split along the pointer, and a blocky pixel dissolve. One fragment shader, three modes, a spring drives the progress.",
+  "tags": [
+   "webgl",
+   "shader",
+   "hover",
+   "transition",
+   "displacement",
+   "rgb-split",
+   "pixelate"
+  ],
+  "heavy": true,
+  "stageHeight": 460,
+  "props": [
+   {
+    "name": "mode",
+    "default": "0",
+    "desc": "0 liquid, 1 RGB split, 2 pixel dissolve (the tabs set it)."
+   }
+  ],
+  "a11y": "Tabs follow the ARIA tabs pattern with arrow keys; the frame is a focusable button (Enter/Space cycles) with a live caption; reduced motion snaps transitions; CSS image fallback without WebGL.",
+  "usage": "Replace paint() with your own images: anything drawable to texImage2D (img, canvas, video frame) works, cover-fitted at 4:3. Hover drives progress 0→1 with a spring; click commits and cycles. Add modes by branching on the mode uniform in the fragment shader.",
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/image-distortion.jpg"
+ },
+ {
+  "id": "lightbox",
+  "title": "Gallery Lightbox",
+  "section": "data",
+  "description": "A gallery grid whose thumbnails zoom into a lightbox with a FLIP transform from their exact spot, then swipe sideways to browse or drag down to dismiss back into the grid.",
+  "tags": [
+   "gallery",
+   "lightbox",
+   "flip",
+   "zoom",
+   "swipe",
+   "dismiss",
+   "dialog"
+  ],
+  "heavy": false,
+  "stageHeight": 460,
+  "props": [
+   {
+    "name": "data-title / data-sub",
+    "default": "—",
+    "desc": "Caption shown in the viewer, set on each .lb-thumb."
+   },
+   {
+    "name": "aspect-ratio",
+    "default": "4 / 3",
+    "desc": "Thumbs and viewer share one ratio so the FLIP is a uniform scale; change both together."
+   }
+  ],
+  "a11y": "Thumbs are labelled buttons. The viewer is an aria-modal dialog rendered inside the demo, with the grid made inert, Tab trapped, Esc to close, Arrow keys to browse, a polite live caption with position (3 / 8), and focus returned to the thumbnail of the image you ended on. Reduced motion swaps instantly.",
+  "usage": "Swap the .lb-art spans for <img> elements and call mount(root). Opening measures the thumbnail and the final frame, then plays the frame from the thumbnail's transform with a spring-shaped linear() easing; closing does the same in reverse to whichever image is current.",
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/lightbox.jpg"
+ },
+ {
+  "id": "line-draw",
+  "title": "SVG Line Draw",
+  "section": "svg",
+  "description": "A signature, a logo mark and a small landscape that draw themselves stroke by stroke the moment they scroll into view. Each stroke's duration follows its real length, so the pen keeps an even, believable speed.",
+  "tags": [
+   "svg",
+   "stroke-dasharray",
+   "draw",
+   "signature",
+   "illustration",
+   "intersection observer"
+  ],
+  "heavy": false,
+  "stageHeight": 460,
+  "props": [
+   {
+    "name": "data-draw",
+    "default": "stagger",
+    "desc": "On an <svg>: sequence (each stroke waits for the last, like a pen) or stagger (overlapping)."
+   },
+   {
+    "name": "data-speed",
+    "default": "420",
+    "desc": "Pen speed in SVG units per second; durations derive from getTotalLength()."
+   },
+   {
+    "name": "pathLength=\"1\"",
+    "default": "",
+    "desc": "Set on every drawn shape so the CSS can use dasharray/offset 1 regardless of real length."
+   }
+  ],
+  "a11y": "Each drawing is an <svg role=img> with a <title>; the replay button is a real button; reduced motion shows the finished drawings with no animation.",
+  "usage": "Give every stroke `pathLength=\"1\"` and the class `ld-path`, then call `mount(container)`. An IntersectionObserver adds `.is-drawing` when the card becomes visible (and again after it fully leaves), and the script writes `--d` (duration) and `--w` (delay) per stroke from its real length. No scroll listeners, so it costs nothing while idle.",
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/line-draw.jpg"
+ },
+ {
+  "id": "loaders",
+  "title": "Loaders & Skeletons",
+  "section": "feedback",
+  "description": "A full kit of waiting states: shimmer skeletons that cross-fade into real content, six morphing geometric spinners, a spring-driven progress ring that lands on a drawn check, and a two-bar indeterminate line. All CSS except the ring, and all paused offscreen.",
+  "tags": [
+   "skeleton",
+   "shimmer",
+   "spinner",
+   "progress",
+   "indeterminate",
+   "loading",
+   "clip-path"
+  ],
+  "heavy": false,
+  "stageHeight": 460,
+  "props": [
+   {
+    "name": "aria-busy",
+    "default": "true",
+    "desc": "On .ld-card: true shows the skeleton, false cross-fades to the content."
+   },
+   {
+    "name": "--d",
+    "default": "0–4",
+    "desc": "Diagonal index on grid-spinner cells (delay = --d × 90ms)."
+   },
+   {
+    "name": "pathLength",
+    "default": "100",
+    "desc": "The ring uses pathLength=100 so stroke-dasharray equals the percentage."
+   }
+  ],
+  "a11y": "The skeleton card uses aria-busy plus a polite status ('Loading article' → 'Article loaded'); skeleton shapes are aria-hidden. Spinners are role=img with labels, the ring and sync line are role=progressbar with live aria-valuenow. Reduced motion replaces sweeps, spins and morphs with a slow opacity breathe so 'busy' is still visible without movement.",
+  "usage": "Use the pieces independently: .ld-sk for any skeleton block, any spinner span, or the ring. The shimmer is a translateX'd pseudo-element (GPU-friendly) rather than an animated background-position. Toggle aria-busy on the wrapper when data arrives; for the ring, set the spring's target to your real progress.",
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/loaders.jpg"
+ },
+ {
+  "id": "magnetic-button",
+  "title": "Magnetic Button",
+  "section": "gestures",
+  "description": "Buttons that pull toward the cursor within a radius, then spring home when it leaves. Inner label moves further than the shell for parallax depth.",
+  "tags": [
+   "cursor",
+   "spring",
+   "button",
+   "hover",
+   "micro-interaction"
+  ],
+  "heavy": false,
+  "stageHeight": 360,
+  "props": [
+   {
+    "name": "data-strength",
+    "default": "0.35",
+    "desc": "How far the button follows the cursor (0–1)."
+   },
+   {
+    "name": "data-radius",
+    "default": "120",
+    "desc": "Activation distance in px around the button."
+   }
+  ],
+  "a11y": "Real <button>s; no-op on touch and with reduced motion; focus ring preserved.",
+  "usage": "Add `data-magnetic` to any element, then call `mount(container)`. The script uses the shared spring from core.js so the return is physically damped, not a CSS transition.",
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/magnetic-button.jpg"
+ },
+ {
+  "id": "marquee",
+  "title": "Infinite Marquee",
+  "section": "text",
+  "description": "A seamless, edge-faded marquee of type and logos whose core is pure CSS. Hovering eases it down to a crawl instead of stopping dead, and reversing glides through zero rather than snapping.",
+  "tags": [
+   "marquee",
+   "ticker",
+   "logos",
+   "infinite",
+   "css",
+   "mask"
+  ],
+  "heavy": false,
+  "stageHeight": 420,
+  "props": [
+   {
+    "name": "--mq-duration",
+    "default": "38s",
+    "desc": "Time for one full loop of a row (CSS custom property on .mq-row)."
+   },
+   {
+    "name": "data-dir",
+    "default": "forward",
+    "desc": "forward | reverse on a .mq-row sets its base direction."
+   },
+   {
+    "name": "data-hover-rate",
+    "default": "0.18",
+    "desc": "Fraction of full speed while hovered (JS enhancement)."
+   }
+  ],
+  "a11y": "The duplicate copy of each row is aria-hidden so content is read once; Pause and Reverse are real toggle buttons; reduced motion stops the animation and lets rows scroll horizontally by hand.",
+  "usage": "Each .mq-track holds two identical .mq-group copies and animates translateX(0 → −50%), so it loops seamlessly with zero JS; keep each copy wider than the container. The optional script only eases the animation's playbackRate (hover-to-slow, pause, reverse) through the Web Animations API, so it never restarts or jumps.",
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/marquee.jpg"
+ },
+ {
+  "id": "meteor-beams",
+  "title": "Meteors & Border Beams",
+  "section": "lighting",
+  "description": "Shooting stars streak across a fading grid while points of light trace the borders of the cards. Pure CSS + SVG: the beam is a dash on a pathLength-normalised rect, so it works at any card size.",
+  "tags": [
+   "meteor",
+   "shooting-star",
+   "beam",
+   "border",
+   "svg",
+   "stroke-dasharray",
+   "background"
+  ],
+  "heavy": false,
+  "stageHeight": 440,
+  "props": [
+   {
+    "name": "--c",
+    "default": "var(--ma-brand)",
+    "desc": "Beam colour on .mmb-tail/.mmb-head."
+   },
+   {
+    "name": "--l / --d / --t / --top",
+    "default": "inline",
+    "desc": "Per-meteor start x, delay, duration, start y."
+   }
+  ],
+  "a11y": "All light is aria-hidden decoration with no JS; reduced motion hides meteors and parks the beams as a static highlight.",
+  "usage": "Drop the .mmb-beam SVG as the first child of any positioned, rounded card and match the rect rx to its radius. Change the beam speed with animation-duration and its length with stroke-dasharray (values are percent of the perimeter). Generate meteors with random inline custom properties.",
+  "script": false,
+  "react": true,
+  "usesCore": false,
+  "thumb": "thumbs/meteor-beams.jpg"
+ },
+ {
+  "id": "modal",
+  "title": "Modal & Confirm Dialog",
+  "section": "overlays",
+  "description": "A dialog that scales in on a spring over a blurred backdrop and leaves faster than it arrives, plus a destructive confirm that refuses backdrop clicks with a small nudge instead of closing.",
+  "tags": [
+   "modal",
+   "dialog",
+   "alertdialog",
+   "focus-trap",
+   "backdrop-blur",
+   "confirm"
+  ],
+  "heavy": false,
+  "stageHeight": 460,
+  "props": [
+   {
+    "name": "data-open",
+    "default": "—",
+    "desc": "On any button: the data-dialog name of the layer to open."
+   },
+   {
+    "name": "data-static",
+    "default": "absent",
+    "desc": "On a .md-layer: backdrop clicks nudge instead of closing (use for destructive confirms)."
+   },
+   {
+    "name": "data-autofocus",
+    "default": "first field",
+    "desc": "Element focused on open; the confirm focuses Cancel, the safe choice."
+   }
+  ],
+  "a11y": "role=dialog / alertdialog with aria-modal, labelledby and describedby; the page behind is inert; Tab and Shift+Tab are trapped; Esc closes; focus returns to the button that opened it. Rendered inside the demo, not on <body>. Reduced motion swaps the scale for a short fade.",
+  "usage": "Give a trigger data-open=\"name\" and a layer data-dialog=\"name\", then mount(root). Enter uses the --ma-spring-snappy curve (520ms) while exit is a 160ms ease-in, because leaving should never make people wait. Elements with data-close dismiss the layer.",
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/modal.jpg"
+ },
+ {
+  "id": "morphing-navbar",
+  "title": "Morphing Navbar & Mega Menu",
+  "section": "navigation",
+  "description": "A full-bleed header that, as you scroll, lifts off the edge, shrinks, blurs the page behind it and settles into a floating glass pill — all driven by one eased --p variable. Its mega menu measures each panel and springs its height, so switching Products → Resources morphs the panel instead of snapping it.",
+  "tags": [
+   "navbar",
+   "header",
+   "scroll",
+   "mega-menu",
+   "glass",
+   "sticky",
+   "disclosure"
+  ],
+  "heavy": false,
+  "stageHeight": 480,
+  "props": [
+   {
+    "name": "RANGE",
+    "default": "140",
+    "desc": "Scroll distance (px) over which the bar morphs into the pill (script.js)."
+   },
+   {
+    "name": "--p",
+    "default": "0 → 1",
+    "desc": "Morph progress on .mmn-viewport; every header style interpolates from it, so you can restyle the pill purely in CSS."
+   }
+  ],
+  "a11y": "Disclosure-pattern menu buttons with aria-expanded/aria-controls (hover-intent on mouse, click/Enter/Space everywhere); ArrowDown opens and focuses the first link, Up/Down move within, Esc closes and returns focus, focus leaving closes; inactive panels are inert; the scroll region is focusable and labelled; morph snaps instead of interpolating under reduced motion.",
+  "usage": "The demo scrolls its own .mmn-viewport; for a real site, listen to window scroll instead and keep the sticky header. Panels are any content with data-panel matching a trigger; heights are measured live (ResizeObserver), so you can change content freely. Under 640px the links collapse into a burger that opens the same mega container.",
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/morphing-navbar.jpg"
+ },
+ {
+  "id": "neo-brutalism",
+  "title": "Neo-Brutalism Kit",
+  "section": "styles",
+  "description": "A neo-brutalist kit: 3px ink borders, hard offset shadows, zero blur, loud flat colour. Buttons lift on hover and slam flat on press in 30–70ms, like a mechanical key bottoming out.",
+  "tags": [
+   "neo-brutalism",
+   "brutalist",
+   "hard-shadow",
+   "button",
+   "toggle",
+   "badge",
+   "card"
+  ],
+  "heavy": false,
+  "stageHeight": 440,
+  "props": [
+   {
+    "name": "--nb-sh",
+    "default": "4px",
+    "desc": "Shadow offset; the press travels exactly this far."
+   },
+   {
+    "name": "--nb-yellow / --nb-pink / --nb-blue / --nb-green",
+    "default": "flat brights",
+    "desc": "Palette (intentionally fixed, not themed)."
+   }
+  ],
+  "a11y": "Real buttons, role=switch with aria-checked, aria-pressed like button; dashed high-contrast focus ring; keyboard presses animate too; badge wiggle and card tilt off under reduced motion.",
+  "usage": "Use .mnb-btn plus a colour class on any button. The press is pure CSS: translate by the shadow offset while the shadow collapses to 0, so the face lands where the shadow was. Keep transitions short (≤ 80ms) and never blur.",
+  "script": true,
+  "react": true,
+  "usesCore": false,
+  "thumb": "thumbs/neo-brutalism.jpg"
+ },
+ {
+  "id": "neumorphism",
+  "title": "Tactile Hardware Panel",
+  "section": "styles",
+  "description": "Soft-UI done as hardware: extruded pads that latch into the surface, a knob you turn by dragging around it, an LCD, LEDs and a sync switch. Two-light shadow model that holds up in both dark and light themes.",
+  "tags": [
+   "neumorphism",
+   "soft-ui",
+   "knob",
+   "hardware",
+   "teenage-engineering",
+   "skeuomorphic",
+   "slider"
+  ],
+  "heavy": false,
+  "stageHeight": 440,
+  "props": [
+   {
+    "name": "--nm-base",
+    "default": "theme-derived",
+    "desc": "Surface colour; shadows are tuned per theme."
+   },
+   {
+    "name": "--nm-accent",
+    "default": "orange",
+    "desc": "Accent key, knob marker and switch."
+   }
+  ],
+  "a11y": "Knob is role=slider (arrows, PageUp/Down, Home/End, wheel when focused); pads are aria-pressed toggles; switch is role=switch; LCD is a polite live region; LED blink stops under reduced motion.",
+  "usage": "The look is two shadows: a light one up-left (--nm-hi) and a dark one down-right (--nm-lo), swapped to inset for pressed. Keep everything on one --nm-base colour; the light-theme override only retunes those three variables. The knob maps 270° of rotation to 0–100.",
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/neumorphism.jpg"
+ },
+ {
+  "id": "otp-input",
+  "title": "OTP Code Input",
+  "section": "inputs",
+  "description": "Six tactile code boxes that auto-advance, step back on Backspace and swallow a pasted code in one go. Digits pop in, a wrong code shakes the row red, the right one rolls a green wave across it.",
+  "tags": [
+   "otp",
+   "pin",
+   "verification",
+   "2fa",
+   "paste",
+   "form"
+  ],
+  "heavy": false,
+  "stageHeight": 420,
+  "props": [
+   {
+    "name": "data-code",
+    "default": "246810",
+    "desc": "Demo: the code that verifies. Replace check() with your API call."
+   },
+   {
+    "name": "--s",
+    "default": "clamp(38px, 11vw, 52px)",
+    "desc": "Box width; height is 1.18×."
+   }
+  ],
+  "a11y": "role=group labelled by the heading; each box is labelled 'Digit n of 6'; arrows/Home/End move, Backspace steps back; first box has autocomplete=one-time-code; result announced via aria-live; animations dropped under reduced motion.",
+  "usage": "Drop in the markup and mount(). Pasting anywhere in the row fills from that box, SMS autofill on the first box is split across all six. Swap the timeout in check() for your verify request and set data-state to success or error from its result.",
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/otp-input.jpg"
+ },
+ {
+  "id": "page-loaders",
+  "title": "Page Loaders",
+  "section": "transitions",
+  "description": "Four route transitions previewed between two mock pages: a closing curtain, a skewed colour wipe, a pixelating grid and a circular reveal that grows from the button you pressed.",
+  "tags": [
+   "route-transition",
+   "page-transition",
+   "curtain",
+   "wipe",
+   "pixelate",
+   "clip-path",
+   "loader"
+  ],
+  "heavy": false,
+  "stageHeight": 480,
+  "props": [
+   {
+    "name": "data-duration",
+    "default": "1000",
+    "desc": "Total time for a full cover + reveal, in ms."
+   },
+   {
+    "name": "data-cols",
+    "default": "14",
+    "desc": "Pixelate grid columns (rows follow the aspect ratio)."
+   }
+  ],
+  "a11y": "Buttons announce the destination; the new page receives focus and a live region names it; reduced motion replaces every effect with a 150ms crossfade.",
+  "usage": "Call `mount(container)`, then press any effect. Each one is a small async function that covers the view, swaps the page at the midpoint, and uncovers it, all with the Web Animations API, so you can lift `curtain()`, `wipe()`, `pixelate()` or `circle()` straight into a router's navigate hook and await it.",
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/page-loaders.jpg"
+ },
+ {
+  "id": "parallax-layers",
+  "title": "Parallax Layers",
+  "section": "scroll",
+  "description": "A night landscape built from stacked SVG and gradient layers (stars, moon, three mountain ranges, drifting fog), each moving at its own depth as you scroll the inner viewport.",
+  "tags": [
+   "parallax",
+   "scroll",
+   "depth",
+   "svg",
+   "landscape",
+   "layers"
+  ],
+  "heavy": false,
+  "stageHeight": 440,
+  "props": [
+   {
+    "name": "data-depth",
+    "default": "0–1 per layer",
+    "desc": "How strongly a layer moves with scroll; 0 is fixed to the sky, 1 moves fastest."
+   },
+   {
+    "name": "data-range",
+    "default": "300",
+    "desc": "Pixels a depth-1 layer travels over the full scroll (on the scene)."
+   }
+  ],
+  "a11y": "Decorative scene marked aria-hidden; text stays real; reduced motion reduces travel to 25% and disables fog drift.",
+  "usage": "Each `.mpa-layer` gets a `data-depth`; call `mount(container)` and the script maps the scroller's progress to translate3d on every layer inside one rAF per scroll. Swap the SVG paths for your own art; keep layers absolutely positioned and slightly oversized so edges never show.",
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/parallax-layers.jpg"
+ },
+ {
+  "id": "particle-field",
+  "title": "Particle Field",
+  "section": "spatial",
+  "description": "Thousands of particles sampled from a word: they shimmer in place, part around your cursor and spring back, burst on tap, or switch to a free-flowing noise field. Canvas 2D with typed arrays, batched fills.",
+  "tags": [
+   "particles",
+   "canvas",
+   "cursor",
+   "repel",
+   "flow-field",
+   "text",
+   "generative"
+  ],
+  "heavy": true,
+  "stageHeight": 440,
+  "props": [
+   {
+    "name": "target count",
+    "default": "2600 (1000 small)",
+    "desc": "Approximate particle count; the sampling step adapts to hit it."
+   },
+   {
+    "name": "R",
+    "default": "90px",
+    "desc": "Cursor repel radius."
+   }
+  ],
+  "a11y": "Canvas has role=img with a description; mode toggle uses aria-pressed buttons; touch gets an automatic sweeping ghost cursor and tap bursts without blocking scroll; reduced motion draws the settled word (or a still scatter in Flow).",
+  "usage": "Change the word in build() (any text or a drawn shape works, sampled from an offscreen canvas). State lives in Float32Arrays and particles are drawn as 6 colour-bucketed rect paths per frame, so even 2600 points stay cheap; DPR is capped at 1.5 and the loop pauses offscreen.",
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/particle-field.jpg"
+ },
+ {
+  "id": "path-morph",
+  "title": "Path Morphing",
+  "section": "svg",
+  "description": "Play ↔ pause, sun ↔ moon and a living blob, morphed by interpolating matched SVG point lists and driving the mix with a physical spring. Equal point counts mean shapes flow into each other instead of crossfading.",
+  "tags": [
+   "svg",
+   "morph",
+   "spring",
+   "path",
+   "icon",
+   "blob",
+   "catmull-rom"
+  ],
+  "heavy": false,
+  "stageHeight": 420,
+  "props": [
+   {
+    "name": "data-morph",
+    "default": "playpause",
+    "desc": "playpause | sunmoon | blob — which morph a button drives."
+   },
+   {
+    "name": "spring",
+    "default": "{ stiffness: 260, damping: 20 }",
+    "desc": "Spring for the 0→1 mix (any preset from core.js works; slight overshoot reads as weight)."
+   },
+   {
+    "name": "points",
+    "default": "24",
+    "desc": "Samples per shape for curved morphs; both shapes must share the count and start angle."
+   }
+  ],
+  "a11y": "Morphing icons are real toggle buttons with aria-pressed and a label naming the next action; the blob is a button that cycles shapes. Reduced motion makes the spring jump straight to the end state and stops the blob's idle wobble.",
+  "usage": "Describe each state as an array of [x, y] points with the same length and winding, then render `lerp(a, b, t)` on every spring update — straight segments for polygon icons, a closed Catmull-Rom curve for organic ones. `mount(container)` wires up the three demos; copy `catmullRom()` and `mix()` from script.js to morph your own shapes.",
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/path-morph.jpg"
+ },
+ {
+  "id": "pill-tabs",
+  "title": "Sliding Tabs & Segmented Control",
+  "section": "navigation",
+  "description": "Three tab styles sharing one indicator engine: a filled pill, an underline and an iOS-style segmented control. Each indicator's edges are separate springs — the leading edge is stiffer — so it stretches toward the new tab and settles, while panels slide in from the direction you moved.",
+  "tags": [
+   "tabs",
+   "segmented-control",
+   "indicator",
+   "spring",
+   "roving-tabindex",
+   "navigation"
+  ],
+  "heavy": false,
+  "stageHeight": 480,
+  "props": [
+   {
+    "name": "data-mode",
+    "default": "pill | line",
+    "desc": "Indicator style on a [data-mpt-tabs] tablist."
+   },
+   {
+    "name": "lead / trail springs",
+    "default": "520/38 · 230/26",
+    "desc": "Stiffness/damping for the leading and trailing indicator edges (script.js); make them equal for no stretch."
+   }
+  ],
+  "a11y": "Tabs use tablist/tab/tabpanel with aria-selected, aria-controls and roving tabindex (Arrow keys, Home/End, selection follows focus); the segmented control is a radiogroup of role=radio buttons with the same keys; panels are focusable; springs jump and panel slides are dropped under reduced motion.",
+  "usage": "Each group needs a positioned container with a .mpt-ind child and the buttons; mount() measures offsetLeft/offsetWidth and springs the indicator (re-measured with a ResizeObserver, so it survives font loads and resizes). Long tab lists scroll horizontally and auto-centre the active tab.",
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/pill-tabs.jpg"
+ },
+ {
+  "id": "pull-to-refresh",
+  "title": "Pull to Refresh",
+  "section": "gestures",
+  "description": "A phone-style feed you can drag down past its top. The pull rubber-bands with growing resistance, the spinner winds up with distance, and on release a new item slides into the list.",
+  "tags": [
+   "pull-to-refresh",
+   "rubber-band",
+   "overscroll",
+   "spinner",
+   "touch",
+   "list"
+  ],
+  "heavy": false,
+  "stageHeight": 520,
+  "props": [
+   {
+    "name": "data-threshold",
+    "default": "72",
+    "desc": "Pull distance in px (after resistance) that triggers a refresh."
+   },
+   {
+    "name": "data-duration",
+    "default": "1100",
+    "desc": "Fake network time in ms."
+   }
+  ],
+  "a11y": "A real Refresh button sits in the header for keyboard and screen readers; a live region announces new items; reduced motion drops the rubber-band and slide.",
+  "usage": "The feed is a normal inner scroller (`.mpr-scroller`). Call `mount(container)`; when it is scrolled to the top, touch-drag, mouse-drag or trackpad-overscroll pulls the content down. Replace the fake `load()` in script.js with your fetch and return the new item's HTML.",
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/pull-to-refresh.jpg"
+ },
+ {
+  "id": "radius-shadows",
+  "title": "Radius & Elevation",
+  "section": "foundations",
+  "description": "The radius scale from sharp to pill, plus a true superellipse squircle generated as an SVG clip-path. Below it, the elevation ladder (sm to xl, brand glow, coloured ambient) re-projects every layered shadow when you move the light source.",
+  "tags": [
+   "tokens",
+   "radius",
+   "squircle",
+   "superellipse",
+   "shadow",
+   "elevation",
+   "clip-path"
+  ],
+  "heavy": false,
+  "stageHeight": 500,
+  "props": [
+   {
+    "name": "data-light",
+    "default": "top",
+    "desc": "top-left | top | top-right | overhead. Sets --lx/--ly, the shadow offset direction."
+   },
+   {
+    "name": "squircle n",
+    "default": "5",
+    "desc": "Superellipse exponent: 2 is an ellipse, 4–5 is iOS-like, 10 approaches a square."
+   }
+  ],
+  "a11y": "Light picker is a radiogroup with arrow-key support; shapes are decorative figures with text captions. Reduced motion makes the shadow and lift transitions instant.",
+  "usage": "Use --ma-radius-* and --ma-shadow-* directly for everyday UI. For a real squircle, call squirclePath(n) from script.js and drop the path into a <clipPath clipPathUnits=\"objectBoundingBox\">, then clip-path: url(#id) on any element (it scales to any size). To light a scene from another angle, multiply each shadow layer's offset by --lx/--ly as style.css does.",
+  "script": true,
+  "react": true,
+  "usesCore": false,
+  "thumb": "thumbs/radius-shadows.jpg"
+ },
+ {
+  "id": "range-slider",
+  "title": "Range Sliders",
+  "section": "inputs",
+  "description": "Single, dual-thumb and stepped sliders with a gradient track fill and a value bubble that tilts with your drag speed and springs upright. The price range drives a histogram above it, lighting the bars inside your selection.",
+  "tags": [
+   "slider",
+   "range",
+   "dual-thumb",
+   "histogram",
+   "tooltip",
+   "filter",
+   "form"
+  ],
+  "heavy": false,
+  "stageHeight": 500,
+  "props": [
+   {
+    "name": "data-min / data-max / data-step",
+    "default": "0 / 100 / 1",
+    "desc": "Range and snapping step."
+   },
+   {
+    "name": "data-values",
+    "default": "64",
+    "desc": "One value for a single slider, two comma-separated for a range."
+   },
+   {
+    "name": "data-gap",
+    "default": "0",
+    "desc": "Minimum distance between the two thumbs."
+   },
+   {
+    "name": "data-prefix / data-suffix",
+    "default": "\"\"",
+    "desc": "Formatting for the bubble, readout and aria-valuetext."
+   }
+  ],
+  "a11y": "Each thumb is role=slider with aria-valuenow/min/max/valuetext (dual thumbs constrain each other's min/max); Arrow keys step, Shift×10, PageUp/Down 10%, Home/End jump; bubble shows on focus; tilt disabled under reduced motion.",
+  "usage": "Mark up a .mrs-slider with one or two .mrs-thumb elements and data attributes, then mount(). Add a [data-mrs-histo=name] container to get a histogram synced to the range, or .mrs-ticks inside the track for step dots. Read values from aria-valuenow, or adapt render() to emit change events.",
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/range-slider.jpg"
+ },
+ {
+  "id": "reduced-motion",
+  "title": "Reduced Motion Strategy",
+  "section": "physics",
+  "description": "The same entrance played two ways: full motion (rise, blur, spring pop, staggered list) and the reduced fallback, which keeps a quick opacity fade so state changes still read. A live timeline shows exactly what gets cut.",
+  "tags": [
+   "accessibility",
+   "prefers-reduced-motion",
+   "a11y",
+   "entrance",
+   "strategy"
+  ],
+  "heavy": false,
+  "stageHeight": 480,
+  "props": [
+   {
+    "name": ".is-reduced",
+    "default": "off",
+    "desc": "Scoped class that simulates the preference for this demo only (it never touches <html>)."
+   },
+   {
+    "name": "--mrm-total",
+    "default": "1020",
+    "desc": "Timeline length in ms used to scale the bars."
+   }
+  ],
+  "a11y": "The toggle is a role=switch; when the OS already prefers reduced motion it is locked on and the real media query applies the same opacity-only animation.",
+  "usage": "Write your full animation first, then add one override for @media (prefers-reduced-motion: reduce) (and html[data-motion=\"reduced\"] for an in-app setting) that swaps animation-name to a fade, shortens the duration to ~160ms and zeroes the delay. Keep fades, drop translate, scale, blur and parallax. In JS, check reduced() from core.js before starting springs or loops.",
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/reduced-motion.jpg"
+ },
+ {
+  "id": "scramble-text",
+  "title": "Scramble / Decrypt Text",
+  "section": "text",
+  "description": "Text that decrypts itself left to right through a cloud of random glyphs, on load and again on hover. Monospaced, tabular figures keep every line perfectly still while the characters churn.",
+  "tags": [
+   "typography",
+   "scramble",
+   "decrypt",
+   "hacker",
+   "hover",
+   "monospace"
+  ],
+  "heavy": false,
+  "stageHeight": 440,
+  "props": [
+   {
+    "name": "data-scramble",
+    "default": "",
+    "desc": "Marks an element to decrypt on load and on hover/focus."
+   },
+   {
+    "name": "data-charset",
+    "default": "alpha",
+    "desc": "alpha | hex | binary | symbols — or any literal string of characters."
+   },
+   {
+    "name": "data-duration",
+    "default": "900",
+    "desc": "Total time in ms for the last character to resolve."
+   }
+  ],
+  "a11y": "Each scrambled element keeps its real text in a visually-hidden span while the churning glyphs are aria-hidden; reduced motion shows the final text immediately.",
+  "usage": "Add `data-scramble` to any short text element (labels, headings, values) and call `mount(container)`. One shared rAF loop drives every active scramble at ~30 fps and stops itself when idle. Swap the alphabet live with `data-charset`, or call the exported `scramble(el, text, opts)` yourself.",
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/scramble-text.jpg"
+ },
+ {
+  "id": "scroll-reveal",
+  "title": "Scroll Reveal",
+  "section": "scroll",
+  "description": "Content that arrives as it scrolls into view, in four flavours: blur-in, slide-up, clip-path wipe and scale, each staggered so a row lands like a sentence instead of a slab.",
+  "tags": [
+   "reveal",
+   "intersection-observer",
+   "stagger",
+   "blur",
+   "clip-path",
+   "scroll"
+  ],
+  "heavy": false,
+  "stageHeight": 440,
+  "props": [
+   {
+    "name": "data-reveal",
+    "default": "blur | up | wipe | scale",
+    "desc": "Which entrance an element uses."
+   },
+   {
+    "name": "--i",
+    "default": "0",
+    "desc": "Stagger index; each step adds 70ms of delay."
+   },
+   {
+    "name": "data-once",
+    "default": "(absent)",
+    "desc": "Add on the root to reveal only once instead of re-arming when items leave below."
+   }
+  ],
+  "a11y": "Content is fully visible without JS (hidden states only apply once mounted); reduced motion turns every variant into a short opacity fade.",
+  "usage": "Add `data-reveal=\"…\"` and an optional `--i` to any element inside `.ma-scroll-reveal`, then call `mount(container)`. Wrap a row in `data-reveal-group` to trigger it together (needed for clip-path items, which have no visible area to intersect). An IntersectionObserver rooted on the inner scroller toggles `.is-in`; all motion is CSS transitions, so tweak durations and distances in style.css.",
+  "script": true,
+  "react": true,
+  "usesCore": false,
+  "thumb": "thumbs/scroll-reveal.jpg"
+ },
+ {
+  "id": "scroll-scrub",
+  "title": "Scroll Scrub",
+  "section": "scroll",
+  "description": "Scroll position scrubs an animation frame by frame: a progress ring fills, a path draws itself and a counter ticks from 0 to 100%. Runs entirely on CSS scroll-driven animations, with a tiny JS fallback.",
+  "tags": [
+   "scroll-timeline",
+   "animation-timeline",
+   "scrub",
+   "progress",
+   "svg",
+   "path"
+  ],
+  "heavy": false,
+  "stageHeight": 440,
+  "props": [
+   {
+    "name": "--mss-p",
+    "default": "0 → 1",
+    "desc": "Registered number property animated by the scroll timeline; read it anywhere inside the panel."
+   },
+   {
+    "name": "scroll-timeline",
+    "default": "--mss-t block",
+    "desc": "Named timeline on the scroller; point any descendant's animation-timeline at it."
+   }
+  ],
+  "a11y": "No autoplay: motion only follows the user's own scroll; the counter is exposed as a progressbar with aria-valuenow (JS keeps it in sync).",
+  "usage": "The scroller declares `scroll-timeline: --mss-t block` and the sticky panel animates the registered property `--mss-p` from 0 to 1 against it. Everything (ring dashoffset, path drawing, colours) is just `calc()` off `--mss-p`, so adding a new scrubbed effect is one line of CSS. Browsers without `animation-timeline` get the same variable set by a passive scroll listener.",
+  "script": true,
+  "react": true,
+  "usesCore": false,
+  "thumb": "thumbs/scroll-scrub.jpg"
+ },
+ {
+  "id": "spacing-scale",
+  "title": "Spacing Scale",
+  "section": "foundations",
+  "description": "The strict 4px spacing scale drawn as a real ruler: every token's name, px and rem side by side. Hover a step and a live card springs its padding and gap to that value.",
+  "tags": [
+   "tokens",
+   "spacing",
+   "4px-grid",
+   "layout",
+   "ruler"
+  ],
+  "heavy": false,
+  "stageHeight": 480,
+  "props": [
+   {
+    "name": "--k",
+    "default": "2.3",
+    "desc": "Visual magnification of the ruler bars (bars are true token widths × k)."
+   },
+   {
+    "name": "--ma-spacing-scale-active",
+    "default": "var(--ma-space-4)",
+    "desc": "Registered <length> the preview reads, so padding and gap animate on a spring."
+   }
+  ],
+  "a11y": "The ruler is a listbox: arrow keys, Home/End move the selection, which the preview announces politely. Reduced motion removes the spring transitions.",
+  "usage": "Use --ma-space-* for every padding, gap and margin so layouts land on the 4px grid. The preview trick is reusable: register a <length> custom property with @property, transition it, and drive padding/gap from it to animate spacing changes.",
+  "script": true,
+  "react": true,
+  "usesCore": false,
+  "thumb": "thumbs/spacing-scale.jpg"
+ },
+ {
+  "id": "split-text",
+  "title": "Split Text Reveal",
+  "section": "text",
+  "description": "Headlines that arrive piece by piece — by character, word or line — with a masked slide, a 3D flip or a blur-in. The stagger scales to the unit so every mode feels equally composed.",
+  "tags": [
+   "typography",
+   "reveal",
+   "stagger",
+   "split",
+   "headline",
+   "waapi"
+  ],
+  "heavy": false,
+  "stageHeight": 440,
+  "props": [
+   {
+    "name": "data-split",
+    "default": "words",
+    "desc": "chars | words | lines — the unit each piece is split into."
+   },
+   {
+    "name": "data-variant",
+    "default": "slide",
+    "desc": "slide (masked slide-up) | flip (3D flip-in) | blur (blur reveal)."
+   },
+   {
+    "name": "data-stagger",
+    "default": "auto",
+    "desc": "Delay between pieces in ms; auto picks 18/55/110 for chars/words/lines."
+   }
+  ],
+  "a11y": "The container carries aria-label with the full sentence and every generated span is aria-hidden, so screen readers read one clean string; reduced motion swaps the reveal for a short fade.",
+  "usage": "Put `data-split-text` on any element containing plain text and call `mount(container)`. The script splits it into spans (words never break mid-word), re-measures lines on resize and animates with the Web Animations API, so replay is just calling `play()` again. Tune the unit and variant with data attributes.",
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/split-text.jpg"
+ },
+ {
+  "id": "spotlight-border",
+  "title": "Spotlight Border",
+  "section": "lighting",
+  "description": "A grid of cards lit by one shared torch: borders and surfaces brighten around the cursor and the light carries across the gaps between cards, Linear-style.",
+  "tags": [
+   "spotlight",
+   "border",
+   "hover",
+   "glow",
+   "grid",
+   "linear",
+   "radial-gradient"
+  ],
+  "heavy": false,
+  "stageHeight": 420,
+  "props": [],
+  "a11y": "Purely decorative light on semantic articles; no focus traps; touch gets a slow automatic sweep, reduced motion a fixed light.",
+  "usage": "Put .msb-card items inside .msb-grid. The script writes --x/--y (card-relative px) for every card from one pointer, batched per frame; CSS does the rest via a masked radial-gradient ring (::before) and a soft wash (::after). Recolour with --ma-brand.",
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/spotlight-border.jpg"
+ },
+ {
+  "id": "spring-lab",
+  "title": "Spring Lab",
+  "section": "physics",
+  "description": "A playground for real spring physics: pick a preset or tune stiffness, damping and mass, tap the track and feel the ball squash and settle, while a live plot traces the exact step response with a moving playhead.",
+  "tags": [
+   "spring",
+   "physics",
+   "easing",
+   "linear()",
+   "canvas",
+   "playground"
+  ],
+  "heavy": false,
+  "stageHeight": 500,
+  "props": [
+   {
+    "name": "stiffness",
+    "default": "420",
+    "desc": "Spring constant: higher is faster and tighter."
+   },
+   {
+    "name": "damping",
+    "default": "32",
+    "desc": "Friction: lower is bouncier, higher settles without overshoot."
+   },
+   {
+    "name": "mass",
+    "default": "1",
+    "desc": "Inertia: heavier feels slower and more deliberate."
+   }
+  ],
+  "a11y": "The track is a focusable slider (arrow keys nudge, Home/End jump, Enter flips sides); presets are a radiogroup. With reduced motion the ball jumps straight to its target and the plot stays as a static reference.",
+  "usage": "Uses spring() from core.js: spring(0, { stiffness, damping, mass, onUpdate }).set(target). When you like a feel, press Copy CSS linear(): springToLinear() samples the same spring into a CSS linear() easing plus its natural duration, so you can ship it in a plain transition with no JS.",
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/spring-lab.jpg"
+ },
+ {
+  "id": "stagger-system",
+  "title": "Stagger System",
+  "section": "physics",
+  "description": "Entrance choreography for grids and lists: stagger from the start, centre, end or at random, by true 2D distance, so a grid ripples outward instead of reading like a typewriter. Every tile shows its own delay.",
+  "tags": [
+   "stagger",
+   "choreography",
+   "entrance",
+   "grid",
+   "list",
+   "waapi",
+   "spring"
+  ],
+  "heavy": false,
+  "stageHeight": 500,
+  "props": [
+   {
+    "name": "from",
+    "default": "center",
+    "desc": "start | center | end | random: where the wave begins."
+   },
+   {
+    "name": "step",
+    "default": "45ms",
+    "desc": "Delay per unit of distance from the origin."
+   },
+   {
+    "name": "dir",
+    "default": "up",
+    "desc": "up | down | left | right | scale: the entrance offset."
+   }
+  ],
+  "a11y": "All controls are native buttons/range with radiogroup semantics and arrow keys. With reduced motion every item fades in together over 160ms with no travel and no stagger.",
+  "usage": "staggerDelays(positions, { from, step }) from script.js turns [row, col] pairs into per-item delays; feed them to element.animate() (or set --delay on each child for CSS). Rows and columns are read from the rendered layout, so the wave stays correct as the grid reflows. Easing is a spring sampled with springToLinear().",
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/stagger-system.jpg"
+ },
+ {
+  "id": "stepper",
+  "title": "Stepper, Breadcrumbs & Scroll Progress",
+  "section": "navigation",
+  "description": "A four-step wizard whose progress line fills on a gentle spring, completed steps draw their checks, panes slide in from the direction you're heading while the card eases to the new height, and the breadcrumb tracks the current step. Beside it, a reading card with a glowing progress bar tied to its own scroller.",
+  "tags": [
+   "stepper",
+   "wizard",
+   "breadcrumbs",
+   "progress",
+   "scroll-progress",
+   "form",
+   "navigation"
+  ],
+  "heavy": false,
+  "stageHeight": 480,
+  "props": [
+   {
+    "name": "STEPS",
+    "default": "Account, Profile, Plan, Review",
+    "desc": "Step labels (script.js); add a matching .mst-pane per step plus the final done pane."
+   },
+   {
+    "name": "--f",
+    "default": "0..1",
+    "desc": "Progress line fill on .mst-fill, set by the script."
+   },
+   {
+    "name": "--sp",
+    "default": "0..1",
+    "desc": "Scroll progress on the reading bar; works with any scroll container."
+   }
+  ],
+  "a11y": "Breadcrumb is a labelled nav/ol with aria-current=page; steps are buttons with aria-current=step and a hidden completed/current/not-started suffix, upcoming steps disabled and completed ones navigable; step changes are announced politely and focus never lands on a disabled button; reading progress is a role=progressbar on a focusable, labelled scroll region; slides and height easing are removed under reduced motion.",
+  "usage": "Mount on the markup; Continue/Back and completed step dots drive go(i). Put validation before go() if a step must be complete. For page-level reading progress, point the scroll listener at window and compute scrollY / (scrollHeight - innerHeight).",
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/stepper.jpg"
+ },
+ {
+  "id": "sticky-story",
+  "title": "Sticky Story",
+  "section": "scroll",
+  "description": "Scrollytelling in a box: a pinned panel morphs through four states (scattered, organised, measured, shipped) as each block of text crosses the middle of the viewport.",
+  "tags": [
+   "scrollytelling",
+   "sticky",
+   "intersection-observer",
+   "morph",
+   "storytelling"
+  ],
+  "heavy": false,
+  "stageHeight": 440,
+  "props": [
+   {
+    "name": "data-step",
+    "default": "1",
+    "desc": "Set on the root by the script; style anything off it."
+   },
+   {
+    "name": "rootMargin",
+    "default": "-45% 0px -45% 0px",
+    "desc": "The trigger band: a step activates when it crosses the middle 10% of the scroller."
+   }
+  ],
+  "a11y": "Text is the real content and stays in reading order; the visual is aria-hidden with a live caption; reduced motion swaps states without movement.",
+  "usage": "Write your story as `.mst-step` blocks and call `mount(container)`. An IntersectionObserver rooted on the inner scroller picks the step under the centre line and writes `data-step` on the root; the nine `.mst-bit` shapes get per-step positions from a small layout table in script.js and glide between them with staggered CSS transitions.",
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/sticky-story.jpg"
+ },
+ {
+  "id": "swipe-dismiss",
+  "title": "Swipe to Dismiss",
+  "section": "gestures",
+  "description": "A stack of notifications you flick away left or right. A fast flick or a long drag dismisses with the throw's own momentum; anything short springs back into the stack.",
+  "tags": [
+   "swipe",
+   "dismiss",
+   "velocity",
+   "spring",
+   "stack",
+   "notification",
+   "touch"
+  ],
+  "heavy": false,
+  "stageHeight": 440,
+  "props": [
+   {
+    "name": "data-distance",
+    "default": "0.38",
+    "desc": "Fraction of card width that dismisses on release."
+   },
+   {
+    "name": "data-velocity",
+    "default": "550",
+    "desc": "Release speed (px/s) that dismisses regardless of distance."
+   }
+  ],
+  "a11y": "Top card is focusable; ←/→ or Delete dismiss it; a live region announces what was cleared; reduced motion fades instead of flying.",
+  "usage": "List `.msd-card` items inside `.msd-stack` and call `mount(container)`. The top card follows the pointer horizontally with a little rotation; on release it compares distance and velocity to the thresholds, then either flies off carrying its velocity or springs home. The reset button restacks everything with a stagger.",
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/swipe-dismiss.jpg"
+ },
+ {
+  "id": "tactile-press",
+  "title": "Tactile Press",
+  "section": "gestures",
+  "description": "Press states that feel physical: targets compress to 96% in 80ms, then rebound on a spring when released. Four variants (button, card, icon, list row) each tuned with a different spring.",
+  "tags": [
+   "press",
+   "active",
+   "spring",
+   "micro-interaction",
+   "keyboard",
+   "button"
+  ],
+  "heavy": false,
+  "stageHeight": 440,
+  "props": [
+   {
+    "name": "data-press",
+    "default": "(present)",
+    "desc": "Marks an element as a press target; the script adds data-pressed while held."
+   },
+   {
+    "name": "--mtp-scale",
+    "default": "0.96",
+    "desc": "CSS variable for the pressed scale on any target."
+   },
+   {
+    "name": "--mtp-spring",
+    "default": "var(--ma-spring-bouncy)",
+    "desc": "Release easing for the rebound."
+   }
+  ],
+  "a11y": "Real buttons; Space and Enter show the same press state as pointer; reduced motion swaps the scale for a quick tint.",
+  "usage": "Add `data-press` to any button, link or row inside `.ma-tactile-press` and call `mount(container)`. Pressing is instant (fast ease-out); releasing uses a linear() spring so the element overshoots back to 1. Override `--mtp-scale` or `--mtp-spring` per element to tune feel.",
+  "script": true,
+  "react": true,
+  "usesCore": false,
+  "thumb": "thumbs/tactile-press.jpg"
+ },
+ {
+  "id": "tag-input",
+  "title": "Tag Input",
+  "section": "inputs",
+  "description": "A chip input that feels alive: tags spring in with a blur, siblings glide into place when one leaves (FLIP), duplicates wiggle instead of erroring, and Backspace arms the last chip before removing it.",
+  "tags": [
+   "tags",
+   "chips",
+   "combobox",
+   "autocomplete",
+   "flip",
+   "form"
+  ],
+  "heavy": false,
+  "stageHeight": 460,
+  "props": [
+   {
+    "name": "MAX",
+    "default": "8",
+    "desc": "Tag limit (top of script.js)."
+   },
+   {
+    "name": "SUGGESTIONS",
+    "default": "20 tools",
+    "desc": "[name, category, hue] triples; hue tints the chip dot. Unknown tags get a hashed hue."
+   }
+  ],
+  "a11y": "Input is a combobox (aria-expanded, aria-controls, aria-activedescendant) over a listbox; Arrow keys move, Enter adds, Esc closes; chips are a labelled list with named remove buttons; adds/removes/limits announced via aria-live; animations dropped under reduced motion.",
+  "usage": "Drop in the markup and mount(). Enter or comma commits the typed text or the highlighted suggestion; pasting 'a, b, c' adds all three. Replace SUGGESTIONS with your data (or fetch in renderList) and read the current tags from the [data-tag] chips.",
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/tag-input.jpg"
+ },
+ {
+  "id": "tilt-card",
+  "title": "Tilt Card",
+  "section": "gestures",
+  "description": "A card that leans toward the pointer in true 3D with a specular glare that slides across its surface, then springs back flat. On touch it idles with a slow, gyroscope-free sway.",
+  "tags": [
+   "3d",
+   "perspective",
+   "spring",
+   "glare",
+   "hover",
+   "card"
+  ],
+  "heavy": false,
+  "stageHeight": 440,
+  "props": [
+   {
+    "name": "data-max",
+    "default": "14",
+    "desc": "Maximum tilt in degrees."
+   },
+   {
+    "name": "data-glare",
+    "default": "0.55",
+    "desc": "Glare opacity at full tilt (0–1)."
+   }
+  ],
+  "a11y": "Purely decorative motion on a focusable article; focus tilts it slightly; reduced motion keeps it flat with a static glare.",
+  "usage": "Wrap any content in `.mtc-card` inside `.ma-tilt-card` and call `mount(container)`. Rotation is driven by two damped springs from core.js, the glare by CSS variables (--mtc-gx/--mtc-gy/--mtc-ga), so you can restyle the highlight freely. Tune `data-max` on the card for subtler or wilder tilt.",
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/tilt-card.jpg"
+ },
+ {
+  "id": "timeline",
+  "title": "Scroll Timeline",
+  "section": "data",
+  "description": "A changelog timeline inside its own scroller: the rail fills on a spring as you read, each release lights up as it crosses the midline, and cards blur-rise into place the first time they appear.",
+  "tags": [
+   "timeline",
+   "scroll",
+   "progress",
+   "reveal",
+   "changelog",
+   "intersection-observer"
+  ],
+  "heavy": false,
+  "stageHeight": 460,
+  "props": [
+   {
+    "name": "--rail-x",
+    "default": "132px",
+    "desc": "Horizontal position of the rail (date column width + gutter). Switches to 12px under 560px."
+   },
+   {
+    "name": "reading line",
+    "default": "55%",
+    "desc": "Where in the scroller an item counts as reached (edit 0.55 in script.js)."
+   }
+  ],
+  "a11y": "An ordered list of <time>-stamped entries in a focusable, labelled scroll region, so arrow/Page keys scroll it. All content is in the DOM and readable before it is revealed. Reduced motion shows every card immediately and drops the blur and smooth scrolling.",
+  "usage": "Fill the <ol> with your entries and call mount(root). Progress is computed from the inner scroller, never the window, so it works inside docs pages, modals and panels. Change the gradient on .tl-fill and the node styles to re-theme it.",
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/timeline.jpg"
+ },
+ {
+  "id": "toasts",
+  "title": "Stacking Toasts",
+  "section": "feedback",
+  "description": "Sonner-style notifications that collapse into a neat deck, fan out on hover or focus, pause their timers while you read, and swipe away with momentum. A promise toast morphs its spinner into a check when the work resolves.",
+  "tags": [
+   "toast",
+   "notification",
+   "stack",
+   "swipe",
+   "promise",
+   "sonner",
+   "live-region"
+  ],
+  "heavy": false,
+  "stageHeight": 440,
+  "props": [
+   {
+    "name": "DURATION",
+    "default": "4500ms",
+    "desc": "Auto-dismiss time; paused while the stack is hovered, focused, swiped or offscreen."
+   },
+   {
+    "name": "VISIBLE / MAX",
+    "default": "3 / 5",
+    "desc": "Toasts shown in the collapsed deck / kept at most."
+   },
+   {
+    "name": "data-type",
+    "default": "success",
+    "desc": "success | error | info | loading on each toast."
+   }
+  ],
+  "a11y": "Toasts sit in a labelled region; messages are announced through separate polite and assertive (errors) live regions so nothing is read twice. Each toast has a labelled dismiss button; Esc or Delete dismisses the focused toast and focus moves to the next one. Tabbing in expands the stack and pauses timers. Reduced motion fades instead of sliding.",
+  "usage": "Call mount(root), then trigger add('success' | 'error' | 'info' | 'promise'). Stack layout is one function: collapsed toasts take the front toast's height and step back 14px and 5.5% scale each; expanded toasts stack by their real heights. Swipe uses the independent CSS translate property so it never fights the stack transform.",
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/toasts.jpg"
+ },
+ {
+  "id": "toggle-switch",
+  "title": "Tactile Toggle Switch",
+  "section": "inputs",
+  "description": "Switches with a thumb that springs across with a little overshoot and squishes wider while pressed, like a real elastic button. Comes in three sizes, a tint variant and a sun/moon icon thumb.",
+  "tags": [
+   "switch",
+   "toggle",
+   "spring",
+   "squish",
+   "settings",
+   "form"
+  ],
+  "heavy": false,
+  "stageHeight": 460,
+  "props": [
+   {
+    "name": "--w / --h / --p",
+    "default": "44px / 26px / 3px",
+    "desc": "Track width, height and thumb inset; thumb size is derived."
+   },
+   {
+    "name": "--squish",
+    "default": "1.32",
+    "desc": "How much wider the thumb gets while pressed."
+   },
+   {
+    "name": "--on",
+    "default": "var(--ma-brand)",
+    "desc": "Track colour when on."
+   },
+   {
+    "name": "class mts-sm | mts-lg | mts-icons",
+    "default": "-",
+    "desc": "Size and icon-thumb variants."
+   }
+  ],
+  "a11y": "<button role=switch> with aria-checked, named by a real <label for> (clicking the text toggles too) and described by its help text; Space/Enter toggle and also show the squish; disabled uses the native attribute; spring shortens to a plain ease under reduced motion.",
+  "usage": "Use the button markup and mount the script (it only flips aria-checked and updates the count) — all motion is CSS keyed off [aria-checked]. Resize with --w/--h/--p, recolour with --on; in a form, mirror aria-checked into a hidden input.",
+  "script": true,
+  "react": true,
+  "usesCore": false,
+  "thumb": "thumbs/toggle-switch.jpg"
+ },
+ {
+  "id": "tooltip-popover",
+  "title": "Tooltips & Popover",
+  "section": "overlays",
+  "description": "Tooltips that wait a beat on first hover, then glide instantly between neighbours as a warm group; they spring out from the side of their anchor and flip to stay inside the stage. Plus a click popover with an arrow that tracks its trigger.",
+  "tags": [
+   "tooltip",
+   "popover",
+   "positioning",
+   "flip",
+   "delay-group",
+   "spring",
+   "toolbar"
+  ],
+  "heavy": false,
+  "stageHeight": 440,
+  "props": [
+   {
+    "name": "data-tip",
+    "default": "—",
+    "desc": "Tooltip text on any anchor."
+   },
+   {
+    "name": "data-kbd",
+    "default": "—",
+    "desc": "Optional shortcut shown in a key cap."
+   },
+   {
+    "name": "data-side",
+    "default": "top",
+    "desc": "Preferred side; flips to the opposite, then the cross axis, if it would leave the stage."
+   },
+   {
+    "name": "OPEN_DELAY / WARM_MS",
+    "default": "500 / 400 ms",
+    "desc": "First-show delay and how long the group stays warm after hiding."
+   }
+  ],
+  "a11y": "role=tooltip linked by aria-describedby while visible; shown on hover and on keyboard focus (focus-visible), hidden on blur and Esc. The toolbar uses roving tabindex with Arrow/Home/End. The popover is a labelled non-modal dialog with aria-expanded/aria-controls on its trigger; focus moves into it, Esc or outside click closes it, and Esc returns focus. Reduced motion uses a short fade and no glide.",
+  "usage": "Add data-tip to anything and call mount(root). Floating elements are positioned inside the component root with one place() function (preferred side → opposite → cross axis, then clamped), which also returns the arrow offset and a transform-origin so the spring grows out of the anchor.",
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/tooltip-popover.jpg"
+ },
+ {
+  "id": "type-scale",
+  "title": "Fluid Type Scale",
+  "section": "foundations",
+  "description": "A display-to-caption specimen sized with clamp() and container query units, so it scales with its box rather than the window. Includes a variable-font axis playground and a tabular-numerals counter that never jitters.",
+  "tags": [
+   "typography",
+   "clamp",
+   "container-queries",
+   "cqi",
+   "variable-font",
+   "tabular-nums"
+  ],
+  "heavy": false,
+  "stageHeight": 560,
+  "props": [
+   {
+    "name": "container-type",
+    "default": "inline-size",
+    "desc": "Set on the specimen wrapper; every step's clamp() uses cqi, so the scale follows the container."
+   },
+   {
+    "name": "--wght / --wdth / --slnt / --opsz",
+    "default": "560 / 100 / 0 / 32",
+    "desc": "Axis values fed into font-variation-settings on the playground word."
+   }
+  ],
+  "a11y": "Native range inputs with labels; axis chips state whether the system font really supports each axis. The counter is aria-live=off and stops with reduced motion.",
+  "usage": "Give any wrapper container-type: inline-size and size text with clamp(min, rem + Ncqi, max): headings scale smoothly inside cards, sidebars and modals, not just with the viewport. Uses only the system font stack. Axis chips say 'live' where the platform font is variable (e.g. San Francisco on Apple devices), otherwise the setting degrades to stepped weights and synthetic oblique. Use font-variant-numeric: tabular-nums on any number that changes.",
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/type-scale.jpg"
+ },
+ {
+  "id": "ui-sounds",
+  "title": "UI Sounds",
+  "section": "sound",
+  "description": "Six interface sounds synthesized live with Web Audio (no files): click, hover tick, toggle pop, success chime, error buzz and swipe whoosh. Strictly opt-in behind a master switch that defaults to off.",
+  "tags": [
+   "sound",
+   "audio",
+   "web-audio",
+   "sfx",
+   "feedback",
+   "haptics",
+   "opt-in"
+  ],
+  "heavy": false,
+  "stageHeight": 420,
+  "props": [
+   {
+    "name": "master gain",
+    "default": "0.55",
+    "desc": "Overall level, through a soft compressor."
+   },
+   {
+    "name": "data-sound",
+    "default": "click | tick | pop | success | error | whoosh",
+    "desc": "Which synth patch a pad plays."
+   }
+  ],
+  "a11y": "Sound is off by default and the master is a role=switch; the AudioContext is only created on that gesture and closed on unmount; pads describe the state via aria-describedby; muted presses give a visual nudge; never the only feedback channel.",
+  "usage": "Call createSynth() from a user gesture and keep the returned object; synth.play('success') schedules a few oscillator/noise nodes a few ms ahead and lets them garbage-collect. Keep UI sounds short (15–400ms), quiet, and always behind a user setting; suspend the context when sound is off.",
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/ui-sounds.jpg"
+ },
+ {
+  "id": "variable-wave",
+  "title": "Variable Weight Wave",
+  "section": "text",
+  "description": "Letters swell from hairline to heavy as the pointer passes, with a smooth gaussian falloff so the weight ripples through the word like a lens. On touch it becomes a slow travelling wave.",
+  "tags": [
+   "typography",
+   "variable font",
+   "font-weight",
+   "hover",
+   "wave",
+   "proximity"
+  ],
+  "heavy": false,
+  "stageHeight": 420,
+  "props": [
+   {
+    "name": "data-min",
+    "default": "200",
+    "desc": "Resting weight (wght axis)."
+   },
+   {
+    "name": "data-max",
+    "default": "900",
+    "desc": "Peak weight under the pointer."
+   },
+   {
+    "name": "data-radius",
+    "default": "150",
+    "desc": "Falloff radius in px around the pointer."
+   }
+  ],
+  "a11y": "The text element keeps an aria-label with the full phrase and each letter span is aria-hidden; reduced motion disables the wave and pointer tracking, leaving static text.",
+  "usage": "Add `data-variable-wave` to a heading and call `mount(container)`. It sets both `font-variation-settings: 'wght'` and `font-weight` per letter, and adds a hair of `-webkit-text-stroke` so the swell stays smooth even on static (non-variable) fonts. Use a variable font such as Inter Variable for the best result; letters ease toward their targets in one rAF loop that sleeps off-screen.",
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/variable-wave.jpg"
+ },
+ {
+  "id": "velocity-marquee",
+  "title": "Velocity Marquee",
+  "section": "scroll",
+  "description": "Infinite marquee rows that idle slowly, then surge and skew with the speed of your scroll and flip direction when you scroll back. Hovering a row eases it almost to a stop.",
+  "tags": [
+   "marquee",
+   "velocity",
+   "skew",
+   "scroll",
+   "infinite",
+   "ticker"
+  ],
+  "heavy": false,
+  "stageHeight": 440,
+  "props": [
+   {
+    "name": "data-speed",
+    "default": "40 / -60 / 30",
+    "desc": "Per-row idle speed in px/s; negative runs the other way."
+   },
+   {
+    "name": "data-boost",
+    "default": "0.006",
+    "desc": "How strongly scroll velocity multiplies speed."
+   },
+   {
+    "name": "data-skew",
+    "default": "10",
+    "desc": "Maximum skew in degrees at high velocity."
+   }
+  ],
+  "a11y": "Text is duplicated with aria-hidden copies so screen readers read it once; the loop pauses offscreen; reduced motion stops idle drift and skew and only follows scroll.",
+  "usage": "Each `.mvm-row` holds one `.mvm-group` of content; the script clones it to fill the row, then advances a single translate per row in a rAF loop. Velocity comes from the inner scroller and is smoothed, so the surge and skew decay naturally. The scroller quietly recentres near its ends so it never runs out.",
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/velocity-marquee.jpg"
+ },
+ {
+  "id": "view-transitions",
+  "title": "View Transitions",
+  "section": "transitions",
+  "description": "Album tiles that morph into a detail layout: the cover and title fly to their new positions as shared elements using the View Transitions API, with a FLIP fallback where it isn't supported.",
+  "tags": [
+   "view-transitions",
+   "shared-element",
+   "morph",
+   "startViewTransition",
+   "flip",
+   "detail"
+  ],
+  "heavy": false,
+  "stageHeight": 480,
+  "props": [
+   {
+    "name": "data-duration",
+    "default": "520",
+    "desc": "Morph duration in ms (applied to the transition's pseudo-element animations)."
+   }
+  ],
+  "a11y": "Tiles are buttons; focus moves to Back on open and returns to the tile on close; Esc goes back; reduced motion swaps views instantly.",
+  "usage": "Call `mount(container)`. On click the script gives the tile's cover and title unique `view-transition-name`s, calls `document.startViewTransition()` to swap views, and hands the names to the detail elements inside the update callback so the browser morphs them. Names are generated per mount and cleared afterwards, so several instances never collide. Without the API it measures both layouts and runs a WAAPI FLIP instead.",
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/view-transitions.jpg"
+ },
+ {
+  "id": "wave-dividers",
+  "title": "Living Section Dividers",
+  "section": "backgrounds",
+  "description": "Section dividers that never sit still: layered sine swells, drifting blob drips and slow-shifting peaks, each generated as an SVG path every frame and filled with the next section's colour so the seam disappears.",
+  "tags": [
+   "svg",
+   "divider",
+   "wave",
+   "blob",
+   "section",
+   "background"
+  ],
+  "heavy": false,
+  "stageHeight": 480,
+  "props": [
+   {
+    "name": "data-divider",
+    "default": "layers",
+    "desc": "layers | drips | peaks — the generator used for that <svg>."
+   },
+   {
+    "name": "data-speed",
+    "default": "1",
+    "desc": "Time multiplier for a divider (0.5 = lazier swell)."
+   },
+   {
+    "name": "--wd-next",
+    "default": "var(--ma-surface)",
+    "desc": "Fill colour; set it to the background of the section below."
+   }
+  ],
+  "a11y": "Dividers are decorative SVGs (aria-hidden); a Pause toggle stops the motion; reduced motion renders a single still frame; the loop stops whenever the stage is off-screen.",
+  "usage": "Put an `<svg class=\"wd-div\" data-divider=\"layers\" viewBox=\"0 0 1000 100\" preserveAspectRatio=\"none\">` at the bottom of a section and set `--wd-next` to the colour of the section that follows. `mount(container)` regenerates each path from a few summed sines or gaussian bumps per frame — no SMIL, no path libraries, and the shapes stay smooth at any width.",
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/wave-dividers.jpg"
+ }
+]

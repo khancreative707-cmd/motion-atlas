@@ -1,0 +1,49 @@
+<div class="ma-tooltip-popover">
+  <button type="button" class="tp-edge tp-edge-tl" data-tip="Wants the top, flips below at the edge" data-side="top">Top edge</button>
+  <button type="button" class="tp-edge tp-edge-r" data-tip="Wants the right, flips left" data-side="right">Right edge</button>
+  <button type="button" class="tp-edge tp-edge-bl" data-tip="Wants the bottom, flips above" data-side="bottom">Bottom edge</button>
+
+  <div class="tp-doc">
+    <div class="tp-toolbar" role="toolbar" aria-label="Formatting">
+      <button type="button" class="tp-tool" aria-label="Bold" data-tip="Bold" data-kbd="⌘B"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M4.5 3h4a2.5 2.5 0 0 1 0 5h-4zM4.5 8h4.8a2.5 2.5 0 0 1 0 5H4.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="tp-tool" aria-label="Italic" data-tip="Italic" data-kbd="⌘I" tabindex="-1"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M7 3h5M4 13h5M10 3L6 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+      <button type="button" class="tp-tool" aria-label="Link" data-tip="Insert link" data-kbd="⌘K" tabindex="-1"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M7 9a3 3 0 0 0 4.2.2l2-2a3 3 0 0 0-4.2-4.2l-.8.8M9 7a3 3 0 0 0-4.2-.2l-2 2A3 3 0 0 0 7 13l.8-.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+      <button type="button" class="tp-tool" aria-label="Comment" data-tip="Add comment" data-kbd="⌥⌘M" tabindex="-1"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M3 4.5A1.5 1.5 0 0 1 4.5 3h7A1.5 1.5 0 0 1 13 4.5v5a1.5 1.5 0 0 1-1.5 1.5H7l-3 2.5V11h.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+      <span class="tp-sep" aria-hidden="true"></span>
+      <button type="button" class="tp-share" aria-haspopup="dialog" aria-expanded="false" aria-controls="tp-pop" tabindex="-1">
+        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 10V2.5M5 5.5l3-3 3 3M3.5 9v3A1.5 1.5 0 0 0 5 13.5h6a1.5 1.5 0 0 0 1.5-1.5V9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Share
+      </button>
+    </div>
+    <div class="tp-body">
+      <h3 class="tp-h">Untitled draft</h3>
+      <p class="tp-p">Hover the toolbar slowly: the first tooltip waits a beat. Then sweep across: the rest appear instantly and glide between buttons, because the group is already warm.</p>
+      <p class="tp-p tp-dim">Tab into the toolbar and use the arrow keys — tooltips follow focus too.</p>
+    </div>
+  </div>
+
+  <div class="tp-layer">
+    <div class="tp-tip" role="tooltip" id="tp-tip" data-side="top" hidden>
+      <div class="tp-tip-inner"><span class="tp-tip-t"></span><kbd class="tp-kbd"></kbd><span class="tp-arrow" aria-hidden="true"></span></div>
+    </div>
+    <div class="tp-pop" id="tp-pop" role="dialog" aria-labelledby="tp-pop-title" data-side="bottom" hidden>
+      <div class="tp-pop-inner">
+        <span class="tp-arrow" aria-hidden="true"></span>
+        <h4 class="tp-pop-title" id="tp-pop-title">Share draft</h4>
+        <div class="tp-link">
+          <label class="tp-sr" for="tp-link-input">Link</label>
+          <input id="tp-link-input" class="tp-link-input" readonly value="atlas.dev/d/7f3k-draft">
+          <button type="button" class="tp-copy">Copy</button>
+        </div>
+        <div class="tp-row">
+          <span id="tp-sw-label">Anyone with the link can view</span>
+          <button type="button" class="tp-switch" role="switch" aria-checked="true" aria-labelledby="tp-sw-label"><span></span></button>
+        </div>
+        <div class="tp-people">
+          <span class="tp-av" style="--h:268" aria-hidden="true">AL</span><span class="tp-av" style="--h:190" aria-hidden="true">GH</span><span class="tp-av" style="--h:340" aria-hidden="true">KJ</span>
+          <span class="tp-people-t">3 people have access</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

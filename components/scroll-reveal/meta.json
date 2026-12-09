@@ -1,0 +1,16 @@
+{
+  "id": "scroll-reveal",
+  "title": "Scroll Reveal",
+  "section": "scroll",
+  "description": "Content that arrives as it scrolls into view, in four flavours: blur-in, slide-up, clip-path wipe and scale, each staggered so a row lands like a sentence instead of a slab.",
+  "tags": ["reveal", "intersection-observer", "stagger", "blur", "clip-path", "scroll"],
+  "heavy": false,
+  "stageHeight": 440,
+  "props": [
+    {"name": "data-reveal", "default": "blur | up | wipe | scale", "desc": "Which entrance an element uses."},
+    {"name": "--i", "default": "0", "desc": "Stagger index; each step adds 70ms of delay."},
+    {"name": "data-once", "default": "(absent)", "desc": "Add on the root to reveal only once instead of re-arming when items leave below."}
+  ],
+  "a11y": "Content is fully visible without JS (hidden states only apply once mounted); reduced motion turns every variant into a short opacity fade.",
+  "usage": "Add `data-reveal=\"…\"` and an optional `--i` to any element inside `.ma-scroll-reveal`, then call `mount(container)`. Wrap a row in `data-reveal-group` to trigger it together (needed for clip-path items, which have no visible area to intersect). An IntersectionObserver rooted on the inner scroller toggles `.is-in`; all motion is CSS transitions, so tweak durations and distances in style.css."
+}

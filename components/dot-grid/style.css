@@ -1,0 +1,12 @@
+.ma-dot-grid { position: relative; min-height: 440px; height: 100%; overflow: hidden; isolation: isolate; color: var(--ma-fg); font-family: var(--ma-font-sans); touch-action: manipulation;
+  background: radial-gradient(70% 60% at 50% 50%, var(--ma-brand-soft), transparent 75%), var(--ma-canvas); }
+.ma-dot-grid .dg-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+  -webkit-mask-image: radial-gradient(120% 95% at 50% 50%, #000 55%, transparent 100%); mask-image: radial-gradient(120% 95% at 50% 50%, #000 55%, transparent 100%); }
+.ma-dot-grid .dg-overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 24px; pointer-events: none; text-align: center; }
+.ma-dot-grid .dg-pill { position: absolute; top: 18px; left: 18px; display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: var(--ma-radius-pill); font: 500 12px/1 var(--ma-font-mono); color: var(--ma-fg-muted);
+  background: color-mix(in oklch, var(--ma-elevated) 70%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: inset 0 0 0 1px var(--ma-border), var(--ma-highlight); font-variant-numeric: tabular-nums; }
+.ma-dot-grid .dg-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ma-brand); box-shadow: 0 0 10px var(--ma-brand); }
+.ma-dot-grid .dg-title { margin: 0; font: 650 clamp(2rem, 1.2rem + 3.6vw, 3.8rem)/1 var(--ma-font-display); letter-spacing: -0.045em; text-shadow: 0 2px 30px var(--ma-canvas), 0 0 2px var(--ma-canvas); }
+.ma-dot-grid .dg-hint { margin: 0; font-size: 13px; color: var(--ma-fg-muted); text-shadow: 0 0 12px var(--ma-canvas); }
+.ma-dot-grid .dg-touch { display: none; }
+@media (hover: none) { .ma-dot-grid .dg-touch { display: inline; } .ma-dot-grid .dg-fine { display: none; } }

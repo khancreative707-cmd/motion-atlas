@@ -1,0 +1,38 @@
+.ma-film-grain { --grain: 0.5; min-height: 440px; padding: clamp(14px, 3vw, 28px); display: flex; flex-direction: column; gap: 16px; justify-content: center; background: var(--ma-canvas); }
+.ma-film-grain .mfg-scene { position: relative; margin: 0; flex: 1; min-height: 300px; border-radius: var(--ma-radius-lg); overflow: hidden; isolation: isolate; box-shadow: var(--ma-shadow-lg), 0 0 0 1px var(--ma-border); background: oklch(0.2 0.03 30); }
+.ma-film-grain .mfg-sky { position: absolute; inset: 0; background: linear-gradient(180deg, oklch(0.32 0.08 280) 0%, oklch(0.55 0.14 330) 38%, oklch(0.78 0.14 55) 62%, oklch(0.62 0.12 40) 100%); }
+.ma-film-grain .mfg-sun { position: absolute; left: 58%; top: 34%; width: clamp(80px, 16vw, 150px); aspect-ratio: 1; border-radius: 50%; transform: translate(-50%, -50%); background: radial-gradient(circle, oklch(0.98 0.05 85) 0 38%, oklch(0.9 0.12 70 / 0.6) 50%, transparent 72%); filter: blur(1px); }
+.ma-film-grain .mfg-dunes { position: absolute; inset: auto 0 0 0; width: 100%; height: 62%; }
+.ma-film-grain .mfg-bar { position: absolute; left: 0; right: 0; height: 11%; background: oklch(0.08 0 0); z-index: 3; display: flex; justify-content: space-between; align-items: center; padding: 0 16px; font: 500 10px/1 var(--ma-font-mono); letter-spacing: 0.14em; color: oklch(0.75 0 0 / 0.7); }
+.ma-film-grain .mfg-bar-top { top: 0; } .ma-film-grain .mfg-bar-bottom { bottom: 0; }
+.ma-film-grain .mfg-rec { color: oklch(0.72 0.18 25); }
+.ma-film-grain .mfg-sub { position: absolute; z-index: 3; left: 50%; bottom: 16%; transform: translateX(-50%); width: max-content; max-width: 86%; text-align: center; font: 500 clamp(13px, 2vw, 17px)/1.35 var(--ma-font-sans); color: oklch(0.97 0.02 90); text-shadow: 0 1px 2px oklch(0 0 0 / 0.8), 0 0 18px oklch(0 0 0 / 0.5); }
+/* the grain: SVG feTurbulence tile, oversized and jittered in hard steps (a new "frame" every 1/12s) */
+.ma-film-grain .mfg-grain { position: absolute; inset: -60%; z-index: 4; pointer-events: none; opacity: calc(var(--grain) * 0.95); mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 2.2 -.6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  animation: ma-film-grain-jitter 0.66s steps(8) infinite; will-change: transform; }
+.ma-film-grain.is-static .mfg-grain { animation: none; }
+.ma-film-grain .mfg-vignette { position: absolute; inset: 0; z-index: 2; pointer-events: none; background: radial-gradient(120% 90% at 50% 45%, transparent 55%, oklch(0 0 0 / 0.55)); animation: ma-film-grain-flicker 3.2s steps(12) infinite; }
+.ma-film-grain.is-static .mfg-vignette { animation: none; }
+@keyframes ma-film-grain-jitter {
+  0% { transform: translate(0, 0); } 12% { transform: translate(-7%, 4%); } 25% { transform: translate(5%, -9%); } 37% { transform: translate(-11%, -3%); }
+  50% { transform: translate(8%, 7%); } 62% { transform: translate(-3%, 11%); } 75% { transform: translate(10%, -4%); } 87% { transform: translate(-6%, -10%); } 100% { transform: translate(0, 0); } }
+@keyframes ma-film-grain-flicker { 0%, 100% { opacity: 1; } 30% { opacity: 0.9; } 55% { opacity: 1; } 70% { opacity: 0.94; } }
+/* controls */
+.ma-film-grain .mfg-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; }
+.ma-film-grain .mfg-slider { display: flex; align-items: center; gap: 12px; flex: 1 1 220px; max-width: 420px; font: 500 var(--ma-text-sm)/1 var(--ma-font-sans); color: var(--ma-fg-muted); }
+.ma-film-grain .mfg-slider output { font: 500 var(--ma-text-xs)/1 var(--ma-font-mono); color: var(--ma-fg-subtle); min-width: 4ch; text-align: right; font-variant-numeric: tabular-nums; }
+.ma-film-grain input[type="range"] { flex: 1; appearance: none; -webkit-appearance: none; height: 4px; border-radius: 99px; background: linear-gradient(90deg, var(--ma-brand) calc(var(--grain) * 100%), var(--ma-border-strong) 0); outline: none; cursor: pointer; }
+.ma-film-grain input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%; background: var(--ma-fg); box-shadow: 0 0 0 4px var(--ma-brand-soft), var(--ma-shadow-sm); transition: transform var(--ma-dur-fast) var(--ma-ease-out); }
+.ma-film-grain input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.2); }
+.ma-film-grain input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border: 0; border-radius: 50%; background: var(--ma-fg); box-shadow: 0 0 0 4px var(--ma-brand-soft); }
+.ma-film-grain input[type="range"]:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 6px; }
+.ma-film-grain .mfg-seg { display: inline-flex; padding: 3px; gap: 2px; border-radius: var(--ma-radius-pill); background: var(--ma-surface); border: 1px solid var(--ma-border); box-shadow: var(--ma-highlight); }
+.ma-film-grain .mfg-seg button { border: 0; cursor: pointer; padding: 7px 14px; border-radius: var(--ma-radius-pill); font: 500 var(--ma-text-xs)/1 var(--ma-font-sans); color: var(--ma-fg-muted); background: transparent; transition: background var(--ma-dur-base) var(--ma-ease-out), color var(--ma-dur-base) var(--ma-ease-out); }
+.ma-film-grain .mfg-seg button[aria-pressed="true"] { background: var(--ma-elevated); color: var(--ma-fg); box-shadow: var(--ma-shadow-sm), var(--ma-highlight); }
+.ma-film-grain .mfg-seg button:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 1px; }
+/* static grain utility: add .mfg-static-grain to anything positioned */
+.ma-film-grain .mfg-static-grain { position: relative; isolation: isolate; }
+.ma-film-grain .mfg-static-grain::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background-image: var(--ma-noise); opacity: 0.12; mix-blend-mode: overlay; }
+@media (prefers-reduced-motion: reduce) { .ma-film-grain .mfg-grain, .ma-film-grain .mfg-vignette { animation: none; } }
+html[data-motion="reduced"] .ma-film-grain .mfg-grain, html[data-motion="reduced"] .ma-film-grain .mfg-vignette { animation: none; }

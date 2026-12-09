@@ -1,0 +1,15 @@
+{
+  "id": "type-scale",
+  "title": "Fluid Type Scale",
+  "section": "foundations",
+  "description": "A display-to-caption specimen sized with clamp() and container query units, so it scales with its box rather than the window. Includes a variable-font axis playground and a tabular-numerals counter that never jitters.",
+  "tags": ["typography", "clamp", "container-queries", "cqi", "variable-font", "tabular-nums"],
+  "heavy": false,
+  "stageHeight": 560,
+  "props": [
+    {"name": "container-type", "default": "inline-size", "desc": "Set on the specimen wrapper; every step's clamp() uses cqi, so the scale follows the container."},
+    {"name": "--wght / --wdth / --slnt / --opsz", "default": "560 / 100 / 0 / 32", "desc": "Axis values fed into font-variation-settings on the playground word."}
+  ],
+  "a11y": "Native range inputs with labels; axis chips state whether the system font really supports each axis. The counter is aria-live=off and stops with reduced motion.",
+  "usage": "Give any wrapper container-type: inline-size and size text with clamp(min, rem + Ncqi, max): headings scale smoothly inside cards, sidebars and modals, not just with the viewport. Uses only the system font stack. Axis chips say 'live' where the platform font is variable (e.g. San Francisco on Apple devices), otherwise the setting degrades to stepped weights and synthetic oblique. Use font-variant-numeric: tabular-nums on any number that changes."
+}

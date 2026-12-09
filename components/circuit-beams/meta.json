@@ -1,0 +1,16 @@
+{
+  "id": "circuit-beams",
+  "title": "Circuit Beams",
+  "section": "backgrounds",
+  "description": "Integration nodes wired to a central hub by hairline circuit traces, with gradient light pulses racing along each path. Traces are routed from the real node positions, so the board re-wires itself cleanly at any width.",
+  "tags": ["svg", "beams", "circuit", "integrations", "stroke-dashoffset", "gradient", "hero"],
+  "heavy": false,
+  "stageHeight": 440,
+  "props": [
+    {"name": "data-node", "default": "", "desc": "Marks an element as a node; the script routes a trace from it to [data-hub]."},
+    {"name": "data-flow", "default": "in", "desc": "in | out — direction the pulse travels on that node's trace."},
+    {"name": "data-dur", "default": "3", "desc": "Seconds for one pulse to cross its trace."}
+  ],
+  "a11y": "Traces and pulses are a decorative aria-hidden SVG; nodes are labelled list items; reduced motion hides the moving pulses and leaves tinted static traces.",
+  "usage": "Position any number of `[data-node]` elements and one `[data-hub]` inside the root, then call `mount(container)`. A ResizeObserver measures them and writes orthogonal traces with rounded corners; each pulse is a `pathLength=1` stroke whose dashoffset is animated purely in CSS, with a long dim tail and a short bright head sharing one timeline."
+}

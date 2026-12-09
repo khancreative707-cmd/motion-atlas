@@ -1,0 +1,58 @@
+.ma-lightbox { position: relative; container-type: inline-size; min-height: 460px; padding: 28px; box-sizing: border-box; display: grid; place-items: center; overflow: hidden; font-family: var(--ma-font-sans); color: var(--ma-fg); }
+.ma-lightbox *, .ma-lightbox *::before, .ma-lightbox *::after { box-sizing: border-box; }
+.ma-lightbox .lb-grid { list-style: none; margin: 0; padding: 0; width: min(100%, 900px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.ma-lightbox .lb-thumb { all: unset; position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; border-radius: var(--ma-radius-md); overflow: hidden; cursor: zoom-in; box-shadow: var(--ma-shadow-md), 0 0 0 1px var(--ma-border); transition: transform var(--ma-dur-base) var(--ma-ease-out), box-shadow var(--ma-dur-base) var(--ma-ease-out); }
+.ma-lightbox .lb-thumb:hover { transform: translateY(-2px); box-shadow: var(--ma-shadow-lg), 0 0 0 1px var(--ma-border-strong); }
+.ma-lightbox .lb-thumb:active { transform: scale(0.98); }
+.ma-lightbox .lb-thumb:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 3px; }
+.ma-lightbox .lb-thumb.is-hidden { visibility: hidden; }
+.ma-lightbox .lb-thumb .lb-art { position: absolute; inset: 0; transition: transform var(--ma-dur-slower) var(--ma-ease-out); }
+.ma-lightbox .lb-thumb:hover .lb-art { transform: scale(1.05); }
+.ma-lightbox .lb-thumb-cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 22px 10px 8px; font-size: 12px; font-weight: 600; color: #fff; background: linear-gradient(transparent, oklch(0 0 0 / 0.55)); opacity: 0; transform: translateY(4px); transition: opacity var(--ma-dur-base) var(--ma-ease-out), transform var(--ma-dur-base) var(--ma-ease-out); }
+.ma-lightbox .lb-thumb:hover .lb-thumb-cap, .ma-lightbox .lb-thumb:focus-visible .lb-thumb-cap { opacity: 1; transform: none; }
+
+/* generated art (all gradient, scales to any size) */
+.ma-lightbox .lb-art { display: block; background-color: oklch(0.2 0.03 270); }
+.ma-lightbox .lb-art::after { content: ""; position: absolute; inset: 0; background-image: var(--ma-noise); opacity: 0.12; mix-blend-mode: overlay; pointer-events: none; }
+.ma-lightbox .lb-art-0 { background: radial-gradient(130% 55% at 20% 108%, oklch(0.45 0.12 40) 60%, transparent 60.5%), radial-gradient(120% 50% at 85% 100%, oklch(0.58 0.15 45) 60%, transparent 60.5%), radial-gradient(140% 60% at 45% 95%, oklch(0.7 0.15 55) 55%, transparent 55.5%), radial-gradient(circle at 70% 38%, oklch(0.95 0.1 85) 0 6%, transparent 6.5%), linear-gradient(180deg, oklch(0.42 0.12 300), oklch(0.72 0.14 40)); }
+.ma-lightbox .lb-art-1 { background: radial-gradient(circle at 34% 34%, oklch(1 0 0 / 0.9) 0 2%, transparent 7%), radial-gradient(circle at 40% 42%, oklch(0.78 0.15 200) 0, oklch(0.45 0.15 260) 18%, transparent 18.5%), radial-gradient(circle at 66% 60%, oklch(1 0 0 / 0.8) 0 1.5%, transparent 5%), radial-gradient(circle at 70% 66%, oklch(0.8 0.16 340) 0, oklch(0.45 0.18 310) 13%, transparent 13.5%), radial-gradient(circle at 50% 120%, oklch(0.35 0.08 280), oklch(0.16 0.03 270) 70%); }
+.ma-lightbox .lb-art-2 { background: radial-gradient(1.5px 1.5px at 20% 20%, #fff, transparent), radial-gradient(1px 1px at 70% 12%, #fff, transparent), radial-gradient(1px 1px at 85% 40%, #fff, transparent), radial-gradient(1.5px 1.5px at 45% 8%, #fff, transparent), radial-gradient(55% 34% at 22% 104%, oklch(0.13 0.02 260) 97%, transparent 100%), radial-gradient(70% 40% at 78% 108%, oklch(0.1 0.02 260) 97%, transparent 100%), radial-gradient(70% 28% at 38% 34%, oklch(0.8 0.18 150 / 0.7), transparent 70%), radial-gradient(40% 50% at 30% 40%, oklch(0.75 0.17 170 / 0.45), transparent 70%), radial-gradient(45% 30% at 68% 26%, oklch(0.68 0.18 300 / 0.55), transparent 70%), linear-gradient(180deg, oklch(0.14 0.04 260), oklch(0.24 0.06 220)) }
+.ma-lightbox .lb-art-3 { background: radial-gradient(30% 6% at 50% 56%, oklch(0.97 0.06 85 / 0.7), transparent 70%), radial-gradient(circle at 50% 42%, oklch(0.98 0.05 90) 0 5%, oklch(0.93 0.08 75 / 0.5) 8%, transparent 26%), linear-gradient(180deg, oklch(0.86 0.05 70) 0, oklch(0.82 0.07 50) 50%, oklch(0.66 0.06 220) 50.3%, oklch(0.4 0.07 235) 100%); }
+.ma-lightbox .lb-art-4 { background: radial-gradient(18% 18% at 50% 50%, oklch(0.95 0.1 80), transparent 70%), radial-gradient(34% 46% at 32% 40%, oklch(0.7 0.2 340 / 0.85), transparent 70%), radial-gradient(34% 46% at 68% 58%, oklch(0.62 0.22 310 / 0.85), transparent 70%), radial-gradient(46% 32% at 56% 26%, oklch(0.74 0.17 15 / 0.75), transparent 70%), radial-gradient(46% 32% at 44% 76%, oklch(0.58 0.2 285 / 0.75), transparent 70%), radial-gradient(80% 80% at 50% 50%, oklch(0.24 0.08 320), oklch(0.12 0.03 300)) }
+.ma-lightbox .lb-art-5 { background: linear-gradient(180deg, transparent 55%, oklch(0.18 0.08 300) 55%), repeating-linear-gradient(90deg, oklch(0.75 0.2 330 / 0.6) 0 1px, transparent 1px 32px), radial-gradient(circle at 50% 55%, oklch(0.9 0.16 70) 0 16%, oklch(0.7 0.22 20) 16.5% 17%, transparent 30%), linear-gradient(180deg, oklch(0.22 0.1 290), oklch(0.5 0.22 340) 55%); }
+.ma-lightbox .lb-art-6 { background: repeating-linear-gradient(90deg, oklch(0.15 0.03 265) 0 4px, transparent 4px 9px) 4% 100% / 13% 52% no-repeat, repeating-linear-gradient(90deg, oklch(0.15 0.03 265) 0 4px, transparent 4px 9px) 19% 100% / 11% 72% no-repeat, repeating-linear-gradient(90deg, oklch(0.15 0.03 265) 0 4px, transparent 4px 9px) 33% 100% / 16% 44% no-repeat, repeating-linear-gradient(90deg, oklch(0.15 0.03 265) 0 4px, transparent 4px 9px) 52% 100% / 12% 84% no-repeat, repeating-linear-gradient(90deg, oklch(0.15 0.03 265) 0 4px, transparent 4px 9px) 67% 100% / 14% 58% no-repeat, repeating-linear-gradient(90deg, oklch(0.15 0.03 265) 0 4px, transparent 4px 9px) 84% 100% / 12% 40% no-repeat, repeating-linear-gradient(0deg, oklch(0.86 0.13 85 / 0.7) 0 3px, oklch(0.15 0.03 265) 3px 9px) 4% 100% / 13% 52% no-repeat, repeating-linear-gradient(0deg, oklch(0.86 0.13 85 / 0.7) 0 3px, oklch(0.15 0.03 265) 3px 9px) 19% 100% / 11% 72% no-repeat, repeating-linear-gradient(0deg, oklch(0.86 0.13 85 / 0.7) 0 3px, oklch(0.15 0.03 265) 3px 9px) 33% 100% / 16% 44% no-repeat, repeating-linear-gradient(0deg, oklch(0.86 0.13 85 / 0.7) 0 3px, oklch(0.15 0.03 265) 3px 9px) 52% 100% / 12% 84% no-repeat, repeating-linear-gradient(0deg, oklch(0.86 0.13 85 / 0.7) 0 3px, oklch(0.15 0.03 265) 3px 9px) 67% 100% / 14% 58% no-repeat, repeating-linear-gradient(0deg, oklch(0.86 0.13 85 / 0.7) 0 3px, oklch(0.15 0.03 265) 3px 9px) 84% 100% / 12% 40% no-repeat, linear-gradient(oklch(0.15 0.03 265), oklch(0.15 0.03 265)) 4% 100% / calc(13% + 2%) calc(52% + 3%) no-repeat, linear-gradient(oklch(0.15 0.03 265), oklch(0.15 0.03 265)) 19% 100% / calc(11% + 2%) calc(72% + 3%) no-repeat, linear-gradient(oklch(0.15 0.03 265), oklch(0.15 0.03 265)) 33% 100% / calc(16% + 2%) calc(44% + 3%) no-repeat, linear-gradient(oklch(0.15 0.03 265), oklch(0.15 0.03 265)) 52% 100% / calc(12% + 2%) calc(84% + 3%) no-repeat, linear-gradient(oklch(0.15 0.03 265), oklch(0.15 0.03 265)) 67% 100% / calc(14% + 2%) calc(58% + 3%) no-repeat, linear-gradient(oklch(0.15 0.03 265), oklch(0.15 0.03 265)) 84% 100% / calc(12% + 2%) calc(40% + 3%) no-repeat, radial-gradient(60% 40% at 50% 100%, oklch(0.6 0.2 340 / 0.6), transparent 70%), linear-gradient(180deg, oklch(0.2 0.08 280), oklch(0.42 0.16 320)) }
+.ma-lightbox .lb-art-7 { background: radial-gradient(circle at 50% 50%, oklch(1 0 0 / 0.6), transparent 30%), conic-gradient(from 30deg at 50% 50%, oklch(0.75 0.2 20), oklch(0.85 0.17 90), oklch(0.8 0.18 150), oklch(0.75 0.15 220), oklch(0.65 0.2 290), oklch(0.75 0.2 20)); }
+
+/* viewer */
+.ma-lightbox .lb-layer { position: absolute; inset: 0; z-index: 30; }
+.ma-lightbox .lb-layer[hidden] { display: none; }
+.ma-lightbox .lb-scrim { position: absolute; inset: 0; background: oklch(0.08 0.01 270 / 0.86); backdrop-filter: blur(14px) saturate(120%); -webkit-backdrop-filter: blur(14px) saturate(120%); opacity: 0; }
+.ma-lightbox .lb-dialog { position: absolute; inset: 0; outline: none; }
+.ma-lightbox .lb-figure { position: absolute; left: 0; top: 0; border-radius: var(--ma-radius-lg); overflow: hidden; transform-origin: 0 0; box-shadow: 0 30px 80px -20px oklch(0 0 0 / 0.7), 0 0 0 1px oklch(1 0 0 / 0.1); touch-action: none; cursor: grab; will-change: transform; }
+.ma-lightbox .lb-figure.is-dragging { cursor: grabbing; }
+.ma-lightbox .lb-img { position: absolute; inset: 0; }
+.ma-lightbox .lb-chrome { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity var(--ma-dur-base) var(--ma-ease-out); }
+.ma-lightbox .lb-chrome.is-on { opacity: 1; }
+.ma-lightbox .lb-chrome > * { pointer-events: auto; }
+.ma-lightbox .lb-btn { all: unset; position: absolute; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; cursor: pointer; color: #fff; background: oklch(1 0 0 / 0.1); box-shadow: inset 0 0 0 1px oklch(1 0 0 / 0.16); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); transition: background var(--ma-dur-fast), transform var(--ma-dur-base) var(--ma-spring-bouncy); }
+.ma-lightbox .lb-btn:hover { background: oklch(1 0 0 / 0.18); }
+.ma-lightbox .lb-btn:active { transform: scale(0.9); }
+.ma-lightbox .lb-btn:focus-visible { outline: 2px solid oklch(0.85 0.12 268); outline-offset: 2px; }
+.ma-lightbox .lb-close { top: 12px; right: 12px; width: 36px; height: 36px; }
+.ma-lightbox .lb-prev { left: 16px; top: calc(50% - 30px); }
+.ma-lightbox .lb-next { right: 16px; top: calc(50% - 30px); }
+.ma-lightbox .lb-cap { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); display: flex; align-items: baseline; gap: 10px; white-space: nowrap; color: #fff; font-size: var(--ma-text-sm); }
+.ma-lightbox .lb-cap-title { font-weight: 600; }
+.ma-lightbox .lb-cap-sub { color: oklch(1 0 0 / 0.6); }
+.ma-lightbox .lb-count { font-variant-numeric: tabular-nums; font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: var(--ma-radius-pill); background: oklch(1 0 0 / 0.1); color: oklch(1 0 0 / 0.75); }
+
+@container (max-width: 600px) {
+  .ma-lightbox .lb-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .ma-lightbox .lb-prev, .ma-lightbox .lb-next { top: auto; bottom: 10px; width: 36px; height: 36px; }
+  .ma-lightbox .lb-prev { left: 12px; } .ma-lightbox .lb-next { right: 12px; }
+  .ma-lightbox .lb-cap { bottom: 18px; flex-direction: column; align-items: center; gap: 2px; font-size: 13px; }
+  .ma-lightbox .lb-cap-sub { display: none; }
+}
+@media (max-width: 520px) { .ma-lightbox { padding: 16px 12px; } }
+@media (prefers-reduced-motion: reduce) { .ma-lightbox .lb-thumb, .ma-lightbox .lb-thumb .lb-art { transition: none; } }
+html[data-motion="reduced"] .ma-lightbox .lb-thumb, html[data-motion="reduced"] .ma-lightbox .lb-thumb .lb-art { transition: none; }

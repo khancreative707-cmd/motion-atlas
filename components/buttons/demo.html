@@ -1,0 +1,74 @@
+<div class="ma-buttons">
+  <section class="mbt-panel" aria-labelledby="mbt-h1">
+    <h3 class="mbt-eyebrow" id="mbt-h1">Variants</h3>
+    <div class="mbt-row">
+      <button class="mbt-btn mbt-primary" type="button">Primary</button>
+      <button class="mbt-btn mbt-secondary" type="button">Secondary</button>
+      <button class="mbt-btn mbt-outline" type="button">Outline</button>
+      <button class="mbt-btn mbt-ghost" type="button">Ghost</button>
+    </div>
+    <div class="mbt-row">
+      <button class="mbt-btn mbt-shimmer" type="button"><span class="mbt-label">Shimmer beam</span></button>
+      <button class="mbt-btn mbt-liquid" type="button"><span class="mbt-fill" aria-hidden="true"></span><span class="mbt-label">Liquid fill <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+    </div>
+  </section>
+
+  <section class="mbt-panel mbt-panel-menu" aria-labelledby="mbt-h2">
+    <h3 class="mbt-eyebrow" id="mbt-h2">Split &amp; icon</h3>
+    <div class="mbt-row">
+      <div class="mbt-split">
+        <button class="mbt-btn mbt-primary mbt-split-main" type="button">Merge pull request</button>
+        <button class="mbt-btn mbt-primary mbt-split-toggle" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="mbt-split-menu" aria-label="More merge options">
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="mbt-menu" id="mbt-split-menu" role="menu" aria-label="Merge strategy">
+          <button class="mbt-item" role="menuitemradio" aria-checked="true" tabindex="-1" data-label="Merge pull request"><span class="mbt-tick" aria-hidden="true"></span><span><b>Create a merge commit</b><small>All commits are added to main</small></span></button>
+          <button class="mbt-item" role="menuitemradio" aria-checked="false" tabindex="-1" data-label="Squash and merge"><span class="mbt-tick" aria-hidden="true"></span><span><b>Squash and merge</b><small>Combine into one commit</small></span></button>
+          <button class="mbt-item" role="menuitemradio" aria-checked="false" tabindex="-1" data-label="Rebase and merge"><span class="mbt-tick" aria-hidden="true"></span><span><b>Rebase and merge</b><small>Replay commits onto main</small></span></button>
+        </div>
+      </div>
+    </div>
+    <div class="mbt-row">
+      <button class="mbt-icon mbt-like" type="button" aria-label="Like" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="currentColor" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="mbt-icon mbt-copy" type="button" aria-label="Copy link">
+        <svg class="mbt-i-copy" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+        <svg class="mbt-i-done" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="mbt-icon mbt-add" type="button" aria-label="Add item">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <button class="mbt-icon mbt-icon-brand" type="button" aria-label="Start recording">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <section class="mbt-panel" aria-labelledby="mbt-h3">
+    <h3 class="mbt-eyebrow" id="mbt-h3">Sizes</h3>
+    <div class="mbt-row mbt-row-end">
+      <button class="mbt-btn mbt-secondary mbt-sm" type="button">Small</button>
+      <button class="mbt-btn mbt-secondary" type="button">Medium</button>
+      <button class="mbt-btn mbt-secondary mbt-lg" type="button">Large</button>
+      <button class="mbt-btn mbt-primary mbt-lg mbt-pill" type="button">Pill large</button>
+    </div>
+  </section>
+
+  <section class="mbt-panel" aria-labelledby="mbt-h4">
+    <h3 class="mbt-eyebrow" id="mbt-h4">Loading → success</h3>
+    <div class="mbt-row">
+      <button class="mbt-morph" type="button" data-state="idle">
+        <span class="mbt-morph-label">Deploy to production</span>
+        <svg class="mbt-spinner" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="40 100"/></svg>
+        <svg class="mbt-check" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg>
+      </button>
+      <button class="mbt-morph mbt-morph-brand" type="button" data-state="idle">
+        <span class="mbt-morph-label">Pay $24.00</span>
+        <svg class="mbt-spinner" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="40 100"/></svg>
+        <svg class="mbt-check" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg>
+      </button>
+    </div>
+  </section>
+  <p class="ma-sr-only" aria-live="polite" data-mbt-live></p>
+</div>

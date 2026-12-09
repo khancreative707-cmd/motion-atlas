@@ -1,0 +1,63 @@
+<div class="ma-color-system" data-theme="dark">
+  <div class="mcs-bar">
+    <div class="mcs-themes" role="radiogroup" aria-label="Theme">
+      <button type="button" role="radio" class="mcs-theme" data-theme-pick="dark" aria-checked="true"><span class="mcs-dot mcs-dot-dark" aria-hidden="true"></span>Dark</button>
+      <button type="button" role="radio" class="mcs-theme" data-theme-pick="light" aria-checked="false"><span class="mcs-dot mcs-dot-light" aria-hidden="true"></span>Light</button>
+      <button type="button" role="radio" class="mcs-theme" data-theme-pick="dim" aria-checked="false"><span class="mcs-dot mcs-dot-dim" aria-hidden="true"></span>Dim</button>
+      <button type="button" role="radio" class="mcs-theme" data-theme-pick="contrast" aria-checked="false"><span class="mcs-dot mcs-dot-contrast" aria-hidden="true"></span>Contrast</button>
+    </div>
+    <label class="mcs-hue"><span class="mcs-hue-label">Brand hue</span>
+      <input type="range" min="0" max="360" step="1" value="268" aria-label="Brand hue (--ma-hue)">
+      <output class="mcs-hue-out">268°</output>
+    </label>
+  </div>
+  <div class="mcs-groups">
+    <section class="mcs-group" data-kind="surface">
+      <h4 class="mcs-gtitle">Surfaces</h4>
+      <div class="mcs-grid">
+        <button type="button" class="mcs-sw" data-var="--ma-canvas" style="--c: var(--ma-canvas)" title="Copy var(--ma-canvas)"><span class="mcs-chip" aria-hidden="true"><span class="mcs-aa">Aa</span></span><span class="mcs-meta"><span class="mcs-name"><span class="mcs-pre">--ma-</span>canvas</span><span class="mcs-val">&nbsp;</span></span></button>
+        <button type="button" class="mcs-sw" data-var="--ma-surface" style="--c: var(--ma-surface)" title="Copy var(--ma-surface)"><span class="mcs-chip" aria-hidden="true"><span class="mcs-aa">Aa</span></span><span class="mcs-meta"><span class="mcs-name"><span class="mcs-pre">--ma-</span>surface</span><span class="mcs-val">&nbsp;</span></span></button>
+        <button type="button" class="mcs-sw" data-var="--ma-elevated" style="--c: var(--ma-elevated)" title="Copy var(--ma-elevated)"><span class="mcs-chip" aria-hidden="true"><span class="mcs-aa">Aa</span></span><span class="mcs-meta"><span class="mcs-name"><span class="mcs-pre">--ma-</span>elevated</span><span class="mcs-val">&nbsp;</span></span></button>
+        <button type="button" class="mcs-sw" data-var="--ma-overlay" style="--c: var(--ma-overlay)" title="Copy var(--ma-overlay)"><span class="mcs-chip" aria-hidden="true"><span class="mcs-aa">Aa</span></span><span class="mcs-meta"><span class="mcs-name"><span class="mcs-pre">--ma-</span>overlay</span><span class="mcs-val">&nbsp;</span></span></button>
+      </div>
+    </section>
+    <section class="mcs-group" data-kind="fg">
+      <h4 class="mcs-gtitle">Foreground</h4>
+      <div class="mcs-grid">
+        <button type="button" class="mcs-sw" data-var="--ma-fg" style="--c: var(--ma-fg)" title="Copy var(--ma-fg)"><span class="mcs-chip" aria-hidden="true"><span class="mcs-aa">Aa</span></span><span class="mcs-meta"><span class="mcs-name"><span class="mcs-pre">--ma-</span>fg</span><span class="mcs-val">&nbsp;</span></span></button>
+        <button type="button" class="mcs-sw" data-var="--ma-fg-muted" style="--c: var(--ma-fg-muted)" title="Copy var(--ma-fg-muted)"><span class="mcs-chip" aria-hidden="true"><span class="mcs-aa">Aa</span></span><span class="mcs-meta"><span class="mcs-name"><span class="mcs-pre">--ma-</span>fg-muted</span><span class="mcs-val">&nbsp;</span></span></button>
+        <button type="button" class="mcs-sw" data-var="--ma-fg-subtle" style="--c: var(--ma-fg-subtle)" title="Copy var(--ma-fg-subtle)"><span class="mcs-chip" aria-hidden="true"><span class="mcs-aa">Aa</span></span><span class="mcs-meta"><span class="mcs-name"><span class="mcs-pre">--ma-</span>fg-subtle</span><span class="mcs-val">&nbsp;</span></span></button>
+        <button type="button" class="mcs-sw" data-var="--ma-fg-on-brand" style="--c: var(--ma-fg-on-brand)" title="Copy var(--ma-fg-on-brand)"><span class="mcs-chip" aria-hidden="true"><span class="mcs-aa">Aa</span></span><span class="mcs-meta"><span class="mcs-name"><span class="mcs-pre">--ma-</span>fg-on-brand</span><span class="mcs-val">&nbsp;</span></span></button>
+      </div>
+    </section>
+    <section class="mcs-group" data-kind="border">
+      <h4 class="mcs-gtitle">Borders</h4>
+      <div class="mcs-grid">
+        <button type="button" class="mcs-sw" data-var="--ma-border" style="--c: var(--ma-border)" title="Copy var(--ma-border)"><span class="mcs-chip" aria-hidden="true"><span class="mcs-aa">Aa</span></span><span class="mcs-meta"><span class="mcs-name"><span class="mcs-pre">--ma-</span>border</span><span class="mcs-val">&nbsp;</span></span></button>
+        <button type="button" class="mcs-sw" data-var="--ma-border-strong" style="--c: var(--ma-border-strong)" title="Copy var(--ma-border-strong)"><span class="mcs-chip" aria-hidden="true"><span class="mcs-aa">Aa</span></span><span class="mcs-meta"><span class="mcs-name"><span class="mcs-pre">--ma-</span>border-strong</span><span class="mcs-val">&nbsp;</span></span></button>
+        <button type="button" class="mcs-sw" data-var="--ma-border-focus" style="--c: var(--ma-border-focus)" title="Copy var(--ma-border-focus)"><span class="mcs-chip" aria-hidden="true"><span class="mcs-aa">Aa</span></span><span class="mcs-meta"><span class="mcs-name"><span class="mcs-pre">--ma-</span>border-focus</span><span class="mcs-val">&nbsp;</span></span></button>
+        <button type="button" class="mcs-sw" data-var="--ma-border-active" style="--c: var(--ma-border-active)" title="Copy var(--ma-border-active)"><span class="mcs-chip" aria-hidden="true"><span class="mcs-aa">Aa</span></span><span class="mcs-meta"><span class="mcs-name"><span class="mcs-pre">--ma-</span>border-active</span><span class="mcs-val">&nbsp;</span></span></button>
+      </div>
+    </section>
+    <section class="mcs-group" data-kind="brand">
+      <h4 class="mcs-gtitle">Brand & accent</h4>
+      <div class="mcs-grid">
+        <button type="button" class="mcs-sw" data-var="--ma-brand" style="--c: var(--ma-brand)" title="Copy var(--ma-brand)"><span class="mcs-chip" aria-hidden="true"><span class="mcs-aa">Aa</span></span><span class="mcs-meta"><span class="mcs-name"><span class="mcs-pre">--ma-</span>brand</span><span class="mcs-val">&nbsp;</span></span></button>
+        <button type="button" class="mcs-sw" data-var="--ma-brand-hover" style="--c: var(--ma-brand-hover)" title="Copy var(--ma-brand-hover)"><span class="mcs-chip" aria-hidden="true"><span class="mcs-aa">Aa</span></span><span class="mcs-meta"><span class="mcs-name"><span class="mcs-pre">--ma-</span>brand-hover</span><span class="mcs-val">&nbsp;</span></span></button>
+        <button type="button" class="mcs-sw" data-var="--ma-brand-soft" style="--c: var(--ma-brand-soft)" title="Copy var(--ma-brand-soft)"><span class="mcs-chip" aria-hidden="true"><span class="mcs-aa">Aa</span></span><span class="mcs-meta"><span class="mcs-name"><span class="mcs-pre">--ma-</span>brand-soft</span><span class="mcs-val">&nbsp;</span></span></button>
+        <button type="button" class="mcs-sw" data-var="--ma-accent" style="--c: var(--ma-accent)" title="Copy var(--ma-accent)"><span class="mcs-chip" aria-hidden="true"><span class="mcs-aa">Aa</span></span><span class="mcs-meta"><span class="mcs-name"><span class="mcs-pre">--ma-</span>accent</span><span class="mcs-val">&nbsp;</span></span></button>
+        <button type="button" class="mcs-sw" data-var="--ma-accent-soft" style="--c: var(--ma-accent-soft)" title="Copy var(--ma-accent-soft)"><span class="mcs-chip" aria-hidden="true"><span class="mcs-aa">Aa</span></span><span class="mcs-meta"><span class="mcs-name"><span class="mcs-pre">--ma-</span>accent-soft</span><span class="mcs-val">&nbsp;</span></span></button>
+      </div>
+    </section>
+    <section class="mcs-group" data-kind="status">
+      <h4 class="mcs-gtitle">Status</h4>
+      <div class="mcs-grid">
+        <button type="button" class="mcs-sw" data-var="--ma-success" style="--c: var(--ma-success)" title="Copy var(--ma-success)"><span class="mcs-chip" aria-hidden="true"><span class="mcs-aa">Aa</span></span><span class="mcs-meta"><span class="mcs-name"><span class="mcs-pre">--ma-</span>success</span><span class="mcs-val">&nbsp;</span></span></button>
+        <button type="button" class="mcs-sw" data-var="--ma-warning" style="--c: var(--ma-warning)" title="Copy var(--ma-warning)"><span class="mcs-chip" aria-hidden="true"><span class="mcs-aa">Aa</span></span><span class="mcs-meta"><span class="mcs-name"><span class="mcs-pre">--ma-</span>warning</span><span class="mcs-val">&nbsp;</span></span></button>
+        <button type="button" class="mcs-sw" data-var="--ma-danger" style="--c: var(--ma-danger)" title="Copy var(--ma-danger)"><span class="mcs-chip" aria-hidden="true"><span class="mcs-aa">Aa</span></span><span class="mcs-meta"><span class="mcs-name"><span class="mcs-pre">--ma-</span>danger</span><span class="mcs-val">&nbsp;</span></span></button>
+        <button type="button" class="mcs-sw" data-var="--ma-info" style="--c: var(--ma-info)" title="Copy var(--ma-info)"><span class="mcs-chip" aria-hidden="true"><span class="mcs-aa">Aa</span></span><span class="mcs-meta"><span class="mcs-name"><span class="mcs-pre">--ma-</span>info</span><span class="mcs-val">&nbsp;</span></span></button>
+      </div>
+    </section>
+  </div>
+  <div class="mcs-toast" role="status" aria-live="polite"></div>
+</div>

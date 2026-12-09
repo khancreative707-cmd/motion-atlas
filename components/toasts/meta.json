@@ -1,0 +1,16 @@
+{
+  "id": "toasts",
+  "title": "Stacking Toasts",
+  "section": "feedback",
+  "description": "Sonner-style notifications that collapse into a neat deck, fan out on hover or focus, pause their timers while you read, and swipe away with momentum. A promise toast morphs its spinner into a check when the work resolves.",
+  "tags": ["toast", "notification", "stack", "swipe", "promise", "sonner", "live-region"],
+  "heavy": false,
+  "stageHeight": 440,
+  "props": [
+    {"name": "DURATION", "default": "4500ms", "desc": "Auto-dismiss time; paused while the stack is hovered, focused, swiped or offscreen."},
+    {"name": "VISIBLE / MAX", "default": "3 / 5", "desc": "Toasts shown in the collapsed deck / kept at most."},
+    {"name": "data-type", "default": "success", "desc": "success | error | info | loading on each toast."}
+  ],
+  "a11y": "Toasts sit in a labelled region; messages are announced through separate polite and assertive (errors) live regions so nothing is read twice. Each toast has a labelled dismiss button; Esc or Delete dismisses the focused toast and focus moves to the next one. Tabbing in expands the stack and pauses timers. Reduced motion fades instead of sliding.",
+  "usage": "Call mount(root), then trigger add('success' | 'error' | 'info' | 'promise'). Stack layout is one function: collapsed toasts take the front toast's height and step back 14px and 5.5% scale each; expanded toasts stack by their real heights. Swipe uses the independent CSS translate property so it never fights the stack transform."
+}

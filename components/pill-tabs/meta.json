@@ -1,0 +1,15 @@
+{
+  "id": "pill-tabs",
+  "title": "Sliding Tabs & Segmented Control",
+  "section": "navigation",
+  "description": "Three tab styles sharing one indicator engine: a filled pill, an underline and an iOS-style segmented control. Each indicator's edges are separate springs — the leading edge is stiffer — so it stretches toward the new tab and settles, while panels slide in from the direction you moved.",
+  "tags": ["tabs", "segmented-control", "indicator", "spring", "roving-tabindex", "navigation"],
+  "heavy": false,
+  "stageHeight": 480,
+  "props": [
+    {"name": "data-mode", "default": "pill | line", "desc": "Indicator style on a [data-mpt-tabs] tablist."},
+    {"name": "lead / trail springs", "default": "520/38 · 230/26", "desc": "Stiffness/damping for the leading and trailing indicator edges (script.js); make them equal for no stretch."}
+  ],
+  "a11y": "Tabs use tablist/tab/tabpanel with aria-selected, aria-controls and roving tabindex (Arrow keys, Home/End, selection follows focus); the segmented control is a radiogroup of role=radio buttons with the same keys; panels are focusable; springs jump and panel slides are dropped under reduced motion.",
+  "usage": "Each group needs a positioned container with a .mpt-ind child and the buttons; mount() measures offsetLeft/offsetWidth and springs the indicator (re-measured with a ResizeObserver, so it survives font loads and resizes). Long tab lists scroll horizontally and auto-centre the active tab."
+}

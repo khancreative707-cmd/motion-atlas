@@ -1,0 +1,15 @@
+{
+  "id": "neumorphism",
+  "title": "Tactile Hardware Panel",
+  "section": "styles",
+  "description": "Soft-UI done as hardware: extruded pads that latch into the surface, a knob you turn by dragging around it, an LCD, LEDs and a sync switch. Two-light shadow model that holds up in both dark and light themes.",
+  "tags": ["neumorphism", "soft-ui", "knob", "hardware", "teenage-engineering", "skeuomorphic", "slider"],
+  "heavy": false,
+  "stageHeight": 440,
+  "props": [
+    {"name": "--nm-base", "default": "theme-derived", "desc": "Surface colour; shadows are tuned per theme."},
+    {"name": "--nm-accent", "default": "orange", "desc": "Accent key, knob marker and switch."}
+  ],
+  "a11y": "Knob is role=slider (arrows, PageUp/Down, Home/End, wheel when focused); pads are aria-pressed toggles; switch is role=switch; LCD is a polite live region; LED blink stops under reduced motion.",
+  "usage": "The look is two shadows: a light one up-left (--nm-hi) and a dark one down-right (--nm-lo), swapped to inset for pressed. Keep everything on one --nm-base colour; the light-theme override only retunes those three variables. The knob maps 270° of rotation to 0–100."
+}

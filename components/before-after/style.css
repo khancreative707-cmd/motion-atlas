@@ -1,0 +1,22 @@
+.ma-before-after { display: grid; place-items: center; min-height: 440px; padding: 32px 24px; box-sizing: border-box; font-family: var(--ma-font-sans); color: var(--ma-fg); }
+.ma-before-after *, .ma-before-after *::before, .ma-before-after *::after { box-sizing: border-box; }
+.ma-before-after .ba-figure { margin: 0; width: min(100%, 720px); display: flex; flex-direction: column; gap: 12px; }
+.ma-before-after .ba-frame { --pos: 50%; position: relative; aspect-ratio: 16 / 9; border-radius: var(--ma-radius-xl); overflow: hidden; cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; isolation: isolate; box-shadow: var(--ma-shadow-xl), 0 0 0 1px var(--ma-border-strong); background: oklch(0.2 0.03 250); }
+.ma-before-after .ba-layer { position: absolute; inset: 0; }
+.ma-before-after .ba-layer svg { display: block; width: 100%; height: 100%; }
+.ma-before-after .ba-after { clip-path: inset(0 0 0 var(--pos)); will-change: clip-path; }
+.ma-before-after .ba-after::after { content: ""; position: absolute; inset: 0; background-image: var(--ma-noise); opacity: 0.1; mix-blend-mode: overlay; pointer-events: none; }
+.ma-before-after .ba-divider { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; margin-left: -1px; background: linear-gradient(to bottom, oklch(1 0 0 / 0), oklch(1 0 0 / 0.95) 18%, oklch(1 0 0 / 0.95) 82%, oklch(1 0 0 / 0)); box-shadow: 0 0 18px oklch(1 0 0 / 0.35); pointer-events: none; }
+.ma-before-after .ba-handle { position: absolute; top: 50%; left: var(--pos); width: 44px; height: 44px; margin: -22px 0 0 -22px; display: grid; place-items: center; border-radius: 50%; color: oklch(0.25 0.03 270); background: oklch(1 0 0 / 0.92); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: 0 0 0 1px oklch(1 0 0 / 0.6), 0 8px 24px -4px oklch(0 0 0 / 0.5), inset 0 -2px 0 oklch(0 0 0 / 0.08); cursor: grab; transition: transform var(--ma-dur-base) var(--ma-spring-bouncy), box-shadow var(--ma-dur-base) var(--ma-ease-out); outline: none; }
+.ma-before-after .ba-frame.is-dragging .ba-handle { transform: scale(1.12); cursor: grabbing; }
+.ma-before-after .ba-handle:focus-visible { box-shadow: 0 0 0 3px var(--ma-border-focus), 0 0 0 7px oklch(0.72 0.17 268 / 0.3), 0 8px 24px -4px oklch(0 0 0 / 0.5); }
+.ma-before-after .ba-tag { position: absolute; top: 14px; padding: 5px 10px; border-radius: var(--ma-radius-pill); font: 600 11px/1 var(--ma-font-sans); letter-spacing: 0.08em; text-transform: uppercase; color: #fff; background: oklch(0.15 0.02 270 / 0.45); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: inset 0 0 0 1px oklch(1 0 0 / 0.16); transition: opacity var(--ma-dur-base) var(--ma-ease-out), transform var(--ma-dur-base) var(--ma-ease-out); pointer-events: none; }
+.ma-before-after .ba-tag-l { left: 14px; }
+.ma-before-after .ba-tag-r { right: 14px; }
+.ma-before-after .ba-tag.is-hidden { opacity: 0; transform: translateY(-4px); }
+.ma-before-after .ba-cap { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; font-size: var(--ma-text-sm); color: var(--ma-fg-muted); }
+.ma-before-after .ba-keys { display: inline-flex; align-items: center; gap: 4px; color: var(--ma-fg-subtle); font-size: var(--ma-text-xs); }
+.ma-before-after kbd { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 4px; border-radius: var(--ma-radius-xs); font: 500 11px/1 var(--ma-font-sans); color: var(--ma-fg-muted); background: var(--ma-elevated); border: 1px solid var(--ma-border-strong); box-shadow: 0 1px 0 var(--ma-border-strong); }
+@media (max-width: 520px) { .ma-before-after { padding: 20px 14px; } .ma-before-after .ba-frame { aspect-ratio: 1 / 1.05; } .ma-before-after .ba-handle { width: 40px; height: 40px; margin: -20px 0 0 -20px; } .ma-before-after .ba-tag { top: 10px; font-size: 10px; } .ma-before-after .ba-keys { display: none; } }
+@media (prefers-reduced-motion: reduce) { .ma-before-after .ba-handle, .ma-before-after .ba-tag { transition: none; } }
+html[data-motion="reduced"] .ma-before-after .ba-handle, html[data-motion="reduced"] .ma-before-after .ba-tag { transition: none; }

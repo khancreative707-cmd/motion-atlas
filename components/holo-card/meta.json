@@ -1,0 +1,15 @@
+{
+  "id": "holo-card",
+  "title": "Holo Card",
+  "section": "effects",
+  "description": "Trading-card foil: layered rainbow gradients in color-dodge, a sparkle field and an overlay glare that all track the light as the card tilts, then spring back home.",
+  "tags": ["holographic", "iridescent", "foil", "tilt", "blend-mode", "spring"],
+  "heavy": false,
+  "stageHeight": 460,
+  "props": [
+    {"name": "--o", "default": "0", "desc": "Foil intensity 0–1 (driven by hover)."},
+    {"name": "--mx / --my", "default": "50%", "desc": "Light position on the card."}
+  ],
+  "a11y": "Cards are focusable articles with labels; arrow keys tilt them; touch tilts only while pressed so scrolling is never hijacked; reduced motion drops the 3D tilt and idle shimmer.",
+  "usage": "Wrap any card markup in .mhc-card and add the .mhc-foil, .mhc-sparkle and .mhc-glare layers last. The script only writes CSS variables, so you can restyle the foil gradients freely. Change the 26deg factor in rig() for a stronger tilt."
+}

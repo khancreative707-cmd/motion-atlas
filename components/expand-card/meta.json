@@ -1,0 +1,15 @@
+{
+  "id": "expand-card",
+  "title": "Expandable Cards",
+  "section": "data",
+  "description": "An accordion that opens to any height with the grid-template-rows 0fr → 1fr trick, plus cards that grow into a stage-filling dialog with a counter-scaled FLIP so text never squashes mid-flight.",
+  "tags": ["accordion", "flip", "shared-layout", "dialog", "height-auto", "spring"],
+  "heavy": false,
+  "stageHeight": 480,
+  "props": [
+    {"name": "data-open", "default": "false", "desc": "Set on .xc-item to start a panel expanded."},
+    {"name": "data-card", "default": "0", "desc": "Index into the card content table used to fill the dialog."}
+  ],
+  "a11y": "Accordion headers are buttons with aria-expanded/aria-controls and Arrow/Home/End navigation; closed panels are visibility:hidden. The dialog is aria-modal, traps Tab, closes on Esc or backdrop, makes the page behind inert, and returns focus to the card. Reduced motion jumps instead of animating.",
+  "usage": "Drop in the markup and call mount(root). For the accordion alone you need no JS beyond toggling data-open and aria-expanded: the CSS grid-row trick animates height:auto. The card dialog measures the card and the final sheet, then drives one spring from 0 to 1, scaling the sheet and inversely scaling its content every frame."
+}

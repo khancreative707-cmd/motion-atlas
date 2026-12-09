@@ -1,0 +1,194 @@
+@property --ma-gradients-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.ma-gradients {
+  --mgr-h: var(--ma-hue, 268);
+  --mgr-a: var(--ma-hue-accent, 190);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: clamp(12px, 2vw, 20px);
+  align-content: center;
+  min-height: 440px;
+  padding: clamp(14px, 3vw, 32px);
+  box-sizing: border-box;
+  font-family: var(--ma-font-sans);
+  color: var(--ma-fg);
+}
+.ma-gradients *, .ma-gradients *::before, .ma-gradients *::after { box-sizing: border-box; }
+.ma-gradients .mgr-tile { margin: 0; display: grid; gap: 10px; min-width: 0; }
+.ma-gradients .mgr-art {
+  position: relative; overflow: hidden; isolation: isolate;
+  aspect-ratio: 5 / 6; border-radius: var(--ma-radius-lg);
+  box-shadow: var(--ma-shadow-md), 0 0 0 1px var(--ma-border);
+}
+.ma-gradients .mgr-art::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 5;
+  box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.14), inset 0 0 0 1px oklch(1 0 0 / 0.06);
+}
+.ma-gradients figcaption { display: grid; gap: 2px; padding-inline: 2px; }
+.ma-gradients .mgr-name { font: 600 13.5px/1.3 var(--ma-font-sans); letter-spacing: -0.01em; color: var(--ma-fg); }
+.ma-gradients .mgr-tech { font: 400 11px/1.3 var(--ma-font-mono); color: var(--ma-fg-subtle); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ---------- 1. Mesh ---------- */
+.ma-gradients .mgr-mesh { background: radial-gradient(90% 70% at 50% 60%, oklch(0.42 0.17 var(--mgr-h)), oklch(0.26 0.12 calc(var(--mgr-h) + 10))); }
+.ma-gradients .mgr-blob {
+  position: absolute; width: 95%; aspect-ratio: 1; border-radius: 50%;
+  will-change: transform;
+  animation: ma-gradients-drift 16s var(--ma-ease-in-out) infinite alternate;
+}
+.ma-gradients .mgr-b1 { left: -35%; top: -30%; background: radial-gradient(closest-side, oklch(0.78 0.16 calc(var(--mgr-h) + 60)), transparent); }
+.ma-gradients .mgr-b2 { right: -40%; top: -10%; background: radial-gradient(closest-side, oklch(0.8 0.13 var(--mgr-a)), transparent); animation-duration: 19s; animation-delay: -6s; }
+.ma-gradients .mgr-b3 { left: -20%; bottom: -40%; background: radial-gradient(closest-side, oklch(0.72 0.2 340), transparent); animation-duration: 22s; animation-delay: -11s; }
+.ma-gradients .mgr-b4 { right: -30%; bottom: -35%; background: radial-gradient(closest-side, oklch(0.88 0.12 85), transparent); width: 75%; animation-duration: 18s; animation-delay: -3s; }
+.ma-gradients .mgr-grain { position: absolute; inset: 0; background-image: var(--ma-noise); opacity: 0.22; mix-blend-mode: overlay; }
+@keyframes ma-gradients-drift {
+  0% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(22%, 14%) scale(1.15); }
+  66% { transform: translate(-10%, 26%) scale(0.9); }
+  100% { transform: translate(14%, -12%) scale(1.08); }
+}
+
+/* ---------- 2. Conic border ---------- */
+.ma-gradients .mgr-conic-stage {
+  display: grid; place-items: center;
+  background: radial-gradient(120% 80% at 50% 0%, var(--ma-elevated), var(--ma-canvas));
+}
+.ma-gradients .mgr-conic-card,
+.ma-gradients .mgr-conic-glow {
+  --mgr-ring: conic-gradient(from var(--ma-gradients-angle),
+    transparent 0deg 200deg,
+    oklch(0.72 0.2 var(--mgr-h)) 250deg,
+    oklch(0.82 0.14 var(--mgr-a)) 300deg,
+    oklch(0.78 0.18 340) 340deg,
+    transparent 360deg);
+  animation: ma-gradients-spin 4.5s linear infinite;
+}
+.ma-gradients .mgr-conic-card {
+  position: relative; z-index: 1; width: 72%; aspect-ratio: 4 / 5;
+  display: flex; flex-direction: column; justify-content: flex-end; gap: 8px;
+  padding: 14px; border-radius: var(--ma-radius-lg);
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(180deg, var(--ma-elevated), var(--ma-surface)) padding-box,
+    linear-gradient(var(--ma-border-strong), var(--ma-border-strong)) border-box;
+  background:
+    linear-gradient(180deg, var(--ma-elevated), var(--ma-surface)) padding-box,
+    var(--mgr-ring) border-box,
+    linear-gradient(var(--ma-border-strong), var(--ma-border-strong)) border-box;
+  box-shadow: var(--ma-shadow-lg);
+}
+.ma-gradients .mgr-conic-glow {
+  position: absolute; width: 72%; aspect-ratio: 4 / 5; border-radius: var(--ma-radius-lg);
+  background: var(--mgr-ring); filter: blur(22px); opacity: 0.55;
+}
+.ma-gradients .mgr-conic-mark {
+  width: 26px; height: 26px; border-radius: 8px; margin-bottom: auto;
+  background: conic-gradient(from 200deg, oklch(0.72 0.2 var(--mgr-h)), oklch(0.82 0.14 var(--mgr-a)), oklch(0.78 0.18 340), oklch(0.72 0.2 var(--mgr-h)));
+  box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.35), 0 4px 12px -2px oklch(0.6 0.2 var(--mgr-h) / 0.5);
+}
+.ma-gradients .mgr-conic-kicker { font: 600 10px/1 var(--ma-font-sans); letter-spacing: var(--ma-tracking-wide); text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-gradients .mgr-conic-price { font: 650 clamp(20px, 3.2vw, 28px)/1 var(--ma-font-sans); letter-spacing: -0.03em; color: var(--ma-fg); font-variant-numeric: tabular-nums; }
+.ma-gradients .mgr-conic-price small { font-size: 0.45em; font-weight: 500; color: var(--ma-fg-muted); letter-spacing: 0; margin-left: 2px; }
+.ma-gradients .mgr-conic-line { height: 5px; width: 100%; border-radius: 3px; background: var(--ma-border-strong); }
+.ma-gradients .mgr-conic-line.mgr-short { width: 60%; }
+@keyframes ma-gradients-spin { to { --ma-gradients-angle: 360deg; } }
+
+/* ---------- 3. Spotlight ---------- */
+.ma-gradients .mgr-spot {
+  --mx: 50%; --my: 45%;
+  background: var(--ma-surface);
+  cursor: crosshair; touch-action: pan-y;
+}
+.ma-gradients .mgr-spot-grid {
+  position: absolute; inset: 0;
+  background-image: radial-gradient(circle at 1px 1px, var(--ma-border-strong) 1px, transparent 1.5px);
+  background-size: 14px 14px;
+}
+.ma-gradients .mgr-spot-grid::after {
+  content: ""; position: absolute; inset: 0;
+  background-image: radial-gradient(circle at 1px 1px, oklch(0.8 0.15 var(--mgr-h)) 1.2px, transparent 1.7px);
+  background-size: 14px 14px;
+  -webkit-mask-image: radial-gradient(110px circle at var(--mx) var(--my), #000, transparent 75%);
+  mask-image: radial-gradient(110px circle at var(--mx) var(--my), #000, transparent 75%);
+}
+.ma-gradients .mgr-spot-light {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(160px circle at var(--mx) var(--my), oklch(0.7 0.2 var(--mgr-h) / 0.32), transparent 70%),
+    radial-gradient(60px circle at var(--mx) var(--my), oklch(0.9 0.08 var(--mgr-a) / 0.25), transparent 70%);
+}
+.ma-gradients .mgr-spot-word {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  font: 700 clamp(18px, 2.6vw, 26px)/1 var(--ma-font-sans); letter-spacing: -0.035em;
+  color: transparent;
+  background:
+    radial-gradient(120px circle at var(--mx) var(--my), var(--ma-fg), transparent 80%),
+    linear-gradient(var(--ma-fg-subtle), var(--ma-fg-subtle));
+  -webkit-background-clip: text; background-clip: text;
+  opacity: 0.9;
+}
+
+/* ---------- 4. Aurora (deliberately a night sky in every theme) ---------- */
+.ma-gradients .mgr-aurora {
+  background:
+    radial-gradient(120% 70% at 50% 110%, oklch(0.3 0.08 220), transparent 60%),
+    linear-gradient(180deg, oklch(0.13 0.03 270), oklch(0.18 0.05 240) 70%, oklch(0.22 0.06 210));
+}
+.ma-gradients .mgr-band {
+  position: absolute; left: -30%; width: 160%; height: 55%; top: 6%;
+  mix-blend-mode: screen; filter: blur(14px); will-change: transform;
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 35%, #000 55%, transparent);
+  mask-image: linear-gradient(180deg, transparent, #000 35%, #000 55%, transparent);
+  animation: ma-gradients-sway 11s var(--ma-ease-in-out) infinite alternate;
+}
+.ma-gradients .mgr-band1 {
+  background: linear-gradient(90deg, transparent 5%, oklch(0.82 0.2 150 / 0.9) 22%, oklch(0.85 0.15 175 / 0.6) 38%, transparent 48%, oklch(0.75 0.17 160 / 0.7) 62%, oklch(0.7 0.2 300 / 0.6) 80%, transparent 95%);
+}
+.ma-gradients .mgr-band2 {
+  top: 18%; opacity: 0.75; animation-duration: 14s; animation-delay: -5s; animation-direction: alternate-reverse;
+  background: linear-gradient(90deg, transparent 10%, oklch(0.72 0.2 300 / 0.8) 28%, oklch(0.8 0.16 200 / 0.7) 46%, transparent 58%, oklch(0.84 0.18 140 / 0.8) 72%, transparent 90%);
+}
+.ma-gradients .mgr-band3 {
+  top: 0; height: 40%; opacity: 0.5; animation-duration: 18s; animation-delay: -9s;
+  background: linear-gradient(90deg, transparent, oklch(0.75 0.18 340 / 0.7) 30%, transparent 45%, oklch(0.82 0.15 190 / 0.7) 70%, transparent);
+}
+.ma-gradients .mgr-stars {
+  position: absolute; inset: 0; opacity: 0.7;
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, #fff, transparent), radial-gradient(1px 1px at 78% 12%, #fff, transparent),
+    radial-gradient(1.2px 1.2px at 42% 30%, #fff, transparent), radial-gradient(1px 1px at 88% 42%, #fff, transparent),
+    radial-gradient(1px 1px at 25% 52%, #fff, transparent), radial-gradient(1.2px 1.2px at 63% 8%, #fff, transparent),
+    radial-gradient(1px 1px at 5% 40%, #fff, transparent), radial-gradient(1px 1px at 55% 48%, #fff, transparent);
+}
+.ma-gradients .mgr-horizon {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 32%;
+  background: linear-gradient(180deg, oklch(0.16 0.03 250), oklch(0.1 0.02 260));
+  clip-path: polygon(0 55%, 14% 30%, 24% 48%, 38% 12%, 52% 42%, 63% 26%, 76% 50%, 88% 22%, 100% 44%, 100% 100%, 0 100%);
+}
+@keyframes ma-gradients-sway {
+  0% { transform: translateX(-6%) skewX(-14deg) scaleY(0.9); }
+  50% { transform: translateX(4%) skewX(8deg) scaleY(1.1); }
+  100% { transform: translateX(10%) skewX(-6deg) scaleY(0.95); }
+}
+
+@media (max-width: 520px) {
+  .ma-gradients { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ma-gradients .mgr-tech { white-space: normal; font-size: 10.5px; }
+  .ma-gradients .mgr-conic-mark { width: 20px; height: 20px; border-radius: 6px; }
+  .ma-gradients .mgr-conic-card { width: 78%; padding: 10px; }
+  .ma-gradients .mgr-conic-glow { width: 78%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ma-gradients .mgr-blob, .ma-gradients .mgr-band, .ma-gradients .mgr-conic-card, .ma-gradients .mgr-conic-glow { animation: none; }
+  .ma-gradients .mgr-conic-card, .ma-gradients .mgr-conic-glow { --ma-gradients-angle: 140deg; }
+}
+html[data-motion="reduced"] .ma-gradients .mgr-blob,
+html[data-motion="reduced"] .ma-gradients .mgr-band,
+html[data-motion="reduced"] .ma-gradients .mgr-conic-card,
+html[data-motion="reduced"] .ma-gradients .mgr-conic-glow { animation: none; }
+html[data-motion="reduced"] .ma-gradients .mgr-conic-card,
+html[data-motion="reduced"] .ma-gradients .mgr-conic-glow { --ma-gradients-angle: 140deg; }

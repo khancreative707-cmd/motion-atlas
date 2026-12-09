@@ -1,0 +1,18 @@
+.ma-image-distortion { min-height: 460px; padding: clamp(14px, 3vw, 28px); display: flex; flex-direction: column; gap: 14px; background: var(--ma-canvas); }
+.ma-image-distortion .mid-bar { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; }
+.ma-image-distortion .mid-tabs { display: inline-flex; padding: 3px; gap: 2px; border-radius: var(--ma-radius-pill); background: var(--ma-surface); border: 1px solid var(--ma-border); box-shadow: var(--ma-highlight); max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.ma-image-distortion .mid-tabs button { flex: none; border: 0; cursor: pointer; padding: 7px 14px; border-radius: var(--ma-radius-pill); font: 500 var(--ma-text-xs)/1 var(--ma-font-sans); color: var(--ma-fg-muted); background: transparent; transition: background var(--ma-dur-base) var(--ma-ease-out), color var(--ma-dur-base) var(--ma-ease-out); }
+.ma-image-distortion .mid-tabs button[aria-selected="true"] { background: var(--ma-elevated); color: var(--ma-fg); box-shadow: var(--ma-shadow-sm), var(--ma-highlight); }
+.ma-image-distortion .mid-tabs button:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 1px; }
+.ma-image-distortion .mid-hint { font-size: var(--ma-text-xs); color: var(--ma-fg-subtle); }
+.ma-image-distortion .mid-frame { position: relative; flex: 1; min-height: 320px; border-radius: var(--ma-radius-lg); overflow: hidden; cursor: pointer; background: var(--ma-surface); box-shadow: var(--ma-shadow-lg), 0 0 0 1px var(--ma-border); outline: none; -webkit-tap-highlight-color: transparent; }
+.ma-image-distortion .mid-frame:focus-visible { box-shadow: 0 0 0 2px var(--ma-border-focus), var(--ma-shadow-lg); }
+.ma-image-distortion .mid-canvas, .ma-image-distortion .mid-fallback { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ma-image-distortion .mid-fallback { display: none; background-size: cover; background-position: center; transition: opacity var(--ma-dur-slower) var(--ma-ease-out); }
+.ma-image-distortion.is-fallback .mid-canvas { display: none; }
+.ma-image-distortion.is-fallback .mid-fallback { display: block; }
+.ma-image-distortion .mid-caption { position: absolute; left: 16px; bottom: 16px; display: inline-flex; gap: 10px; align-items: baseline; padding: 8px 12px; border-radius: var(--ma-radius-md); background: oklch(0.12 0.01 270 / 0.45); border: 1px solid oklch(1 0 0 / 0.14); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); color: oklch(0.98 0 0); pointer-events: none; }
+.ma-image-distortion .mid-idx { font: 500 11px/1 var(--ma-font-mono); opacity: 0.7; letter-spacing: 0.08em; }
+.ma-image-distortion .mid-name { font: 600 14px/1 var(--ma-font-sans); letter-spacing: -0.01em; }
+@media (prefers-reduced-motion: reduce) { .ma-image-distortion .mid-fallback { transition: none; } }
+html[data-motion="reduced"] .ma-image-distortion .mid-fallback { transition: none; }

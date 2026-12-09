@@ -1,0 +1,16 @@
+{
+  "id": "blend-cursor",
+  "title": "Blend-Mode Cursor",
+  "section": "cursors",
+  "description": "A white disc with mix-blend-mode: difference that inverts whatever it passes over — it swells into a lens over the big type and into a soft ring over links. One element, no canvas, and it reads in both themes.",
+  "tags": ["cursor", "mix-blend-mode", "difference", "typography", "invert", "hover"],
+  "heavy": false,
+  "stageHeight": 440,
+  "props": [
+    {"name": "data-blend", "default": "lens | link", "desc": "On any element: lens grows the disc to 150px, link to 64px."},
+    {"name": "data-size", "default": "22", "desc": "Resting diameter of the disc in px."},
+    {"name": "data-follow", "default": "16", "desc": "Follow stiffness; lower is lazier."}
+  ],
+  "a11y": "Purely decorative (aria-hidden); links stay real links with focus rings; the native cursor is hidden only inside the stage; touch shows an auto-moving ghost lens; reduced motion snaps size and position without easing.",
+  "usage": "Give the stage `isolation: isolate` and a solid background, drop the `.bc-cursor` inside it and call `mount(container)`. The disc is always 150px and only its scale changes, so growth is a compositor-only transform; `mix-blend-mode: difference` against a white fill is what inverts the text beneath."
+}

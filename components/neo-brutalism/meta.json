@@ -1,0 +1,15 @@
+{
+  "id": "neo-brutalism",
+  "title": "Neo-Brutalism Kit",
+  "section": "styles",
+  "description": "A neo-brutalist kit: 3px ink borders, hard offset shadows, zero blur, loud flat colour. Buttons lift on hover and slam flat on press in 30–70ms, like a mechanical key bottoming out.",
+  "tags": ["neo-brutalism", "brutalist", "hard-shadow", "button", "toggle", "badge", "card"],
+  "heavy": false,
+  "stageHeight": 440,
+  "props": [
+    {"name": "--nb-sh", "default": "4px", "desc": "Shadow offset; the press travels exactly this far."},
+    {"name": "--nb-yellow / --nb-pink / --nb-blue / --nb-green", "default": "flat brights", "desc": "Palette (intentionally fixed, not themed)."}
+  ],
+  "a11y": "Real buttons, role=switch with aria-checked, aria-pressed like button; dashed high-contrast focus ring; keyboard presses animate too; badge wiggle and card tilt off under reduced motion.",
+  "usage": "Use .mnb-btn plus a colour class on any button. The press is pure CSS: translate by the shadow offset while the shadow collapses to 0, so the face lands where the shadow was. Keep transitions short (≤ 80ms) and never blur."
+}

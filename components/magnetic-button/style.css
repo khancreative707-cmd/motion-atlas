@@ -1,0 +1,7 @@
+.ma-magnetic-button { display:flex; gap:44px; align-items:center; justify-content:center; flex-wrap:wrap; min-height:360px; padding:40px; }
+.ma-magnetic-button .mmb-btn, .ma-magnetic-button .mmb-icon { position:relative; border:0; cursor:pointer; font:600 15px/1 var(--ma-font-sans); will-change:transform; }
+.ma-magnetic-button .mmb-label { display:inline-flex; align-items:center; gap:8px; will-change:transform; }
+.ma-magnetic-button .mmb-primary { padding:16px 28px; border-radius:var(--ma-radius-pill); color:var(--ma-fg-on-brand); background:var(--ma-brand); box-shadow:var(--ma-shadow-glow), inset 0 1px 0 oklch(1 0 0 / .25); }
+.ma-magnetic-button .mmb-ghost { padding:16px 24px; border-radius:var(--ma-radius-pill); color:var(--ma-fg); background:transparent; box-shadow:inset 0 0 0 1px var(--ma-border-strong); }
+.ma-magnetic-button .mmb-icon { width:64px; height:64px; border-radius:50%; display:grid; place-items:center; color:var(--ma-fg); background:var(--ma-elevated); box-shadow:var(--ma-shadow-md), var(--ma-highlight); }
+.ma-magnetic-button :focus-visible { outline:2px solid var(--ma-border-focus); outline-offset:3px; }

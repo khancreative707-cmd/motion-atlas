@@ -1,0 +1,36 @@
+<div class="ma-toggle-switch">
+  <section class="mts-card" aria-labelledby="mts-title">
+    <header class="mts-head">
+      <h3 class="mts-title" id="mts-title">Preferences</h3>
+      <span class="mts-badge" data-mts-count>2 on</span>
+    </header>
+    <div class="mts-row">
+      <div class="mts-copy"><label class="mts-label" for="mts-1">Push notifications</label><p class="mts-desc" id="mts-1d">Pings for mentions and direct messages.</p></div>
+      <button class="mts-switch" id="mts-1" type="button" role="switch" aria-checked="true" aria-describedby="mts-1d"><span class="mts-thumb"></span></button>
+    </div>
+    <div class="mts-row">
+      <div class="mts-copy"><label class="mts-label" for="mts-2">Autoplay previews</label><p class="mts-desc" id="mts-2d">Play motion thumbnails on hover.</p></div>
+      <button class="mts-switch" id="mts-2" type="button" role="switch" aria-checked="false" aria-describedby="mts-2d"><span class="mts-thumb"></span></button>
+    </div>
+    <div class="mts-row">
+      <div class="mts-copy"><label class="mts-label" for="mts-3">Dark appearance</label><p class="mts-desc" id="mts-3d">Icon-in-thumb variant.</p></div>
+      <button class="mts-switch mts-icons" id="mts-3" type="button" role="switch" aria-checked="true" aria-describedby="mts-3d">
+        <span class="mts-thumb">
+          <svg class="mts-sun" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <svg class="mts-moon" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg>
+        </span>
+      </button>
+    </div>
+    <div class="mts-row is-disabled">
+      <div class="mts-copy"><label class="mts-label" for="mts-4">Beta features</label><p class="mts-desc" id="mts-4d">Managed by your workspace admin.</p></div>
+      <button class="mts-switch" id="mts-4" type="button" role="switch" aria-checked="false" aria-describedby="mts-4d" disabled><span class="mts-thumb"></span></button>
+    </div>
+  </section>
+
+  <section class="mts-sizes" aria-label="Switch sizes">
+    <div class="mts-size"><button class="mts-switch mts-sm" type="button" role="switch" aria-checked="true" aria-label="Small switch"><span class="mts-thumb"></span></button><span class="mts-cap" aria-hidden="true">sm</span></div>
+    <div class="mts-size"><button class="mts-switch" type="button" role="switch" aria-checked="false" aria-label="Medium switch"><span class="mts-thumb"></span></button><span class="mts-cap" aria-hidden="true">md</span></div>
+    <div class="mts-size"><button class="mts-switch mts-lg" type="button" role="switch" aria-checked="true" aria-label="Large switch"><span class="mts-thumb"></span></button><span class="mts-cap" aria-hidden="true">lg</span></div>
+    <div class="mts-size"><button class="mts-switch mts-lg mts-success" type="button" role="switch" aria-checked="true" aria-label="Large success switch"><span class="mts-thumb"></span></button><span class="mts-cap" aria-hidden="true">tint</span></div>
+  </section>
+</div>
