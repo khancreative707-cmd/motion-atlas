@@ -49,5 +49,5 @@ else if (cmd === "add" && args.length) {
   core(); let n = 0; for (const id of args) if (add(id)) n++;
   console.log(c.dim(`\n${n} added. Import a component's script.js and call mount(rootElement); it returns a cleanup function.`));
 } else {
-  console.log(`${c.b("motion-atlas")} — copy-paste design & motion components\n\n  add <id...> [--dir path]   copy components (+ atlas.css, core.js) into your project\n  list [section]             list components\n  init                       copy only the core stylesheet and motion engine\n\nBrowse: https://motion-atlas.vercel.app`);
+  console.log(`${c.b("motion-atlas")} — copy-paste design & motion components\n\n  add <id...> [--dir path]   copy components (+ atlas.css, core.js) into your project\n  list [section]             list components\n  init                       copy only the core stylesheet and motion engine\n\nBrowse: https://motion-atlas-khan.vercel.app`);
 }

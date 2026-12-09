@@ -2,7 +2,7 @@
 
 A cinematic, code-first design & motion library. OKLCH design tokens, real spring physics, scroll-driven choreography, kinetic type, WebGL shaders and 80+ accessible components — every one a live demo with copy-paste HTML/CSS/JS and a React port. Zero dependencies.
 
-**Live:** https://motion-atlas-jade.vercel.app
+**Live:** https://motion-atlas-khan.vercel.app
 
 ## What's inside
 
