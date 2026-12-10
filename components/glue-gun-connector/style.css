@@ -1,0 +1,32 @@
+.ma-glue-gun-connector { --gg-ease: cubic-bezier(.23, 1, .32, 1); --gg-ink: #171714; container-type: inline-size; position: relative; min-height: 560px; height: 100%;
+  display: grid; place-items: center; padding: 60px clamp(12px, 4cqi, 48px) 40px; box-sizing: border-box; color: var(--ma-fg); font-family: var(--ma-font-sans); }
+.ma-glue-gun-connector *, .ma-glue-gun-connector *::before, .ma-glue-gun-connector *::after { box-sizing: border-box; }
+.ma-glue-gun-connector .gg-card { position: relative; width: min(100%, 900px); padding: clamp(22px, 4.4cqi, 48px) clamp(16px, 4.4cqi, 48px) clamp(14px, 2.4cqi, 22px);
+  border-radius: 24px; border: 1px solid var(--ma-border); background: var(--ma-surface); box-shadow: var(--ma-highlight), var(--ma-shadow-lg); }
+.ma-glue-gun-connector .gg-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 18px; flex-wrap: wrap; }
+.ma-glue-gun-connector .gg-eyebrow { margin: 0 0 14px; font: 500 11px/1.3 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-glue-gun-connector .gg-title { margin: 0; font-family: var(--ma-font-serif); font-weight: 570; font-variation-settings: 'opsz' 144; font-size: clamp(2rem, 1rem + 4cqi, 3.4rem); line-height: .96; letter-spacing: -.04em; }
+.ma-glue-gun-connector .gg-title em { font-style: italic; font-weight: 440; color: var(--ma-fg-muted); }
+.ma-glue-gun-connector .gg-status { display: flex; align-items: center; gap: 10px; margin: 0; }
+.ma-glue-gun-connector .gg-chip { padding: 5px 9px 4px; border-radius: 999px; background: var(--ma-signal); color: var(--gg-ink); font: 600 11px/1 var(--ma-font-mono); letter-spacing: .06em; }
+.ma-glue-gun-connector .gg-board { position: relative; display: flex; justify-content: space-between; gap: 20px; margin-top: clamp(18px, 3cqi, 28px); padding: 14px 0; touch-action: none; user-select: none; -webkit-user-select: none; }
+.ma-glue-gun-connector .gg-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; z-index: 2; }
+.ma-glue-gun-connector .gg-col { position: relative; z-index: 1; display: grid; gap: 14px; width: min(42%, 260px); }
+.ma-glue-gun-connector .gg-item { appearance: none; position: relative; display: grid; gap: 5px; text-align: left; padding: 14px 16px; border-radius: 16px; border: 1px solid var(--ma-border); background: color-mix(in oklab, var(--ma-fg) 3%, var(--ma-surface)); color: var(--ma-fg); cursor: pointer; transition: border-color .2s, transform .14s var(--gg-ease); }
+.ma-glue-gun-connector .gg-dst .gg-item { text-align: right; }
+.ma-glue-gun-connector .gg-item b { font: 600 15px/1.1 var(--ma-font-sans); }
+.ma-glue-gun-connector .gg-item span { font: 500 10.5px/1.2 var(--ma-font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-glue-gun-connector .gg-item:hover { border-color: var(--ma-border-strong); }
+.ma-glue-gun-connector .gg-item[aria-pressed="true"], .ma-glue-gun-connector .gg-item.is-target { border-color: var(--ma-fg-muted); }
+.ma-glue-gun-connector .gg-item:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 3px; }
+.ma-glue-gun-connector .gg-pad { position: absolute; top: 50%; width: 14px; height: 14px; margin-top: -7px; border-radius: 50%; background: var(--ma-signal); box-shadow: 0 0 0 4px color-mix(in oklab, var(--ma-signal) 18%, transparent); }
+.ma-glue-gun-connector .gg-src .gg-pad { right: -7px; } .ma-glue-gun-connector .gg-dst .gg-pad { left: -7px; }
+.ma-glue-gun-connector .gg-caption { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding-top: 12px; border-top: 1px solid var(--ma-border); margin-top: 12px; }
+.ma-glue-gun-connector .gg-cap { font-size: 13px; color: var(--ma-fg-muted); } .ma-glue-gun-connector .gg-cap b { color: var(--ma-fg); font-weight: 600; } .ma-glue-gun-connector .gg-cap i { font-family: var(--ma-font-serif); }
+.ma-glue-gun-connector .gg-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.ma-glue-gun-connector .gg-ghost { appearance: none; height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--ma-border-strong); background: transparent; color: var(--ma-fg); font: 500 14px/1 var(--ma-font-sans); cursor: pointer; }
+.ma-glue-gun-connector .gg-ghost:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 3px; }
+.ma-glue-gun-connector .gg-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; }
+@container (max-width: 600px) { .ma-glue-gun-connector .gg-long, .ma-glue-gun-connector .gg-keys { display: none; } .ma-glue-gun-connector .gg-item { padding: 12px; } .ma-glue-gun-connector .gg-item span { font-size: 9.5px; } }
+@media (prefers-reduced-motion: reduce) { .ma-glue-gun-connector .gg-item { transition: none; } }
+html[data-motion="reduced"] .ma-glue-gun-connector .gg-item { transition: none; }

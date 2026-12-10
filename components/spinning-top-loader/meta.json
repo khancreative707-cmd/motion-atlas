@@ -1,0 +1,17 @@
+{
+  "id": "spinning-top-loader",
+  "title": "Spinning Top Loader",
+  "section": "originals",
+  "order": 645,
+  "description": "A loader that is a spinning top: while the export runs, the job's throughput keeps the top asleep — upright, humming, precessing almost imperceptibly. When it finishes the drive lets go, friction bleeds the spin, and below the critical speed the very same equations make it wobble, precess faster and faster, and fall onto its rim, rolling to a stop. Done is a top lying down. Heavy symmetric top integrated from dL/dt = τ (L = I₁·a×ȧ + I₃ω₃·a), not keyframes.",
+  "tags": ["original", "loader", "progress", "export", "spinning-top", "gyroscope", "precession", "physics", "canvas", "aria"],
+  "heavy": false,
+  "stageHeight": 620,
+  "props": [
+    { "name": "I1 / I3 / MGL", "default": "1.4 / 1 / 9", "desc": "Transverse and spin inertia and gravity torque. Critical speed ω_c = 2√(MGL·I1)/I3 ≈ 7.1 rad/s: above it the top sleeps, below it wobbles out." },
+    { "name": "SPIN", "default": "36 + 24·rate", "desc": "Drive target while the job runs (rad/s), so a stalled job visibly slows the top." },
+    { "name": "data-duration", "default": "6500", "desc": "Demo export length in ms." }
+  ],
+  "a11y": "Start export / Spin again is a button; the canvas is decorative. Progress is a real progressbar (aria-valuenow) and milestones plus completion are announced politely. Flicking the top (drag) only adds wobble. Reduced motion draws the top upright while working and lying on its side when done, with no spin.",
+  "usage": "Use for exports, renders and long saves where an end state matters as much as the wait. Call `root.__st.start()` and feed `root.__st.progress(0..1, rate)` from your job, or `root.__st.done()`; `st:done` fires once the top has come to rest. Canvas at DPR ≤ 1.5, a 1/2400 s vector integrator (cheap: a dozen vector ops); the loop stops when the top is at rest and pauses offscreen."
+}

@@ -1,0 +1,17 @@
+{
+  "id": "traffic-light-steps",
+  "title": "Traffic Light Checkout",
+  "section": "originals",
+  "order": 526,
+  "description": "A three-step checkout sequenced by signal heads hung on a span wire: each step is red until it's yours to fill, amber while it's being checked, green when it's good — and an edit upstream sends everything after it back to red. The lamps are incandescent: filament temperature follows dT/dt = (P − T⁴)/C, brightness ∝ T³ and the colour warms as it cools, so greens bloom on and reds fade with an afterglow rather than snapping. The heads are pendulums coupled through the sagging wire; every relay click kicks the head that changed, the swing passes along the span, and a cursor sweeping past is a gust.",
+  "tags": ["original", "stepper", "checkout", "form", "signal", "thermal", "pendulum", "aria"],
+  "heavy": false,
+  "stageHeight": 780,
+  "props": [
+    { "name": "data-check-ms", "default": "900", "desc": "How long a step stays amber while it's being verified, on `[data-tl]`." },
+    { "name": "C_HEAT / C_COOL", "default": "0.07 / 0.16", "desc": "Filament heat capacity when powering up and cooling down (seconds-ish)." },
+    { "name": "g/L · κ", "default": "15 · 6", "desc": "Head pendulum stiffness and the wire coupling between neighbouring heads." }
+  ],
+  "a11y": "Each step is a labelled group whose name carries its state ('Step 2, address: checking'); controls inside are ordinary buttons and an input with inline validation text, and later steps are disabled (with the reason in text) until the signal before them is green. A polite live region announces every light change in words. Reduced motion keeps the lamp colours but switches them instantly and stills the heads.",
+  "usage": "Use it for short ordered flows where each step must be verified before the next — checkout, KYC, deploy/approve, booking. Wire your own validation by calling `root.__tl.set(step, 'red' | 'amber' | 'green')`, or keep the built-in demo steps; listen for `tl:change` (detail.step, detail.state) and `tl:complete`. The span is SVG; the loop runs only while a filament is changing temperature or a head is still swinging."
+}

@@ -1,0 +1,31 @@
+<div class="ma-thread-spool-loader ma-scene">
+  <div class="ma-scene-meta tl"><span class="ma-label">Fig. 563<span class="ts-long"> — Thread spool loader</span></span></div>
+  <div class="ma-scene-meta tr"><span class="ma-index" data-ts-readout>idle · empty spool</span></div>
+
+  <div class="ts-card">
+    <div class="ts-head">
+      <div>
+        <p class="ts-eyebrow">Sync · 1,284 photos · library</p>
+        <h3 class="ts-title">Winding it in, <em>layer by layer.</em></h3>
+      </div>
+      <div class="ts-actions">
+        <button type="button" class="ts-btn ts-go" data-ts-go>Start sync</button>
+        <button type="button" class="ts-btn ts-frog" data-ts-cancel disabled>Cancel</button>
+      </div>
+    </div>
+
+    <div class="ts-stage" data-ts-stage>
+      <canvas class="ts-canvas" data-ts-canvas aria-hidden="true"></canvas>
+      <div class="ts-spool" data-ts-spool role="button" tabindex="0" aria-label="Spool. Drag up or down to spin it by hand; Enter flicks it backwards."></div>
+      <div class="ts-pct" aria-hidden="true"><span data-ts-pct>0</span><small>%</small></div>
+      <p class="ts-meta" aria-hidden="true">layer <b data-ts-layer>0</b> · <b data-ts-rpm>0</b> rpm</p>
+      <div class="ts-bar" role="progressbar" aria-label="Sync progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-ts-bar></div>
+    </div>
+
+    <div class="ts-caption">
+      <span class="ts-cap"><b>Spool</b> · <i>slower as it fills, like it should</i></span>
+      <span class="ma-label ts-keys">flick the spool · enter</span>
+    </div>
+    <p class="ts-sr" aria-live="polite" data-ts-live></p>
+  </div>
+</div>

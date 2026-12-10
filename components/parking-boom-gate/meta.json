@@ -1,0 +1,17 @@
+{
+  "id": "parking-boom-gate",
+  "title": "Boom Gate Rate Limit",
+  "section": "originals",
+  "order": 525,
+  "description": "A rate limiter you can watch: requests are cars, the token bucket is the booth, and a car only gets through when the boom lifts. The boom is a counterweighted rigid arm (I·θ'' = τ_motor − (m·g·r_arm − M·g·r_cw)·cos θ − c·θ') driven by a torque-limited motor, so it heaves up, overshoots a hair and settles, and falls closed under gravity onto a rubber stop with a bounce; its long tip whips with the angular acceleration (a second spring-mass). Cars queue on a stopping-distance controller with following gaps; when the queue is full the newcomer gets a 429 and reverses out.",
+  "tags": ["original", "rate-limit", "paywall", "queue", "feedback", "counterweight", "spring", "aria"],
+  "heavy": false,
+  "stageHeight": 600,
+  "props": [
+    { "name": "data-capacity / data-rate", "default": "4 / 0.5", "desc": "Token bucket size and refill rate (tokens per second) on `[data-bg]`. Upgrade multiplies them." },
+    { "name": "data-queue", "default": "3", "desc": "Max cars waiting at the barrier; more get a 429 and back out." },
+    { "name": "TAU / CW", "default": "26 / 0.82", "desc": "Motor torque limit and counterweight balance (1 = perfectly balanced boom)." }
+  ],
+  "a11y": "Send request, Burst ×10 and Upgrade are real buttons; a polite live region reports each outcome ('Request 7 let through', 'Request 9 queued, next token in 1.4 s', 'Request 12 refused: 429, queue full'). Token count and queue are also plain text. Reduced motion snaps the boom open/closed and moves cars straight to their places; the same queue and token rules apply.",
+  "usage": "Use it on API dashboards, rate-limit or quota pages, a waitlist/paywall ('free plan: 4 at a time'), or anywhere a 429 needs explaining kindly. Call `root.__bg.request()` for each real request and `root.__bg.setRate(rate, capacity)` when the plan changes; listen for `bg:pass` and `bg:reject`. SVG built once; the loop runs only while the boom or a car is moving, and token refill ticks on a cheap timer otherwise."
+}

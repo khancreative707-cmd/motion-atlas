@@ -1,0 +1,17 @@
+{
+  "id": "drum-pad-grid",
+  "title": "Drum Pad Grid",
+  "section": "originals",
+  "order": 442,
+  "description": "A haptic/notification pattern editor played on sixteen MPC-style rubber pads. Velocity comes from where you strike (dead centre is a full 127, the rim gives soft ghost notes) or real pen/force pressure; each pad is a damped rubber spring with a Poisson bulge mode, and all sixteen share one sheet, so a hard hit dips its neighbours. The step light chases the grid and the pads thump on their own notes. Step sequencers are checkboxes; this one is something you hit.",
+  "tags": ["original", "audio", "sequencer", "pads", "haptics", "velocity", "spring", "rubber", "aria"],
+  "heavy": false,
+  "stageHeight": 640,
+  "props": [
+    { "name": "data-bpm", "default": "112", "desc": "Tempo on `[data-pad]`; steps are 16ths." },
+    { "name": "K / ZETA", "default": "900 / 0.3", "desc": "Rubber press spring and damping: low damping so a struck pad rings back a couple of times." },
+    { "name": "SHEET", "default": "0.22", "desc": "How much of a strike couples into the neighbouring pads through the shared rubber sheet." }
+  ],
+  "a11y": "Pads are toggle buttons in a roving-tabindex grid (arrows move, Space/Enter toggles at velocity 100, Shift for a 127 accent, each labelled with step, lane and velocity); lanes are a radiogroup, play is a toggle. A polite live region announces step edits. Reduced motion keeps editing and playback but drops the squish, wobble and sheet coupling to a plain lit state.",
+  "usage": "Use it to author vibration patterns, notification chimes, alarm rhythms or a short jingle: anywhere a user designs a pattern in time. Read the pattern from `pad:change` (detail.lanes: four arrays of 16 velocities 0–127) or `host.__pad.lanes`, play it with your own haptics (navigator.vibrate) or audio. Sound is off until Sound is pressed (tiny synthesised kit)."
+}

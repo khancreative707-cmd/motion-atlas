@@ -1,0 +1,17 @@
+{
+  "id": "yo-yo-refresh",
+  "title": "Yo-yo Refresh",
+  "section": "originals",
+  "order": 641,
+  "description": "Pull-to-refresh as a yo-yo: pulling the feed pays string off the axle, letting go past the line throws it, and it sleeps at the end of the string, spinning, while the request runs. When the data lands the hand tugs and the stored spin climbs it back up the string. A rolling body on its own string (a = g/(1+I/mr²), ω = v/r), friction bleeding the sleep, and an honest failure: wait too long and it can't climb, so the hand reels it in.",
+  "tags": ["original", "pull-to-refresh", "loading", "feed", "yo-yo", "physics", "canvas", "aria"],
+  "heavy": false,
+  "stageHeight": 640,
+  "props": [
+    { "name": "data-latency", "default": "1600", "desc": "Simulated request time in ms. Over ~2800 the sleep bleeds below the climb threshold and the hand reels it in, which is the point." },
+    { "name": "K / AXLE", "default": "7 / 4", "desc": "Inertia ratio I/(m·r²) and axle radius in px: higher K = slower, floatier descent; smaller axle = faster spin for the same drop." },
+    { "name": "PULL_LINE", "default": "104", "desc": "How far (px, after the rubber-band) the feed must be pulled before letting go throws instead of rewinding." }
+  ],
+  "a11y": "A Refresh button (and R on the focused feed) throws the yo-yo and refreshes; the feed is a focusable list. Pull distance, sleeping, and the result (\"2 new posts\") are announced in a polite live region; busy state is set on the list. Reduced motion skips the throw: the yo-yo simply appears at the end of its string while loading and is back on the finger when done.",
+  "usage": "Wrap any feed: the inner `.yy-scroll` is the scroll container and pulling it from the top triggers the refresh. Replace `load()` in script.js with your fetch, or call `root.__yy.refresh()` and resolve via `root.__yy.done(items)`; `yy:refresh` fires when a throw starts. Canvas at DPR ≤ 1.5, the loop runs only while the yo-yo moves and pauses offscreen."
+}

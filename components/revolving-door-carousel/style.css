@@ -1,0 +1,53 @@
+.ma-revolving-door-carousel { --rd-ease: cubic-bezier(.23, 1, .32, 1); --rd-ink: #171714;
+  container-type: inline-size; position: relative; min-height: 640px; height: 100%; display: grid; place-items: center;
+  padding: 58px clamp(12px, 4cqi, 48px) 36px; box-sizing: border-box; color: var(--ma-fg); font-family: var(--ma-font-sans); }
+.ma-revolving-door-carousel *, .ma-revolving-door-carousel *::before, .ma-revolving-door-carousel *::after { box-sizing: border-box; }
+.ma-revolving-door-carousel .rd-card { position: relative; width: min(100%, 940px); display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); grid-template-areas: "plan info" "cap cap";
+  column-gap: clamp(20px, 4cqi, 52px); align-items: center; padding: clamp(18px, 4cqi, 44px) clamp(14px, 4cqi, 44px) clamp(14px, 3cqi, 22px);
+  border-radius: 24px; border: 1px solid var(--ma-border); background: var(--ma-surface); box-shadow: var(--ma-highlight), var(--ma-shadow-lg); }
+.ma-revolving-door-carousel .rd-plan { grid-area: plan; position: relative; width: 100%; max-width: 440px; aspect-ratio: 1; justify-self: center; touch-action: none; cursor: grab; border-radius: 50%; outline: none; -webkit-tap-highlight-color: transparent; }
+.ma-revolving-door-carousel .rd-plan.is-grab { cursor: grabbing; }
+.ma-revolving-door-carousel .rd-plan:focus-visible { box-shadow: 0 0 0 2px var(--ma-surface), 0 0 0 4px var(--ma-border-focus); }
+.ma-revolving-door-carousel svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.ma-revolving-door-carousel .rd-floor { fill: color-mix(in oklab, var(--ma-fg) 4%, var(--ma-canvas)); stroke: var(--ma-border); stroke-width: 1; }
+.ma-revolving-door-carousel .rd-ring { fill: none; stroke: var(--ma-border-strong); stroke-width: 1; stroke-dasharray: 2 6; }
+.ma-revolving-door-carousel .rd-wall { fill: none; stroke: color-mix(in oklab, var(--ma-fg) 22%, transparent); stroke-width: 9; stroke-linecap: round; }
+.ma-revolving-door-carousel .rd-wall-hi { fill: none; stroke: color-mix(in oklab, var(--ma-fg) 50%, transparent); stroke-width: 1; }
+.ma-revolving-door-carousel .rd-shade { fill: #0b0b09; }
+.ma-revolving-door-carousel .rd-wing { stroke: color-mix(in oklab, var(--ma-fg) 70%, transparent); stroke-width: 5; stroke-linecap: round; }
+.ma-revolving-door-carousel .rd-glass { stroke: color-mix(in oklab, #bfe3ff 40%, transparent); stroke-width: 1.4; }
+.ma-revolving-door-carousel .rd-bar { stroke: var(--ma-fg-muted); stroke-width: 4; stroke-linecap: round; }
+.ma-revolving-door-carousel .rd-post { fill: var(--ma-elevated); stroke: var(--ma-fg-muted); stroke-width: 1.5; }
+.ma-revolving-door-carousel .rd-label { fill: var(--ma-fg-subtle); font: 500 10px var(--ma-font-mono); letter-spacing: .16em; text-transform: uppercase; text-anchor: middle; }
+.ma-revolving-door-carousel .rd-arrow { fill: none; stroke: var(--ma-fg-subtle); stroke-width: 1; }
+.ma-revolving-door-carousel .rd-mat { fill: var(--ma-signal); }
+.ma-revolving-door-carousel .rd-info { grid-area: info; min-width: 0; }
+.ma-revolving-door-carousel .rd-eyebrow { margin: 0 0 14px; font: 500 11px/1 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-revolving-door-carousel .rd-count { margin: 0 0 18px; }
+.ma-revolving-door-carousel .rd-title { margin: 0 0 12px; font-family: var(--ma-font-serif); font-weight: 560; font-variation-settings: 'opsz' 144; font-size: clamp(2rem, 1rem + 4cqi, 3.6rem); line-height: .95; letter-spacing: -.04em; }
+.ma-revolving-door-carousel .rd-title em { font-style: italic; font-weight: 440; color: var(--ma-fg-muted); }
+.ma-revolving-door-carousel .rd-line { margin: 0 0 14px; font-size: 15px; line-height: 1.45; color: var(--ma-fg-muted); max-width: 34ch; }
+.ma-revolving-door-carousel .rd-meta { margin: 0; }
+.ma-revolving-door-carousel .rd-copy { min-height: 172px; }
+.ma-revolving-door-carousel .rd-copy.is-in { animation: ma-revolving-door-carousel-in .46s var(--rd-ease) both; }
+.ma-revolving-door-carousel .rd-actions { display: flex; gap: 8px; margin-top: 22px; align-items: center; }
+.ma-revolving-door-carousel .rd-round { appearance: none; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--ma-border-strong); background: transparent; color: var(--ma-fg); cursor: pointer; font: 500 16px/1 var(--ma-font-mono);
+  transition: transform .14s var(--rd-ease), background-color .2s var(--rd-ease); -webkit-tap-highlight-color: transparent; }
+.ma-revolving-door-carousel .rd-round:hover { background: color-mix(in oklab, var(--ma-fg) 7%, transparent); transform: translateY(-2px); }
+.ma-revolving-door-carousel .rd-round:active { transform: scale(.965); }
+.ma-revolving-door-carousel .rd-go { appearance: none; border: 0; border-radius: 999px; height: 44px; padding: 0 18px; margin-left: 4px; background: var(--ma-signal); color: var(--rd-ink); cursor: pointer; white-space: nowrap;
+  font: 600 11.5px/1 var(--ma-font-mono); letter-spacing: .08em; text-transform: uppercase; transition: transform .14s var(--rd-ease), filter .2s; }
+.ma-revolving-door-carousel .rd-go:hover { transform: translateY(-2px); filter: brightness(1.04); } .ma-revolving-door-carousel .rd-go:active { transform: scale(.965); }
+.ma-revolving-door-carousel .rd-round:focus-visible, .ma-revolving-door-carousel .rd-go:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 2px; }
+.ma-revolving-door-carousel .rd-caption { grid-area: cap; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-top: clamp(14px, 3cqi, 26px); padding-top: 14px; border-top: 1px solid var(--ma-border); }
+.ma-revolving-door-carousel .rd-cap { font-size: 13px; color: var(--ma-fg-muted); } .ma-revolving-door-carousel .rd-cap b { color: var(--ma-fg); font-weight: 500; } .ma-revolving-door-carousel .rd-cap i { font-family: var(--ma-font-serif); }
+.ma-revolving-door-carousel .rd-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@keyframes ma-revolving-door-carousel-in { from { opacity: 0; filter: blur(9px); transform: translateY(14px); } to { opacity: 1; filter: none; transform: none; } }
+@container (max-width: 640px) {
+  .ma-revolving-door-carousel .rd-card { grid-template-columns: 1fr; grid-template-areas: "info" "plan" "cap"; }
+  .ma-revolving-door-carousel .rd-plan { max-width: 330px; margin-top: 14px; }
+  .ma-revolving-door-carousel .rd-copy { min-height: 0; }
+  .ma-revolving-door-carousel .rd-long { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .ma-revolving-door-carousel .rd-copy.is-in { animation: none; } }
+html[data-motion="reduced"] .ma-revolving-door-carousel .rd-copy.is-in { animation: none; }

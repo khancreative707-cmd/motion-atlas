@@ -1,0 +1,16 @@
+{
+  "id": "garage-door-roller",
+  "title": "Garage Door Roller",
+  "section": "originals",
+  "order": 607,
+  "description": "A reveal behind a sectional garage door. Five hinged panels ride a track that runs straight up and then curves back into the header, so each panel tips away in turn as it reaches the bend. The door is a counterbalanced mass: torsion springs hold it wherever you leave it (Coulomb + viscous friction), with a little over-wind that pulls it the last stretch open or shut; the remote runs the opener with an S-curve speed profile, and a closing door squashes its rubber seal and rebounds.",
+  "tags": ["original", "reveal", "hero", "launch", "architecture", "3d", "physics", "drag", "keyboard", "aria"],
+  "heavy": false,
+  "stageHeight": 660,
+  "props": [
+    { "name": "gd:change", "default": "event", "desc": "Fired on `.ma-garage-door-roller` with `detail: { open, percent }` when the door comes to rest." },
+    { "name": "N", "default": "5", "desc": "Number of door sections (more sections, smoother bend)." }
+  ],
+  "a11y": "The handle is a role=slider (0–100 % open) you can drag or step with Arrow Up/Down (10 %), Page Up/Down and Home/End; the remote is a real button that opens or closes. The revealed content is ordinary DOM behind the door (inert while it is shut). Rest positions are announced politely. Reduced motion moves the door straight to each position without coasting or bounce.",
+  "usage": "Use it for launch moments where waiting is part of the fun: a product drop, a new collection, an event reveal, an \"open for business\" status. Put any markup in .gd-behind and listen for `gd:change`. Pure DOM + CSS 3D: five transformed panels and one rAF loop that sleeps whenever the door is at rest."
+}

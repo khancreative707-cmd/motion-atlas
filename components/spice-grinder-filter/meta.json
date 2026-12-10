@@ -1,0 +1,17 @@
+{
+  "id": "spice-grinder-filter",
+  "title": "Spice Grinder Filter",
+  "section": "originals",
+  "order": 487,
+  "description": "A chart's time granularity set on a pepper mill, where the bars are piles of ground pepper. The same pepper ground coarse is a few big grains in a few wide bins; ground fine it's many small grains in many narrow ones. The mill top is a flywheel your twist or the motor turns and bearing friction coasts down, the burr releases grains in proportion to the angle turned, and each grain flies a ballistic arc solved to land in its own hex-packed slot, bottom rows first so every bar rises together, landing with a damped bounce. Changing the grind turns the brass ring on a spring and tips the old pile out through the floor.",
+  "tags": ["original", "chart", "filter", "granularity", "segmented-control", "pepper", "kitchen", "particles", "canvas", "aria"],
+  "heavy": false,
+  "stageHeight": 640,
+  "props": [
+    { "name": "GR", "default": "Quarter 150 / Month 330 / Week 620", "desc": "Grind levels: bins and how many grains the whole chart is ground into; grain size follows from the chart area." },
+    { "name": "TURNS", "default": "2.6", "desc": "Turns of the knob to grind a full chart." },
+    { "name": "host.spiceGrinder", "default": "{ set(gi), bins() }", "desc": "Set the grind from code; read the bucketed values." }
+  ],
+  "a11y": "The grind is a real radiogroup (← → move between Quarter / Month / Week) and the mill top is a role=slider with the same three values (arrows change the grind, Enter grinds); the chart is focusable and ← → / Home / End read each bar's label and value into a polite live region, mirrored by a tooltip on hover. Reduced motion places the grains straight into their piles.",
+  "usage": "Use it as the 'group by' control of a time-series chart (analytics, sales, signups, workouts) where switching day/week/month should feel like the same total re-cut. Supply your own weekly data and bin function; host.spiceGrinder.set(i) changes the grind. A full week grind is ~650 sprite draws a frame while grains fall; the loop sleeps once they rest and pauses offscreen or in hidden tabs. Canvas DPR is capped at 1.5."
+}

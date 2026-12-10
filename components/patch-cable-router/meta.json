@@ -1,0 +1,17 @@
+{
+  "id": "patch-cable-router",
+  "title": "Patch Cable Router",
+  "section": "originals",
+  "order": 448,
+  "description": "Integrations wired on a modular-synth patchbay. Drag a cable out of a source jack and it's a real verlet rope (gravity, fixed segment lengths, relaxation): it sags, swings and drapes over the panel; drop the plug on a destination and it seats with a click and the route goes live, a signal pulse running down the cord. Pull a plug and the cable drops and dangles before it's gone. Source-to-source bounces off. Integration pages are toggles in a grid; here you can see what's wired to what.",
+  "tags": ["original", "integrations", "routing", "patchbay", "verlet", "rope", "drag", "canvas", "aria"],
+  "heavy": false,
+  "stageHeight": 640,
+  "props": [
+    { "name": "SLACK", "default": "1.18", "desc": "Cable length as a multiple of the jack-to-jack distance when it's plugged: more slack, deeper sag." },
+    { "name": "GRAV / ITER", "default": "1500 px/s² / 14", "desc": "Gravity on the cable points and constraint relaxation passes per step (higher = stiffer cord)." },
+    { "name": "data-routes", "default": "gmail:slack,stripe:sheets", "desc": "Initial patches on `[data-patch]`, source:destination pairs." }
+  ],
+  "a11y": "Every jack is a button labelled with its service and what it's patched to: press a source, then a destination to patch them (Escape cancels); Delete/Backspace on a patched jack unplugs it. Test routes is a button. A polite live region announces each patch and unpatch. Reduced motion draws each cable at its rest sag immediately, skips the swing and shows the test as a brief highlight instead of a travelling pulse.",
+  "usage": "Use it for an integrations or automation screen (sources → destinations), audio/MIDI routing, webhook fan-out, notification channels. Read `patch:change` (detail.routes as [source, destination] pairs) or `host.__patch.routes`, and connect from code with `host.__patch.connect('github', 'notion')`. Cables are simulated only while something is moving; a settled bay costs nothing."
+}

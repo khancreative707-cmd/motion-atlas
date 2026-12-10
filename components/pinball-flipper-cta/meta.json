@@ -1,0 +1,17 @@
+{
+  "id": "pinball-flipper-cta",
+  "title": "Pinball Flipper CTA",
+  "section": "originals",
+  "order": 640,
+  "description": "A call-to-action you play: three ways in (start free, book a demo, read the docs) are pop bumpers on a real little pinball table. Pull the spring plunger, flip with both flippers, and whichever bumper the ball hits last becomes the lit primary button. Solenoid flippers with hard stops hand their surface speed to the ball, the plunger is a stiff spring that actually throws it, bumpers kick and their skirts ring.",
+  "tags": ["original", "cta", "game", "pinball", "onboarding", "physics", "collision", "canvas", "aria"],
+  "heavy": false,
+  "stageHeight": 640,
+  "props": [
+    { "name": "TARGETS", "default": "free · demo · docs", "desc": "Label, CTA text and href per bumper in script.js — three is the sweet spot, the table has room for four." },
+    { "name": "G / E_WALL / KICK", "default": "1100 / 0.42 / 330", "desc": "Table tilt (units/s²), wall restitution, bumper kick speed. Lower G = a flatter, floatier table." },
+    { "name": "data-auto", "default": "true", "desc": "Demo only: the plunger fires itself once when the table first scrolls into view." }
+  ],
+  "a11y": "The table is a focusable group: ←/Z and →/M hold the flippers, Space/↓ held pulls the plunger and launches on release. Every CTA is also a plain button in the list beside it, so the game is never the only way in. Hits are announced in a polite live region (\"Lit: Book a demo\"). Reduced motion parks the ball; clicking a bumper or Launch lights a target without any flight.",
+  "usage": "Use it where a landing page or empty state offers a few equal next steps and you can afford a little play: onboarding forks, a developer homepage, a launch-week page. Edit TARGETS in script.js; `pb:pick` fires with detail { id, label } whenever a bumper lights, and `root.__pb.launch(0..1)` fires the plunger. Canvas at DPR ≤ 1.5, fixed 1/480 s substeps, the loop sleeps the moment the ball rests and pauses offscreen."
+}

@@ -1,0 +1,17 @@
+{
+  "id": "ribbon-bookmark",
+  "title": "Ribbon Bookmark",
+  "section": "originals",
+  "order": 568,
+  "description": "A satin ribbon sewn into the headband of a reading pane keeps your place, instead of a progress bar. The ribbon is a fixed-length verlet chain clamped between the pages at the marked paragraph (the node whose arc length matches the way there), so scrolling drags it up the page or off the edge it went past. Marking a new paragraph releases the clamp and flicks it up: each segment is a flat plate with far more broadside than edgewise drag and a twist on its own damped spring, driven by its neighbours' lateral speed, so it flutters and flashes its paler back before a clamp spring ramping over 0.6 s lays it on the new line.",
+  "tags": ["original", "bookmark", "reading", "progress", "save-position", "ribbon", "textile", "verlet", "canvas", "aria"],
+  "heavy": false,
+  "stageHeight": 620,
+  "props": [
+    { "name": "N", "default": "44", "desc": "Ribbon nodes; total length is 1.7× the reader height so the tail always hangs past the fold." },
+    { "name": "rb:mark", "default": "event", "desc": "Fired with detail.index when the ribbon moves to a paragraph — persist it." },
+    { "name": "wR", "default": "15 / 12", "desc": "Ribbon width in px (desktop / phone)." }
+  ],
+  "a11y": "Every paragraph gets a real '§n' margin button (aria-pressed on the marked one); 'Back to the ribbon' scrolls to the mark and focuses its button; each move is announced with the paragraph's opening words. The reader is a focusable scroll region. Reduced motion: no flutter, the ribbon is solved straight onto its new line.",
+  "usage": "Use it in long reads, docs, recipes or e-books to save a reading position without a numeric progress bar: listen for `rb:mark` to persist the index, and restore it by clicking the matching `.rb-mark`. Drag the ribbon itself and drop it beside a paragraph to move it. One canvas over a normal scrolling article; the loop sleeps when the ribbon is still and wakes on scroll."
+}

@@ -1,0 +1,16 @@
+{
+  "id": "folding-ruler-breadcrumb",
+  "title": "Folding Ruler Breadcrumb",
+  "section": "originals",
+  "order": 603,
+  "description": "A breadcrumb drawn as a carpenter's folding rule: every level of the path is one lime segment, hinged to the next. Go deeper and the next segment swings out of the folded stack; go up and the rule folds back from the tip, one joint after another. Each joint is a damped spring with hard stops at straight and folded and a little detent at 90° (τ = −k·sin 4φ), and joints are gated in sequence the way hands unfold a real rule.",
+  "tags": ["original", "breadcrumb", "navigation", "hierarchy", "furniture", "architecture", "physics", "keyboard", "aria"],
+  "heavy": false,
+  "stageHeight": 640,
+  "props": [
+    { "name": "fr:navigate", "default": "event", "desc": "Fired on `.ma-folding-ruler-breadcrumb` with `detail: { path, depth }` (labels from the root) after every move." },
+    { "name": "TREE", "default": "6 levels deep", "desc": "Nested folders; the rule has as many segments as the deepest branch (up to 6)." }
+  ],
+  "a11y": "The rule is a nav landmark with an ordered list of real buttons, the current one marked aria-current=\"page\"; folded segments are removed from the tab order and the accessibility tree. The folder list below is ordinary buttons, plus an Up button and Backspace to go up a level. The new path is announced politely. Reduced motion sets every joint to its place at once.",
+  "usage": "Use it for file browsers, docs trees, category drill-downs and settings hierarchies where the depth itself should feel tangible. Edit TREE and listen for `fr:navigate`. Pure DOM: up to six transformed segments; the loop runs only while a joint moves and pauses offscreen or in a hidden tab."
+}

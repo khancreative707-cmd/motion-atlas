@@ -1,0 +1,82 @@
+.ma-lift-bridge-reveal { --lb-ease: cubic-bezier(.23, 1, .32, 1); --lb-ink: #171714; container-type: inline-size; position: relative; min-height: 720px; height: 100%;
+  display: grid; place-items: center; padding: 58px clamp(12px, 4cqi, 48px) 36px; box-sizing: border-box; color: var(--ma-fg); font-family: var(--ma-font-sans); }
+.ma-lift-bridge-reveal *, .ma-lift-bridge-reveal *::before, .ma-lift-bridge-reveal *::after { box-sizing: border-box; }
+.ma-lift-bridge-reveal .lb-card { position: relative; width: min(100%, 980px); padding: clamp(16px, 3.4cqi, 34px); border-radius: 24px; border: 1px solid var(--ma-border);
+  background: var(--ma-surface); box-shadow: var(--ma-highlight), var(--ma-shadow-lg); }
+.ma-lift-bridge-reveal .lb-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+.ma-lift-bridge-reveal .lb-eyebrow { margin: 0 0 10px; font: 500 11px/1 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-lift-bridge-reveal .lb-title { margin: 0; font-family: var(--ma-font-serif); font-weight: 560; font-variation-settings: 'opsz' 144; font-size: clamp(2rem, 1.2rem + 3.2cqi, 3.3rem); line-height: .95; letter-spacing: -.04em; }
+.ma-lift-bridge-reveal .lb-title em { font-style: italic; font-weight: 440; color: var(--ma-fg-muted); }
+.ma-lift-bridge-reveal .lb-angle { margin: 0 0 4px; display: grid; gap: 6px; justify-items: end; }
+.ma-lift-bridge-reveal .lb-angle b { font: 500 clamp(1.3rem, 1rem + 1.4cqi, 2rem)/1 var(--ma-font-mono); font-variant-numeric: tabular-nums; }
+
+/* ---------- the view from above (a deliberate dark object) ---------- */
+.ma-lift-bridge-reveal .lb-view { position: relative; margin: clamp(14px, 3cqi, 24px) 0 16px; aspect-ratio: 16 / 7.4; border-radius: 18px; overflow: hidden; background: #0f1414;
+  perspective: 1100px; perspective-origin: 50% 50%; touch-action: none; cursor: ns-resize; outline: none; user-select: none; -webkit-user-select: none; }
+.ma-lift-bridge-reveal .lb-view:focus-visible { box-shadow: 0 0 0 2px var(--ma-border-focus); }
+.ma-lift-bridge-reveal .lb-river { position: absolute; left: 16%; right: 16%; top: 0; bottom: 0; overflow: hidden; display: grid; place-items: center; }
+.ma-lift-bridge-reveal .lb-photo { position: absolute; inset: 0; background: #123 50% 80% / cover; filter: saturate(.85) brightness(.8); }
+.ma-lift-bridge-reveal .lb-reveal { position: relative; z-index: 1; text-align: center; color: #f6f4ef; padding: 0 12px; }
+.ma-lift-bridge-reveal .lb-rk { margin: 0 0 8px; font: 500 11px/1 var(--ma-font-mono); letter-spacing: .16em; text-transform: uppercase; opacity: .8; }
+.ma-lift-bridge-reveal .lb-rt { margin: 0 0 14px; font-family: var(--ma-font-serif); font-weight: 560; font-size: clamp(1.8rem, 1rem + 4cqi, 3.6rem); line-height: .95; letter-spacing: -.04em; text-shadow: 0 2px 20px oklch(0 0 0 / .4); }
+.ma-lift-bridge-reveal .lb-rt em { font-style: italic; font-weight: 440; }
+.ma-lift-bridge-reveal .lb-code { margin: 0; display: inline-flex; align-items: center; gap: 8px; padding: 5px 5px 5px 14px; border-radius: 999px; background: oklch(0 0 0 / .45); backdrop-filter: blur(6px);
+  font: 600 12.5px/1 var(--ma-font-mono); letter-spacing: .08em; }
+.ma-lift-bridge-reveal .lb-copy { appearance: none; border: 0; min-height: 34px; padding: 0 14px; border-radius: 999px; background: var(--ma-signal); color: var(--lb-ink); font: 600 12.5px/1 var(--ma-font-sans); cursor: pointer; }
+.ma-lift-bridge-reveal .lb-copy:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.ma-lift-bridge-reveal .lb-boat { position: absolute; left: 30%; top: 104%; width: 16px; height: 38px; border-radius: 50% 50% 40% 40% / 70% 70% 30% 30%; background: var(--ma-signal); border: 1.5px solid var(--lb-ink); opacity: 0; z-index: 2;
+  }
+.ma-lift-bridge-reveal .lb-boat::after { content: ""; position: absolute; left: 50%; top: 100%; width: 22px; height: 60px; margin-left: -11px; background: linear-gradient(180deg, oklch(1 0 0 / .35), transparent); clip-path: polygon(40% 0, 60% 0, 100% 100%, 0 100%); }
+.ma-lift-bridge-reveal .lb-boat.is-on { opacity: 1; }
+.ma-lift-bridge-reveal .lb-bank { position: absolute; top: 0; bottom: 0; width: 16%; background: repeating-linear-gradient(90deg, #2b2a26 0 22px, #282723 22px 23px), #2b2a26; z-index: 3; }
+.ma-lift-bridge-reveal .lb-bl { left: 0; box-shadow: 6px 0 14px oklch(0 0 0 / .5); } .ma-lift-bridge-reveal .lb-br { right: 0; box-shadow: -6px 0 14px oklch(0 0 0 / .5); }
+.ma-lift-bridge-reveal .lb-bank::after { content: ""; position: absolute; left: 0; right: 0; top: 12%; bottom: 12%; background: #1f1f1c; border-top: 2px solid #3a3934; border-bottom: 2px solid #3a3934; }
+.ma-lift-bridge-reveal .lb-stage3d { position: absolute; inset: 0; transform-style: preserve-3d; z-index: 4; pointer-events: none; }
+.ma-lift-bridge-reveal .lb-leaf { position: absolute; top: 12%; bottom: 12%; width: 34.15%; background: #22221f; border-top: 2px solid #3a3934; border-bottom: 2px solid #3a3934; will-change: transform; backface-visibility: hidden; overflow: hidden; }
+.ma-lift-bridge-reveal .lb-ll { left: 16%; transform-origin: 0 50%; border-right: 1px solid #0b0b0a; }
+.ma-lift-bridge-reveal .lb-lr { right: 16%; transform-origin: 100% 50%; border-left: 1px solid #3a3934; }
+.ma-lift-bridge-reveal .lb-lane { position: absolute; left: 0; right: 0; top: 50%; height: 0; border-top: 3px dashed #8d8a80; opacity: .7; }
+.ma-lift-bridge-reveal .lb-rail { position: absolute; left: 0; right: 0; height: 7px; background: repeating-linear-gradient(90deg, #6f6d64 0 3px, transparent 3px 12px); }
+.ma-lift-bridge-reveal .lb-rail.t { top: 4px; } .ma-lift-bridge-reveal .lb-rail.b { bottom: 4px; }
+.ma-lift-bridge-reveal .lb-shade { position: absolute; inset: 0; background: linear-gradient(90deg, #000, transparent); opacity: var(--lb-sh, 0); }
+.ma-lift-bridge-reveal .lb-lr .lb-shade { background: linear-gradient(270deg, #000, oklch(1 0 0 / .08)); }
+.ma-lift-bridge-reveal .lb-lock { position: absolute; left: 50%; top: 46%; width: 30px; height: 8%; margin-left: -15px; border-radius: 4px; background: var(--ma-signal); border: 1.5px solid var(--lb-ink); z-index: 6;
+  transition: transform .35s var(--lb-ease), opacity .35s; }
+.ma-lift-bridge-reveal .lb-lock.is-out { transform: scaleX(.1); opacity: 0; }
+.ma-lift-bridge-reveal .lb-gate { position: absolute; top: 12%; bottom: 12%; width: 0; z-index: 7; }
+.ma-lift-bridge-reveal .lb-gl { left: 10%; } .ma-lift-bridge-reveal .lb-gr { right: 10%; }
+.ma-lift-bridge-reveal .lb-lamp { position: absolute; top: -18px; left: -6px; width: 12px; height: 12px; border-radius: 50%; background: #3a2422; border: 1px solid #111; }
+.ma-lift-bridge-reveal.is-warn .lb-lamp { animation: ma-lift-bridge-reveal-flash .9s steps(2, jump-none) infinite; }
+.ma-lift-bridge-reveal.is-warn .lb-gr .lb-lamp { animation-delay: .45s; }
+@keyframes ma-lift-bridge-reveal-flash { 0% { background: #ff4834; box-shadow: 0 0 12px #ff4834; } 100% { background: #3a2422; box-shadow: none; } }
+.ma-lift-bridge-reveal .lb-arm { position: absolute; left: -4px; top: 0; width: 8px; height: 100%; transform-origin: 50% 0; transform: scaleY(.04);
+  background: repeating-linear-gradient(180deg, #f6f4ef 0 14px, #ff4834 14px 28px); border-radius: 4px; box-shadow: 2px 2px 6px oklch(0 0 0 / .5); }
+
+.ma-lift-bridge-reveal .lb-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.ma-lift-bridge-reveal .lb-btn { appearance: none; min-height: 44px; padding: 0 22px; border-radius: 999px; border: 1px solid var(--ma-border-strong); background: transparent; color: var(--ma-fg); cursor: pointer;
+  font: 560 14px/1 var(--ma-font-sans); transition: transform .14s var(--lb-ease), background-color .2s; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+.ma-lift-bridge-reveal .lb-btn:hover { background: color-mix(in oklab, var(--ma-fg) 6%, transparent); }
+.ma-lift-bridge-reveal .lb-btn:active { transform: scale(.965); }
+.ma-lift-bridge-reveal .lb-btn:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 2px; }
+.ma-lift-bridge-reveal .lb-raise { background: var(--ma-signal); color: var(--lb-ink); border-color: transparent; }
+.ma-lift-bridge-reveal .lb-raise:hover { background: var(--ma-signal); }
+.ma-lift-bridge-reveal .lb-hint { margin-left: auto; }
+.ma-lift-bridge-reveal .lb-caption { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--ma-border); }
+.ma-lift-bridge-reveal .lb-cap { font: 500 12.5px/1.35 var(--ma-font-sans); color: var(--ma-fg-subtle); }
+.ma-lift-bridge-reveal .lb-cap b { font-weight: 600; color: var(--ma-fg); }
+.ma-lift-bridge-reveal .lb-cap i { font-family: var(--ma-font-serif); font-size: 13.5px; color: var(--ma-fg-muted); }
+.ma-lift-bridge-reveal .lb-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
+@container (max-width: 640px) {
+  .ma-lift-bridge-reveal .lb-long { display: none; }
+  .ma-lift-bridge-reveal .lb-view { aspect-ratio: 4 / 3.4; }
+  .ma-lift-bridge-reveal .lb-hint { margin-left: 0; width: 100%; }
+  .ma-lift-bridge-reveal .lb-btn { flex: 1; }
+  .ma-lift-bridge-reveal .lb-rk { font-size: 9.5px; }
+  .ma-lift-bridge-reveal .lb-rt { font-size: 1.7rem; }
+  .ma-lift-bridge-reveal .lb-river { left: 10%; right: 10%; }
+  .ma-lift-bridge-reveal .lb-bank { width: 10%; } .ma-lift-bridge-reveal .lb-ll { left: 10%; } .ma-lift-bridge-reveal .lb-lr { right: 10%; } .ma-lift-bridge-reveal .lb-leaf { width: 40.1%; }
+  .ma-lift-bridge-reveal .lb-gl { left: 6%; } .ma-lift-bridge-reveal .lb-gr { right: 6%; }
+  .ma-lift-bridge-reveal .lb-code { flex-direction: column; gap: 6px; padding: 8px; border-radius: 14px; white-space: nowrap; font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) { .ma-lift-bridge-reveal.is-warn .lb-lamp { animation: none; background: #ff4834; } .ma-lift-bridge-reveal .lb-lock, .ma-lift-bridge-reveal .lb-btn { transition: none; } }
+html[data-motion="reduced"] .ma-lift-bridge-reveal.is-warn .lb-lamp { animation: none; background: #ff4834; }

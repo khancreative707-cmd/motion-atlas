@@ -1,0 +1,63 @@
+.ma-parking-boom-gate { --bg-ease: cubic-bezier(.23, 1, .32, 1); --bg-ink: #171714; container-type: inline-size; position: relative; min-height: 600px; height: 100%;
+  display: grid; place-items: center; padding: 58px clamp(12px, 4cqi, 48px) 36px; box-sizing: border-box; color: var(--ma-fg); font-family: var(--ma-font-sans); }
+.ma-parking-boom-gate *, .ma-parking-boom-gate *::before, .ma-parking-boom-gate *::after { box-sizing: border-box; }
+.ma-parking-boom-gate .bg-card { position: relative; width: min(100%, 980px); padding: clamp(16px, 3.4cqi, 34px); border-radius: 24px; border: 1px solid var(--ma-border);
+  background: var(--ma-surface); box-shadow: var(--ma-highlight), var(--ma-shadow-lg); }
+.ma-parking-boom-gate .bg-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.ma-parking-boom-gate .bg-eyebrow { margin: 0 0 10px; font: 500 11px/1 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-parking-boom-gate .bg-title { margin: 0; font-family: var(--ma-font-serif); font-weight: 560; font-variation-settings: 'opsz' 144; font-size: clamp(2rem, 1.2rem + 3.2cqi, 3.3rem); line-height: .95; letter-spacing: -.04em; }
+.ma-parking-boom-gate .bg-title em { font-style: italic; font-weight: 440; color: var(--ma-fg-muted); }
+.ma-parking-boom-gate .bg-stats { display: flex; gap: clamp(14px, 3cqi, 28px); }
+.ma-parking-boom-gate .bg-stats p { margin: 0; display: grid; gap: 6px; }
+.ma-parking-boom-gate .bg-stats b { font: 500 clamp(1.1rem, .9rem + 1cqi, 1.5rem)/1 var(--ma-font-mono); font-variant-numeric: tabular-nums; }
+.ma-parking-boom-gate .bg-scenewrap { margin: clamp(14px, 3cqi, 24px) 0 16px; border-radius: 16px; border: 1px solid var(--ma-border); overflow: hidden;
+  background: linear-gradient(180deg, color-mix(in oklab, var(--ma-canvas) 50%, var(--ma-surface)), var(--ma-canvas)); }
+.ma-parking-boom-gate .bg-svg { display: block; width: 100%; height: auto; }
+.ma-parking-boom-gate .bg-road { fill: color-mix(in oklab, var(--ma-fg) 7%, var(--ma-canvas)); }
+.ma-parking-boom-gate .bg-lane { stroke: var(--ma-fg-subtle); stroke-width: 2; stroke-dasharray: 26 18; opacity: .5; }
+.ma-parking-boom-gate .bg-stopline { stroke: var(--ma-fg-muted); stroke-width: 4; opacity: .6; }
+.ma-parking-boom-gate .bg-tag { font: 500 10px/1 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; fill: var(--ma-fg-subtle); }
+.ma-parking-boom-gate .bg-booth { fill: var(--ma-elevated); stroke: var(--ma-border-strong); }
+.ma-parking-boom-gate .bg-roof { fill: var(--ma-fg-muted); }
+.ma-parking-boom-gate .bg-screen { fill: #12120f; stroke: #2c2c27; }
+.ma-parking-boom-gate .bg-scrlbl { font: 500 8px/1 var(--ma-font-mono); letter-spacing: .18em; fill: #8a877b; }
+.ma-parking-boom-gate .bg-tok-bg { fill: #24241f; }
+.ma-parking-boom-gate .bg-tok { fill: none; stroke: var(--ma-signal); stroke-width: 3; stroke-dasharray: 1; }
+.ma-parking-boom-gate .is-full .bg-tok-bg { fill: var(--ma-signal); }
+.ma-parking-boom-gate .bg-sign { font: 700 13px/1 var(--ma-font-mono); letter-spacing: .2em; fill: var(--ma-fg-muted); }
+.ma-parking-boom-gate .bg-sign.is-go { fill: var(--ma-brand); }
+.ma-parking-boom-gate .bg-post { fill: var(--ma-fg-muted); stroke: var(--ma-border-strong); }
+.ma-parking-boom-gate .bg-cw { fill: #2a2925; stroke: oklch(1 0 0 / .14); }
+.ma-parking-boom-gate .bg-boom { fill: none; stroke: #f6f4ef; stroke-width: 11; stroke-linecap: round; stroke-linejoin: round; }
+.ma-parking-boom-gate .bg-stripes { fill: none; stroke: var(--bg-ink); stroke-width: 11; stroke-dasharray: .05 .05; stroke-dashoffset: .02; }
+.ma-parking-boom-gate .bg-tip { fill: var(--ma-signal); stroke: var(--bg-ink); stroke-width: 1; }
+.ma-parking-boom-gate .bg-pivot { fill: var(--bg-ink); stroke: var(--ma-signal); stroke-width: 2; }
+.ma-parking-boom-gate .bg-rest { fill: none; stroke: var(--ma-fg-subtle); stroke-width: 3; stroke-linecap: round; }
+.ma-parking-boom-gate .bg-body { stroke: var(--bg-ink); stroke-width: 1.2; }
+.ma-parking-boom-gate .bg-glass { fill: #2a2925; opacity: .75; }
+.ma-parking-boom-gate .bg-wheel { fill: var(--bg-ink); stroke: #8d8a80; stroke-width: 3; }
+.ma-parking-boom-gate .bg-flag-bg { fill: var(--ma-elevated); stroke: var(--ma-border-strong); }
+.ma-parking-boom-gate .bg-flag-t { font: 600 10.5px/1 var(--ma-font-mono); letter-spacing: .06em; fill: var(--ma-fg); }
+.ma-parking-boom-gate .is-rej .bg-flag-bg { fill: var(--ma-danger); stroke: var(--bg-ink); }
+.ma-parking-boom-gate .is-rej .bg-flag-t { fill: #fff; }
+.ma-parking-boom-gate .is-rej .bg-body { opacity: .55; }
+.ma-parking-boom-gate .bg-controls { display: flex; flex-wrap: wrap; gap: 8px; }
+.ma-parking-boom-gate .bg-btn { appearance: none; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--ma-border-strong); background: transparent; color: var(--ma-fg); cursor: pointer;
+  font: 560 14px/1 var(--ma-font-sans); transition: transform .14s var(--bg-ease), background-color .2s, color .2s; -webkit-tap-highlight-color: transparent; }
+.ma-parking-boom-gate .bg-btn:hover { background: color-mix(in oklab, var(--ma-fg) 6%, transparent); }
+.ma-parking-boom-gate .bg-btn:active { transform: scale(.965); }
+.ma-parking-boom-gate .bg-btn:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 2px; }
+.ma-parking-boom-gate .bg-primary { background: var(--ma-signal); color: var(--bg-ink); border-color: transparent; }
+.ma-parking-boom-gate .bg-primary:hover { background: var(--ma-signal); filter: brightness(1.05); }
+.ma-parking-boom-gate .bg-btn[aria-pressed="true"] { border-color: var(--ma-fg-muted); }
+.ma-parking-boom-gate .bg-caption { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--ma-border); }
+.ma-parking-boom-gate .bg-cap { font: 500 12.5px/1.35 var(--ma-font-sans); color: var(--ma-fg-subtle); }
+.ma-parking-boom-gate .bg-cap b { font-weight: 600; color: var(--ma-fg); }
+.ma-parking-boom-gate .bg-cap i { font-family: var(--ma-font-serif); font-size: 13.5px; color: var(--ma-fg-muted); }
+.ma-parking-boom-gate .bg-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
+@container (max-width: 640px) {
+  .ma-parking-boom-gate .bg-long { display: none; }
+  .ma-parking-boom-gate .bg-btn { flex: 1 1 auto; padding: 0 12px; }
+  .ma-parking-boom-gate .bg-scenewrap { margin-left: -6px; margin-right: -6px; }
+}
+@media (prefers-reduced-motion: reduce) { .ma-parking-boom-gate .bg-btn { transition: none; } }

@@ -1,0 +1,47 @@
+<div class="ma-elevator-call-panel ma-scene" data-ec data-floor="0">
+  <div class="ma-scene-meta tl"><span class="ma-label">Fig. 524<span class="ec-long"> — Elevator call panel</span></span></div>
+  <div class="ma-scene-meta tr"><span class="ma-index" data-ec-readout>car · g · doors open</span></div>
+
+  <div class="ec-card">
+    <div class="ec-shaft">
+      <div class="ec-dialwrap">
+        <svg class="ec-dial" viewBox="0 -14 300 134" aria-hidden="true"><g data-ec-dial></g><g class="ec-needle" data-ec-needle><path d="M150 112 L147.5 40 L150 30 L152.5 40 Z"/><circle cx="150" cy="112" r="7"/></g></svg>
+        <span class="ec-lantern ec-up" data-ec-up aria-hidden="true"></span><span class="ec-lantern ec-down" data-ec-down aria-hidden="true"></span>
+      </div>
+      <div class="ec-frame">
+        <div class="ec-floors" data-ec-floors>
+          <div class="ec-floor" data-floor="0" data-img="hall"><p class="ec-fk">G · lobby</p><p class="ec-fl">Come in, <em>it's dry.</em></p></div>
+          <div class="ec-floor" data-floor="1" data-img="glass"><p class="ec-fk">1 · reception</p><p class="ec-fl">Badges, coffee, <em>a plant.</em></p></div>
+          <div class="ec-floor" data-floor="2" data-img="concrete"><p class="ec-fk">2 · studio</p><p class="ec-fl">Where the work <em>gets loud.</em></p></div>
+          <div class="ec-floor" data-floor="3" data-img="forest"><p class="ec-fk">3 · library</p><p class="ec-fl">Quiet floor, <em>mostly.</em></p></div>
+          <div class="ec-floor" data-floor="4" data-img="silk"><p class="ec-fk">4 · showroom</p><p class="ec-fl">Touch everything, <em>gently.</em></p></div>
+          <div class="ec-floor" data-floor="5" data-img="stars"><p class="ec-fk">5 · roof</p><p class="ec-fl">Bring a jacket <em>after nine.</em></p></div>
+        </div>
+        <div class="ec-door ec-dl" data-ec-dl></div><div class="ec-door ec-dr" data-ec-dr></div>
+        <button type="button" class="ec-gap" data-ec-gap aria-label="Put a hand in the doorway"></button>
+      </div>
+      <p class="ec-sill"><span data-ec-pos>G</span><span class="ma-label" data-ec-speed>0.00 m/s</span></p>
+    </div>
+
+    <div class="ec-side">
+      <p class="ec-eyebrow">Atlas house · directory</p>
+      <h3 class="ec-title">Which <em>floor?</em></h3>
+      <div class="ec-cop" data-ec-cop>
+        <button type="button" class="ec-btn" data-call="5" aria-pressed="false" aria-label="Floor 5, roof">5</button>
+        <button type="button" class="ec-btn" data-call="4" aria-pressed="false" aria-label="Floor 4, showroom">4</button>
+        <button type="button" class="ec-btn" data-call="3" aria-pressed="false" aria-label="Floor 3, library">3</button>
+        <button type="button" class="ec-btn" data-call="2" aria-pressed="false" aria-label="Floor 2, studio">2</button>
+        <button type="button" class="ec-btn" data-call="1" aria-pressed="false" aria-label="Floor 1, reception">1</button>
+        <button type="button" class="ec-btn" data-call="0" aria-pressed="false" aria-label="Ground floor, lobby">G</button>
+        <button type="button" class="ec-btn ec-door-btn" data-ec-open aria-label="Open doors">◂▸</button>
+        <button type="button" class="ec-btn ec-door-btn" data-ec-close aria-label="Close doors">▸◂</button>
+      </div>
+      <ul class="ec-queue" data-ec-queue aria-hidden="true"></ul>
+      <div class="ec-caption">
+        <span class="ec-cap"><b>Lift</b> · <i>it takes everyone on the way up first</i></span>
+        <span class="ma-label" data-ec-meta>0 calls</span>
+      </div>
+    </div>
+    <p class="ec-sr" aria-live="polite" data-ec-live></p>
+  </div>
+</div>

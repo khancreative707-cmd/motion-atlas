@@ -1,0 +1,17 @@
+{
+  "id": "sewing-machine-stitch",
+  "title": "Sewing Machine Stitch",
+  "section": "originals",
+  "order": 489,
+  "description": "Progress as a seam sewn round a leather tag, seen from above the machine bed: the needle stays put and the tag moves under it. The handwheel is a pedal-driven flywheel (I·ω' = τ·pedal − cω − f); the needle bar is a true slider-crank, so it dwells at the top and plunges fast; the feed dog moves the cloth only while the needle is out, so the tag advances in little jerks, one stitch per turn, and turns as the hand follows the seam's corners through a lagging spring. Every stitch is set where the needle actually pierced, so the hand's lag and wobble live in the seam. Let go and it coasts until the needle positioner parks it up; an inset shows crank, rod and feed in elevation.",
+  "tags": ["original", "progress", "path", "stitch", "sewing", "craft", "slider-crank", "flywheel", "canvas", "aria"],
+  "heavy": false,
+  "stageHeight": 600,
+  "props": [
+    { "name": "SEAM / OUTER", "default": "luggage tag", "desc": "The seam polygon (Chaikin-rounded) and the cloth outline, in cloth coordinates." },
+    { "name": "STITCH", "default": "7.2 px (3 mm)", "desc": "Stitch length = feed per turn of the handwheel." },
+    { "name": "host.sewing", "default": "{ progress(p), restart }", "desc": "Drive the machine from a real job: it sews until the seam reaches p (0–1)." }
+  ],
+  "a11y": "The canvas is a focusable role=progressbar (percent and stitch count as value text); holding Space/Enter on it or on the Hold the pedal button sews, releasing coasts; sound is an opt-in switch; a polite live region announces each quarter and the finish. Reduced motion sews six stitches per press with no needle, feed or coasting animation.",
+  "usage": "Use it where progress follows a route and a little craft suits the brand: made-to-order products, onboarding paths, a delivery route, an upload drawn as a seam. Call host.sewing.progress(p) with your job's fraction and the machine sews to it at a speed set by how far behind it is; or let the visitor hold the pedal. The loop runs only while the wheel turns and pauses offscreen or in hidden tabs; stitches are drawn once into an offscreen layer, so a frame is three drawImage calls plus the machine."
+}

@@ -1,0 +1,16 @@
+{
+  "id": "sliding-shoji",
+  "title": "Sliding Shoji Tabs",
+  "section": "originals",
+  "order": 600,
+  "description": "Tabs as a wall of shoji screens. Four paper panels ride two wooden tracks; each is a heavy mass on rollers (spring drive, rolling friction, end stops that knock the frame), panels on the same track shove each other through inelastic contact, and the paper glows with the blurred room behind it. Pick a tab and its screen slides aside; or grab a panel and fling it, and whichever bay ends up most open becomes the tab.",
+  "tags": ["original", "tabs", "navigation", "architecture", "furniture", "physics", "drag", "keyboard", "aria"],
+  "heavy": false,
+  "stageHeight": 680,
+  "props": [
+    { "name": "ss:change", "default": "event", "desc": "Fired on `.ma-sliding-shoji` with `detail: { index, id, title }` when a room becomes the open tab." },
+    { "name": "ROOMS", "default": "4 rooms", "desc": "One entry per bay: title, photo, line and meta. Four bays, two tracks." }
+  ],
+  "a11y": "The lintel labels are a real ARIA tablist (Arrow Left/Right, Home, End, automatic activation) controlling one tabpanel; the panels themselves are decorative and draggable. The opened room is announced politely. Reduced motion sets the screens straight to their places with a short fade and no slide or knock.",
+  "usage": "Use it for a small set of peer views that deserve a sense of place: room or plan types, product variants, a studio's disciplines, settings sections. Edit ROOMS (four bays) and listen for `ss:change`. Pure DOM: four transformed panels and one rAF loop that sleeps when every screen is at rest and pauses offscreen or in a hidden tab."
+}

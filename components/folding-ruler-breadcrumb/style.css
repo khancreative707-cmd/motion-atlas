@@ -1,0 +1,61 @@
+.ma-folding-ruler-breadcrumb { --fr-ease: cubic-bezier(.23, 1, .32, 1); --fr-ink: #171714;
+  container-type: inline-size; position: relative; min-height: 640px; height: 100%; display: grid; place-items: center;
+  padding: 58px clamp(12px, 4cqi, 48px) 36px; box-sizing: border-box; color: var(--ma-fg); font-family: var(--ma-font-sans); }
+.ma-folding-ruler-breadcrumb *, .ma-folding-ruler-breadcrumb *::before, .ma-folding-ruler-breadcrumb *::after { box-sizing: border-box; }
+.ma-folding-ruler-breadcrumb .fr-card { position: relative; width: min(100%, 940px); padding: clamp(18px, 4cqi, 44px) clamp(14px, 4cqi, 44px) clamp(14px, 3cqi, 22px);
+  border-radius: 24px; border: 1px solid var(--ma-border); background: var(--ma-surface); box-shadow: var(--ma-highlight), var(--ma-shadow-lg); }
+.ma-folding-ruler-breadcrumb .fr-eyebrow { margin: 0 0 12px; font: 500 11px/1 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-folding-ruler-breadcrumb .fr-title { margin: 0; font-family: var(--ma-font-serif); font-weight: 560; font-variation-settings: 'opsz' 144; font-size: clamp(1.8rem, 1rem + 3cqi, 3rem); line-height: .96; letter-spacing: -.035em; text-wrap: balance; }
+.ma-folding-ruler-breadcrumb .fr-title em { font-style: italic; font-weight: 440; color: var(--ma-fg-muted); }
+.ma-folding-ruler-breadcrumb .fr-bench { position: relative; height: 200px; margin: 6px 0 4px; border-bottom: 1px solid var(--ma-border);
+  background: repeating-linear-gradient(90deg, transparent 0 39px, color-mix(in oklab, var(--ma-fg) 5%, transparent) 39px 40px); }
+.ma-folding-ruler-breadcrumb .fr-rule { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; }
+.ma-folding-ruler-breadcrumb .fr-rule li { position: absolute; left: 0; top: 0; }
+.ma-folding-ruler-breadcrumb .fr-seg { appearance: none; position: absolute; left: 0; top: 0; height: 34px; padding: 0; border: 0; cursor: pointer; transform-origin: 0 50%; will-change: transform;
+  border-radius: 3px; color: var(--fr-ink); -webkit-tap-highlight-color: transparent;
+  background:
+    repeating-linear-gradient(90deg, rgba(23,23,20,.75) 0 1px, transparent 1px 10%) 0 0 / 100% 9px no-repeat,
+    repeating-linear-gradient(90deg, rgba(23,23,20,.55) 0 1px, transparent 1px 2%) 0 0 / 100% 5px no-repeat,
+    linear-gradient(180deg, #dcff6a, var(--ma-signal) 40%, #b9e632);
+  box-shadow: inset 0 -1px 0 rgba(23,23,20,.25), 0 3px 6px rgba(0,0,0,.35); }
+.ma-folding-ruler-breadcrumb .fr-seg:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 3px; }
+.ma-folding-ruler-breadcrumb .fr-seg::before, .ma-folding-ruler-breadcrumb .fr-seg::after { content: ""; position: absolute; top: 50%; width: 9px; height: 9px; margin-top: -2px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #f4f1e6, #8c8a80 70%); box-shadow: 0 0 0 1px rgba(23,23,20,.4); }
+.ma-folding-ruler-breadcrumb .fr-seg::before { left: 5px; } .ma-folding-ruler-breadcrumb .fr-seg::after { right: 5px; }
+.ma-folding-ruler-breadcrumb .fr-lbl { position: absolute; left: 18px; right: 18px; bottom: 5px; font: 600 10.5px/1 var(--ma-font-mono); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left; }
+.ma-folding-ruler-breadcrumb .fr-cm { position: absolute; right: 18px; top: 10px; font: 500 8px/1 var(--ma-font-mono); opacity: .55; }
+.ma-folding-ruler-breadcrumb .fr-seg[aria-current="page"] .fr-lbl { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 2px; }
+.ma-folding-ruler-breadcrumb .fr-seg.is-folded { pointer-events: none; }
+.ma-folding-ruler-breadcrumb .fr-seg.is-folded .fr-lbl, .ma-folding-ruler-breadcrumb .fr-seg.is-folded .fr-cm { opacity: 0; }
+.ma-folding-ruler-breadcrumb .fr-lbl, .ma-folding-ruler-breadcrumb .fr-cm { transition: opacity .25s var(--fr-ease); }
+.ma-folding-ruler-breadcrumb .fr-browser { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(16px, 4cqi, 48px); padding: 22px 0 6px; }
+.ma-folding-ruler-breadcrumb .fr-here { margin: 8px 0 16px; font-family: var(--ma-font-serif); font-weight: 540; font-variation-settings: 'opsz' 144; font-size: clamp(1.5rem, 1rem + 2cqi, 2.3rem); letter-spacing: -.03em; line-height: 1; }
+.ma-folding-ruler-breadcrumb .fr-here.is-in { animation: ma-folding-ruler-breadcrumb-in .46s var(--fr-ease) both; }
+.ma-folding-ruler-breadcrumb .fr-up { appearance: none; border: 1px solid var(--ma-border-strong); background: transparent; color: var(--ma-fg); border-radius: 999px; padding: 10px 14px; cursor: pointer;
+  font: 500 11px/1 var(--ma-font-mono); letter-spacing: .08em; text-transform: uppercase; transition: transform .14s var(--fr-ease), background-color .2s, opacity .2s; }
+.ma-folding-ruler-breadcrumb .fr-up:hover:not(:disabled) { background: color-mix(in oklab, var(--ma-fg) 7%, transparent); } .ma-folding-ruler-breadcrumb .fr-up:active:not(:disabled) { transform: scale(.965); }
+.ma-folding-ruler-breadcrumb .fr-up:disabled { opacity: .35; cursor: default; }
+.ma-folding-ruler-breadcrumb .fr-up:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 2px; }
+.ma-folding-ruler-breadcrumb .fr-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ma-border); align-self: start; }
+.ma-folding-ruler-breadcrumb .fr-list.is-in { animation: ma-folding-ruler-breadcrumb-in .46s .06s var(--fr-ease) both; }
+.ma-folding-ruler-breadcrumb .fr-row { appearance: none; display: flex; align-items: baseline; gap: 10px; width: 100%; padding: 12px 2px; border: 0; border-bottom: 1px solid var(--ma-border); background: transparent; color: var(--ma-fg); cursor: pointer; text-align: left; font: 500 14px/1.2 var(--ma-font-sans); transition: padding .25s var(--fr-ease); }
+.ma-folding-ruler-breadcrumb .fr-row:hover { padding-left: 8px; }
+.ma-folding-ruler-breadcrumb .fr-row::after { content: ""; order: 1; flex: 1; border-bottom: 1px dotted var(--ma-border-strong); transform: translateY(-3px); }
+.ma-folding-ruler-breadcrumb .fr-row span { order: 2; font: 500 10.5px/1 var(--ma-font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-folding-ruler-breadcrumb .fr-row:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 2px; }
+.ma-folding-ruler-breadcrumb .fr-empty { padding: 14px 2px; font-size: 13.5px; color: var(--ma-fg-subtle); font-family: var(--ma-font-serif); font-style: italic; border-bottom: 1px solid var(--ma-border); }
+.ma-folding-ruler-breadcrumb .fr-caption { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--ma-border); }
+.ma-folding-ruler-breadcrumb .fr-cap { font-size: 13px; color: var(--ma-fg-muted); } .ma-folding-ruler-breadcrumb .fr-cap b { color: var(--ma-fg); font-weight: 500; } .ma-folding-ruler-breadcrumb .fr-cap i { font-family: var(--ma-font-serif); }
+.ma-folding-ruler-breadcrumb .fr-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@keyframes ma-folding-ruler-breadcrumb-in { from { opacity: 0; filter: blur(9px); transform: translateY(14px); } to { opacity: 1; filter: none; transform: none; } }
+@container (max-width: 600px) {
+  .ma-folding-ruler-breadcrumb .fr-long { display: none; }
+  .ma-folding-ruler-breadcrumb .fr-browser { grid-template-columns: 1fr; }
+  .ma-folding-ruler-breadcrumb .fr-bench { height: 120px; }
+  .ma-folding-ruler-breadcrumb .fr-seg { height: 30px; }
+  .ma-folding-ruler-breadcrumb .fr-lbl { left: 13px; right: 9px; font-size: 9px; letter-spacing: .02em; }
+  .ma-folding-ruler-breadcrumb .fr-cm { display: none; }
+  .ma-folding-ruler-breadcrumb .fr-seg::before { left: 3px; width: 7px; height: 7px; } .ma-folding-ruler-breadcrumb .fr-seg::after { right: 3px; width: 7px; height: 7px; }
+}
+@media (prefers-reduced-motion: reduce) { .ma-folding-ruler-breadcrumb .fr-here.is-in, .ma-folding-ruler-breadcrumb .fr-list.is-in { animation: none; } }
+html[data-motion="reduced"] .ma-folding-ruler-breadcrumb .fr-here.is-in, html[data-motion="reduced"] .ma-folding-ruler-breadcrumb .fr-list.is-in { animation: none; }

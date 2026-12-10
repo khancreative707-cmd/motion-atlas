@@ -1,0 +1,17 @@
+{
+  "id": "knife-slice-reveal",
+  "title": "Knife Slice Reveal",
+  "section": "originals",
+  "order": 485,
+  "description": "A stepper you advance by sawing a slice off a loaf. Loaf and slices are convex prisms (a domed cross-section extruded along the loaf) drawn face by face in oblique projection with a visibility test, so each new crumb face appears as the loaf shortens. A bread knife cuts on the stroke, not the push: depth grows with stroke length along the blade, slower through the crust. Once through, the slice topples as a rigid body about its bottom edge (gravity torque against the half-width, a small wedge push from the blade), lands on its crumb face with a damped bounce, and shoves the plated slices along the board on friction; the next course is printed on the crumb.",
+  "tags": ["original", "stepper", "reveal", "menu", "onboarding", "bread", "kitchen", "rigid-body", "canvas", "aria"],
+  "heavy": false,
+  "stageHeight": 640,
+  "props": [
+    { "name": "li[data-name|data-desc|data-meta]", "default": "4 courses", "desc": "One list item per slice; the loaf is built with one slice per item." },
+    { "name": "W / HC", "default": "44 / 120", "desc": "Slice thickness and loaf height (design px). Thinner slices tip over more readily." },
+    { "name": "host.knifeSlice", "default": "{ next, reset, cut }", "desc": "Saw the next slice from code, start a fresh loaf, read how many are cut." }
+  ],
+  "a11y": "The loaf is a focusable role=button: Enter/Space saws the next slice through, ← → saw one stroke each; the Slice it button does the same. Every revealed course is written into the detail card and the list, and a polite live region reads its number, name and description. Reduced motion skips sawing and toppling: the slice is simply plated and the card updates without the blur-in.",
+  "usage": "Use it for anything revealed one portion at a time where the effort is part of the fun: tasting menus, a course's lessons, onboarding steps, an advent-style reveal, a product tour. Put one <li> per step with data-name / data-desc / data-meta; listen to the live region or wrap next() for your own state. The loop runs only while sawing, toppling or sliding, and pauses offscreen or in hidden tabs; canvas DPR is capped at 1.5."
+}

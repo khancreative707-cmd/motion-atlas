@@ -1,0 +1,17 @@
+{
+  "id": "ink-pen-nib",
+  "title": "Ink Pen Nib",
+  "section": "originals",
+  "order": 490,
+  "description": "A signature pad written with a flexible fountain-pen nib. The two tines are a damped spring that splays under pressure, so a line swells a beat after a downstroke starts; width is the tine gap projected across the stroke, so pulls along the pen axis swell and sideways or up strokes stay hairline. A stylus gives real pressure; a mouse or finger bears down on slower pulled strokes like a writer does. Ink reaches the tip by capillary feed (m' = r(1 − m) − w·v/Q): a wide, fast stroke out-draws the feed and railroads to two tine edges, a resting pen pools a blot, and wet ink keeps a sheen until it dries and is baked onto the sheet.",
+  "tags": ["original", "signature", "e-sign", "input", "pen", "ink", "craft", "calligraphy", "canvas", "aria"],
+  "heavy": false,
+  "stageHeight": 640,
+  "props": [
+    { "name": "SMAX / K / CD", "default": "7.5 / 900 / 34", "desc": "Tine splay at full pressure (px) and the tine spring's stiffness and damping." },
+    { "name": "REFILL / Q", "default": "2.4 / 2400", "desc": "Capillary refill rate and the flow a feed can supply; lower Q railroads sooner." },
+    { "name": "pn:sign", "default": "{ svg, typed, at }", "desc": "Event on the root when signed: the centre-line SVG (or the typed name) and the ISO time." }
+  ],
+  "a11y": "A labelled text field lets anyone type their name instead (rendered in ink on the sheet; Enter signs); Sign and Clear are real buttons with aria-disabled until there is a signature; a polite live region confirms starting, clearing and signing with the timestamp. Reduced motion bakes ink immediately with no sheen or drying, and hides the animated nib.",
+  "usage": "Use it wherever a signature should feel deliberate: leases, waivers, delivery proof, guestbooks, gift cards. Listen for pn:sign on the root for the SVG path (or typed name) and timestamp; host.inkPen.svg() reads it anytime. Wet strokes are redrawn only until they dry (3 s) and are then baked into an offscreen layer, so the loop sleeps between signatures and pauses offscreen; canvas DPR is capped at 1.5."
+}

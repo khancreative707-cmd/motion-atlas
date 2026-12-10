@@ -1,0 +1,17 @@
+{
+  "id": "cassette-label-writer",
+  "title": "Cassette Label Writer",
+  "section": "originals",
+  "order": 449,
+  "description": "A playlist-name input on an embossing label maker. Type and the character wheel spins to each letter (a flywheel on a spring that overshoots through its own detents), the trigger squeezes, the letter is stamped stress-white into the plastic tape and the tape feeds out one cell with a little spring; Backspace snips the last letter off and it drops. Stick it on tears the strip and slaps it onto the cassette's label, a touch crooked like every real one. Text fields are boxes; this one leaves a strip of plastic.",
+  "tags": ["original", "input", "text", "label-maker", "cassette", "flywheel", "detent", "spring", "flip", "aria"],
+  "heavy": false,
+  "stageHeight": 660,
+  "props": [
+    { "name": "WHEEL_K / ZETA", "default": "260 / 0.5", "desc": "Spring that drives the character wheel to the next letter; under-damped so it rocks past and settles in a detent." },
+    { "name": "DETENT", "default": "38", "desc": "Strength of the per-character detent torque (sin(n·θ)) that makes a free-spinning wheel settle on a letter." },
+    { "name": "data-max", "default": "18", "desc": "Maximum label length on `[data-clw]`." }
+  ],
+  "a11y": "The real text input holds the value (paste and IME work; unsupported characters are skipped); the wheel is a slider (← → pick a letter, Enter or Space stamps it), Stick it on and Clear are buttons. A polite live region reads each stamped letter and the finished label. Reduced motion stamps letters with no wheel spin, feed spring or flight: the strip simply updates and the label swaps.",
+  "usage": "Use it for a short name that deserves ceremony: a playlist, a mixtape, a project, a team or a shelf label. Listen for `clw:stick` (detail.text) when the label is applied, or `clw:change` while typing; set initial text with `host.__clw.set('ROAD TRIP')`. The wheel and tape only animate while a letter is in flight."
+}

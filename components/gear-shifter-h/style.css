@@ -1,0 +1,63 @@
+.ma-gear-shifter-h { --gs-ease: cubic-bezier(.23, 1, .32, 1); --gs-ink: #171714; container-type: inline-size; position: relative; min-height: 620px; height: 100%;
+  display: grid; place-items: center; padding: 58px clamp(12px, 4cqi, 48px) 36px; box-sizing: border-box; color: var(--ma-fg); font-family: var(--ma-font-sans); }
+.ma-gear-shifter-h *, .ma-gear-shifter-h *::before, .ma-gear-shifter-h *::after { box-sizing: border-box; }
+.ma-gear-shifter-h .gs-card { position: relative; width: min(100%, 940px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(18px, 4cqi, 44px); align-items: center;
+  padding: clamp(16px, 3.4cqi, 34px); border-radius: 24px; border: 1px solid var(--ma-border); background: var(--ma-surface); box-shadow: var(--ma-highlight), var(--ma-shadow-lg); }
+
+/* ---------- gate ---------- */
+.ma-gear-shifter-h .gs-gatewrap { position: relative; }
+.ma-gear-shifter-h .gs-gate { display: block; width: 100%; height: auto; max-width: 440px; margin: 0 auto; touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab;
+  filter: drop-shadow(0 22px 28px oklch(0 0 0 / .32)); }
+.ma-gear-shifter-h.is-drag .gs-gate { cursor: grabbing; }
+.ma-gear-shifter-h .gs-plate { fill: #22221f; stroke: oklch(1 0 0 / .1); }
+.ma-gear-shifter-h .gs-mach { fill: none; stroke: oklch(1 0 0 / .025); stroke-width: 9; }
+.ma-gear-shifter-h .gs-slot-edge { fill: none; stroke: #3a3934; stroke-width: 44; stroke-linecap: round; stroke-linejoin: round; }
+.ma-gear-shifter-h .gs-slot { fill: none; stroke: #0d0d0c; stroke-width: 38; stroke-linecap: round; stroke-linejoin: round; }
+.ma-gear-shifter-h .gs-slot-line { fill: none; stroke: oklch(1 0 0 / .06); stroke-width: 1; stroke-dasharray: 2 6; }
+.ma-gear-shifter-h .gs-num { font: 600 19px/1 var(--ma-font-mono); fill: #8d8a80; transition: fill .25s var(--gs-ease); }
+.ma-gear-shifter-h .gs-num.is-r { font-size: 17px; }
+.ma-gear-shifter-h .gs-num.is-on { fill: var(--ma-signal); }
+.ma-gear-shifter-h .gs-n-lbl { font: 500 11px/1 var(--ma-font-mono); letter-spacing: .1em; fill: #6f6d64; }
+.ma-gear-shifter-h .gs-knob { outline: none; cursor: inherit; }
+.ma-gear-shifter-h .gs-shadow { fill: #000; filter: blur(6px); }
+.ma-gear-shifter-h .gs-shaft { fill: #4a4943; stroke: oklch(0 0 0 / .4); stroke-width: .8; opacity: .9; }
+.ma-gear-shifter-h .gs-ball { fill: #2a2925; stroke: oklch(1 0 0 / .14); stroke-width: 1; }
+.ma-gear-shifter-h .gs-cap { fill: var(--ma-signal); stroke: var(--gs-ink); stroke-width: 1.2; }
+.ma-gear-shifter-h .gs-capnum { font: 700 15px/1 var(--ma-font-mono); fill: var(--gs-ink); pointer-events: none; }
+.ma-gear-shifter-h.is-kbd .gs-knob:focus .gs-ball { stroke: var(--ma-border-focus); stroke-width: 3; }
+.ma-gear-shifter-h .gs-knob.is-knock .gs-ball { animation: ma-gear-shifter-h-knock .26s var(--gs-ease); }
+@keyframes ma-gear-shifter-h-knock { 0% { stroke: var(--ma-signal); stroke-width: 3; } }
+
+/* ---------- side ---------- */
+.ma-gear-shifter-h .gs-eyebrow { margin: 0 0 12px; font: 500 11px/1 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-gear-shifter-h .gs-title { margin: 0 0 18px; font-family: var(--ma-font-serif); font-weight: 560; font-variation-settings: 'opsz' 144; font-size: clamp(2rem, 1.2rem + 3.2cqi, 3.2rem); line-height: .95; letter-spacing: -.04em; }
+.ma-gear-shifter-h .gs-title em { font-style: italic; font-weight: 440; color: var(--ma-fg-muted); letter-spacing: -.02em; }
+.ma-gear-shifter-h .gs-plans { display: grid; gap: 4px; }
+.ma-gear-shifter-h .gs-plan { appearance: none; display: grid; grid-template-columns: 26px 1fr auto; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 0 14px 0 10px; border: 0; border-radius: 12px;
+  background: transparent; color: var(--ma-fg-muted); cursor: pointer; text-align: left; font: 500 14.5px/1 var(--ma-font-sans);
+  transition: background-color .3s var(--gs-ease), color .2s, transform .14s var(--gs-ease); -webkit-tap-highlight-color: transparent; }
+.ma-gear-shifter-h .gs-plan:hover { background: color-mix(in oklab, var(--ma-fg) 6%, transparent); color: var(--ma-fg); }
+.ma-gear-shifter-h .gs-plan:active { transform: scale(.985); }
+.ma-gear-shifter-h .gs-plan:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 1px; }
+.ma-gear-shifter-h .gs-n { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--ma-border-strong); font: 600 12px/1 var(--ma-font-mono); }
+.ma-gear-shifter-h .gs-pp { font: 500 12.5px/1 var(--ma-font-mono); letter-spacing: .03em; font-variant-numeric: tabular-nums; }
+.ma-gear-shifter-h .gs-rev { margin-top: 6px; border-top: 1px dashed var(--ma-border); border-radius: 0 0 12px 12px; }
+.ma-gear-shifter-h .gs-plan[aria-checked="true"] { background: var(--ma-signal); color: var(--gs-ink); }
+.ma-gear-shifter-h .gs-plan[aria-checked="true"] .gs-n { border-color: var(--gs-ink); background: var(--gs-ink); color: var(--ma-signal); }
+.ma-gear-shifter-h .gs-cta { appearance: none; width: 100%; min-height: 48px; margin-top: 16px; border: 0; border-radius: 999px; background: var(--ma-fg); color: var(--ma-canvas); cursor: pointer;
+  font: 600 14.5px/1 var(--ma-font-sans); transition: transform .14s var(--gs-ease), opacity .2s; }
+.ma-gear-shifter-h .gs-cta:active { transform: scale(.965); }
+.ma-gear-shifter-h .gs-cta:disabled { opacity: .4; cursor: default; }
+.ma-gear-shifter-h .gs-cta:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 2px; }
+.ma-gear-shifter-h .gs-caption { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--ma-border); }
+.ma-gear-shifter-h .gs-cap { font: 500 12.5px/1.35 var(--ma-font-sans); color: var(--ma-fg-subtle); }
+.ma-gear-shifter-h .gs-cap b { font-weight: 600; color: var(--ma-fg); }
+.ma-gear-shifter-h .gs-cap i { font-family: var(--ma-font-serif); font-size: 13.5px; color: var(--ma-fg-muted); }
+.ma-gear-shifter-h .gs-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
+@container (max-width: 640px) {
+  .ma-gear-shifter-h .gs-card { grid-template-columns: 1fr; }
+  .ma-gear-shifter-h .gs-long { display: none; }
+  .ma-gear-shifter-h .gs-gate { max-width: 300px; }
+}
+@media (prefers-reduced-motion: reduce) { .ma-gear-shifter-h .gs-knob.is-knock .gs-ball { animation: none; } .ma-gear-shifter-h .gs-plan, .ma-gear-shifter-h .gs-num { transition: none; } }
+html[data-motion="reduced"] .ma-gear-shifter-h .gs-knob.is-knock .gs-ball { animation: none; }

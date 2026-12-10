@@ -1,0 +1,17 @@
+{
+  "id": "tablecloth-pull",
+  "title": "Tablecloth Pull",
+  "section": "originals",
+  "order": 566,
+  "description": "'Clear all' as the old party trick: notifications are printed on a gingham cloth and pinned items are dishes standing on it. The cloth is a 1D chain of rows driven at the tab (its trailing edge bows and ripples as it goes), and every dish obeys Coulomb friction — it rides while the acceleration needed stays under μs·g, slides with μk·g otherwise, and skids to a stop on bare wood once the edge passes under it. So a whip leaves the plates almost where they stood and a slow pull drags them off the table. Dishes rock on tilt springs driven by their base's acceleration; the glass sloshes.",
+  "tags": ["original", "clear-all", "notifications", "dismiss", "friction", "tablecloth", "textile", "canvas", "aria"],
+  "heavy": false,
+  "stageHeight": 620,
+  "props": [
+    { "name": "MU_S / MU_K / MU_T", "default": "900 / 700 / 2200", "desc": "Static and kinetic friction of dishes on linen, and of dishes on wood (μ·g in px/s²)." },
+    { "name": ".tc-pins li", "default": "plate | glass", "desc": "Pinned items as dishes; data-kind picks the dish." },
+    { "name": "tc:clear", "default": "event", "desc": "Fired when the cloth is off: detail.kept and detail.lost list the pinned items." }
+  ],
+  "a11y": "'Clear all' does the whip for you (pinned items always survive it); the tab is a focusable button: Enter whips, → gives a slow tug. The outcome — what was cleared, what stayed, what fell — is announced politely and 'Lay the table' undoes everything. Reduced motion: no ripple, rocking or slosh; the cloth simply goes and the dishes stay.",
+  "usage": "Use it as a playful 'clear all' for notification centres, inboxes or a desk of tasks where some items are pinned: the fast gesture clears the unpinned, a slow drag clears everything (with undo). Listen for `tc:clear` to apply it. The notes are real DOM text riding their row of cloth; dishes are drawn on one canvas at a 240 Hz fixed step and the loop sleeps once everything has stopped rocking."
+}

@@ -1,0 +1,17 @@
+{
+  "id": "tape-reel-delay",
+  "title": "Tape Reel Delay",
+  "section": "originals",
+  "order": 443,
+  "description": "Undo history as a tape echo. Every edit is recorded onto a reel-to-reel delay loop: the record head prints the new state, the tape carries the older ones downstream past three playback heads, and whatever sits under each head is what you see echoing behind the headline (feedback 0.5 per repeat). Undo pulls the tape back through a servo capstan; the reels lag on their own inertia and the sprung tension arms dip and swing to soak up the slack, like a real deck. Undo stacks are lists; this one is a medium.",
+  "tags": ["original", "audio", "undo", "history", "tape", "delay", "servo", "spring", "canvas", "aria"],
+  "heavy": false,
+  "stageHeight": 700,
+  "props": [
+    { "name": "FEEDBACK", "default": "0.5", "desc": "Opacity of each further echo (repeat k shows at FEEDBACK^k)." },
+    { "name": "VMAX / AMAX", "default": "7 / 60", "desc": "Capstan speed (states per second) and acceleration limit: a one-step undo takes ~0.35 s, a long scrub runs at speed." },
+    { "name": "ARM_K / ARM_ZETA", "default": "320 / 0.32", "desc": "Tension-arm spring and damping: low damping lets the arms bob once or twice after a start or stop." }
+  ],
+  "a11y": "The headline is a labelled text input (Enter or a pause commits a take), quick edits and Undo/Redo are buttons, Ctrl/⌘+Z and Shift+Ctrl/⌘+Z work anywhere inside, the deck is a slider (← → step through takes, Home/End) with the take number and text as its value. A polite live region announces each record, undo and redo. Reduced motion jumps the tape straight to the take, holds the reels and arms still and shows the echoes without sliding.",
+  "usage": "Use it as the history panel of any editor: headlines, captions, a design token, a prompt, a form you want people to play with fearlessly. Read the current take from `tape:change` (detail.index, detail.state, detail.history) or `host.__tape`, push your own states with `host.__tape.record(state)`. The deck is one canvas that only animates while the tape or arms move. Sound is opt-in (tape hiss + a real feedback-delay blip on each record)."
+}

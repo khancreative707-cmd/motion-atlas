@@ -1,0 +1,67 @@
+.ma-elevator-call-panel { --ec-ease: cubic-bezier(.23, 1, .32, 1); --ec-ink: #171714; container-type: inline-size; position: relative; min-height: 640px; height: 100%;
+  display: grid; place-items: center; padding: 58px clamp(12px, 4cqi, 48px) 36px; box-sizing: border-box; color: var(--ma-fg); font-family: var(--ma-font-sans); }
+.ma-elevator-call-panel *, .ma-elevator-call-panel *::before, .ma-elevator-call-panel *::after { box-sizing: border-box; }
+.ma-elevator-call-panel .ec-card { position: relative; width: min(100%, 920px); display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(18px, 4cqi, 44px); align-items: center;
+  padding: clamp(16px, 3.4cqi, 34px); border-radius: 24px; border: 1px solid var(--ma-border); background: var(--ma-surface); box-shadow: var(--ma-highlight), var(--ma-shadow-lg); }
+
+/* ---------- shaft: indicator + doors (a deliberate dark object) ---------- */
+.ma-elevator-call-panel .ec-shaft { padding: 16px 16px 12px; border-radius: 20px; background: #1b1b18; border: 1px solid #2c2c27; box-shadow: inset 0 1px 0 oklch(1 0 0 / .05); }
+.ma-elevator-call-panel .ec-dialwrap { position: relative; width: min(78%, 300px); margin: 0 auto 10px; }
+.ma-elevator-call-panel .ec-dial { display: block; width: 100%; height: auto; }
+.ma-elevator-call-panel .ec-arc { fill: none; stroke: #3a3934; stroke-width: 1.5; }
+.ma-elevator-call-panel .ec-tick { stroke: #8d8a80; stroke-width: 1.5; }
+.ma-elevator-call-panel .ec-flbl { font: 600 13px/1 var(--ma-font-mono); fill: #8d8a80; transition: fill .2s; }
+.ma-elevator-call-panel .ec-flbl.is-on { fill: var(--ma-signal); }
+.ma-elevator-call-panel .ec-needle path { fill: var(--ma-signal); stroke: var(--ec-ink); stroke-width: .8; }
+.ma-elevator-call-panel .ec-needle circle { fill: #2a2925; stroke: #8d8a80; }
+.ma-elevator-call-panel .ec-lantern { position: absolute; bottom: 2px; width: 0; height: 0; border-left: 8px solid transparent; border-right: 8px solid transparent; opacity: .28; transition: opacity .25s, filter .25s; }
+.ma-elevator-call-panel .ec-up { left: 2%; border-bottom: 12px solid #8d8a80; }
+.ma-elevator-call-panel .ec-down { right: 2%; border-top: 12px solid #8d8a80; }
+.ma-elevator-call-panel .ec-up.is-on { opacity: 1; border-bottom-color: var(--ma-signal); }
+.ma-elevator-call-panel .ec-down.is-on { opacity: 1; border-top-color: var(--ma-signal); }
+.ma-elevator-call-panel .ec-frame { position: relative; aspect-ratio: 4 / 3.3; border-radius: 10px 10px 4px 4px; overflow: hidden; background: #0d0d0c; border: 6px solid #2c2c27; }
+.ma-elevator-call-panel .ec-floors { position: absolute; left: 0; right: 0; top: 0; height: 600%; display: flex; flex-direction: column-reverse; will-change: transform; }
+.ma-elevator-call-panel .ec-floor { flex: 1; position: relative; display: flex; flex-direction: column; justify-content: flex-end; padding: 16px 18px; background: #222 center / cover; color: #f6f4ef; border-top: 2px solid #0d0d0c; }
+.ma-elevator-call-panel .ec-fk { margin: 0 0 6px; font: 500 10.5px/1 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; opacity: .8; }
+.ma-elevator-call-panel .ec-fl { margin: 0; font-family: var(--ma-font-serif); font-weight: 560; font-size: clamp(1.25rem, .9rem + 1.6cqi, 1.9rem); line-height: 1; letter-spacing: -.03em; }
+.ma-elevator-call-panel .ec-fl em { font-style: italic; font-weight: 440; opacity: .8; }
+.ma-elevator-call-panel .ec-door { position: absolute; top: 0; bottom: 0; width: 50%; will-change: transform;
+  background: linear-gradient(90deg, oklch(1 0 0 / .03), transparent 30%, oklch(1 0 0 / .05) 70%, transparent), repeating-linear-gradient(90deg, #3d3c36 0 1px, #34332e 1px 3px); box-shadow: inset 0 0 0 1px oklch(0 0 0 / .4); }
+.ma-elevator-call-panel .ec-dl { left: 0; border-right: 1px solid #111; }
+.ma-elevator-call-panel .ec-dr { right: 0; border-left: 1px solid #4a4943; }
+.ma-elevator-call-panel .ec-gap { position: absolute; inset: 0; width: 100%; border: 0; background: transparent; cursor: pointer; }
+.ma-elevator-call-panel .ec-gap:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: -4px; }
+.ma-elevator-call-panel .ec-sill { display: flex; justify-content: space-between; align-items: baseline; margin: 10px 2px 0; color: #f2f1ea; }
+.ma-elevator-call-panel .ec-sill > span:first-child { font: 600 22px/1 var(--ma-font-mono); color: var(--ma-signal); min-width: 2ch; }
+.ma-elevator-call-panel .ec-sill .ma-label { color: #8d8a80; font-variant-numeric: tabular-nums; }
+
+/* ---------- side ---------- */
+.ma-elevator-call-panel .ec-eyebrow { margin: 0 0 12px; font: 500 11px/1 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-elevator-call-panel .ec-title { margin: 0 0 20px; font-family: var(--ma-font-serif); font-weight: 560; font-variation-settings: 'opsz' 144; font-size: clamp(2.1rem, 1.2rem + 3.6cqi, 3.5rem); line-height: .95; letter-spacing: -.04em; }
+.ma-elevator-call-panel .ec-title em { font-style: italic; font-weight: 440; color: var(--ma-fg-muted); }
+.ma-elevator-call-panel .ec-cop { display: grid; grid-template-columns: repeat(2, 64px); gap: 12px 16px; padding: 18px 20px; width: max-content; border-radius: 20px; border: 1px solid var(--ma-border); background: var(--ma-canvas); }
+.ma-elevator-call-panel .ec-btn { appearance: none; width: 64px; height: 64px; border-radius: 50%; border: 1px solid var(--ma-border-strong); background: radial-gradient(circle at 50% 35%, color-mix(in oklab, var(--ma-fg) 8%, transparent), transparent 70%), var(--ma-surface);
+  color: var(--ma-fg); font: 600 19px/1 var(--ma-font-mono); cursor: pointer; box-shadow: inset 0 -2px 0 oklch(0 0 0 / .2), 0 1px 0 oklch(1 0 0 / .04);
+  transition: transform .14s var(--ec-ease), box-shadow .25s, background-color .25s, color .25s; -webkit-tap-highlight-color: transparent; }
+.ma-elevator-call-panel .ec-btn:active { transform: scale(.94); box-shadow: inset 0 1px 2px oklch(0 0 0 / .35); }
+.ma-elevator-call-panel .ec-btn:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 3px; }
+.ma-elevator-call-panel .ec-btn[aria-pressed="true"] { background: var(--ma-signal); color: var(--ec-ink); border-color: var(--ec-ink); box-shadow: 0 0 0 4px color-mix(in oklab, var(--ma-signal) 22%, transparent); }
+.ma-elevator-call-panel .ec-btn.is-here { box-shadow: inset 0 0 0 2px var(--ma-fg-muted); }
+.ma-elevator-call-panel .ec-door-btn { font-size: 13px; letter-spacing: -.1em; color: var(--ma-fg-muted); }
+.ma-elevator-call-panel .ec-queue { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; min-height: 28px; }
+.ma-elevator-call-panel .ec-queue li { padding: 7px 11px; border-radius: 999px; border: 1px solid var(--ma-border-strong); font: 500 11px/1 var(--ma-font-mono); letter-spacing: .06em; color: var(--ma-fg-muted); }
+.ma-elevator-call-panel .ec-queue li.is-next { background: var(--ma-signal); color: var(--ec-ink); border-color: transparent; }
+.ma-elevator-call-panel .ec-queue li.is-empty { border-style: dashed; }
+.ma-elevator-call-panel .ec-caption { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--ma-border); }
+.ma-elevator-call-panel .ec-cap { font: 500 12.5px/1.35 var(--ma-font-sans); color: var(--ma-fg-subtle); }
+.ma-elevator-call-panel .ec-cap b { font-weight: 600; color: var(--ma-fg); }
+.ma-elevator-call-panel .ec-cap i { font-family: var(--ma-font-serif); font-size: 13.5px; color: var(--ma-fg-muted); }
+.ma-elevator-call-panel .ec-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
+@container (max-width: 640px) {
+  .ma-elevator-call-panel .ec-card { grid-template-columns: 1fr; }
+  .ma-elevator-call-panel .ec-long { display: none; }
+  .ma-elevator-call-panel .ec-cop { grid-template-columns: repeat(4, 56px); gap: 10px; width: 100%; justify-content: center; padding: 14px; }
+  .ma-elevator-call-panel .ec-btn { width: 56px; height: 56px; }
+  .ma-elevator-call-panel .ec-title { margin-bottom: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .ma-elevator-call-panel .ec-btn, .ma-elevator-call-panel .ec-lantern, .ma-elevator-call-panel .ec-flbl { transition: none; } }

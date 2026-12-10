@@ -1,0 +1,18 @@
+{
+  "id": "dough-stretch-slider",
+  "title": "Dough Stretch Slider",
+  "section": "originals",
+  "order": 481,
+  "description": "A size picker you stretch like pizza dough, and the limit is the dough's, not a hard stop. The rope is a chain of volume-conserving Maxwell segments (r = √(V/πL), tension E·πr²·ε, rest length creeping toward length), so it thins as it grows, necks where it's leanest, flows on a slow pull and stores strain on a yank; nodes sit on a floured board with Coulomb friction so it stays where you leave it after a small elastic shrink. Past 16″ the gluten tightens until the most-strained segment tears, both ends recoil, and the dough is pressed back together at the biggest size the ball can hold.",
+  "tags": ["original", "slider", "range", "input", "size-picker", "dough", "kitchen", "viscoelastic", "tear", "canvas", "aria"],
+  "heavy": false,
+  "stageHeight": 520,
+  "props": [
+    { "name": "IN_MIN / IN_MAX", "default": "10 / 16", "desc": "Range of the value (inches here). The track past IN_MAX is the tear zone." },
+    { "name": "EPS_MAX", "default": "0.34", "desc": "Elastic strain at which a segment tears; lower and a brisk drag rips it inside the range too." },
+    { "name": "C / FRICTION", "default": "260000 / 240", "desc": "Dough stiffness and board friction (px/s²): more friction, less shrink-back after you let go." },
+    { "name": "host.doughSize", "default": "{ get, set }", "desc": "Read the value or glide to one (stretches at a dough-friendly speed)." }
+  ],
+  "a11y": "The dough's held end is a role=slider (10–16 inch, value text with crust and price): ← → ±0.5″, PageUp/PageDown ±1″, Home/End; pressing → at 16″ tugs, and a third quick tug tears it. A polite live region reports tears, re-forming and Add to order. Sound is an opt-in switch. Reduced motion lays the rope straight at the value and shows a tear as a still gap that closes after a beat.",
+  "usage": "Use it for a bounded quantity where the bound has a material reason: pizza or cake size, print/canvas size against image resolution, stretch goals, a 'how thin can we slice it' budget. Set the range and the derived readouts in ui(); listen for value via aria-valuenow or host.doughSize.get(). The loop only runs while the dough moves and pauses offscreen or in hidden tabs; canvas DPR is capped at 1.5."
+}

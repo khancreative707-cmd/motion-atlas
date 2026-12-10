@@ -1,0 +1,55 @@
+.ma-luggage-carousel { --lc-ease: cubic-bezier(.23, 1, .32, 1); --lc-ink: #171714; container-type: inline-size; position: relative; min-height: 640px; height: 100%;
+  display: grid; place-items: center; padding: 58px clamp(12px, 4cqi, 48px) 36px; box-sizing: border-box; color: var(--ma-fg); font-family: var(--ma-font-sans); }
+.ma-luggage-carousel *, .ma-luggage-carousel *::before, .ma-luggage-carousel *::after { box-sizing: border-box; }
+.ma-luggage-carousel .lc-card { position: relative; width: min(100%, 980px); padding: clamp(16px, 3.4cqi, 34px); border-radius: 24px; border: 1px solid var(--ma-border);
+  background: var(--ma-surface); box-shadow: var(--ma-highlight), var(--ma-shadow-lg); display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 16px clamp(16px, 3cqi, 32px); align-items: start; }
+.ma-luggage-carousel .lc-head { grid-column: 1 / -1; display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+.ma-luggage-carousel .lc-eyebrow { margin: 0 0 10px; font: 500 11px/1 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-luggage-carousel .lc-title { margin: 0; font-family: var(--ma-font-serif); font-weight: 560; font-variation-settings: 'opsz' 144; font-size: clamp(2rem, 1.2rem + 3.2cqi, 3.3rem); line-height: .95; letter-spacing: -.04em; }
+.ma-luggage-carousel .lc-title em { font-style: italic; font-weight: 440; color: var(--ma-fg-muted); }
+.ma-luggage-carousel .lc-btn { appearance: none; flex: none; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--ma-border-strong); background: transparent; color: var(--ma-fg); cursor: pointer;
+  font: 560 14px/1 var(--ma-font-sans); transition: transform .14s var(--lc-ease), background-color .2s; }
+.ma-luggage-carousel .lc-btn:hover { background: color-mix(in oklab, var(--ma-fg) 6%, transparent); }
+.ma-luggage-carousel .lc-btn:active { transform: scale(.965); }
+.ma-luggage-carousel .lc-btn:focus-visible, .ma-luggage-carousel .lc-claim:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 2px; }
+.ma-luggage-carousel .lc-hall { border-radius: 18px; overflow: hidden; border: 1px solid #2a2a26; background: radial-gradient(90% 80% at 50% 40%, #2a2a26, #171714); }
+.ma-luggage-carousel .lc-svg { display: block; width: 100%; height: auto; }
+.ma-luggage-carousel .lc-rail-out { fill: none; stroke: #8d8a80; stroke-width: 70; stroke-linejoin: round; opacity: .5; }
+.ma-luggage-carousel .lc-belt { fill: none; stroke: #121210; stroke-width: 64; }
+.ma-luggage-carousel .lc-slats { fill: none; stroke: #2b2a26; stroke-width: 60; stroke-dasharray: 3 9; }
+.ma-luggage-carousel .lc-island { fill: #1f1f1c; stroke: #3a3934; }
+.ma-luggage-carousel .lc-island-big { font: 600 54px/1 var(--ma-font-serif); fill: #f2f1ea; }
+.ma-luggage-carousel .lc-island-lbl { font: 500 10px/1 var(--ma-font-mono); letter-spacing: .18em; fill: #8a877b; }
+.ma-luggage-carousel .lc-lamp { fill: #3a3934; } .ma-luggage-carousel .lc-lamp.is-on { fill: var(--ma-signal); }
+.ma-luggage-carousel .lc-chute { fill: #24241f; stroke: #3a3934; }
+.ma-luggage-carousel .lc-roller { stroke: #3a3934; stroke-width: 2; }
+.ma-luggage-carousel .lc-lip { stroke: var(--ma-signal); stroke-width: 3; }
+.ma-luggage-carousel .lc-item { cursor: pointer; }
+.ma-luggage-carousel .lc-shadow { fill: #000; opacity: .45; filter: blur(3px); }
+.ma-luggage-carousel .lc-bag { stroke: #0e0e0c; stroke-width: 1.4; }
+.ma-luggage-carousel .lc-handle { fill: none; stroke: #0e0e0c; stroke-width: 2.5; stroke-linejoin: round; }
+.ma-luggage-carousel .lc-tag { fill: var(--ma-signal); stroke: var(--lc-ink); stroke-width: .8; }
+.ma-luggage-carousel .lc-hit { fill: transparent; }
+.ma-luggage-carousel .lc-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; align-content: start; }
+.ma-luggage-carousel .lc-list li { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto auto; gap: 10px; align-items: center; padding: 8px 8px 8px 12px; border-radius: 12px; border: 1px solid var(--ma-border);
+  font: 500 12.5px/1.2 var(--ma-font-mono); animation: ma-luggage-carousel-in .46s var(--lc-ease) both; }
+@keyframes ma-luggage-carousel-in { from { opacity: 0; filter: blur(6px); transform: translateY(8px); } }
+.ma-luggage-carousel .lc-list li.is-empty { display: block; border-style: dashed; color: var(--ma-fg-subtle); padding: 14px; }
+.ma-luggage-carousel .lc-list li.is-coming { color: var(--ma-fg-subtle); }
+.ma-luggage-carousel .lc-list li > i { width: 12px; height: 12px; border-radius: 3px; border: 1px solid var(--ma-border-strong); }
+.ma-luggage-carousel .lc-n { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ma-luggage-carousel .lc-s { color: var(--ma-fg-subtle); font-size: 11px; }
+.ma-luggage-carousel .lc-claim { appearance: none; min-height: 36px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--ma-signal); color: var(--lc-ink); font: 600 12.5px/1 var(--ma-font-sans); cursor: pointer; transition: transform .14s var(--lc-ease), opacity .2s; }
+.ma-luggage-carousel .lc-claim:active { transform: scale(.95); }
+.ma-luggage-carousel .lc-claim:disabled { opacity: .35; cursor: default; }
+.ma-luggage-carousel .lc-caption { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; padding-top: 14px; border-top: 1px solid var(--ma-border); }
+.ma-luggage-carousel .lc-cap { font: 500 12.5px/1.35 var(--ma-font-sans); color: var(--ma-fg-subtle); }
+.ma-luggage-carousel .lc-cap b { font-weight: 600; color: var(--ma-fg); }
+.ma-luggage-carousel .lc-cap i { font-family: var(--ma-font-serif); font-size: 13.5px; color: var(--ma-fg-muted); }
+.ma-luggage-carousel .lc-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
+@container (max-width: 700px) {
+  .ma-luggage-carousel .lc-card { grid-template-columns: 1fr; }
+  .ma-luggage-carousel .lc-long { display: none; }
+  .ma-luggage-carousel .lc-head { flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) { .ma-luggage-carousel .lc-list li { animation: none; } .ma-luggage-carousel .lc-btn, .ma-luggage-carousel .lc-claim { transition: none; } }

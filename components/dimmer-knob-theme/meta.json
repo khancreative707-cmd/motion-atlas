@@ -1,0 +1,16 @@
+{
+  "id": "dimmer-knob-theme",
+  "title": "Dimmer Knob Theme",
+  "section": "originals",
+  "order": 605,
+  "description": "A theme control you dial like a rotary light dimmer. The knob is a flywheel with inertia and friction; eleven detents (τ = −k·sin(2πθ/step)) click it into levels across 270° with hard stops at both ends, and a push-to-switch presses in on a spring and remembers your level. The preview doesn't flip between dark and light: it fades from ink to paper continuously, through a lamp whose filament warms fast and cools slowly (thermal lag), so you can stop at dusk.",
+  "tags": ["original", "theme", "settings", "toggle", "dimmer", "knob", "furniture", "architecture", "physics", "keyboard", "aria"],
+  "heavy": false,
+  "stageHeight": 640,
+  "props": [
+    { "name": "dk:change", "default": "event", "desc": "Fired on `.ma-dimmer-knob-theme` with `detail: { level, on, theme }` (theme = night · dusk · day) when the knob settles on a level." },
+    { "name": "--dk-t", "default": "0..1", "desc": "Continuous brightness written on the host; style anything with color-mix(… calc(var(--dk-t) * 100%) …)." }
+  ],
+  "a11y": "The knob is a role=slider (0–10) with aria-valuetext naming the level and theme: Arrow keys step a detent, Page Up/Down three, Home/End to the stops, Enter/Space pushes the switch off/on; mouse wheel turns it too. Each settled level is announced politely. Reduced motion jumps the knob to each detent and changes the light without lag.",
+  "usage": "Use it as a theme or brightness setting where in-between states are allowed: reading modes, dashboards for night shifts, photo viewers, a smart-home panel. Read `--dk-t` on the host, or listen for `dk:change` and set your own theme. Pure DOM + one small SVG; the loop runs only while the knob or the filament is moving."
+}

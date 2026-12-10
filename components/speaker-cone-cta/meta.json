@@ -1,0 +1,17 @@
+{
+  "id": "speaker-cone-cta",
+  "title": "Speaker Cone CTA",
+  "section": "originals",
+  "order": 447,
+  "description": "A waitlist button mounted as the dust cap of a woofer, with a pinch of dust on the cone. Hover idles the driver below the threshold, holding it plays a bass note: the cone breaks up into its radial modes (φ = cos((n+½)πρ)), and wherever the surface accelerates downward faster than gravity a grain leaves it, flies ballistic and lands with a random sideways hop plus a push down the surface slope, so the dust drifts off the antinodes and collects in rings on the nodal circles: real cymatics, a different pattern per note. Joining hits it with one big thump. CTAs glow; this one moves air.",
+  "tags": ["original", "audio", "cta", "button", "waitlist", "cymatics", "particles", "modes", "canvas", "aria"],
+  "heavy": false,
+  "stageHeight": 640,
+  "props": [
+    { "name": "data-note", "default": "63", "desc": "Initial note on `[data-cone]`: 40, 63 or 100 (Hz label); each excites a different cone mode n = 1, 2, 3 and draws a different ring pattern." },
+    { "name": "LIFT", "default": "2.8 g", "desc": "Peak surface acceleration at full drive on an antinode, in units of gravity: grains only hop where the local acceleration beats 1 g." },
+    { "name": "GRAINS", "default": "230 (140 on small screens)", "desc": "Dust particles; each is a ballistic body with a random hop plus a slope-driven drift toward the nodes on landing." }
+  ],
+  "a11y": "The cone's dust cap is the real submit button (Enter in the email field also submits); Space on it held plays the note for keyboard users. Notes are a radiogroup, Sound a toggle. A polite live region confirms the signup or names the email problem. Reduced motion keeps the form and draws the dust already settled into its rings with no pumping.",
+  "usage": "Use it as the one CTA on a launch or waitlist page for audio gear, music apps, events or anything that wants a physical 'thump' on success. Listen for `cone:join` (detail.email) to send the signup. Particles sleep the moment the cone stops; nothing runs offscreen. Opt-in Sound plays the actual bass note and the thump."
+}

@@ -1,0 +1,17 @@
+{
+  "id": "harmonica-tabs",
+  "title": "Harmonica Tabs",
+  "section": "originals",
+  "order": 451,
+  "description": "Product tabs on a chromatic harmonica. The tab indicator is the slide: a chrome plate with one window, on a spring with felt friction, so it runs to the chosen hole, overshoots a hair and settles. As the window sweeps past a hole it lets air across that reed, a damped cantilever that rings and decays (low holes slower), and the engraved number above it shivers with it; drag the slide and flick it, and it coasts to the hole its momentum lands on. Tab bars underline; this one breathes.",
+  "tags": ["original", "audio", "tabs", "navigation", "harmonica", "slide", "spring", "reed", "aria"],
+  "heavy": false,
+  "stageHeight": 640,
+  "props": [
+    { "name": "K / ZETA / MU", "default": "220 / 0.55 / 0.6", "desc": "Slide spring, damping and felt (Coulomb) friction in holes/s²: a quick run with one small overshoot." },
+    { "name": "REED_ZETA", "default": "0.035", "desc": "Reed damping: brass rings for about a second after the window passes." },
+    { "name": "data-tab", "default": "0", "desc": "Initially selected hole on `[data-hmc]`." }
+  ],
+  "a11y": "A real ARIA tablist: holes are tabs with roving tabindex (← → Home End move and select), the panel is a tabpanel labelled by the active tab. Dragging the slide is pointer-only sugar over the same selection. Reduced motion jumps the slide with no overshoot or reed ringing, and swaps the panel without the blur-in.",
+  "usage": "Use it as the tab bar of a product page, an instrument or audio product, or any 3–7 section detail view. Listen for `hmc:change` (detail.index, detail.id), or select from code with `host.__hmc.select(2)`. Panels are plain HTML inside `[data-hmc-panels]`, one per hole, in order. Sound is opt-in: each hole is a reed note, and a sweep across plays them in turn."
+}

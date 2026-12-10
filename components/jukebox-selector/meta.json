@@ -1,0 +1,17 @@
+{
+  "id": "jukebox-selector",
+  "title": "Jukebox Selector",
+  "section": "originals",
+  "order": 450,
+  "description": "A playlist picker run by a jukebox mechanism. The records stand on edge in a magazine; choose one and the carriage runs along the row on a belt servo (speed-limited, a hair of overshoot), the gripper lifts the disc out of its slot and it swings up to face you on a gravity hinge that over-swings and bounces against the stop, then the platter spins it up through its motor. Pick another and the whole thing runs backwards first: spin down, swing back, drop into the slot. Pickers are dropdowns; this one makes you wait a beautiful second.",
+  "tags": ["original", "audio", "picker", "playlist", "jukebox", "servo", "hinge", "spring", "canvas", "aria"],
+  "heavy": false,
+  "stageHeight": 680,
+  "props": [
+    { "name": "VMAX / KP", "default": "900 px/s / 140", "desc": "Carriage belt speed limit and servo stiffness (ζ 0.7)." },
+    { "name": "HINGE_K / HINGE_ZETA", "default": "90 / 0.28", "desc": "Record swing spring and damping: low damping so it over-swings and bounces off the stop." },
+    { "name": "data-pick", "default": "2", "desc": "Initially playing record index on `[data-jbx]` (−1 for none)." }
+  ],
+  "a11y": "Title strips are a radiogroup (arrows move, Enter/Space selects) with the record code, title and mood; the records in the magazine can also be tapped. A polite live region announces each mechanism stage only at the end ('Now playing B3, Rain on glass'). Reduced motion swaps the travel, swing and spin for an instant change of the face-on record.",
+  "usage": "Use it for a small catalogue where choosing should feel like an event: playlists, moods, radio stations, themes, plans. Listen for `jbx:play` (detail.index, detail.item) when the record lands, or call `host.__jbx.pick(i)`. The canvas only animates while the mechanism moves or a record spins; offscreen it sleeps. Opt-in Sound adds the mechanism clicks and the needle drop."
+}

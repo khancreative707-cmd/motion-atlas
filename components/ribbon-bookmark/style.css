@@ -1,0 +1,40 @@
+.ma-ribbon-bookmark { --rb-ease: cubic-bezier(.23, 1, .32, 1); --rb-ink: #171714; container-type: inline-size; position: relative; min-height: 620px; height: 100%;
+  display: grid; place-items: center; padding: 60px clamp(12px, 4cqi, 48px) 40px; box-sizing: border-box; color: var(--ma-fg); font-family: var(--ma-font-sans); }
+.ma-ribbon-bookmark *, .ma-ribbon-bookmark *::before, .ma-ribbon-bookmark *::after { box-sizing: border-box; }
+.ma-ribbon-bookmark .rb-card { position: relative; width: min(100%, 780px); padding: clamp(18px, 4cqi, 36px) clamp(12px, 4cqi, 36px) clamp(14px, 3cqi, 22px);
+  border-radius: 24px; border: 1px solid var(--ma-border); background: var(--ma-surface); box-shadow: var(--ma-highlight), var(--ma-shadow-lg); }
+.ma-ribbon-bookmark .rb-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: clamp(14px, 3cqi, 22px); }
+.ma-ribbon-bookmark .rb-eyebrow { margin: 0 0 10px; font: 500 11px/1 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-ribbon-bookmark .rb-title { margin: 0; font-family: var(--ma-font-serif); font-weight: 560; font-variation-settings: 'opsz' 144; font-size: clamp(1.75rem, 1rem + 3.2cqi, 3rem); line-height: .98; letter-spacing: -.035em; }
+.ma-ribbon-bookmark .rb-title em { font-style: italic; font-weight: 440; color: var(--ma-fg-muted); }
+.ma-ribbon-bookmark .rb-btn { flex: none; appearance: none; border: 0; background: var(--ma-signal); color: var(--rb-ink); border-radius: 999px; padding: 10px 15px; cursor: pointer;
+  font: 600 11px/1 var(--ma-font-mono); letter-spacing: .08em; text-transform: uppercase; transition: transform .14s var(--rb-ease); }
+.ma-ribbon-bookmark .rb-btn:hover { transform: translateY(-1px); }
+.ma-ribbon-bookmark .rb-btn:active { transform: scale(.965); }
+.ma-ribbon-bookmark button:focus-visible, .ma-ribbon-bookmark .rb-scroll:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 2px; }
+
+.ma-ribbon-bookmark .rb-reader { position: relative; height: 360px; border-radius: 6px 18px 18px 6px; overflow: hidden; background: #f4f0e4; color: #2a2823;
+  box-shadow: inset 10px 0 18px -10px rgba(60, 45, 20, .35), inset 0 0 0 1px rgba(23, 23, 20, .12), 0 14px 30px -18px rgba(0, 0, 0, .6); }
+.ma-ribbon-bookmark .rb-scroll { position: absolute; inset: 0; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgba(23, 23, 20, .25) transparent; }
+.ma-ribbon-bookmark .rb-article { padding: 34px clamp(18px, 6cqi, 56px) 120px clamp(48px, 9cqi, 84px); max-width: 640px; }
+.ma-ribbon-bookmark .rb-article p { position: relative; margin: 0 0 1.05em; font: 400 clamp(15px, .8rem + .5cqi, 17px)/1.62 var(--ma-font-serif); font-variation-settings: 'opsz' 14; }
+.ma-ribbon-bookmark .rb-article p:first-child::first-letter { float: left; font: 600 3.3em/.86 var(--ma-font-serif); margin: .06em .08em 0 0; font-variation-settings: 'opsz' 144; }
+.ma-ribbon-bookmark .rb-mark { position: absolute; left: clamp(-60px, -7cqi, -40px); top: 0; width: 32px; height: 28px; padding: 0; border: 0; border-radius: 8px; background: transparent; cursor: pointer;
+  display: grid; place-items: center; color: rgba(42, 40, 35, .35); font: 600 9px/1 var(--ma-font-mono); letter-spacing: .06em; }
+.ma-ribbon-bookmark .rb-mark:hover { color: rgba(42, 40, 35, .8); background: rgba(23, 23, 20, .06); }
+.ma-ribbon-bookmark .rb-mark[aria-pressed="true"] { color: transparent; }
+.ma-ribbon-bookmark .rb-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.ma-ribbon-bookmark .rb-band { position: absolute; left: 0; right: 0; top: 0; height: 6px; background: repeating-linear-gradient(90deg, #2a2823 0 3px, #d0ff41 3px 6px); opacity: .7; pointer-events: none; }
+
+.ma-ribbon-bookmark .rb-caption { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--ma-border); }
+.ma-ribbon-bookmark .rb-cap { font: 500 12.5px/1.3 var(--ma-font-sans); color: var(--ma-fg-subtle); }
+.ma-ribbon-bookmark .rb-cap b { font-weight: 600; color: var(--ma-fg); }
+.ma-ribbon-bookmark .rb-cap i { font-family: var(--ma-font-serif); font-size: 13.5px; color: var(--ma-fg-muted); }
+.ma-ribbon-bookmark .rb-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
+@container (max-width: 560px) {
+  .ma-ribbon-bookmark .rb-long, .ma-ribbon-bookmark .rb-keys { display: none; }
+  .ma-ribbon-bookmark .rb-head { flex-direction: column; align-items: flex-start; }
+  .ma-ribbon-bookmark .rb-reader { height: 400px; }
+}
+@media (prefers-reduced-motion: reduce) { .ma-ribbon-bookmark .rb-btn { transition: none; } }
+html[data-motion="reduced"] .ma-ribbon-bookmark .rb-btn { transition: none; }

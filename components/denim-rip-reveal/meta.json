@@ -1,0 +1,17 @@
+{
+  "id": "denim-rip-reveal",
+  "title": "Denim Rip Reveal",
+  "section": "originals",
+  "order": 569,
+  "description": "A drop announcement hidden under raw selvedge denim that you wear through by rubbing — and it rips the way jeans really do. Denim is a 3/1 twill of blue warp and white weft; the warp abrades and breaks first and the weft survives, which is why worn knees are white ladders. Every cell holds warp and weft damage against its own thread strength (smooth slub noise + per-thread scatter, weft ≈3× tougher): rubbing deposits damage by speed, broken warp cuts the cell out, white weft keeps spanning the hole as strings with their own damped sag (they tremble as you rub) until they snap into curled fray ends, blue warp stubs hang into the hole and the denim goes pale and fuzzy around it.",
+  "tags": ["original", "reveal", "scratch-card", "announcement", "denim", "textile", "cellular", "canvas", "aria"],
+  "heavy": false,
+  "stageHeight": 600,
+  "props": [
+    { "name": ".dr-under", "default": "photo + text", "desc": "Whatever sits under the denim: announcement, code, image." },
+    { "name": "reveal threshold", "default": "0.34", "desc": "Fraction of warp+weft worn through in the middle of the panel that counts as revealed (fires `dr:reveal`)." },
+    { "name": "C", "default": "4 / 3 px", "desc": "Thread-cell size (desktop / phone)." }
+  ],
+  "a11y": "The panel is a focusable image with a description; Enter/Space or 'Distress it' wears it through automatically. On reveal the announcement is spoken politely and repeated as real text below with an enabled 'Notify me' button; 'Mend' restores the denim. Touch rubbing only starts on a horizontal stroke so vertical page scroll still works. Reduced motion: no trembling threads; the auto distress happens at once.",
+  "usage": "Use it for drop/launch teasers, hidden dates, promo codes or anything you want people to work a little for. Put the hidden content in `.dr-under` and listen for `dr:reveal`. The denim is woven once into an offscreen canvas and holes are cut out of it cell by cell; threads and stubs are redrawn only while the hand or a sagging thread is moving."
+}

@@ -1,0 +1,17 @@
+{
+  "id": "claw-machine-picker",
+  "title": "Claw Machine Picker",
+  "section": "originals",
+  "order": 648,
+  "description": "A template picker in a claw machine: steer the gantry, drop the claw, and it grabs whichever card it lands on — maybe. The claw hangs on its cable as a real pendulum driven by the gantry's acceleration, the prongs close on a spring, and grip depends on how centred the grab was, the machine's mood and how hard the load swings and jerks on the way up. Off-centre and swinging? It slips, and the card tumbles back into the pile. Win it and it drops down the chute as your pick. Every template is also a plain button, because not everyone wants to gamble on a portfolio.",
+  "tags": ["original", "picker", "template", "game", "claw-machine", "pendulum", "physics", "canvas", "aria"],
+  "heavy": false,
+  "stageHeight": 640,
+  "props": [
+    { "name": "PRIZES", "default": "6 photo templates", "desc": "Cards in script.js (label, image in /assets/img)." },
+    { "name": "PAYOUT", "default": "0.7–1.0", "desc": "Random grip strength range per attempt; lower = stingier machine, more slips." },
+    { "name": "SLIP", "default": "0.5", "desc": "Grip needed per unit load (1 + |a|/g + swing). Off-centre grabs lose grip in proportion to the offset." }
+  ],
+  "a11y": "The cabinet is a focusable group: ←/→ move the gantry, Space/Enter/↓ drop. Every prize is also a button in the list beside it that picks it directly. Grabs, slips and wins are announced politely. Reduced motion skips the swing and flight: dropping resolves straight to a win or a slip, announced.",
+  "usage": "Use for playful pickers: starter templates, a daily reward, a random theme, an onboarding avatar. Edit PRIZES in script.js; `cm:pick` fires with { id, label, how: \"claw\" | \"list\" }. `root.__cm.move(x)` / `drop()` drive it from code. Canvas at DPR ≤ 1.5, a 1/240 s pendulum + rigid-card solver; the loop sleeps when everything rests and pauses offscreen."
+}

@@ -1,0 +1,16 @@
+{
+  "id": "semaphore-flags",
+  "title": "Semaphore Status",
+  "section": "originals",
+  "order": 521,
+  "description": "A system-status indicator as a two-arm railway semaphore, fail-safe like the real thing: each arm is a weighted body pulled up only by a wire (a one-sided spring from its lever), so clearing it is a pull and danger is simply letting go — gravity drops the arm onto its stop with a few diminishing bounces. The spectacle casting turns its red / caution / lime glass in front of a fixed lamp, so the lamp colour is the overlap of real lenses, and the distant arm is interlocked: it cannot clear while the home arm is at danger.",
+  "tags": ["original", "status", "indicator", "railway", "signal", "gravity", "interlock", "aria"],
+  "heavy": false,
+  "stageHeight": 620,
+  "props": [
+    { "name": "data-status", "default": "degraded", "desc": "Starting status on `[data-sf]`: operational, degraded or outage." },
+    { "name": "G / Kw / e", "default": "22 / 560 / 0.48", "desc": "Gravity torque toward danger, wire stiffness (one-sided) and the restitution of the arm on its danger stop." }
+  ],
+  "a11y": "Status is a radiogroup (Operational, Degraded, Outage) with arrow-key roving focus; each lever is also a focusable role=switch (Space/Enter pulls or replaces it) and refuses, with a spoken reason, when the interlock forbids it. A polite live region announces the status the arms actually show once they settle. Reduced motion moves the arms straight to their angles with no bounce or lever travel.",
+  "usage": "Put it beside a status page headline, an on-call dashboard or a deploy pipeline: map your own states onto the two arms (home = can traffic pass at all, distant = expect trouble ahead). Call `root.__sf.set('outage')` from your health check or listen for `sf:status` (detail.status) when someone throws a lever by hand. The SVG is built once; only two arms, two levers and two rods move, and the loop sleeps when both arms rest."
+}

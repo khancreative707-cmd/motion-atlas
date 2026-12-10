@@ -1,0 +1,17 @@
+{
+  "id": "luggage-carousel",
+  "title": "Luggage Carousel",
+  "section": "originals",
+  "order": 530,
+  "description": "A 'ready for pickup' list as a baggage carousel seen from above: each finished item slides down the chute under gravity, waits at the lip if the belt below is occupied, then tips over onto the moving slats (a toppling body: θ'' = g/L·sin θ, lands flat with a bounce). On the belt, items ride a stadium path at belt speed; on the bends the required centripetal force can beat friction, so bags creep outward until the rail stops them, and they jostle when they touch. Claim one and it's lifted off. The belt motor spins up and coasts down with inertia and parks itself when nobody is around.",
+  "tags": ["original", "list", "downloads", "queue", "carousel", "conveyor", "friction", "aria"],
+  "heavy": false,
+  "stageHeight": 640,
+  "props": [
+    { "name": "data-every", "default": "2600", "desc": "Milliseconds between simulated arrivals on `[data-lc]` (0 = only via API)." },
+    { "name": "BELT / μ", "default": "62 u/s / 0.35", "desc": "Belt speed and the friction coefficient that decides when bags slide outward on the bends." },
+    { "name": "PARK", "default": "14 s", "desc": "Idle time after the last arrival or touch before the belt coasts to a stop and the loop sleeps." }
+  ],
+  "a11y": "The real list is a visually present ul with one Claim button per item (the belt is aria-hidden; tapping a bag does the same as its button); counts update in text and a polite live region announces arrivals ('tide-07.raw is on the belt') and claims. Stop/Start belt is a toggle button. Reduced motion places arrivals straight on the belt without the chute slide or tip, and moves the belt in a slow steady crawl that parks after a few seconds.",
+  "usage": "Use it for anything that becomes ready asynchronously and must be picked up: exports, generated images, downloads, order pickups, support handoffs. Push items with `root.__lc.add({ name, size })`, listen for `lc:claim` (detail.name) to start the real download, and set `data-every=\"0\"` to drive it only from your backend. One SVG; the loop runs only while the belt turns or something is falling or sliding."
+}

@@ -1,0 +1,26 @@
+<div class="ma-theremin-slider ma-scene" data-thm data-snap="false">
+  <div class="ma-scene-meta tl"><span class="ma-label">Fig. 446<span class="th-long"> — theremin slider</span></span></div>
+  <div class="ma-scene-meta tr"><span class="ma-index" data-th-meta>hands off</span></div>
+
+  <div class="th-card">
+    <div class="th-side">
+      <p class="th-eyebrow">Alert tone · play it, don't pick it</p>
+      <h3 class="th-title">Wave <em>at</em> it</h3>
+      <p class="th-read"><span data-th-note>A4</span><small data-th-hz>440 hz</small></p>
+      <div class="th-vol"><span class="ma-label">Volume</span><span class="th-bar"><i data-th-volbar></i></span><output data-th-vol>60%</output></div>
+      <div class="th-row">
+        <button type="button" class="th-set" data-th-set>Set as alert</button>
+        <button type="button" class="th-snap" data-th-snap aria-pressed="false">Snap to scale</button>
+        <button type="button" class="th-sound" data-th-sound aria-pressed="false"><span class="th-sound-dot" aria-hidden="true"></span><span data-th-sound-label>Sound off</span></button>
+      </div>
+      <p class="th-saved" data-th-saved>current alert · <b>—</b></p>
+      <div class="th-caption"><span class="th-capt"><b>Tone</b> · <i>the closer you get, the higher it argues</i></span></div>
+    </div>
+    <div class="th-stage">
+      <canvas class="th-canvas" data-th-canvas aria-hidden="true"></canvas>
+      <div class="th-hit th-hit-vol" data-th-hvol tabindex="0" role="slider" aria-label="Volume hand" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60"></div>
+      <div class="th-hit th-hit-pitch" data-th-hpitch tabindex="0" role="slider" aria-label="Pitch hand" aria-valuemin="262" aria-valuemax="1800" aria-valuenow="440"></div>
+    </div>
+    <p class="th-sr" aria-live="polite" data-th-live></p>
+  </div>
+</div>

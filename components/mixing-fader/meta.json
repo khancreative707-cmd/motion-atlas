@@ -1,0 +1,17 @@
+{
+  "id": "mixing-fader",
+  "title": "Mixing Fader",
+  "section": "originals",
+  "order": 441,
+  "description": "Scene presets for a notification mix, recalled by a bank of motorised faders. Each cap is a mass on a belt driven by a torque-limited servo (F = clamp(Kp·e − Kd·v, ±Fmax), with back-EMF capping belt speed) against track friction (static 0.7 / kinetic 0.45), so a recall launches all six at once, long throws arrive last, they overshoot a hair and stop a fraction short where friction wins. Touch-sensitive caps: grab one mid-flight and the motor lets go of it. Preset buttons just snap; these move like they mean it.",
+  "tags": ["original", "audio", "mixer", "fader", "presets", "settings", "servo", "friction", "aria"],
+  "heavy": false,
+  "stageHeight": 640,
+  "props": [
+    { "name": "KP / KD / FMAX / VMAX", "default": "260 / 17.5 / 9 / 2.6", "desc": "Servo stiffness, damping (ζ≈0.54), force limit and back-EMF speed cap (travel/s): a full throw takes ~0.5 s like a belt-driven motor fader." },
+    { "name": "MU_S / MU_K", "default": "0.7 / 0.45", "desc": "Static and kinetic track friction: the cap sticks short of target by ≤ MU_S/KP of travel, the honest error of a real servo." },
+    { "name": "data-scene", "default": "work", "desc": "Initial scene on `[data-mix]`: work, commute, party or sleep." }
+  ],
+  "a11y": "Every fader is a slider (arrows ±1 dB, Page ±6 dB, Home = off, End = +10 dB) with the channel and dB as its value text; scenes are a radiogroup, Store is a toggle (then choose a scene to overwrite). A polite live region announces recalls when every fader has landed. Reduced motion places faders instantly and freezes the meters to a still level bar.",
+  "usage": "Use it for any settings set that people save and switch between: notification volumes per context, audio mixes, lighting cues, editor layouts. Read changes from the `mix:change` event (detail.channel, detail.db, detail.levels) and recall from code with `host.__mix.recall('sleep')`. Scenes live in the component (Store + scene overwrites one); persist `host.__mix.scenes` wherever you keep settings. Motor whir is opt-in via Sound."
+}

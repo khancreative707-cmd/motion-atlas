@@ -1,0 +1,52 @@
+.ma-door-chain-lock { --dc-ease: cubic-bezier(.23, 1, .32, 1); --dc-ink: #171714;
+  container-type: inline-size; position: relative; min-height: 640px; height: 100%; display: grid; place-items: center;
+  padding: 58px clamp(12px, 4cqi, 48px) 36px; box-sizing: border-box; color: var(--ma-fg); font-family: var(--ma-font-sans); }
+.ma-door-chain-lock *, .ma-door-chain-lock *::before, .ma-door-chain-lock *::after { box-sizing: border-box; }
+.ma-door-chain-lock .dc-card { position: relative; width: min(100%, 960px); display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); grid-template-areas: "side stage" "cap cap";
+  column-gap: clamp(18px, 4cqi, 44px); align-items: center; padding: clamp(18px, 4cqi, 40px) clamp(14px, 4cqi, 40px) clamp(14px, 3cqi, 22px);
+  border-radius: 24px; border: 1px solid var(--ma-border); background: var(--ma-surface); box-shadow: var(--ma-highlight), var(--ma-shadow-lg); }
+.ma-door-chain-lock .dc-side { grid-area: side; }
+.ma-door-chain-lock .dc-eyebrow { margin: 0 0 12px; font: 500 11px/1 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-door-chain-lock .dc-title { margin: 0 0 22px; font-family: var(--ma-font-serif); font-weight: 560; font-variation-settings: 'opsz' 144; font-size: clamp(1.8rem, 1rem + 3cqi, 2.9rem); line-height: .96; letter-spacing: -.035em; text-wrap: balance; }
+.ma-door-chain-lock .dc-title em { font-style: italic; font-weight: 440; color: var(--ma-fg-muted); }
+.ma-door-chain-lock .dc-switch { appearance: none; display: inline-flex; align-items: center; gap: 12px; padding: 8px 16px 8px 8px; border-radius: 999px; border: 1px solid var(--ma-border-strong); background: transparent; color: var(--ma-fg); cursor: pointer;
+  font: 500 11.5px/1 var(--ma-font-mono); letter-spacing: .08em; text-transform: uppercase; transition: transform .14s var(--dc-ease), background-color .2s; }
+.ma-door-chain-lock .dc-switch:hover { background: color-mix(in oklab, var(--ma-fg) 6%, transparent); } .ma-door-chain-lock .dc-switch:active { transform: scale(.965); }
+.ma-door-chain-lock .dc-switch:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 3px; }
+.ma-door-chain-lock .dc-track { position: relative; width: 46px; height: 26px; border-radius: 999px; background: color-mix(in oklab, var(--ma-fg) 14%, transparent); transition: background-color .3s var(--dc-ease); }
+.ma-door-chain-lock .dc-track i { position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: var(--ma-fg); transition: transform .4s var(--dc-ease), background-color .3s; }
+.ma-door-chain-lock .dc-switch[aria-checked="true"] .dc-track { background: var(--ma-signal); }
+.ma-door-chain-lock .dc-switch[aria-checked="true"] .dc-track i { transform: translateX(20px); background: var(--dc-ink); }
+.ma-door-chain-lock .dc-sees { list-style: none; margin: 22px 0 0; padding: 0; border-top: 1px solid var(--ma-border); }
+.ma-door-chain-lock .dc-sees li { display: flex; align-items: baseline; gap: 8px; padding: 10px 0; border-bottom: 1px solid var(--ma-border); font-size: 13.5px; color: var(--ma-fg-muted); }
+.ma-door-chain-lock .dc-sees li::after { content: ""; order: 1; flex: 1; border-bottom: 1px dotted var(--ma-border-strong); transform: translateY(-3px); }
+.ma-door-chain-lock .dc-sees b { order: 2; font: 500 10.5px/1 var(--ma-font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ma-fg-subtle); padding: 4px 7px; border-radius: 999px; transition: background-color .3s, color .3s; }
+.ma-door-chain-lock .dc-sees b.on { background: var(--ma-signal); color: var(--dc-ink); }
+.ma-door-chain-lock .dc-stage { grid-area: stage; position: relative; width: 100%; aspect-ratio: 600 / 380; border-radius: 14px; overflow: hidden; touch-action: none; background: #0e0e0c; }
+.ma-door-chain-lock .dc-room { position: absolute; top: 0; bottom: 0; left: 11.66%; right: 0; display: flex; align-items: flex-end; }
+.ma-door-chain-lock .dc-photo { position: absolute; inset: 0; background: #0e0e0c left 30% center / cover no-repeat; }
+.ma-door-chain-lock .dc-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(8,8,6,.85), transparent 55%); }
+.ma-door-chain-lock .dc-room-copy { position: relative; padding: 0 0 6% 3%; color: #f2f1ea; }
+.ma-door-chain-lock .dc-room-name { margin: 0 0 4px; font-family: var(--ma-font-serif); font-weight: 560; font-variation-settings: 'opsz' 144; font-size: clamp(1.3rem, .8rem + 2.4cqi, 2.3rem); letter-spacing: -.03em; line-height: 1; white-space: nowrap; }
+.ma-door-chain-lock .dc-room-role { margin: 0 0 8px; font-family: var(--ma-font-serif); font-style: italic; color: #b3b0a4; white-space: nowrap; }
+.ma-door-chain-lock .dc-room-more { margin: 0; font: 500 10px/1 var(--ma-font-mono); letter-spacing: .1em; text-transform: uppercase; color: #8a877b; white-space: nowrap; }
+.ma-door-chain-lock .dc-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ma-door-chain-lock .dc-frame { fill: #2a2925; }
+.ma-door-chain-lock .dc-frame-hi { fill: none; stroke: rgba(255,255,255,.08); }
+.ma-door-chain-lock .dc-door { fill: #d7d3c6; }
+.ma-door-chain-lock .dc-inset { fill: none; stroke: rgba(0,0,0,.16); stroke-width: 2; }
+.ma-door-chain-lock .dc-plate { fill: #9a988e; stroke: #5c5b55; stroke-width: 1; }
+.ma-door-chain-lock .dc-slot { fill: #3a3934; }
+.ma-door-chain-lock .dc-link { fill: none; stroke: #c9c7bd; stroke-width: 2.4; }
+.ma-door-chain-lock .dc-link.e { stroke: #8e8c83; stroke-width: 3; }
+.ma-door-chain-lock .dc-knob { fill: #d0ff41; stroke: #171714; stroke-width: 1.5; cursor: grab; }
+.ma-door-chain-lock .dc-knob-hit { fill: transparent; cursor: grab; }
+.ma-door-chain-lock .dc-lever { fill: #6b6a63; }
+.ma-door-chain-lock .dc-caption { grid-area: cap; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--ma-border); }
+.ma-door-chain-lock .dc-cap { font-size: 13px; color: var(--ma-fg-muted); } .ma-door-chain-lock .dc-cap b { color: var(--ma-fg); font-weight: 500; } .ma-door-chain-lock .dc-cap i { font-family: var(--ma-font-serif); }
+.ma-door-chain-lock .dc-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@container (max-width: 640px) {
+  .ma-door-chain-lock .dc-card { grid-template-columns: 1fr; grid-template-areas: "side" "stage" "cap"; row-gap: 20px; }
+  .ma-door-chain-lock .dc-long { display: none; }
+  .ma-door-chain-lock .dc-sees { margin-top: 16px; }
+}

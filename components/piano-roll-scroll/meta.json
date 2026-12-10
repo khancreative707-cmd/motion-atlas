@@ -1,0 +1,17 @@
+{
+  "id": "piano-roll-scroll",
+  "title": "Piano Roll Scroll",
+  "section": "originals",
+  "order": 445,
+  "description": "A changelog played by a pianola. Every release is punched into a paper roll, one lane per product area, slot length = size of the change; the roll unwinds from the spool over a brass tracker bar, and wherever a slot uncovers a hole the pneumatic key for that area drops (fast on suction, slower spring return, a little bounce). Scrolling is the pump: wheel, drag or hold Pump and the take-up spool gains momentum against bearing drag and the paper's friction, so a flick coasts through a quarter and settles where friction wins. Timelines are lists of dots; this one plays.",
+  "tags": ["original", "audio", "timeline", "changelog", "scroll", "inertia", "friction", "pneumatic", "canvas", "aria"],
+  "heavy": false,
+  "stageHeight": 660,
+  "props": [
+    { "name": "DRAG / MU", "default": "1.6 / 70", "desc": "Viscous bearing drag (1/s) and Coulomb paper friction (px/s²) on the roll: a flick coasts, then stops dead." },
+    { "name": "K_DOWN / K_UP", "default": "1400 / 380", "desc": "Key springs: pneumatic suction snaps a key down, the return spring lifts it slower with a small bounce (ζ 0.42)." },
+    { "name": "PUMP", "default": "520 px/s²", "desc": "Force of the pump pedal while Pump is held (Space)." }
+  ],
+  "a11y": "The roll is a slider (arrows nudge, Page/Prev/Next jump to releases, Home/End) whose value text is the release over the tracker bar; Prev, Next and Pump (hold, or hold Space on the roll) are buttons. A polite live region announces each release as it reaches the bar. Reduced motion moves the roll directly with no momentum and draws keys straight up or down without bounce.",
+  "usage": "Use it for a changelog, release notes, a roadmap or any dated history where 'what changed where' matters more than reading every line. Feed releases as `{ v, date, title, areas: { Editor: 2, Sync: 1 } }` (area → slot length) via `host.__roll.setReleases()`, listen for `roll:release` (detail.index, detail.release). Opt-in Sound gives each area a note, so a release plays as a chord."
+}

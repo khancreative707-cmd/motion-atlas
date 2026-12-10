@@ -1,0 +1,17 @@
+{
+  "id": "curtain-reveal-stage",
+  "title": "Curtain Reveal Stage",
+  "section": "originals",
+  "order": 560,
+  "description": "A hero that makes an entrance behind real stage curtains. Each half is a verlet cloth hung from carrier rings on a traverse rail: the lead ring is hauled by a draw cord and the others follow on springs that soften toward the wall, so a pull travels down the rail and the rings bunch. The cloth only resists stretching, so compression folds it into accordion pleats whose depth is solved from the fabric length (z = ½√(L² − d²)) and lit like velvet with grazing-angle sheen; once open, a lime tieback sweeps each half to its holdback and the swag forms by itself.",
+  "tags": ["original", "reveal", "hero", "curtain", "cloth", "verlet", "textile", "canvas", "aria"],
+  "heavy": false,
+  "stageHeight": 600,
+  "props": [
+    { "name": "data-tone", "default": "wine", "desc": "Velvet colour on the root: wine or ink." },
+    { "name": "FULL", "default": "1.22", "desc": "Fabric fullness: how much wider the cloth is than its half of the opening (more = deeper pleats when closed)." },
+    { "name": "STACK", "default": "0.26", "desc": "Where the lead ring parks when open, as a fraction of the half-width from the wall." }
+  ],
+  "a11y": "The stage is a focusable role=slider (0–100% open): ← → step it, Home/End close/open, Enter/Space toggles; the lime button does the same. The hero is inert until the curtain is more than 60% open, then its link is reachable and 'Curtain up' is announced politely. Reduced motion: no swinging, the curtain is settled instantly to each position.",
+  "usage": "Use it as the reveal for a launch hero, a drop page or an event announcement: put your headline and CTA in `.cr-hero-in`, swap the photo in script.js, and call open from your own code by clicking `[data-cr-toggle]` (or dispatch the same toggle once the content has loaded, so the curtain doubles as a loading state). Drag either half to haul it, fling to finish, tap to toggle. The cloth is 2 × 440 points on a 120 Hz fixed step with a single 2D canvas; the loop sleeps as soon as the fabric is still."
+}

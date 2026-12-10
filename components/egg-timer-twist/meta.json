@@ -1,0 +1,17 @@
+{
+  "id": "egg-timer-twist",
+  "title": "Egg Timer Twist",
+  "section": "originals",
+  "order": 482,
+  "description": "A kitchen timer set by twisting the top of a wind-up egg. The minute band is printed round a cylinder and drawn in true projection, so numbers roll round the waist as you turn; winding loads a mainspring that makes the cap heavier the further you go. Let go and a lever escapement meters it out: a balance wheel gets a kick at each zero crossing, every crossing is a tick that flicks the cap and jolts the egg, and at zero a hammer trills on the bell and the egg rocks on its round bottom.",
+  "tags": ["original", "timer", "countdown", "kitchen", "cooking", "escapement", "spring", "canvas", "aria"],
+  "heavy": false,
+  "stageHeight": 560,
+  "props": [
+    { "name": "data-et-preset", "default": "4 / 6.5 / 10", "desc": "Preset chips (minutes); the chip's label becomes the 'eggs are ready' message." },
+    { "name": "MAXDEG", "default": "360", "desc": "One full turn of the cap = 60 minutes; 6° per minute." },
+    { "name": "host.eggTimer", "default": "{ set, remaining }", "desc": "Wind to a number of minutes (servo-turns the cap) and read seconds remaining." }
+  ],
+  "a11y": "The cap is a role=slider (0–60 min, value text = time set or remaining): ← → ±1 min, PageUp/PageDown ±5, Home clears, End 60; Enter/Space/Esc hushes the bell. Presets are buttons, fast-forward is a hold button (pointer or Space/Enter held), sound is an opt-in switch; a polite live region announces start, the last minutes and time's up. Time is kept from the wall clock even when the timer is scrolled away or the tab is hidden. Reduced motion jumps the cap to the set time, updates once a second and shows the bell as still rings.",
+  "usage": "Use it for any countdown a person sets by feel: cooking and brewing steps, focus sprints, auction or quiz rounds. Presets call setTo(minutes, name); host.eggTimer.set(min) does the same from your code. The loop runs only while it's wound, ringing or settling, and pauses offscreen/hidden (time keeps counting by the clock). Canvas DPR is capped at 1.5."
+}

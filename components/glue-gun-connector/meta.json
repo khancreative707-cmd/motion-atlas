@@ -1,0 +1,17 @@
+{
+  "id": "glue-gun-connector",
+  "title": "Glue Gun Connector",
+  "section": "originals",
+  "order": 491,
+  "description": "Connect a source to a target by laying a bead of hot glue between their pads. The gun extrudes at a constant volume rate, so continuity sets the bead's width (r = √(Q/π(v + v₀))): drag slowly for a fat bead, fast for a thin one, hold still and the end swells into a blob. While hot the glue flows (radius diffuses along the bead and the centre line relaxes, both slowing as it cools exponentially from glossy amber to a milky set), and lifting the gun pulls a verlet string that snaps past its stretch and recoils into a curl. A joint only counts once the bead touches both pads and has set; a bead that misses cools and peels away.",
+  "tags": ["original", "connector", "integrations", "node-link", "drag", "glue", "craft", "viscous", "canvas", "aria"],
+  "heavy": false,
+  "stageHeight": 600,
+  "props": [
+    { "name": "Q / V0", "default": "90 / 14", "desc": "Extrusion rate and speed offset: bead radius = √(Q·60/π(v + V0)), clamped 1.4–7.5 px." },
+    { "name": "TAU / SET", "default": "1.1 s / 0.18", "desc": "Cooling time constant and the temperature at which a joint is set." },
+    { "name": "host.glueGun", "default": "{ links, glue(src, dst) }", "desc": "Read the set joints as [source, target] ids, or glue a pair from code." }
+  ],
+  "a11y": "Sources and targets are real buttons: Enter/Space or tap on a source picks it up (aria-pressed), then any target glues it with an automatic bead; each source's label lists what it's glued to; a polite live region announces pick-up, gluing, setting, misses and peeling. Reduced motion lays a set bead at once with no flow, string or cooling.",
+  "usage": "Use it for mapping integrations, wiring triggers to actions, pairing devices or matching items in two lists, anywhere a link should feel made by hand. Put data-gg-src / data-gg-dst on your items (each with a .gg-pad), read host.glueGun.links() after a joint sets. The loop runs only while a bead is hot, a string moves or the gun is in hand, and pauses offscreen or in hidden tabs; canvas DPR is capped at 1.5."
+}

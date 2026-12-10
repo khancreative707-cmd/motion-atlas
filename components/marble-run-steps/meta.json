@@ -1,0 +1,17 @@
+{
+  "id": "marble-run-steps",
+  "title": "Marble Run Steps",
+  "section": "originals",
+  "order": 642,
+  "description": "An onboarding checklist that is a marble run: every step is a sprung gate at the foot of a ramp, and ticking it swings the gate open so the glass marble rolls on, drops to the next ramp with a clack and a bounce, and comes to rest against the next closed gate. Progress is literally where the marble is. True rolling on the ramps (a = 5/7·g·sinθ), free fall between them, restitution off the rails and gates, and a little lift that carries it home on reset.",
+  "tags": ["original", "checklist", "onboarding", "progress", "stepper", "marble", "physics", "canvas", "aria"],
+  "heavy": false,
+  "stageHeight": 640,
+  "props": [
+    { "name": "STEPS", "default": "5 onboarding steps", "desc": "Labels in script.js; the board lays out one ramp per step (3–6 fit)." },
+    { "name": "data-done", "default": "1", "desc": "How many steps start completed (the marble starts past those gates)." },
+    { "name": "E / ROLL", "default": "0.32 / 5/7", "desc": "Restitution on rails and gates, and the rolling factor applied to gravity along a contact." }
+  ],
+  "a11y": "The steps are real checkboxes; the board is decorative (aria-hidden) and also clickable — tapping a gate toggles its step. Each arrival is announced politely (\"Marble at step 3 of 5: Connect GitHub\"), and the progress meter has role=progressbar with a value. Reduced motion places the marble straight at its resting gate, no rolling.",
+  "usage": "Use for onboarding/setup checklists, multi-step forms or launch runbooks where the order matters. Edit STEPS in script.js; `root.__mr.set(index, done)` ticks a step from your app, `mr:progress` fires with { done, at }. Canvas at DPR ≤ 1.5, the loop runs only while the marble or a gate moves and pauses offscreen."
+}

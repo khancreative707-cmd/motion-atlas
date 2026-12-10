@@ -1,0 +1,17 @@
+{
+  "id": "wind-up-toy-progress",
+  "title": "Wind-up Toy Timer",
+  "section": "originals",
+  "order": 647,
+  "description": "A focus timer you wind like a tin toy: every quarter-turn of the key clicks a ratchet and stores 1¼ minutes in the mainspring, and a lime flag shows where it will stop. Let go and it walks across the desk — distance is time spent — at a governed pace while the spring is strong, then, like every wind-up toy, it runs down: steps slow, the body rocks, one last shuffle, still. The spring is the timer (spring + distance is conserved), so the toy can never lie about how much is left.",
+  "tags": ["original", "timer", "progress", "focus", "pomodoro", "wind-up", "spring", "physics", "canvas", "aria"],
+  "heavy": false,
+  "stageHeight": 600,
+  "props": [
+    { "name": "MIN_PER_CLICK / MAX", "default": "1.25 / 25", "desc": "Minutes stored per quarter-turn and the spring's capacity (minutes)." },
+    { "name": "RUNDOWN", "default": "0.6", "desc": "Governor knee in minutes: speed = tanh(spring / RUNDOWN), so the last ~minute slows like a real toy." },
+    { "name": "data-demo", "default": "60", "desc": "Demo clock multiplier (60 = a minute per second). Set 1 for real time." }
+  ],
+  "a11y": "The toy is a slider-like group: ↑/→ wind a quarter-turn, ↓ unwinds by holding the key, Space holds or releases the toy; Wind +5, Hold/Go and Reset are plain buttons. Time left is text and a progressbar; start, every 5 minutes and run-down are announced politely. Reduced motion keeps the toy still between minute ticks (no gait, no rocking).",
+  "usage": "Use as a pomodoro/focus or break timer, a cooking timer, or any countdown where setting the time should feel physical. `root.__wt.wind(minutes)`, `go()`, `hold()`; `wt:done` fires when it runs down. Timekeeping integrates real elapsed time even while offscreen (the drawing pauses, the spring doesn't); canvas at DPR ≤ 1.5."
+}

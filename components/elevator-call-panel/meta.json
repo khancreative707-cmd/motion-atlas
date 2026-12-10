@@ -1,0 +1,17 @@
+{
+  "id": "elevator-call-panel",
+  "title": "Elevator Call Panel",
+  "section": "originals",
+  "order": 524,
+  "description": "Floor-by-floor navigation run by a real lift controller instead of a hand rope: press several floors and they're served in collective (up-sweep, then down-sweep) order; the car drives on a jerk-limited S-curve (a′ capped, so it eases off the floor, cruises and rounds into the stop before a slow re-level), a cable-driven half-moon indicator needle follows the car on an under-damped spring, and centre-opening doors run on a force-limited operator — fast open, slower close, dwell, and they bounce back open if you put a hand in the gap. The floor's content is what's behind the doors.",
+  "tags": ["original", "navigation", "directory", "queue", "elevator", "s-curve", "spring", "aria"],
+  "heavy": false,
+  "stageHeight": 640,
+  "props": [
+    { "name": "data-floor", "default": "0", "desc": "Floor the car starts at on `[data-ec]` (0 = G)." },
+    { "name": "VMAX / ACC / JERK", "default": "2.4 fl/s / 3 fl/s² / 9 fl/s³", "desc": "Rated speed, acceleration and jerk of the car's S-curve." },
+    { "name": "DWELL", "default": "2200 ms", "desc": "How long the doors stay open before the operator closes them." }
+  ],
+  "a11y": "Floor buttons are real buttons with aria-pressed while a call is registered (Enter/Space, or type a floor number anywhere in the panel); Open and Close door buttons work as in a lift (Open re-opens and holds while pressed). The doorway is a button too: tapping it while the doors close is the safety edge. A polite live region speaks 'Going up · 4', 'Floor 4, studio. Doors opening.' Reduced motion moves the car straight to each floor and snaps the doors, keeping the same queue order and dwell.",
+  "usage": "Use it as a building or venue directory, a multi-level page/section navigator, or a queue of stops where visiting order matters (pick-up runs, guided tours). Edit the floors in demo.html (`data-floor`, label, scene), listen for `ec:arrive` (detail.floor) and `ec:call`, or call `root.__ec.call(4)`. Only the car state, needle and two door leaves animate; the loop sleeps while the doors stand open or closed and no call is waiting."
+}

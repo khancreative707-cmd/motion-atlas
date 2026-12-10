@@ -1,0 +1,17 @@
+{
+  "id": "departure-board-flap",
+  "title": "Departure Board",
+  "section": "originals",
+  "order": 522,
+  "description": "A live status list as a whole Solari board, not a single split-flap word: every one of ~170 cells has its own motor that releases flaps one at a time through a fixed drum order (only forwards, wrapping), and each released flap is a hinged body that falls under gravity (φ'' = g/L·sin φ − drag), passes edge-on, slaps its stop and rebounds; flaps overlap in flight when the motor outruns the fall. Updates sweep the board row by row, so a departure leaving the top re-flips everything below it in a cascade, and a cell's travel time is its real distance around the drum.",
+  "tags": ["original", "list", "status", "live", "split-flap", "solari", "gravity", "canvas", "aria"],
+  "heavy": false,
+  "stageHeight": 640,
+  "props": [
+    { "name": "data-interval", "default": "6500", "desc": "Milliseconds between simulated live updates on `[data-df]` (0 = only manual)." },
+    { "name": "G / PERIOD", "default": "2400 s⁻² / 52 ms", "desc": "Flap gravity (g/L) and the motor's release period per flap, ±18% jitter per cell." },
+    { "name": "ROW_DELAY / COL_DELAY", "default": "120 / 14 ms", "desc": "Start offsets that turn an update into a top-left → bottom-right cascade." }
+  ],
+  "a11y": "The canvas is decorative; an always-current visually hidden table carries the same rows, and a polite live region announces each change in words ('14:20 Hampi, now boarding, gate 3'). The add form is a real labelled input + button; Hold is a toggle button (aria-pressed) that stops live updates. Reduced motion swaps characters in place with no flap travel and slows the live updates.",
+  "usage": "Use it for any list whose rows change state over time: departures, order or build pipelines, queue positions, election or sports tables. Push rows with `root.__df.setRows([{ time, dest, gate, status }])`, or `add(dest)`; statuses BOARDING and DELAYED get lime and amber glyphs. Cells are drawn from a pre-rendered glyph atlas into one DPR-capped canvas; only cells with flaps in flight are redrawn and the loop sleeps between updates."
+}

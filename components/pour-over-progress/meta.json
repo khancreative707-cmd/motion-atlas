@@ -1,0 +1,17 @@
+{
+  "id": "pour-over-progress",
+  "title": "Pour-over Progress",
+  "section": "originals",
+  "order": 480,
+  "description": "A two-stage progress bar brewed as a V60 pour-over: what's uploaded is water the kettle has poured, what's processed is coffee in the cup. The kettle chases the task's real progress with a lagging, tilting pour; the stream is ballistic parcels thinned by continuity onto a wave-equation slurry; the first water is absorbed by dry grounds and blooms (CO₂ swells the bed on a spring, bubbles break); free water drains by Darcy's law (q = K·head), so a fast pour stacks up in the cone and the cup lags honestly, dripping drop by drop below a flow threshold and running as a thread above it.",
+  "tags": ["original", "progress", "loader", "upload", "coffee", "kitchen", "fluid", "darcy", "canvas", "aria"],
+  "heavy": false,
+  "stageHeight": 580,
+  "props": [
+    { "name": "TOTAL / ABSORB", "default": "300 / 36", "desc": "Grams poured, and grams the dry grounds keep (the bloom); the cup holds the difference." },
+    { "name": "K", "default": "0.3", "desc": "Bed permeability (g/s per px of head). Lower = slower drawdown, a fuller cone and a cup that lags more." },
+    { "name": "host.pourOver", "default": "{ start, state, progress }", "desc": "Imperative handle on the root element: start/pause, read state and processed fraction." }
+  ],
+  "a11y": "A real role=progressbar reports processed and uploaded percentages; Start/Pause is a button, sound is an opt-in role=switch; the canvas is focusable (← → aim the pour, Space/Enter starts or pauses); a polite live region announces bloom, each quarter and ready. Reduced motion steps the same hydraulics every half second with no stream, waves or bubbles.",
+  "usage": "Use it where a long job has two honest stages, sent and done: exports, uploads that are processed server-side, data imports, renders. Wire your uploaded fraction to the kettle (it pours toward it) and let the cone's drain stand for processing, or drive both from your own numbers. It auto-starts once when first seen; the loop sleeps when the cup is still and pauses offscreen or in hidden tabs. Canvas DPR is capped at 1.5."
+}

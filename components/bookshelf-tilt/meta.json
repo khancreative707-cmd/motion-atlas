@@ -1,0 +1,16 @@
+{
+  "id": "bookshelf-tilt",
+  "title": "Bookshelf Tilt",
+  "section": "originals",
+  "order": 606,
+  "description": "A library picker on a real shelf. Pull a spine and the book slides up out of the row on a spring; the neighbours lose their support and tip into the gap, each a rigid block pivoting on its bottom corner until its top rests against the next (sin φ = share of the gap ÷ height), the lean travelling outward down the row with a little rock as each one lands. Put the book back and it shoulders them upright again on its way down.",
+  "tags": ["original", "picker", "select", "library", "gallery", "furniture", "architecture", "physics", "drag", "keyboard", "aria"],
+  "heavy": false,
+  "stageHeight": 660,
+  "props": [
+    { "name": "bt:select", "default": "event", "desc": "Fired on `.ma-bookshelf-tilt` with `detail: { index, id, title }` when a book is pulled (index −1 when it is put back)." },
+    { "name": "BOOKS", "default": "9 books", "desc": "Title, author, spine width/height, colour, cover photo and blurb for each book on the shelf." }
+  ],
+  "a11y": "Spines are a toolbar of real buttons with aria-pressed (Arrow Left/Right, Home, End move along the shelf; Enter/Space pulls or returns); the pulled book's details are a labelled region with its own Borrow and Put back buttons, and Escape returns the book. Pulls and returns are announced politely. Reduced motion lifts the book and leans the neighbours without any rocking.",
+  "usage": "Use it to pick one item from a small, browsable set: a reading list, course modules, a portfolio of case studies, album or template pickers. Edit BOOKS and listen for `bt:select`. Pure DOM; spines are transformed in place and the loop runs only while a book is moving."
+}

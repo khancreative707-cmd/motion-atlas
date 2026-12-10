@@ -1,0 +1,50 @@
+.ma-jenga-stack-delete { --js-ease: cubic-bezier(.23, 1, .32, 1); --js-ink: #171714; container-type: inline-size; position: relative; min-height: 640px; height: 100%;
+  display: grid; place-items: center; padding: 58px clamp(12px, 4cqi, 48px) 36px; box-sizing: border-box; color: var(--ma-fg); font-family: var(--ma-font-sans); }
+.ma-jenga-stack-delete *, .ma-jenga-stack-delete *::before, .ma-jenga-stack-delete *::after { box-sizing: border-box; }
+.ma-jenga-stack-delete .js-card { position: relative; width: min(100%, 920px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 380px); gap: clamp(20px, 4.5cqi, 52px); align-items: center;
+  padding: clamp(16px, 3.6cqi, 36px); border-radius: 24px; border: 1px solid var(--ma-border); background: var(--ma-surface); box-shadow: var(--ma-highlight), var(--ma-shadow-lg); }
+.ma-jenga-stack-delete .js-eyebrow { margin: 0 0 12px; font: 500 11px/1 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-jenga-stack-delete .js-title { margin: 0; font-family: var(--ma-font-serif); font-weight: 560; font-variation-settings: 'opsz' 144; font-size: clamp(2.1rem, 1.1rem + 3.4cqi, 3.3rem); line-height: .95; letter-spacing: -.035em; text-wrap: balance; }
+.ma-jenga-stack-delete .js-title em { font-style: italic; font-weight: 440; color: var(--ma-fg-muted); }
+.ma-jenga-stack-delete .js-lede { margin: 16px 0 0; max-width: 40ch; font: 400 14.5px/1.5 var(--ma-font-sans); color: var(--ma-fg-muted); }
+.ma-jenga-stack-delete .js-stats { margin: 24px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--ma-border); border-bottom: 1px solid var(--ma-border); }
+.ma-jenga-stack-delete .js-stats div { padding: 14px 0; min-width: 0; } .ma-jenga-stack-delete .js-stats div + div { padding-left: 14px; border-left: 1px solid var(--ma-border); }
+.ma-jenga-stack-delete .js-stats dt { font: 500 10.5px/1 var(--ma-font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-jenga-stack-delete .js-stats dd { margin: 8px 0 0; font: 500 clamp(1.1rem, .9rem + 1cqi, 1.45rem)/1 var(--ma-font-serif); font-variation-settings: 'opsz' 144; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ma-jenga-stack-delete .js-stats dd.is-risk { background: var(--ma-signal); color: var(--js-ink); display: inline-block; padding: 0 .15em; border-radius: 4px; }
+.ma-jenga-stack-delete .js-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 22px; }
+.ma-jenga-stack-delete .js-btn { appearance: none; height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--ma-border-strong); background: transparent; color: var(--ma-fg); cursor: pointer; font: 500 11.5px/1 var(--ma-font-mono); letter-spacing: .1em; text-transform: uppercase; transition: transform .14s var(--js-ease), opacity .2s, background-color .2s; }
+.ma-jenga-stack-delete .js-btn:hover:not(:disabled) { background: color-mix(in oklab, var(--ma-fg) 7%, transparent); }
+.ma-jenga-stack-delete .js-btn-main { background: var(--ma-signal); border-color: var(--ma-signal); color: var(--js-ink); font-weight: 600; }
+.ma-jenga-stack-delete .js-btn-main:hover:not(:disabled) { background: var(--ma-signal); filter: brightness(1.04); }
+.ma-jenga-stack-delete .js-btn:active:not(:disabled) { transform: scale(.965); }
+.ma-jenga-stack-delete .js-btn:disabled { opacity: .4; cursor: default; }
+.ma-jenga-stack-delete .js-btn:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 2px; }
+.ma-jenga-stack-delete .js-caption { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; flex-wrap: wrap; margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--ma-border); }
+.ma-jenga-stack-delete .js-cap { font: 500 12.5px/1.3 var(--ma-font-sans); color: var(--ma-fg-subtle); }
+.ma-jenga-stack-delete .js-cap b { font-weight: 600; color: var(--ma-fg); }
+.ma-jenga-stack-delete .js-cap i { font-family: var(--ma-font-serif); font-size: 13.5px; color: var(--ma-fg-muted); }
+
+.ma-jenga-stack-delete .js-stage { position: relative; height: 400px; border-radius: 20px; border: 1px solid var(--ma-border); overflow: hidden;
+  background: radial-gradient(70% 60% at 50% 100%, color-mix(in oklab, var(--ma-fg) 7%, transparent), transparent 70%), var(--ma-canvas); }
+.ma-jenga-stack-delete .js-floor { position: absolute; left: 0; right: 0; bottom: 44px; height: 1px; background: var(--ma-border-strong); }
+.ma-jenga-stack-delete .js-tower { position: absolute; inset: 0; }
+.ma-jenga-stack-delete .js-block { position: absolute; left: 50%; bottom: 45px; width: var(--bw, 84px); height: var(--bh, 34px); margin: 0; padding: 0 8px; display: grid; align-content: center; gap: 3px; text-align: left;
+  border-radius: 5px; border: 1px solid color-mix(in oklab, var(--ma-fg) 22%, transparent); color: var(--ma-fg); cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+  background: linear-gradient(180deg, color-mix(in oklab, var(--ma-fg) 4%, var(--ma-elevated)), var(--ma-elevated)); box-shadow: inset 0 1px 0 oklch(1 0 0 / .06), 0 1px 0 oklch(0 0 0 / .25);
+  transform-origin: 50% 50%; will-change: transform; outline: none; font: inherit; }
+.ma-jenga-stack-delete .js-block::before { content: ""; position: absolute; inset: 7px 6px auto auto; width: 18px; height: 1px; background: color-mix(in oklab, var(--ma-fg) 14%, transparent); box-shadow: 0 5px 0 color-mix(in oklab, var(--ma-fg) 10%, transparent), -6px 10px 0 color-mix(in oklab, var(--ma-fg) 8%, transparent); }
+.ma-jenga-stack-delete .js-block b { font: 600 10.5px/1 var(--ma-font-mono); letter-spacing: .02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ma-jenga-stack-delete .js-block small { font: 500 9px/1 var(--ma-font-mono); letter-spacing: .06em; color: var(--ma-fg-subtle); text-transform: uppercase; }
+.ma-jenga-stack-delete .js-block.is-pulling { cursor: grabbing; z-index: 5; border-color: color-mix(in oklab, var(--ma-signal) 70%, transparent); }
+.ma-jenga-stack-delete .js-block.is-out { pointer-events: none; }
+.ma-jenga-stack-delete .js-block.is-falling { z-index: 4; }
+.ma-jenga-stack-delete .js-block:focus-visible { box-shadow: 0 0 0 2px var(--ma-surface), 0 0 0 4px var(--ma-border-focus); z-index: 6; }
+.ma-jenga-stack-delete .js-block.is-load { border-color: color-mix(in oklab, var(--ma-fg) 40%, transparent); }
+.ma-jenga-stack-delete .js-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
+@container (max-width: 680px) {
+  .ma-jenga-stack-delete .js-card { grid-template-columns: 1fr; }
+  .ma-jenga-stack-delete .js-long { display: none; }
+  .ma-jenga-stack-delete .js-stage { order: -1; height: 310px; }
+  .ma-jenga-stack-delete .js-title { font-size: 2.2rem; }
+}

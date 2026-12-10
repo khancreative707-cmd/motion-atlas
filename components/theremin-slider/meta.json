@@ -1,0 +1,17 @@
+{
+  "id": "theremin-slider",
+  "title": "Theremin Slider",
+  "section": "originals",
+  "order": 446,
+  "description": "A two-value input you play without touching anything: an alert tone picked on a theremin. The right hand sets pitch by its distance from the rod through the real heterodyne law (the hand adds capacitance C ∝ 1/(d + a), the beat between two oscillators is f ≈ K/(d + a)), so the note rings on the floor bunch up toward the antenna exactly like the instrument; the left hand over the loop sets volume (closer is quieter). Pitch glides with portamento, the volume VCA lags, and the scope draws the actual waveform. Two fingers on a phone play both hands at once.",
+  "tags": ["original", "audio", "input", "slider", "theremin", "two-hand", "multitouch", "portamento", "canvas", "aria"],
+  "heavy": false,
+  "stageHeight": 640,
+  "props": [
+    { "name": "K / A", "default": "83712 / 20", "desc": "Heterodyne pitch law f = K/(d + a) in stage px: C4 sits 300 px from the rod, C6 60 px, and everything in between compresses toward the antenna." },
+    { "name": "GLIDE / VCA", "default": "60 / 90 ms", "desc": "Portamento time constant on pitch and the volume envelope lag." },
+    { "name": "data-snap", "default": "false", "desc": "Start with Snap to scale on (`[data-thm]`): the pitch target snaps to the nearest C-major note but still glides there." }
+  ],
+  "a11y": "Pitch and volume are two sliders on the instrument (← → step a scale note, ↑ ↓ volume ±5%, Home/End), each with spoken value text; Snap, Set as alert and Sound are buttons. A polite live region confirms the chosen tone. Touch: one finger per hand (left half volume, right half pitch). Reduced motion moves the hands and the readout directly, keeps the scope still and drops the glide.",
+  "usage": "Use it where a person picks two coupled audio values and should hear the result while choosing: an alert or ringtone, a timer chime, a doorbell, a voice pitch shift, a white-noise level. Read `thm:change` (detail.freq, detail.note, detail.volume) or `host.__thm`, and `thm:set` when they press Set as alert. Sound is off until Sound is pressed; with it off you still see the waveform."
+}

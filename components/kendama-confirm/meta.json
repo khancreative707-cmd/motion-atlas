@@ -1,0 +1,17 @@
+{
+  "id": "kendama-confirm",
+  "title": "Kendama Confirm",
+  "section": "originals",
+  "order": 649,
+  "description": "A confirm for the one button you shouldn't press by accident: deploy to production is a kendama, and confirming is landing the ball on the spike (tome-ken). The ken follows your hand on a stiff spring, the ball hangs on a one-sided string (slack when it's closer, an inelastic snap when it pulls taut), and its big hole faces away from the string like a real one — so a clean upward jerk keeps the hole down and it drops onto the spike; anything sloppier pings off the tip or the cups. Can't be bothered? 'Land it for me' performs the trick with the same physics, and reduced motion gets a plain button.",
+  "tags": ["original", "confirm", "destructive", "deploy", "kendama", "string", "physics", "canvas", "aria"],
+  "heavy": false,
+  "stageHeight": 620,
+  "props": [
+    { "name": "L / R", "default": "112 / 15", "desc": "String length and ball radius (px). A longer string needs a harder jerk." },
+    { "name": "CATCH", "default": "±50° · 10 px", "desc": "How aligned the hole must be with the spike and how close to its axis for a landing; widen for a friendlier gate." },
+    { "name": "data-action", "default": "Deploy v2.4.1", "desc": "What landing confirms (text only in the demo)." }
+  ],
+  "a11y": "The kendama is a focusable group: Enter or Space performs the trick (\"Land it for me\" button does the same), ←/→ nudge the ken. Landing, missing and undo are announced politely; the confirmed state is also text. Reduced motion replaces the toy with a still kendama and a plain Confirm button.",
+  "usage": "Use for irreversible or high-stakes confirms where a moment of attention is the point: production deploys, publishing, deleting a workspace. `kd:confirm` fires on landing and `kd:undo` if the ball is knocked off within the grace period; `root.__kd.auto()` performs the trick. Canvas at DPR ≤ 1.5, a 1/480 s particle-on-string solver; the loop sleeps when the ball hangs still and pauses offscreen."
+}

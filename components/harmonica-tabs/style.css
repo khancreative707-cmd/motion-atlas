@@ -1,0 +1,64 @@
+.ma-harmonica-tabs { --hm-ease: cubic-bezier(.23, 1, .32, 1); --hm-ink: #171714; --hm-n: 5; container-type: inline-size; position: relative; min-height: 640px; height: 100%;
+  display: grid; place-items: center; padding: 58px clamp(10px, 4cqi, 44px) 34px; box-sizing: border-box; color: var(--ma-fg); font-family: var(--ma-font-sans); }
+.ma-harmonica-tabs *, .ma-harmonica-tabs *::before, .ma-harmonica-tabs *::after { box-sizing: border-box; }
+.ma-harmonica-tabs .hm-card { position: relative; min-width: 0; width: min(100%, 860px); padding: clamp(14px, 3.2cqi, 32px); border-radius: 24px; border: 1px solid var(--ma-border); background: var(--ma-surface); box-shadow: var(--ma-highlight), var(--ma-shadow-lg); }
+.ma-harmonica-tabs .hm-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; margin-bottom: clamp(16px, 3cqi, 26px); }
+.ma-harmonica-tabs .hm-eyebrow { margin: 0 0 12px; font: 500 11px/1 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-harmonica-tabs .hm-title { margin: 0; font-family: var(--ma-font-serif); font-weight: 560; font-variation-settings: 'opsz' 144; font-size: clamp(2.2rem, 1.2rem + 3.6cqi, 3.8rem); line-height: .94; letter-spacing: -.04em; }
+.ma-harmonica-tabs .hm-title em { font-style: italic; font-weight: 450; white-space: nowrap; }
+.ma-harmonica-tabs .hm-sound { appearance: none; display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--ma-border-strong); background: transparent; color: var(--ma-fg-muted); border-radius: 999px; padding: 8px 12px;
+  font: 500 10.5px/1 var(--ma-font-mono); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; white-space: nowrap; }
+.ma-harmonica-tabs .hm-sound-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ma-fg-subtle); }
+.ma-harmonica-tabs .hm-sound[aria-pressed="true"] { color: var(--ma-fg); } .ma-harmonica-tabs .hm-sound[aria-pressed="true"] .hm-sound-dot { background: var(--ma-signal); }
+.ma-harmonica-tabs button:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 2px; }
+
+/* ---------- the harp (deliberate hardware: chrome in both themes) ---------- */
+.ma-harmonica-tabs .hm-harp { position: relative; border-radius: 16px; filter: drop-shadow(0 22px 22px oklch(0 0 0 / .35)); user-select: none; -webkit-user-select: none; }
+.ma-harmonica-tabs .hm-cover { position: relative; height: clamp(46px, 8cqi, 64px); background: linear-gradient(180deg, #f4f3ee 0%, #c9c7bf 22%, #8d8b84 48%, #e6e4dd 62%, #a4a29a 100%); box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 oklch(0 0 0 / .35); }
+.ma-harmonica-tabs .hm-cover-top { border-radius: 16px 16px 4px 4px; }
+.ma-harmonica-tabs .hm-cover-bot { border-radius: 4px 4px 16px 16px; height: clamp(30px, 5cqi, 40px); }
+.ma-harmonica-tabs .hm-cover::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: repeating-linear-gradient(90deg, oklch(1 0 0 / .05) 0 1px, transparent 1px 3px); pointer-events: none; }
+.ma-harmonica-tabs .hm-engrave { position: absolute; left: 18px; top: 9px; font: 600 8.5px/1 var(--ma-font-mono); letter-spacing: .2em; text-transform: uppercase; color: oklch(0.3 0.01 90 / .6); text-shadow: 0 1px 0 oklch(1 0 0 / .6); }
+.ma-harmonica-tabs .hm-cover-bot .hm-engrave { top: auto; bottom: 9px; }
+.ma-harmonica-tabs .hm-nums { position: absolute; left: 4%; right: 4%; bottom: 7px; display: grid; grid-template-columns: repeat(var(--hm-n), minmax(0, 1fr)); }
+.ma-harmonica-tabs .hm-num { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 3px; transform: translateY(calc(var(--a, 0) * 1.6px)) rotate(calc(var(--a, 0) * 1.4deg)); }
+.ma-harmonica-tabs .hm-num b { font: 700 clamp(13px, 2.2cqi, 17px)/1 var(--ma-font-serif); font-style: italic; color: oklch(0.25 0.01 90 / .75); text-shadow: 0 1px 0 oklch(1 0 0 / .6); }
+.ma-harmonica-tabs .hm-num span { font: 600 clamp(7px, 1.3cqi, 9px)/1 var(--ma-font-mono); letter-spacing: .1em; text-transform: uppercase; color: oklch(0.25 0.01 90 / .6); white-space: nowrap; }
+.ma-harmonica-tabs .hm-num.is-on b, .ma-harmonica-tabs .hm-num.is-on span { color: #171714; }
+.ma-harmonica-tabs .hm-comb { position: relative; height: clamp(44px, 7.5cqi, 58px); padding: 0 4%; background: #151412; overflow: hidden; box-shadow: inset 0 3px 6px #000, inset 0 -2px 4px #000; touch-action: none; }
+.ma-harmonica-tabs .hm-holes { display: grid; grid-template-columns: repeat(var(--hm-n), minmax(0, 1fr)); height: 100%; }
+.ma-harmonica-tabs .hm-hole { appearance: none; position: relative; margin: 0; padding: 0; border: 0; background: transparent; cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; }
+.ma-harmonica-tabs .hm-hole::before { content: ""; position: absolute; left: 22%; right: 22%; top: 20%; bottom: 20%; border-radius: 4px; background: #050505; box-shadow: inset 0 2px 4px #000; }
+.ma-harmonica-tabs .hm-reed { position: absolute; left: 30%; right: 30%; top: 38%; height: 24%; border-radius: 2px; background: linear-gradient(180deg, #e9cf86, #a8822f); transform-origin: 0 50%;
+  transform: scaleX(calc(1 - var(--a, 0) * var(--a, 0) * .02)) skewY(calc(var(--a, 0) * 9deg)); opacity: .9; }
+.ma-harmonica-tabs .hm-reed::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: inherit; opacity: calc(var(--amp, 0) * .55); transform: skewY(calc(var(--amp, 0) * -14deg)); filter: blur(1px); }
+.ma-harmonica-tabs .hm-hole:focus-visible::before { box-shadow: inset 0 2px 4px #000, 0 0 0 2px #d0ff41; }
+.ma-harmonica-tabs .hm-slide { position: absolute; top: 9%; bottom: 9%; left: 0; width: calc(92% / var(--hm-n)); margin-left: 4%; pointer-events: none; will-change: transform; transform: translateX(calc(var(--x, 0) * 100%));
+  border-radius: 6px; box-shadow: inset 0 0 0 2px #d0ff41, inset 0 0 14px oklch(0.93 0.2 125 / .35); }
+.ma-harmonica-tabs .hm-slide::before, .ma-harmonica-tabs .hm-slide::after { content: ""; position: absolute; top: -20%; bottom: -20%; width: 1400px; background: repeating-linear-gradient(90deg, oklch(1 0 0 / .06) 0 1px, transparent 1px 4px), linear-gradient(180deg, #8f8d86 0%, #d6d4cd 30%, #6f6d66 72%, #a9a7a0 100%);
+  box-shadow: inset 0 1px 0 #fff; }
+.ma-harmonica-tabs .hm-slide::before { right: 100%; }
+.ma-harmonica-tabs .hm-slide::after { left: 100%; }
+.ma-harmonica-tabs .hm-knob { position: absolute; top: 50%; left: 50%; display: none; }
+.ma-harmonica-tabs .hm-comb.is-grab { cursor: grabbing; }
+
+.ma-harmonica-tabs .hm-panels { position: relative; margin-top: clamp(18px, 3cqi, 26px); min-height: 150px; }
+.ma-harmonica-tabs .hm-panels > section { outline: none; }
+.ma-harmonica-tabs .hm-panels > section[hidden] { display: none; }
+.ma-harmonica-tabs .hm-panels > section.is-in { animation: ma-harmonica-tabs-in .46s var(--hm-ease); }
+@keyframes ma-harmonica-tabs-in { from { opacity: 0; filter: blur(9px); transform: translateY(14px); } }
+.ma-harmonica-tabs .hm-lede { margin: 0; max-width: 46ch; font-family: var(--ma-font-serif); font-variation-settings: 'opsz' 144; font-weight: 440; font-size: clamp(1.15rem, .95rem + 1cqi, 1.5rem); line-height: 1.25; letter-spacing: -.015em; }
+.ma-harmonica-tabs .hm-lede .ma-hl { background: var(--ma-signal); color: var(--hm-ink); padding: 0 .18em; border-radius: 3px; white-space: nowrap; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.ma-harmonica-tabs .hm-facts { list-style: none; margin: 14px 0 0; padding: 0; border-top: 1px solid var(--ma-border); }
+.ma-harmonica-tabs .hm-facts li { display: flex; align-items: baseline; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--ma-border); font: 500 13.5px/1.2 var(--ma-font-sans); color: var(--ma-fg-muted); }
+.ma-harmonica-tabs .hm-facts b { font-weight: 500; color: var(--ma-fg); }
+.ma-harmonica-tabs .hm-facts i { flex: 1; border-bottom: 1px dotted var(--ma-border-strong); transform: translateY(-3px); }
+.ma-harmonica-tabs .hm-facts span { font: 500 11px/1 var(--ma-font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-harmonica-tabs .hm-caption { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--ma-border); }
+.ma-harmonica-tabs .hm-capt { font: 500 12.5px/1.3 var(--ma-font-sans); color: var(--ma-fg-subtle); }
+.ma-harmonica-tabs .hm-capt b { font-weight: 600; color: var(--ma-fg); }
+.ma-harmonica-tabs .hm-capt i { font-family: var(--ma-font-serif); font-size: 13.5px; color: var(--ma-fg-muted); }
+.ma-harmonica-tabs .hm-keys { white-space: nowrap; }
+@container (max-width: 560px) { .ma-harmonica-tabs .hm-long, .ma-harmonica-tabs .hm-keys, .ma-harmonica-tabs .hm-engrave { display: none; } .ma-harmonica-tabs .hm-head { align-items: flex-start; } .ma-harmonica-tabs .hm-title { font-size: 2.2rem; } .ma-harmonica-tabs .hm-num span { font-size: 6.5px; letter-spacing: .04em; } }
+@media (prefers-reduced-motion: reduce) { .ma-harmonica-tabs .hm-panels > section.is-in { animation: none; } }
+html[data-motion="reduced"] .ma-harmonica-tabs .hm-panels > section.is-in { animation: none; }

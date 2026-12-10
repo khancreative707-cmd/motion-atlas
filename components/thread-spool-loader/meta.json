@@ -1,0 +1,17 @@
+{
+  "id": "thread-spool-loader",
+  "title": "Thread Spool Loader",
+  "section": "originals",
+  "order": 563,
+  "description": "Sync progress wound onto a cross-wound spool. The spool is a flywheel whose inertia grows with the thread on it (J = J₀ + k·(r⁴ − r₀⁴)) and a torque-limited motor winds at constant linear thread speed, so ω = v/r: it visibly slows as it fills and a full spool spins up and coasts lazily. A level-wind guide on a spring traverses the barrel, each pass adds one thread diameter, and the two helix families scroll opposite ways so the diamonds shimmer with speed. Flick the spool backwards and thread pays out into a sagging verlet slack loop the motor takes back up first; the supply cone shrinks by exactly what the spool gains.",
+  "tags": ["original", "progress", "loader", "sync", "spool", "thread", "textile", "flywheel", "verlet", "canvas", "aria"],
+  "heavy": false,
+  "stageHeight": 600,
+  "props": [
+    { "name": "LAYERS × TURNS", "default": "12 × 5", "desc": "Traverse passes to a full spool, and spool turns per pass (cross-wind pitch)." },
+    { "name": "ts:progress", "default": "event", "desc": "Drive it from real work: root.dispatchEvent(new CustomEvent('ts:progress', { detail: 0.42 })). The motor brakes to stop exactly on the value." },
+    { "name": "vmax", "default": "1300", "desc": "Linear winding speed (px/s) of the motor; cancel unwinds faster." }
+  ],
+  "a11y": "A visually hidden role=progressbar carries the wound percentage and layer; 25/50/75/100% and cancel are announced politely. Start/Pause and Cancel are real buttons; the spool is a focusable button (Enter/↓ flick it back, ↑ flick forward). Reduced motion: no flywheel, slack or traverse spring — the spool simply shows the wound amount.",
+  "usage": "Use it for syncs, backups, imports or downloads where 'how much is in' matters more than a spinner: dispatch `ts:progress` with 0–1 as your job reports, or let the demo's simulated sync run (it stalls now and then, like real ones). The number shown is what is actually on the spool, so a hand flick briefly lowers it until the motor winds it back. One canvas, an 18-point rope; the loop sleeps when the spool and thread are still."
+}

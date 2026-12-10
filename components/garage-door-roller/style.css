@@ -1,0 +1,62 @@
+.ma-garage-door-roller { --gd-ease: cubic-bezier(.23, 1, .32, 1); --gd-ink: #171714; --gd-h: 330px;
+  container-type: inline-size; position: relative; min-height: 660px; height: 100%; display: grid; place-items: center;
+  padding: 58px clamp(12px, 4cqi, 48px) 36px; box-sizing: border-box; color: var(--ma-fg); font-family: var(--ma-font-sans); }
+.ma-garage-door-roller *, .ma-garage-door-roller *::before, .ma-garage-door-roller *::after { box-sizing: border-box; }
+.ma-garage-door-roller .gd-card { position: relative; width: min(100%, 900px); padding: clamp(18px, 4cqi, 40px) clamp(14px, 4cqi, 40px) clamp(14px, 3cqi, 22px);
+  border-radius: 24px; border: 1px solid var(--ma-border); background: var(--ma-surface); box-shadow: var(--ma-highlight), var(--ma-shadow-lg); }
+.ma-garage-door-roller .gd-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 22px; }
+.ma-garage-door-roller .gd-eyebrow { margin: 0 0 12px; font: 500 11px/1 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-garage-door-roller .gd-title { margin: 0; font-family: var(--ma-font-serif); font-weight: 560; font-variation-settings: 'opsz' 144; font-size: clamp(1.8rem, 1rem + 3cqi, 3rem); line-height: .96; letter-spacing: -.035em; text-wrap: balance; }
+.ma-garage-door-roller .gd-title em { font-style: italic; font-weight: 440; color: var(--ma-fg-muted); }
+.ma-garage-door-roller .gd-remote { appearance: none; flex: none; display: inline-flex; align-items: center; gap: 10px; height: 46px; padding: 0 18px 0 14px; border-radius: 999px; border: 0; cursor: pointer;
+  background: var(--ma-signal); color: var(--gd-ink); font: 600 11.5px/1 var(--ma-font-mono); letter-spacing: .08em; text-transform: uppercase; transition: transform .14s var(--gd-ease), filter .2s; }
+.ma-garage-door-roller .gd-remote:hover { transform: translateY(-2px); filter: brightness(1.04); } .ma-garage-door-roller .gd-remote:active { transform: scale(.965); }
+.ma-garage-door-roller .gd-remote:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 3px; }
+.ma-garage-door-roller .gd-led { width: 8px; height: 8px; border-radius: 50%; background: var(--gd-ink); opacity: .35; }
+.ma-garage-door-roller.is-running .gd-led { background: #35c26e; opacity: 1; box-shadow: 0 0 0 3px rgba(23,23,20,.15); }
+.ma-garage-door-roller .gd-bay { position: relative; }
+.ma-garage-door-roller .gd-header { position: relative; z-index: 3; display: flex; justify-content: space-between; align-items: center; height: 30px; padding: 0 14px; margin: 0 -10px;
+  border-radius: 6px 6px 0 0; background: color-mix(in oklab, var(--ma-fg) 12%, var(--ma-elevated)); border: 1px solid var(--ma-border-strong);
+  font: 500 10px/1 var(--ma-font-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--ma-fg-subtle); box-shadow: 0 8px 12px -8px rgba(0,0,0,.6); }
+.ma-garage-door-roller .gd-light { width: 34px; height: 6px; border-radius: 3px; background: color-mix(in oklab, var(--ma-fg) 20%, transparent); transition: background-color .3s, box-shadow .3s; }
+.ma-garage-door-roller.is-running .gd-light { background: #f2c14e; box-shadow: 0 0 12px rgba(242,193,78,.7); }
+.ma-garage-door-roller .gd-opening { position: relative; height: var(--gd-h); overflow: hidden; perspective: 900px; perspective-origin: 50% 0%; background: #0d0d0b;
+  border-left: 8px solid color-mix(in oklab, var(--ma-fg) 12%, var(--ma-elevated)); border-right: 8px solid color-mix(in oklab, var(--ma-fg) 12%, var(--ma-elevated)); }
+.ma-garage-door-roller .gd-behind { position: absolute; inset: 0; display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; }
+.ma-garage-door-roller .gd-shot { position: absolute; inset: 0; background: #0d0d0b center / cover no-repeat; filter: brightness(var(--gd-lit, .4)); }
+.ma-garage-door-roller .gd-shot::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 30%, rgba(10,10,8,.85) 75%); }
+.ma-garage-door-roller .gd-reveal { position: relative; grid-column: 2; padding: 20px clamp(16px, 3cqi, 34px); color: #f2f1ea; }
+.ma-garage-door-roller .gd-reveal .ma-label { color: #b3b0a4; }
+.ma-garage-door-roller .gd-drop { margin: 10px 0 10px; font-family: var(--ma-font-serif); font-weight: 560; font-variation-settings: 'opsz' 144; font-size: clamp(1.8rem, 1rem + 3cqi, 3.2rem); letter-spacing: -.04em; line-height: .95; }
+.ma-garage-door-roller .gd-drop em { font-style: italic; font-weight: 440; color: #b3b0a4; }
+.ma-garage-door-roller .gd-copy { margin: 0 0 16px; font-size: 14px; line-height: 1.5; color: #b3b0a4; max-width: 34ch; }
+.ma-garage-door-roller .gd-cta { appearance: none; border: 0; border-radius: 999px; padding: 12px 16px; background: var(--ma-signal); color: var(--gd-ink); cursor: pointer; font: 600 11px/1 var(--ma-font-mono); letter-spacing: .08em; text-transform: uppercase; transition: transform .14s var(--gd-ease); }
+.ma-garage-door-roller .gd-cta:hover { transform: translateY(-2px); } .ma-garage-door-roller .gd-cta:active { transform: scale(.965); }
+.ma-garage-door-roller .gd-cta:focus-visible { outline: 2px solid var(--ma-signal); outline-offset: 3px; }
+.ma-garage-door-roller .gd-door { position: absolute; inset: 0; transform-style: preserve-3d; pointer-events: none; }
+.ma-garage-door-roller .gd-panel { position: absolute; left: 0; right: 0; top: 0; transform-origin: 50% 50%; will-change: transform; backface-visibility: hidden;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.07), transparent 12%, transparent 86%, rgba(0,0,0,.3)),
+    repeating-linear-gradient(180deg, transparent 0 calc(25% - 2px), rgba(0,0,0,.22) calc(25% - 2px) calc(25% - 1px), rgba(255,255,255,.06) calc(25% - 1px) 25%),
+    #c9c6bb;
+  border-top: 1px solid rgba(255,255,255,.35); border-bottom: 1px solid rgba(0,0,0,.45); }
+.ma-garage-door-roller .gd-panel::after { content: ""; position: absolute; inset: 0; background: #000; opacity: var(--gd-shade, 0); }
+.ma-garage-door-roller .gd-panel .gd-win { position: absolute; top: 24%; height: 44%; display: flex; gap: 2.4%; left: 6%; right: 6%; }
+.ma-garage-door-roller .gd-panel .gd-win i { flex: 1; border-radius: 2px; background: linear-gradient(180deg, #1f2226, #3a3f45); box-shadow: inset 0 0 0 2px #a9a69b; opacity: .9; }
+.ma-garage-door-roller .gd-panel .gd-seal { position: absolute; left: 0; right: 0; bottom: -6px; height: 7px; background: #1d1d1a; border-radius: 0 0 3px 3px; transform-origin: 50% 0; transform: scaleY(var(--gd-squash, 1)); }
+.ma-garage-door-roller .gd-handle { position: absolute; left: 50%; top: 0; width: 120px; height: 44px; margin-left: -60px; z-index: 4; cursor: grab; touch-action: none; outline: none; display: grid; place-items: center; -webkit-tap-highlight-color: transparent; will-change: transform; }
+.ma-garage-door-roller .gd-handle i { width: 84px; height: 12px; border-radius: 6px; background: var(--ma-signal); box-shadow: 0 3px 0 #8fae1d, 0 6px 10px rgba(0,0,0,.4); }
+.ma-garage-door-roller .gd-handle.is-grab { cursor: grabbing; }
+.ma-garage-door-roller .gd-handle:focus-visible i { outline: 2px solid var(--ma-border-focus); outline-offset: 4px; }
+.ma-garage-door-roller .gd-floor { height: 12px; margin: 0 -10px; border-radius: 0 0 6px 6px; background: repeating-linear-gradient(135deg, var(--ma-signal) 0 10px, var(--gd-ink) 10px 20px); opacity: .85; }
+.ma-garage-door-roller .gd-caption { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--ma-border); }
+.ma-garage-door-roller .gd-cap { font-size: 13px; color: var(--ma-fg-muted); } .ma-garage-door-roller .gd-cap b { color: var(--ma-fg); font-weight: 500; } .ma-garage-door-roller .gd-cap i { font-family: var(--ma-font-serif); }
+.ma-garage-door-roller .gd-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@container (max-width: 600px) {
+  .ma-garage-door-roller { --gd-h: 300px; }
+  .ma-garage-door-roller .gd-long { display: none; }
+  .ma-garage-door-roller .gd-head { flex-direction: column; align-items: flex-start; }
+  .ma-garage-door-roller .gd-behind { grid-template-columns: 1fr; align-items: end; }
+  .ma-garage-door-roller .gd-reveal { grid-column: 1; }
+  .ma-garage-door-roller .gd-shot::after { background: linear-gradient(180deg, transparent 10%, rgba(10,10,8,.9) 70%); }
+}

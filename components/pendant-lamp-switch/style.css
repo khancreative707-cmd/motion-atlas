@@ -1,0 +1,39 @@
+.ma-pendant-lamp-switch { --pl-ease: cubic-bezier(.23, 1, .32, 1); --pl-ink: #171714; --pl-t: 0;
+  container-type: inline-size; position: relative; min-height: 640px; height: 100%; display: grid; place-items: center;
+  padding: 58px clamp(12px, 4cqi, 48px) 36px; box-sizing: border-box; color: var(--ma-fg); font-family: var(--ma-font-sans); }
+.ma-pendant-lamp-switch *, .ma-pendant-lamp-switch *::before, .ma-pendant-lamp-switch *::after { box-sizing: border-box; }
+.ma-pendant-lamp-switch .pl-card { position: relative; width: min(100%, 900px); padding: clamp(12px, 2.4cqi, 20px); border-radius: 24px; border: 1px solid var(--ma-border); background: var(--ma-surface); box-shadow: var(--ma-highlight), var(--ma-shadow-lg); }
+.ma-pendant-lamp-switch .pl-room { --bg: color-mix(in oklab, #f6f4ef calc(var(--pl-t) * 100%), #10100e); --fg: color-mix(in oklab, #171714 calc(var(--pl-f, 0) * 100%), #efede4);
+  --mut: color-mix(in oklab, var(--fg) 70%, var(--bg)); position: relative; aspect-ratio: 600 / 420; border-radius: 16px; overflow: hidden; background: var(--bg); touch-action: none; user-select: none; -webkit-user-select: none; }
+.ma-pendant-lamp-switch .pl-room svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ma-pendant-lamp-switch .pl-note { position: absolute; left: 6%; bottom: 19%; width: min(46%, 330px); color: var(--fg); pointer-events: none; }
+.ma-pendant-lamp-switch .pl-date { margin: 0 0 10px; font: 500 10.5px/1 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--mut); }
+.ma-pendant-lamp-switch .pl-title { margin: 0 0 12px; font-family: var(--ma-font-serif); font-weight: 560; font-variation-settings: 'opsz' 144; font-size: clamp(1.3rem, .7rem + 3cqi, 2.6rem); line-height: .98; letter-spacing: -.035em; }
+.ma-pendant-lamp-switch .pl-title em { font-style: italic; font-weight: 440; color: var(--mut); }
+.ma-pendant-lamp-switch .pl-body { margin: 0; font-size: clamp(12px, 1.6cqi, 14.5px); line-height: 1.5; color: var(--mut); }
+.ma-pendant-lamp-switch .pl-flex, .ma-pendant-lamp-switch .pl-chain { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.ma-pendant-lamp-switch .pl-flex { stroke: color-mix(in oklab, var(--fg) 75%, var(--bg)); stroke-width: 2.4; }
+.ma-pendant-lamp-switch .pl-chain { stroke: #b9b6aa; stroke-width: 1.6; stroke-dasharray: 2.2 2.4; }
+.ma-pendant-lamp-switch .pl-rose { fill: color-mix(in oklab, var(--fg) 30%, var(--bg)); }
+.ma-pendant-lamp-switch .pl-shade { fill: #2a2a26; stroke: #171714; stroke-width: 1; }
+.ma-pendant-lamp-switch .pl-shade-in { fill: #ffe9b8; }
+.ma-pendant-lamp-switch .pl-bulb { fill: #fff6dc; }
+.ma-pendant-lamp-switch .pl-bead { fill: #d0ff41; stroke: #171714; stroke-width: 1.4; }
+.ma-pendant-lamp-switch .pl-hit { fill: transparent; cursor: grab; }
+.ma-pendant-lamp-switch .pl-desk { fill: color-mix(in oklab, var(--fg) 14%, var(--bg)); }
+.ma-pendant-lamp-switch .pl-bar { display: flex; align-items: center; gap: 14px 18px; flex-wrap: wrap; padding: 14px 6px 4px; }
+.ma-pendant-lamp-switch .pl-switch { appearance: none; display: inline-flex; align-items: center; gap: 10px; height: 42px; padding: 0 16px 0 14px; border-radius: 999px; border: 1px solid var(--ma-border-strong); background: transparent; color: var(--ma-fg); cursor: pointer;
+  font: 500 11.5px/1 var(--ma-font-mono); letter-spacing: .08em; text-transform: uppercase; transition: transform .14s var(--pl-ease), background-color .25s, color .25s; }
+.ma-pendant-lamp-switch .pl-switch[aria-checked="true"] { background: var(--ma-signal); color: var(--pl-ink); border-color: transparent; font-weight: 600; }
+.ma-pendant-lamp-switch .pl-switch:active { transform: scale(.965); }
+.ma-pendant-lamp-switch .pl-switch:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 3px; }
+.ma-pendant-lamp-switch .pl-led { width: 8px; height: 8px; border-radius: 50%; background: currentColor; opacity: .35; }
+.ma-pendant-lamp-switch .pl-switch[aria-checked="true"] .pl-led { opacity: 1; background: var(--pl-ink); }
+.ma-pendant-lamp-switch .pl-cap { flex: 1; font-size: 13px; color: var(--ma-fg-muted); } .ma-pendant-lamp-switch .pl-cap b { color: var(--ma-fg); font-weight: 500; } .ma-pendant-lamp-switch .pl-cap i { font-family: var(--ma-font-serif); }
+.ma-pendant-lamp-switch .pl-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@container (max-width: 560px) {
+  .ma-pendant-lamp-switch .pl-long, .ma-pendant-lamp-switch .pl-keys { display: none; }
+  .ma-pendant-lamp-switch .pl-room { aspect-ratio: 600 / 820; }
+  .ma-pendant-lamp-switch .pl-cap { flex-basis: 100%; order: 2; }
+  .ma-pendant-lamp-switch .pl-note { width: auto; right: 6%; bottom: 12%; }
+}

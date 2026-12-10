@@ -1,0 +1,16 @@
+{
+  "id": "drawer-pull-details",
+  "title": "Drawer Pull Details",
+  "section": "originals",
+  "order": 602,
+  "description": "An accordion built as a chest of drawers. Each drawer runs on runners with rolling friction and a rubber end stop; push one shut and it enters a soft-close zone where an overdamped spring and a hydraulic damper draw it home slowly however hard you shoved. An anti-tip interlock lets only one drawer out at a time, and the contents slide against the drawer's acceleration on a loose spring, so they settle a beat after it stops.",
+  "tags": ["original", "accordion", "disclosure", "faq", "furniture", "architecture", "physics", "drag", "keyboard", "aria"],
+  "heavy": false,
+  "stageHeight": 700,
+  "props": [
+    { "name": "dp:toggle", "default": "event", "desc": "Fired on `.ma-drawer-pull-details` with `detail: { index, id, open }` when a drawer comes fully out or clicks shut." },
+    { "name": "DRAWERS", "default": "4 drawers", "desc": "Label, body text and chips for each drawer. Any count works; the chest grows." }
+  ],
+  "a11y": "Each drawer front is a real accordion button with aria-expanded and aria-controls for its region; Arrow Up/Down, Home and End move between fronts; Enter/Space opens or closes. Openings, closings and interlock refusals are announced politely. Reduced motion opens and closes drawers instantly with no coasting or rattle.",
+  "usage": "Use it for product details, FAQs, specs or settings groups where only one section should be open at a time. Edit DRAWERS and listen for `dp:toggle`. Pure DOM; each drawer's region height follows its extension, and the loop runs only while a drawer or its contents move and pauses offscreen or in a hidden tab."
+}

@@ -1,0 +1,17 @@
+{
+  "id": "lift-bridge-reveal",
+  "title": "Bascule Bridge Reveal",
+  "section": "originals",
+  "order": 527,
+  "description": "A gated reveal seen from above a double-leaf bascule bridge: the road deck hides the content, and opening it is a sequence — warning lamps, the traffic barriers drop on their own springs, the centre lock withdraws, and only then do the leaves rise. Each leaf is a counterweighted rigid body about its trunnion (I·θ'' = τ − ΔG·cos θ − c·θ') on a torque-limited drive, with slightly different inertia and a motor lag so the two never move in perfect step; let go mid-lift and the brake holds; closing, they seat on the rest piers with a bump. The view is real perspective (rotateY about the bank), so the opening widens toward you.",
+  "tags": ["original", "reveal", "gate", "unlock", "bridge", "counterweight", "3d", "aria"],
+  "heavy": false,
+  "stageHeight": 720,
+  "props": [
+    { "name": "data-open", "default": "false", "desc": "Start with the bridge raised on `[data-lb]`." },
+    { "name": "TAU / DG", "default": "5.2 / 1.1", "desc": "Drive torque limit and the counterweight imbalance (leaf-heavy) per leaf." },
+    { "name": "REVEAL", "default": "68°", "desc": "Leaf angle above which the content counts as revealed (and becomes interactive)." }
+  ],
+  "a11y": "The bridge is a focusable role=slider (0–80°): ↑/↓ or PageUp/PageDown raise and lower by steps, Home/End close/open fully; Raise and Lower are buttons that run the full sequence, and holding them on a pointer moves the leaves only while held. The hidden content is inert until revealed, then announced. A polite live region narrates the sequence (barriers down, lock withdrawn, leaves at 45°, open). Reduced motion skips the lamps and moves the leaves at once.",
+  "usage": "Use it for anything you want people to open on purpose: a members-only drop, a launch countdown's payoff, spoilers, an answer key or a promo code. Put your content in `.lb-river`; listen for `lb:open` / `lb:close` or call `root.__lb.open()` / `close()`. The leaves are CSS 3D planes (transform only), barriers and lamps are tiny DOM; the loop sleeps once the leaves rest."
+}

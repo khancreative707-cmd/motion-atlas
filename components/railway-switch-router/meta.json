@@ -1,0 +1,17 @@
+{
+  "id": "railway-switch-router",
+  "title": "Railway Switch Router",
+  "section": "originals",
+  "order": 520,
+  "description": "Tabs that are a train yard: choosing a tab sets a route through three turnouts, and the page only changes when a train has actually got there. The locomotive drives on a traction/brake stopping-distance profile, the coaches follow on slack couplers (springs with a dead band) so they stretch on the pull-away and bunch with a clunk on the stop, and if the new platform is on another branch the train first backs out past the points, the blades throw on an under-damped points machine and lock, the route lights up, then it runs in.",
+  "tags": ["original", "tabs", "navigation", "train", "railway", "spring", "slack", "aria"],
+  "heavy": false,
+  "stageHeight": 640,
+  "props": [
+    { "name": "data-platform", "default": "0", "desc": "Platform (tab index 0–3) the train starts at, on `[data-rr]`." },
+    { "name": "TRACTION / BRAKE / VMAX", "default": "1050 / 880 u/s² · 1150 u/s", "desc": "Locomotive acceleration, braking and top speed in SVG units." },
+    { "name": "COUPLER K / ζ / slack", "default": "260 / 0.26 / 3 u", "desc": "Coupler spring stiffness, damping ratio and free play between vehicles." }
+  ],
+  "a11y": "A real ARIA tablist with roving tabindex (←/→, Home/End move and select, automatic activation) and one tabpanel; the yard's sidings and turnouts are pointer shortcuts mirrored by the tabs. A polite live region says 'routing to platform 3 · fares' and 'platform 3, fares, arrived'. Reduced motion snaps the points and places the train at the platform at once, and the panel swaps immediately.",
+  "usage": "Use it for section tabs in a travel, logistics or transit product (route / stops / fares / luggage), or any tab set where the content takes a moment to load and you want the wait to be a journey instead of a spinner. Listen for `rr:route` (tab chosen; detail.index) and `rr:arrive` (panel shown), or call `root.__rr.go(i)`. Replace the four panels' markup; the yard is SVG built once, only the blades and three vehicles move, and the loop sleeps when the train is parked."
+}

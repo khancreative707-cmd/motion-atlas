@@ -1,0 +1,17 @@
+{
+  "id": "drawstring-bag",
+  "title": "Drawstring Bag",
+  "section": "originals",
+  "order": 561,
+  "description": "A collapsible panel that is a linen pouch: the cord you pull out of the channel is the perimeter the mouth loses, so the neck closes by exactly what you pulled. A one-way cord lock holds any cinch until you squeeze it and the fabric's own spring draws the cord back in. The cinch reaches the cloth through an under-damped lag, the side seams are verlet chains inflated by the contents so the pouch bulges and wobbles, the channel gathers into accordion ruffles with depth ½√(L² − d²) that run down into the body, and the cords, toggle and knotted tails swing as verlet ropes.",
+  "tags": ["original", "collapse", "accordion", "disclosure", "drawstring", "textile", "verlet", "canvas", "aria"],
+  "heavy": false,
+  "stageHeight": 640,
+  "props": [
+    { "name": "maxPull", "default": "150", "desc": "Cord length (px) that closes the bag fully; the neck shrinks to 16% of its width." },
+    { "name": "Lr0", "default": "74", "desc": "Hanging cord length below the eyelets when the bag is open." },
+    { "name": ".db-list", "default": "6 items", "desc": "Whatever the panel holds; it is tucked away (scaled, blurred, hidden from AT) as the bag closes." }
+  ],
+  "a11y": "The toggle is a real button with aria-expanded and aria-controls on the list: Enter/Space cinches or opens, ↓ pulls a quarter, ↑ squeezes a quarter back, Home/End open/close; the list gets aria-hidden when the bag is closed and open/closed is announced politely. Reduced motion: no swing or wobble, the bag jumps straight to each cinch.",
+  "usage": "Use it wherever a panel collapses into a summary: a packing or shopping list, a cart drawer, a filter group, 'done' sections of a checklist. Put the content in `.db-list`, change the pouch label in `.db-tag`, and read `aria-expanded` on `[data-db-toggle]` for the state. Drag the toggle down to cinch (it stays where you leave it, like a real cord lock), tap it to close all the way or to squeeze it open. Ropes and seams are ~60 verlet points on one canvas, and the loop sleeps as soon as the cords stop swinging."
+}

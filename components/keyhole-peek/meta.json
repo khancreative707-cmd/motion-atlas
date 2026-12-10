@@ -1,0 +1,16 @@
+{
+  "id": "keyhole-peek",
+  "title": "Keyhole Peek",
+  "section": "originals",
+  "order": 610,
+  "description": "A preview of what's behind a paywall or a locked door, seen the way you actually would: through the keyhole. A brass drop cover hangs over the hole as a damped pendulum, so you flick it aside and it swings back. Hold to lean in and your eye approaches the door: the door magnifies far faster than the room beyond (near-far parallax), until the keyhole fills the frame, and moving your pointer looks around the room in the opposite direction, like a real eye at a real hole.",
+  "tags": ["original", "preview", "paywall", "teaser", "locked", "architecture", "parallax", "physics", "drag", "keyboard", "aria"],
+  "heavy": false,
+  "stageHeight": 660,
+  "props": [
+    { "name": "kh:peek", "default": "event", "desc": "Fired on `.ma-keyhole-peek` with `detail: { peeking }` when a lean-in starts or ends." },
+    { "name": "ROOM", "default": "hall.webp", "desc": "The image (or scene) behind the door; anything you would put in a teaser." }
+  ],
+  "a11y": "The keyhole is a real button: hold Space or Enter (or press and hold) to lean in, Arrow keys look around while peeking, release to step back; a second button swings the cover. What can be seen in the room is described in text beside the door and announced politely when you peek. Reduced motion swaps the zoom and pendulum for a short cross-fade into the full peek view.",
+  "usage": "Use it for teasers where a glimpse sells better than a description: members-only areas, an unreleased product, the next chapter, a locked course module, a surprise. Swap ROOM and the copy, listen for `kh:peek`. One SVG (clip-path + two transformed groups); the loop runs only while the cover swings or the eye moves and pauses offscreen or in a hidden tab."
+}

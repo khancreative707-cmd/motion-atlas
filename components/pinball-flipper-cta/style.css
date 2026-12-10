@@ -1,0 +1,59 @@
+.ma-pinball-flipper-cta { --pb-ease: cubic-bezier(.23, 1, .32, 1); --pb-ink: #171714; container-type: inline-size; position: relative; min-height: 640px; height: 100%;
+  display: grid; place-items: center; padding: 58px clamp(12px, 4cqi, 48px) 36px; box-sizing: border-box; color: var(--ma-fg); font-family: var(--ma-font-sans); }
+.ma-pinball-flipper-cta *, .ma-pinball-flipper-cta *::before, .ma-pinball-flipper-cta *::after { box-sizing: border-box; }
+.ma-pinball-flipper-cta .pb-card { position: relative; width: min(100%, 900px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: clamp(20px, 4.5cqi, 52px); align-items: center;
+  padding: clamp(16px, 3.6cqi, 36px); border-radius: 24px; border: 1px solid var(--ma-border); background: var(--ma-surface); box-shadow: var(--ma-highlight), var(--ma-shadow-lg); }
+.ma-pinball-flipper-cta .pb-eyebrow { margin: 0 0 12px; font: 500 11px/1 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-pinball-flipper-cta .pb-title { margin: 0; font-family: var(--ma-font-serif); font-weight: 560; font-variation-settings: 'opsz' 144; font-size: clamp(2.1rem, 1.1rem + 3.4cqi, 3.3rem); line-height: .95; letter-spacing: -.035em; text-wrap: balance; }
+.ma-pinball-flipper-cta .pb-title em { font-style: italic; font-weight: 440; color: var(--ma-fg-muted); }
+.ma-pinball-flipper-cta .pb-list { list-style: none; margin: 26px 0 0; padding: 0; display: grid; gap: 6px; }
+.ma-pinball-flipper-cta .pb-row { appearance: none; width: 100%; display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; padding: 11px 12px; border-radius: 12px; border: 1px solid var(--ma-border); background: var(--ma-elevated);
+  color: var(--ma-fg); font: 500 14px/1.2 var(--ma-font-sans); text-align: left; cursor: pointer; transition: border-color .3s var(--pb-ease), transform .14s var(--pb-ease), background-color .3s; -webkit-tap-highlight-color: transparent; }
+.ma-pinball-flipper-cta .pb-row:active { transform: scale(.985); }
+.ma-pinball-flipper-cta .pb-row:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 2px; }
+.ma-pinball-flipper-cta .pb-dot { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--ma-fg-subtle); display: grid; place-items: center; font: 600 9px/1 var(--ma-font-mono); color: var(--ma-fg-muted); }
+.ma-pinball-flipper-cta .pb-row small { font: 500 10.5px/1 var(--ma-font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-pinball-flipper-cta .pb-leader { display: flex; gap: 8px; align-items: baseline; min-width: 0; }
+.ma-pinball-flipper-cta .pb-leader::after { content: ""; flex: 1; border-bottom: 1px dotted var(--ma-border-strong); transform: translateY(-3px); }
+.ma-pinball-flipper-cta .pb-row[aria-pressed="true"] { border-color: color-mix(in oklab, var(--ma-signal) 70%, var(--ma-border)); }
+.ma-pinball-flipper-cta .pb-row[aria-pressed="true"] .pb-dot { background: var(--ma-signal); border-color: var(--ma-signal); color: var(--pb-ink); }
+.ma-pinball-flipper-cta .pb-row.is-hit { animation: ma-pinball-flipper-cta-hit .5s var(--pb-ease); }
+@keyframes ma-pinball-flipper-cta-hit { 0% { transform: translateX(6px); } 40% { transform: translateX(-3px); } 100% { transform: none; } }
+.ma-pinball-flipper-cta .pb-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 20px; }
+.ma-pinball-flipper-cta .pb-cta { display: inline-flex; align-items: center; gap: 10px; height: 46px; padding: 0 20px; border-radius: 999px; background: var(--ma-signal); color: var(--pb-ink); text-decoration: none;
+  font: 600 14px/1 var(--ma-font-sans); letter-spacing: -.01em; transition: transform .14s var(--pb-ease); }
+.ma-pinball-flipper-cta .pb-cta:active { transform: scale(.965); }
+.ma-pinball-flipper-cta .pb-cta.is-swap span:first-child, .ma-pinball-flipper-cta .pb-cta.is-swap { animation: ma-pinball-flipper-cta-swap .46s var(--pb-ease); }
+@keyframes ma-pinball-flipper-cta-swap { from { filter: blur(6px); opacity: .4; } to { filter: none; opacity: 1; } }
+.ma-pinball-flipper-cta .pb-launch { appearance: none; height: 46px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--ma-border-strong); background: transparent; color: var(--ma-fg); cursor: pointer;
+  font: 500 11px/1 var(--ma-font-mono); letter-spacing: .1em; text-transform: uppercase; transition: transform .14s var(--pb-ease), background-color .2s; }
+.ma-pinball-flipper-cta .pb-launch:hover { background: color-mix(in oklab, var(--ma-fg) 7%, transparent); }
+.ma-pinball-flipper-cta .pb-launch:active { transform: scale(.965); }
+.ma-pinball-flipper-cta .pb-sound { appearance: none; display: inline-flex; align-items: center; gap: 7px; height: 40px; border: 0; background: transparent; color: var(--ma-fg-muted); padding: 0 6px; cursor: pointer; font: 500 10.5px/1 var(--ma-font-mono); letter-spacing: .08em; text-transform: uppercase; }
+.ma-pinball-flipper-cta .pb-sound-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ma-fg-subtle); }
+.ma-pinball-flipper-cta .pb-sound[aria-pressed="true"] { color: var(--ma-fg); } .ma-pinball-flipper-cta .pb-sound[aria-pressed="true"] .pb-sound-dot { background: var(--ma-signal); }
+.ma-pinball-flipper-cta button:focus-visible, .ma-pinball-flipper-cta a:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 2px; }
+.ma-pinball-flipper-cta .pb-caption { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; flex-wrap: wrap; margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--ma-border); }
+.ma-pinball-flipper-cta .pb-cap { font: 500 12.5px/1.3 var(--ma-font-sans); color: var(--ma-fg-subtle); }
+.ma-pinball-flipper-cta .pb-cap b { font-weight: 600; color: var(--ma-fg); }
+.ma-pinball-flipper-cta .pb-cap i { font-family: var(--ma-font-serif); font-size: 13.5px; color: var(--ma-fg-muted); }
+.ma-pinball-flipper-cta .pb-score { font-variant-numeric: tabular-nums; }
+.ma-pinball-flipper-cta .pb-table { position: relative; display: grid; justify-items: center; gap: 10px; }
+.ma-pinball-flipper-cta .pb-canvas { display: block; width: min(100%, 320px); aspect-ratio: 300 / 470; border-radius: 22px; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; outline: none; cursor: pointer;
+  box-shadow: 0 0 0 1px var(--ma-border-strong), 0 26px 40px -24px oklch(0 0 0 / .6); }
+.ma-pinball-flipper-cta .pb-canvas:focus-visible { box-shadow: 0 0 0 2px var(--ma-surface), 0 0 0 4px var(--ma-border-focus), 0 26px 40px -24px oklch(0 0 0 / .6); }
+.ma-pinball-flipper-cta .pb-hint { margin: 0; color: var(--ma-fg-subtle); }
+.ma-pinball-flipper-cta .pb-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
+@container (max-width: 640px) {
+  .ma-pinball-flipper-cta .pb-card { grid-template-columns: 1fr; }
+  .ma-pinball-flipper-cta .pb-long { display: none; }
+  .ma-pinball-flipper-cta .pb-table { order: -1; }
+  .ma-pinball-flipper-cta .pb-canvas { width: min(100%, 280px); }
+  .ma-pinball-flipper-cta .pb-title { font-size: 2.2rem; }
+}
+@container (max-width: 460px) {
+  .ma-pinball-flipper-cta .pb-row small { display: none; }
+  .ma-pinball-flipper-cta .pb-hint { font-size: 9.5px; letter-spacing: .06em; white-space: nowrap; }
+}
+@media (prefers-reduced-motion: reduce) { .ma-pinball-flipper-cta .pb-row.is-hit, .ma-pinball-flipper-cta .pb-cta.is-swap { animation: none; } }
+html[data-motion="reduced"] .ma-pinball-flipper-cta .pb-row.is-hit, html[data-motion="reduced"] .ma-pinball-flipper-cta .pb-cta.is-swap { animation: none; }

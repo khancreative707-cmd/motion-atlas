@@ -1,0 +1,16 @@
+{
+  "id": "spiral-stair-scroll",
+  "title": "Spiral Stair Scroll",
+  "section": "originals",
+  "order": 604,
+  "description": "Reading progress as a spiral staircase. Twenty-four wedge treads wind one and a half turns round a newel post, drawn in oblique 3D and depth-sorted; a walker climbs them on a damped spring that lags your scroll, bobbing in a footfall arc per tread, and every tread it reaches pops up on its own under-damped spring. Section starts are landings you can jump to; drag the stair to scrub the article.",
+  "tags": ["original", "scroll", "progress", "reading", "architecture", "canvas", "spring", "physics", "keyboard", "aria"],
+  "heavy": false,
+  "stageHeight": 660,
+  "props": [
+    { "name": "ST:steps", "default": "24", "desc": "Treads in the stair (16 per turn) — more treads, finer progress." },
+    { "name": "ss:landing", "default": "event", "desc": "Fired on `.ma-spiral-stair-scroll` with `detail: { index, title }` when the reader reaches a new section." }
+  ],
+  "a11y": "The article is a focusable scroll region (all native scrolling keys work); landings are a nav of buttons that jump to each section, with aria-current on the section in view, and reaching a new landing is announced politely. The staircase itself is decorative. Reduced motion places the walker and treads directly with no spring, bob or pop, and jumps without smooth scrolling.",
+  "usage": "Use it beside long reads, documentation pages, case studies or onboarding scrolls where progress should feel like climbing. Point it at your own scroll container and section headings. One canvas (DPR capped at 1.5) drawn only while the walker or a tread is moving; paused offscreen and in hidden tabs."
+}

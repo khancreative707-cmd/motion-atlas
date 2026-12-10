@@ -1,0 +1,17 @@
+{
+  "id": "pachinko-sorter",
+  "title": "Pachinko Sorter",
+  "section": "originals",
+  "order": 646,
+  "description": "Inbox triage as a pachinko board: every new ticket is a steel ball that drops through a field of pins and lands in its category bin. The pins scatter them honestly (circle contacts, restitution, ball-on-ball impulses so the bins really pile up); each bin is a magnet that only pulls its own tag, ramping up as balls fall, so the chaos sorts itself. Disagree with the machine? Pick a ball out of one bin and drop it in another — that retags it.",
+  "tags": ["original", "triage", "tags", "sorting", "inbox", "pachinko", "physics", "canvas", "aria"],
+  "heavy": false,
+  "stageHeight": 640,
+  "props": [
+    { "name": "BINS", "default": "bug · feature · question · billing", "desc": "Categories in script.js (2–5 fit the board)." },
+    { "name": "PULL", "default": "18", "desc": "Magnet strength toward the ball's own bin. Lower it and the pins win more often, so mis-sorts happen (honest classifier confidence)." },
+    { "name": "E_PIN / E_BALL", "default": "0.5 / 0.3", "desc": "Restitution on pins and between balls." }
+  ],
+  "a11y": "Drop inbox and Empty bins are buttons; the recent-tickets list holds a button per ticket that moves it to the next category (the ball is lifted and re-dropped). Landings are summarised politely (\"Sorted 8: 3 bug, 2 feature…\"), bin counts are text. The board is decorative. Reduced motion places balls straight into their bins.",
+  "usage": "Use for triage and tagging: support inboxes, feedback boards, photo culling, expense categories. Feed tickets with `root.__ps.drop([{ title, tag }])`; `ps:sorted` fires per landing with { title, tag }, `ps:retag` when a ball is moved. Canvas at DPR ≤ 1.5, ≤ 40 balls with a fixed 1/360 s solver; the loop sleeps when every ball rests and pauses offscreen."
+}

@@ -1,0 +1,17 @@
+{
+  "id": "turntable-scrub",
+  "title": "Turntable Scrub",
+  "section": "originals",
+  "order": 440,
+  "description": "A podcast scrubber that is a record deck: two hands, two resolutions. The tonearm is the coarse seek (the groove spirals inward, so the stylus radius is the time), the vinyl is the fine scrub (one revolution is 1.8 s at 33⅓). The platter is a flywheel under a torque-limited motor, the record rides it on a felt slipmat (Coulomb friction both ways), so grabbing the record drags the platter down, letting go lets the mat haul it back up to speed, and the strobe dots on the rim drift whenever it's off pitch. Scrub bars are lines; this one has inertia.",
+  "tags": ["original", "audio", "scrubber", "timeline", "turntable", "vinyl", "inertia", "friction", "canvas", "aria"],
+  "heavy": false,
+  "stageHeight": 640,
+  "props": [
+    { "name": "data-length", "default": "1080", "desc": "Episode length in seconds on `[data-tt]`; the groove spiral is mapped across it." },
+    { "name": "MOTOR / BRAKE", "default": "6.5 / 3.6 rad/s²", "desc": "Motor start torque and brake deceleration: start-up takes ~0.55 s, stop ~1 s, like a direct-drive deck." },
+    { "name": "MAT", "default": "16 rad/s²", "desc": "Slipmat Coulomb friction between record and platter: how quickly a let-go record is hauled back to speed." }
+  ],
+  "a11y": "Play/stop is a toggle button, the tonearm a slider (arrows ±10 s, Page ±60 s, Home/End) with the timecode as its value text, the record a focusable control (← → nudges ±2 s like a hand on the vinyl), chapters are buttons. A polite live region announces play state and chapter changes. Reduced motion keeps every function but draws the record still, moves the arm without its spring and redraws at a calm rate.",
+  "usage": "Use it as the transport for a podcast, a voice memo, a DJ-set archive or a long video: the arm jumps between chapters, the record nudges a few seconds either way. Feed your own media by listening for `tt:time` (detail.time, detail.rate) and setting `audio.currentTime` / `playbackRate` from it, or call `host.__tt.seek(seconds)` and `host.__tt.play()` to drive it from outside. Sound is off until the Sound button is pressed (synthesised crackle + a tone that follows the record speed)."
+}

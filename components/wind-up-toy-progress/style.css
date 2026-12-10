@@ -1,0 +1,37 @@
+.ma-wind-up-toy-progress { --wt-ease: cubic-bezier(.23, 1, .32, 1); --wt-ink: #171714; container-type: inline-size; position: relative; min-height: 600px; height: 100%;
+  display: grid; place-items: center; padding: 58px clamp(12px, 4cqi, 48px) 36px; box-sizing: border-box; color: var(--ma-fg); font-family: var(--ma-font-sans); }
+.ma-wind-up-toy-progress *, .ma-wind-up-toy-progress *::before, .ma-wind-up-toy-progress *::after { box-sizing: border-box; }
+.ma-wind-up-toy-progress .wt-card { position: relative; width: min(100%, 940px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(20px, 4cqi, 44px); align-items: center;
+  padding: clamp(16px, 3.6cqi, 36px); border-radius: 24px; border: 1px solid var(--ma-border); background: var(--ma-surface); box-shadow: var(--ma-highlight), var(--ma-shadow-lg); }
+.ma-wind-up-toy-progress .wt-eyebrow { margin: 0 0 12px; font: 500 11px/1 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-wind-up-toy-progress .wt-title { margin: 0; font-family: var(--ma-font-serif); font-weight: 560; font-variation-settings: 'opsz' 144; font-size: clamp(2.1rem, 1.1rem + 3.2cqi, 3.2rem); line-height: .95; letter-spacing: -.035em; text-wrap: balance; }
+.ma-wind-up-toy-progress .wt-title em { font-style: italic; font-weight: 440; color: var(--ma-fg-muted); }
+.ma-wind-up-toy-progress .wt-big { margin-top: 24px; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.ma-wind-up-toy-progress .wt-big span { font: 560 clamp(3rem, 2rem + 4cqi, 4.4rem)/.9 var(--ma-font-serif); font-variation-settings: 'opsz' 144; letter-spacing: -.045em; font-variant-numeric: tabular-nums lining-nums; }
+.ma-wind-up-toy-progress .wt-big em { font: italic 440 15px/1 var(--ma-font-serif); color: var(--ma-fg-muted); }
+.ma-wind-up-toy-progress .wt-bar { position: relative; height: 4px; margin-top: 16px; border-radius: 4px; background: color-mix(in oklab, var(--ma-fg) 10%, transparent); overflow: hidden; }
+.ma-wind-up-toy-progress .wt-bar span { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--ma-signal); }
+.ma-wind-up-toy-progress .wt-stats { margin: 18px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--ma-border); border-bottom: 1px solid var(--ma-border); }
+.ma-wind-up-toy-progress .wt-stats div { padding: 12px 0; min-width: 0; } .ma-wind-up-toy-progress .wt-stats div + div { padding-left: 14px; border-left: 1px solid var(--ma-border); }
+.ma-wind-up-toy-progress .wt-stats dt { font: 500 10.5px/1 var(--ma-font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-wind-up-toy-progress .wt-stats dd { margin: 8px 0 0; font: 500 clamp(1.05rem, .9rem + .8cqi, 1.3rem)/1 var(--ma-font-serif); font-variation-settings: 'opsz' 144; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ma-wind-up-toy-progress .wt-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; }
+.ma-wind-up-toy-progress .wt-btn { appearance: none; height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--ma-border-strong); background: transparent; color: var(--ma-fg); cursor: pointer; font: 500 11px/1 var(--ma-font-mono); letter-spacing: .1em; text-transform: uppercase; transition: transform .14s var(--wt-ease), background-color .2s; }
+.ma-wind-up-toy-progress .wt-btn:hover { background: color-mix(in oklab, var(--ma-fg) 7%, transparent); }
+.ma-wind-up-toy-progress .wt-btn-main, .ma-wind-up-toy-progress .wt-btn-main:hover { background: var(--ma-signal); border-color: var(--ma-signal); color: var(--wt-ink); font-weight: 600; }
+.ma-wind-up-toy-progress .wt-btn:active { transform: scale(.965); }
+.ma-wind-up-toy-progress .wt-btn:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 2px; }
+.ma-wind-up-toy-progress .wt-caption { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; flex-wrap: wrap; margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--ma-border); }
+.ma-wind-up-toy-progress .wt-cap { font: 500 12.5px/1.3 var(--ma-font-sans); color: var(--ma-fg-subtle); }
+.ma-wind-up-toy-progress .wt-cap b { font-weight: 600; color: var(--ma-fg); }
+.ma-wind-up-toy-progress .wt-cap i { font-family: var(--ma-font-serif); font-size: 13.5px; color: var(--ma-fg-muted); }
+.ma-wind-up-toy-progress .wt-stage { position: relative; height: 380px; border-radius: 20px; border: 1px solid var(--ma-border); overflow: hidden; background: radial-gradient(80% 60% at 50% 30%, color-mix(in oklab, var(--ma-fg) 6%, var(--ma-canvas)), var(--ma-canvas)); }
+.ma-wind-up-toy-progress .wt-canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; outline: none; }
+.ma-wind-up-toy-progress .wt-canvas:focus-visible { box-shadow: inset 0 0 0 2px var(--ma-border-focus); border-radius: 20px; }
+.ma-wind-up-toy-progress .wt-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
+@container (max-width: 680px) {
+  .ma-wind-up-toy-progress .wt-card { grid-template-columns: 1fr; }
+  .ma-wind-up-toy-progress .wt-long { display: none; }
+  .ma-wind-up-toy-progress .wt-stage { order: -1; height: 280px; }
+  .ma-wind-up-toy-progress .wt-title { font-size: 2.2rem; }
+}

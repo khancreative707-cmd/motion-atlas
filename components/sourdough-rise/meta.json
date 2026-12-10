@@ -1,0 +1,17 @@
+{
+  "id": "sourdough-rise",
+  "title": "Sourdough Rise",
+  "section": "originals",
+  "order": 483,
+  "description": "A daily streak kept alive as a jar of sourdough starter. Feeding discards half, tops it up and seeds gas nuclei; yeast activity then follows a lag–peak–exhaustion curve, every bubble's area grows by its share, and the level is simply paste plus summed bubble area over the jar's width, so it domes as it climbs and stops when the food runs out. A longer streak is a stronger culture that rises higher (up to ×2); bubbles on the glass flatten into lenses and the peak leaves a residue line. Miss a day and it collapses from the top down under a layer of hooch.",
+  "tags": ["original", "streak", "habit", "counter", "progress", "sourdough", "kitchen", "bubbles", "canvas", "aria"],
+  "heavy": false,
+  "stageHeight": 580,
+  "props": [
+    { "name": "riseFor(streak)", "default": "0.38 + 0.6·(1 − e^(−streak/7))", "desc": "How high a culture of a given streak rises (fraction above ×1)." },
+    { "name": "TP / DAY_S", "default": "1.6 / 6", "desc": "Activity peak time (s) and the demo's length of a day, used for the 'risen in' hours." },
+    { "name": "host.sourdough", "default": "{ feed, nextDay, streak }", "desc": "Call feed() when the habit is done today and nextDay() at midnight." }
+  ],
+  "a11y": "Feed today and Skip to tomorrow are buttons (Feed is aria-disabled once fed); the 14-day strip labels each day fed or missed; the jar is focusable (Enter/Space knocks it) and described by a polite live region that announces feeding, the rise, new bests and a broken streak. Reduced motion jumps straight to each phase's end state.",
+  "usage": "Use it for any once-a-day habit where missing a day should hurt a little: writing, language practice, workouts, journaling, plant watering. Call host.sourdough.feed() when today's habit is logged and nextDay() when the day rolls over (or wire them to your streak API). The loop runs only while the starter is rising, falling or sloshing and pauses offscreen or in hidden tabs; canvas DPR is capped at 1.5."
+}

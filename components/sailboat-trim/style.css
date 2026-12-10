@@ -1,0 +1,52 @@
+.ma-sailboat-trim { --sb-ease: cubic-bezier(.23, 1, .32, 1); --sb-ink: #171714; container-type: inline-size; position: relative; min-height: 640px; height: 100%;
+  display: grid; place-items: center; padding: 58px clamp(12px, 4cqi, 48px) 36px; box-sizing: border-box; color: var(--ma-fg); font-family: var(--ma-font-sans); }
+.ma-sailboat-trim *, .ma-sailboat-trim *::before, .ma-sailboat-trim *::after { box-sizing: border-box; }
+.ma-sailboat-trim .sb-card { position: relative; width: min(100%, 940px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(18px, 4cqi, 44px); align-items: center;
+  padding: clamp(16px, 3.4cqi, 34px); border-radius: 24px; border: 1px solid var(--ma-border); background: var(--ma-surface); box-shadow: var(--ma-highlight), var(--ma-shadow-lg); }
+.ma-sailboat-trim .sb-water { border-radius: 20px; overflow: hidden; background: radial-gradient(120% 90% at 30% 20%, #1f3134, #0f1a1c 70%); border: 1px solid #23302f; }
+.ma-sailboat-trim.is-snatch .sb-water { animation: ma-sailboat-trim-snatch .22s var(--sb-ease); }
+@keyframes ma-sailboat-trim-snatch { 40% { transform: translateX(1px); } }
+.ma-sailboat-trim .sb-svg { display: block; width: 100%; height: auto; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+.ma-sailboat-trim .sb-streak { stroke: oklch(1 0 0 / .16); stroke-width: 1.4; stroke-linecap: round; }
+.ma-sailboat-trim .sb-wake { fill: none; stroke: oklch(1 0 0 / .35); stroke-width: 2; stroke-linecap: round; }
+.ma-sailboat-trim .sb-hull-shadow { fill: #000; opacity: .35; filter: blur(5px); }
+.ma-sailboat-trim .sb-hull { fill: #f6f4ef; stroke: var(--sb-ink); stroke-width: 1.5; }
+.ma-sailboat-trim .sb-deck { fill: #d8d0b6; opacity: .55; }
+.ma-sailboat-trim .sb-cockpit { fill: #2a2925; }
+.ma-sailboat-trim .sb-sheetline { fill: none; stroke: #8d8a80; stroke-width: 1.3; stroke-dasharray: 3 3; }
+.ma-sailboat-trim .sb-boom { stroke: #2a2925; stroke-width: 5; stroke-linecap: round; }
+.ma-sailboat-trim .sb-sail { fill: oklch(1 0 0 / .9); stroke: var(--sb-ink); stroke-width: 1.4; stroke-linejoin: round; transition: fill .4s; }
+.ma-sailboat-trim[data-sail="draw"] .sb-sail { fill: var(--ma-signal); }
+.ma-sailboat-trim .sb-mast { fill: var(--sb-ink); stroke: #8d8a80; stroke-width: 1.5; }
+.ma-sailboat-trim .sb-tell { fill: none; stroke-width: 2.6; stroke-linecap: round; }
+.ma-sailboat-trim .sb-tw { stroke: #ff4834; } .ma-sailboat-trim .sb-tl { stroke: #2e7dff; }
+.ma-sailboat-trim .sb-windarrow { fill: none; stroke: #f2f1ea; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; opacity: .8; }
+.ma-sailboat-trim .sb-windtxt { font: 500 10px/1 var(--ma-font-mono); letter-spacing: .1em; fill: #b3b0a4; }
+
+.ma-sailboat-trim .sb-eyebrow { margin: 0 0 12px; font: 500 11px/1 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-sailboat-trim .sb-title { margin: 0; font-family: var(--ma-font-serif); font-weight: 560; font-variation-settings: 'opsz' 144; font-size: clamp(2rem, 1.2rem + 3.2cqi, 3.3rem); line-height: .95; letter-spacing: -.04em; }
+.ma-sailboat-trim .sb-title em { font-style: italic; font-weight: 440; color: var(--ma-fg-muted); }
+.ma-sailboat-trim .sb-sub { margin: 14px 0 18px; max-width: 40ch; font: 400 14px/1.5 var(--ma-font-sans); color: var(--ma-fg-muted); text-wrap: pretty; }
+.ma-sailboat-trim .sb-read { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 18px; }
+.ma-sailboat-trim .sb-read p { margin: 0; display: grid; gap: 7px; }
+.ma-sailboat-trim .sb-read b { font: 500 15px/1.1 var(--ma-font-mono); font-variant-numeric: tabular-nums; }
+.ma-sailboat-trim[data-sail="draw"] [data-sb-state] { color: var(--ma-brand); }
+.ma-sailboat-trim .sb-sheet { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; }
+.ma-sailboat-trim .sb-track { position: relative; height: 44px; cursor: pointer; touch-action: none; outline: none; }
+.ma-sailboat-trim .sb-track::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 4px; margin-top: -2px; border-radius: 4px; background: var(--ma-border-strong); }
+.ma-sailboat-trim .sb-fill { position: absolute; left: 0; top: 50%; height: 4px; margin-top: -2px; border-radius: 4px; background: var(--ma-fg-muted); }
+.ma-sailboat-trim .sb-band { position: absolute; top: 50%; height: 14px; margin-top: -7px; border-radius: 7px; border: 1px dashed var(--ma-brand); background: color-mix(in oklab, var(--ma-signal) 18%, transparent); transition: left .5s var(--sb-ease), width .5s var(--sb-ease); }
+.ma-sailboat-trim .sb-thumb { position: absolute; top: 50%; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; background: var(--ma-signal); border: 1.5px solid var(--sb-ink); box-shadow: 0 4px 10px oklch(0 0 0 / .3); }
+.ma-sailboat-trim .sb-track:focus-visible .sb-thumb { outline: 2px solid var(--ma-border-focus); outline-offset: 3px; }
+.ma-sailboat-trim .sb-caption { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--ma-border); }
+.ma-sailboat-trim .sb-cap { font: 500 12.5px/1.35 var(--ma-font-sans); color: var(--ma-fg-subtle); }
+.ma-sailboat-trim .sb-cap b { font-weight: 600; color: var(--ma-fg); }
+.ma-sailboat-trim .sb-cap i { font-family: var(--ma-font-serif); font-size: 13.5px; color: var(--ma-fg-muted); }
+.ma-sailboat-trim .sb-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
+@container (max-width: 640px) {
+  .ma-sailboat-trim .sb-card { grid-template-columns: 1fr; }
+  .ma-sailboat-trim .sb-long { display: none; }
+  .ma-sailboat-trim .sb-water { max-width: 340px; width: 100%; margin: 0 auto; }
+  .ma-sailboat-trim .sb-sub { font-size: 13.5px; }
+}
+@media (prefers-reduced-motion: reduce) { .ma-sailboat-trim .sb-sail, .ma-sailboat-trim .sb-band { transition: none; } .ma-sailboat-trim.is-snatch .sb-water { animation: none; } }

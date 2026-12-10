@@ -1,0 +1,17 @@
+{
+  "id": "kettle-whistle-toast",
+  "title": "Kettle Whistle Toast",
+  "section": "originals",
+  "order": 488,
+  "description": "A job-done notification that boils up: a background render heats a glass kettle (temperature follows progress through thermal lag), bubbles nucleate on the base ever faster past 70 °C and condense on the way up in subcooled water — the simmer — until at the boil they burst through a wave-equation surface. Steam fills the headspace (p' = s − c√p) and leaves the spout at q = c√p; the whistle only sings above an onset flow, its pitch rising with flow, so lifting the kettle off makes it glide down and quit. The toast is a light body carried up the buoyant, turbulent plume to its slot; swipe it away and the kettle comes off the heat.",
+  "tags": ["original", "toast", "notification", "job-done", "progress", "kettle", "kitchen", "boiling", "steam", "canvas", "aria"],
+  "heavy": false,
+  "stageHeight": 600,
+  "props": [
+    { "name": "toast markup", "default": "Render finished", "desc": "Your notification content lives in .kw-toast; its button takes the kettle off (dismiss)." },
+    { "name": "pitchOf()", "default": "950 + 620·(q − 1.1) Hz", "desc": "Whistle onset flow and pitch slope." },
+    { "name": "host.kettle", "default": "{ start, takeOff, state }", "desc": "Start a job / dismiss from code. Wire your job's progress into S.p in physics()." }
+  ],
+  "a11y": "The toast is role=status (announced once when it whistles) with a real button; Escape on it dismisses; it can also be swiped. Start/Cancel is a button, sound is an opt-in switch (the whistle is synthesized only after you turn it on); a polite live region announces start, each quarter, the boil and the dismissal. Reduced motion steps the same thermal model twice a second with no bubbles, flicker or steam and places the toast directly.",
+  "usage": "Use it for a job that finishes while the person looks away: renders, exports, builds, long uploads, a timer. Feed real progress into the kettle (it heats with it); the whistle is the notification and the toast carries the details and the action. The loop runs only while heating, boiling or steaming and pauses offscreen or in hidden tabs; at most 60 steam puffs and 90 bubbles, canvas DPR capped at 1.5."
+}

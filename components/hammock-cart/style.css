@@ -1,0 +1,45 @@
+.ma-hammock-cart { --hc-ease: cubic-bezier(.23, 1, .32, 1); --hc-ink: #171714; container-type: inline-size; position: relative; min-height: 660px; height: 100%;
+  display: grid; place-items: center; padding: 60px clamp(12px, 4cqi, 48px) 40px; box-sizing: border-box; color: var(--ma-fg); font-family: var(--ma-font-sans); }
+.ma-hammock-cart *, .ma-hammock-cart *::before, .ma-hammock-cart *::after { box-sizing: border-box; }
+.ma-hammock-cart .hc-card { position: relative; width: min(100%, 860px); padding: clamp(18px, 4cqi, 36px) clamp(12px, 4cqi, 36px) clamp(14px, 3cqi, 22px);
+  border-radius: 24px; border: 1px solid var(--ma-border); background: var(--ma-surface); box-shadow: var(--ma-highlight), var(--ma-shadow-lg); }
+.ma-hammock-cart .hc-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 16px; }
+.ma-hammock-cart .hc-eyebrow { margin: 0 0 10px; font: 500 11px/1 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-hammock-cart .hc-title { margin: 0; font-family: var(--ma-font-serif); font-weight: 560; font-variation-settings: 'opsz' 144; font-size: clamp(1.75rem, 1rem + 3.2cqi, 3rem); line-height: .98; letter-spacing: -.035em; }
+.ma-hammock-cart .hc-title em { font-style: italic; font-weight: 440; color: var(--ma-fg-muted); }
+.ma-hammock-cart .hc-checkout { flex: none; appearance: none; border: 0; background: var(--ma-signal); color: var(--hc-ink); border-radius: 999px; padding: 11px 16px; cursor: pointer;
+  font: 600 11px/1 var(--ma-font-mono); letter-spacing: .08em; text-transform: uppercase; transition: transform .14s var(--hc-ease), opacity .2s; }
+.ma-hammock-cart .hc-checkout:hover { transform: translateY(-1px); }
+.ma-hammock-cart .hc-checkout:active { transform: scale(.965); }
+.ma-hammock-cart .hc-checkout[disabled] { opacity: .4; cursor: default; transform: none; }
+.ma-hammock-cart .hc-shelf { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.ma-hammock-cart .hc-shelf button { appearance: none; border: 1px solid var(--ma-border-strong); background: transparent; color: var(--ma-fg); border-radius: 999px; padding: 8px 12px; cursor: pointer;
+  font: 500 12.5px/1 var(--ma-font-sans); transition: transform .14s var(--hc-ease), background-color .2s; }
+.ma-hammock-cart .hc-shelf button i { font: normal 500 10.5px/1 var(--ma-font-mono); letter-spacing: .06em; color: var(--ma-fg-subtle); margin-left: 4px; }
+.ma-hammock-cart .hc-shelf button:hover { background: color-mix(in oklab, var(--ma-fg) 7%, transparent); transform: translateY(-1px); }
+.ma-hammock-cart .hc-shelf button:active { transform: scale(.965); }
+.ma-hammock-cart button:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 3px; }
+.ma-hammock-cart .hc-stage { position: relative; height: 330px; border-radius: 18px; overflow: hidden; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+  background: radial-gradient(80% 70% at 50% 20%, color-mix(in oklab, var(--ma-fg) 5%, transparent), transparent 70%), color-mix(in oklab, var(--ma-fg) 3%, var(--ma-surface)); box-shadow: inset 0 0 0 1px var(--ma-border); }
+.ma-hammock-cart .hc-stage.is-grab { cursor: grab; }
+.ma-hammock-cart .hc-stage.is-drag { cursor: grabbing; }
+.ma-hammock-cart .hc-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.ma-hammock-cart .hc-sag { position: absolute; left: 18px; top: 14px; margin: 0; font: 500 10.5px/1 var(--ma-font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ma-fg-subtle); pointer-events: none; }
+.ma-hammock-cart .hc-sag b { color: var(--ma-fg); font-weight: 600; }
+.ma-hammock-cart .hc-items { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; min-height: 30px; }
+.ma-hammock-cart .hc-items li { display: inline-flex; align-items: center; gap: 6px; padding: 4px 4px 4px 10px; border-radius: 999px; background: color-mix(in oklab, var(--ma-fg) 6%, transparent);
+  font: 500 12px/1 var(--ma-font-sans); color: var(--ma-fg-muted); }
+.ma-hammock-cart .hc-items li button { appearance: none; border: 0; width: 22px; height: 22px; border-radius: 50%; background: color-mix(in oklab, var(--ma-fg) 10%, transparent); color: var(--ma-fg); cursor: pointer; font: 500 12px/1 var(--ma-font-mono); }
+.ma-hammock-cart .hc-items:empty::before { content: "nothing in the hammock yet"; font: italic 500 13px/30px var(--ma-font-serif); color: var(--ma-fg-subtle); }
+.ma-hammock-cart .hc-caption { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--ma-border); }
+.ma-hammock-cart .hc-cap { font: 500 12.5px/1.3 var(--ma-font-sans); color: var(--ma-fg-subtle); }
+.ma-hammock-cart .hc-cap b { font-weight: 600; color: var(--ma-fg); }
+.ma-hammock-cart .hc-cap i { font-family: var(--ma-font-serif); font-size: 13.5px; color: var(--ma-fg-muted); }
+.ma-hammock-cart .hc-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
+@container (max-width: 560px) {
+  .ma-hammock-cart .hc-long, .ma-hammock-cart .hc-keys { display: none; }
+  .ma-hammock-cart .hc-head { flex-direction: column; align-items: flex-start; }
+  .ma-hammock-cart .hc-stage { height: 300px; }
+}
+@media (prefers-reduced-motion: reduce) { .ma-hammock-cart button { transition: none; } }
+html[data-motion="reduced"] .ma-hammock-cart button { transition: none; }

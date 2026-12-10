@@ -1,0 +1,96 @@
+.ma-railway-switch-router { --rr-ease: cubic-bezier(.23, 1, .32, 1); --rr-ink: #171714; container-type: inline-size; position: relative; min-height: 640px; height: 100%;
+  display: grid; place-items: center; padding: 58px clamp(12px, 4cqi, 48px) 36px; box-sizing: border-box; color: var(--ma-fg); font-family: var(--ma-font-sans); }
+.ma-railway-switch-router *, .ma-railway-switch-router *::before, .ma-railway-switch-router *::after { box-sizing: border-box; }
+.ma-railway-switch-router .rr-card { position: relative; width: min(100%, 980px); padding: clamp(16px, 3.4cqi, 34px); border-radius: 24px; border: 1px solid var(--ma-border);
+  background: var(--ma-surface); box-shadow: var(--ma-highlight), var(--ma-shadow-lg); }
+.ma-railway-switch-router.is-clunk .rr-yard { animation: ma-railway-switch-router-clunk .22s var(--rr-ease); }
+@keyframes ma-railway-switch-router-clunk { 30% { transform: translateX(1.2px); } 60% { transform: translateX(-.6px); } }
+
+.ma-railway-switch-router .rr-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.ma-railway-switch-router .rr-eyebrow { margin: 0 0 10px; font: 500 11px/1 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-railway-switch-router .rr-title { margin: 0; font-family: var(--ma-font-serif); font-weight: 560; font-variation-settings: 'opsz' 144; font-size: clamp(2rem, 1.2rem + 3.2cqi, 3.3rem); line-height: .95; letter-spacing: -.04em; }
+.ma-railway-switch-router .rr-title em { font-style: italic; font-weight: 440; color: var(--ma-fg-muted); letter-spacing: -.02em; }
+.ma-railway-switch-router .rr-status { display: flex; align-items: center; gap: 8px; margin: 0 0 4px; font: 500 11px/1.2 var(--ma-font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ma-fg-muted); }
+.ma-railway-switch-router .rr-dot { width: 7px; height: 7px; border-radius: 50%; background: #3dd97c; box-shadow: 0 0 0 3px color-mix(in oklab, #3dd97c 22%, transparent); }
+.ma-railway-switch-router.is-moving .rr-dot { background: var(--ma-signal); animation: ma-railway-switch-router-blink .5s steps(2, jump-none) infinite; }
+@keyframes ma-railway-switch-router-blink { 50% { opacity: .25; } }
+
+/* ---------- yard ---------- */
+.ma-railway-switch-router .rr-yardwrap { margin: clamp(14px, 3cqi, 26px) 0 clamp(12px, 2.4cqi, 20px); border-radius: 16px; border: 1px solid var(--ma-border); overflow: hidden;
+  background: linear-gradient(var(--ma-border) 1px, transparent 1px) 0 0 / 100% 34px, color-mix(in oklab, var(--ma-canvas) 60%, var(--ma-surface)); }
+.ma-railway-switch-router .rr-yard { display: block; width: 100%; height: auto; user-select: none; -webkit-user-select: none; }
+.ma-railway-switch-router .rr-geo { visibility: hidden; }
+.ma-railway-switch-router .rr-geo path { fill: none; stroke: none; }
+.ma-railway-switch-router .rr-sleepers path { fill: none; stroke: var(--ma-border-strong); stroke-width: 16; stroke-dasharray: 3 7; }
+.ma-railway-switch-router .rr-rails path { fill: none; stroke: var(--ma-fg-subtle); stroke-width: 8; stroke-linecap: round; }
+.ma-railway-switch-router .rr-gaps path { fill: none; stroke: color-mix(in oklab, var(--ma-canvas) 60%, var(--ma-surface)); stroke-width: 4.2; stroke-linecap: round; }
+.ma-railway-switch-router .rr-lit { fill: none; stroke: var(--ma-signal); stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0;
+  transition: stroke-dashoffset .9s var(--rr-ease), opacity .3s; }
+.ma-railway-switch-router .rr-lit.is-on { stroke-dashoffset: 0; opacity: 1; }
+.ma-railway-switch-router .rr-stop { fill: var(--ma-fg-muted); }
+.ma-railway-switch-router .rr-plat { font: 500 10px/1 var(--ma-font-mono); letter-spacing: .12em; text-transform: uppercase; fill: var(--ma-fg-subtle); }
+.ma-railway-switch-router .rr-lamp { fill: var(--ma-border-strong); stroke: var(--ma-border); stroke-width: 1; transition: fill .25s; }
+.ma-railway-switch-router .rr-lamp.is-on { fill: var(--ma-signal); stroke: var(--rr-ink); }
+.ma-railway-switch-router .rr-machine { fill: var(--ma-elevated); stroke: var(--ma-border-strong); stroke-width: 1; }
+.ma-railway-switch-router .rr-mlabel { font: 600 9px/1 var(--ma-font-mono); letter-spacing: .1em; fill: var(--ma-fg-muted); }
+.ma-railway-switch-router .rr-blade { fill: var(--ma-signal); stroke: var(--rr-ink); stroke-width: .8; }
+.ma-railway-switch-router .rr-pivot { fill: var(--rr-ink); stroke: var(--ma-signal); stroke-width: 1.2; }
+.ma-railway-switch-router .rr-turnout.is-lock .rr-machine { animation: ma-railway-switch-router-lock .45s var(--rr-ease); }
+@keyframes ma-railway-switch-router-lock { 0% { fill: var(--ma-signal); } 100% { fill: var(--ma-elevated); } }
+.ma-railway-switch-router .rr-body { fill: var(--ma-fg); stroke: var(--ma-canvas); stroke-width: 1.5; }
+.ma-railway-switch-router .is-loco .rr-body { fill: var(--ma-signal); stroke: var(--rr-ink); stroke-width: 1.4; }
+.ma-railway-switch-router .rr-cab { fill: var(--rr-ink); }
+.ma-railway-switch-router .rr-stripe { stroke: var(--rr-ink); stroke-width: 2; stroke-linecap: round; opacity: .7; }
+.ma-railway-switch-router .rr-win { fill: var(--ma-surface); opacity: .85; }
+.ma-railway-switch-router .rr-hit { fill: transparent; stroke: transparent; stroke-width: 44; cursor: pointer; pointer-events: all; }
+.ma-railway-switch-router .rr-hit-pt { stroke-width: 0; }
+
+/* ---------- tabs + panel ---------- */
+.ma-railway-switch-router .rr-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; padding: 5px; border-radius: 999px; border: 1px solid var(--ma-border); background: var(--ma-canvas); }
+.ma-railway-switch-router .rr-tab { appearance: none; border: 0; background: transparent; color: var(--ma-fg-muted); border-radius: 999px; padding: 11px 10px; min-height: 44px; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: 560 14px/1 var(--ma-font-sans); letter-spacing: -.01em;
+  transition: background-color .3s var(--rr-ease), color .2s, transform .14s var(--rr-ease); -webkit-tap-highlight-color: transparent; }
+.ma-railway-switch-router .rr-tab:hover { color: var(--ma-fg); background: color-mix(in oklab, var(--ma-fg) 6%, transparent); }
+.ma-railway-switch-router .rr-tab:active { transform: scale(.965); }
+.ma-railway-switch-router .rr-tab:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 2px; }
+.ma-railway-switch-router .rr-p { font: 600 10px/1 var(--ma-font-mono); letter-spacing: .1em; opacity: .6; }
+.ma-railway-switch-router .rr-tab[aria-selected="true"] { background: var(--ma-signal); color: var(--rr-ink); }
+.ma-railway-switch-router .rr-tab.is-pending { background: transparent; color: var(--ma-fg); box-shadow: inset 0 0 0 1.5px var(--ma-signal); }
+
+.ma-railway-switch-router .rr-panel { margin-top: 14px; border-radius: 16px; outline: none; }
+.ma-railway-switch-router .rr-panel:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 3px; }
+.ma-railway-switch-router .rr-pane { display: grid; grid-template-columns: minmax(0, 210px) minmax(0, 1fr); gap: clamp(14px, 3cqi, 26px); align-items: center; }
+.ma-railway-switch-router .rr-pane[hidden] { display: none; }
+.ma-railway-switch-router .rr-panel.is-in .rr-pane { animation: ma-railway-switch-router-in .46s var(--rr-ease) both; }
+@keyframes ma-railway-switch-router-in { from { opacity: 0; filter: blur(9px); transform: translateY(14px); } }
+.ma-railway-switch-router .rr-photo { display: block; aspect-ratio: 4 / 3; border-radius: 14px; background: var(--ma-elevated) center / cover; border: 1px solid var(--ma-border); }
+.ma-railway-switch-router .rr-kicker { margin: 0 0 6px; font: 500 11px/1 var(--ma-font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-railway-switch-router .rr-lede { margin: 0 0 12px; font-family: var(--ma-font-serif); font-style: italic; font-weight: 500; font-size: clamp(1.05rem, .9rem + .7cqi, 1.35rem); line-height: 1.2; letter-spacing: -.01em; }
+.ma-railway-switch-router .rr-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+.ma-railway-switch-router .rr-rows li { display: flex; align-items: baseline; gap: 8px; font: 500 13px/1.2 var(--ma-font-sans); color: var(--ma-fg-muted); }
+.ma-railway-switch-router .rr-rows li::after { content: ""; order: 1; flex: 1; border-bottom: 1px dotted var(--ma-border-strong); transform: translateY(-3px); }
+.ma-railway-switch-router .rr-rows b { order: 2; font: 500 12px/1 var(--ma-font-mono); letter-spacing: .04em; color: var(--ma-fg); font-variant-numeric: tabular-nums; }
+
+.ma-railway-switch-router .rr-caption { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--ma-border); }
+.ma-railway-switch-router .rr-cap { font: 500 12.5px/1.35 var(--ma-font-sans); color: var(--ma-fg-subtle); }
+.ma-railway-switch-router .rr-cap b { font-weight: 600; color: var(--ma-fg); }
+.ma-railway-switch-router .rr-cap i { font-family: var(--ma-font-serif); font-size: 13.5px; color: var(--ma-fg-muted); }
+.ma-railway-switch-router .rr-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
+
+@container (max-width: 640px) {
+  .ma-railway-switch-router .rr-long { display: none; }
+  .ma-railway-switch-router .rr-tab { font-size: 13px; padding: 10px 4px; gap: 5px; }
+  .ma-railway-switch-router .rr-p { display: none; }
+  .ma-railway-switch-router .rr-pane { grid-template-columns: 1fr; }
+  .ma-railway-switch-router .rr-photo { aspect-ratio: 16 / 7; }
+  .ma-railway-switch-router .rr-yardwrap { margin-left: -6px; margin-right: -6px; }
+  .ma-railway-switch-router .rr-plat { display: none; }
+  .ma-railway-switch-router .rr-lamp { r: 9px; }
+  .ma-railway-switch-router .rr-mlabel { font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ma-railway-switch-router .rr-lit, .ma-railway-switch-router .rr-tab { transition: none; }
+  .ma-railway-switch-router.is-moving .rr-dot, .ma-railway-switch-router .rr-panel.is-in .rr-pane, .ma-railway-switch-router.is-clunk .rr-yard, .ma-railway-switch-router .rr-turnout.is-lock .rr-machine { animation: none; }
+}
+html[data-motion="reduced"] .ma-railway-switch-router .rr-lit { transition: none; }
+html[data-motion="reduced"] .ma-railway-switch-router.is-moving .rr-dot, html[data-motion="reduced"] .ma-railway-switch-router .rr-panel.is-in .rr-pane, html[data-motion="reduced"] .ma-railway-switch-router.is-clunk .rr-yard { animation: none; }

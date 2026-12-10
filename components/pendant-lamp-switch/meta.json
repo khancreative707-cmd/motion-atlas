@@ -1,0 +1,16 @@
+{
+  "id": "pendant-lamp-switch",
+  "title": "Pendant Lamp Switch",
+  "section": "originals",
+  "order": 611,
+  "description": "A light/dark toggle that is a pull-chain pendant lamp. The flex is a verlet rope with a heavy shade at its end, the pull chain a lighter rope pinned to the shade; drag the bead down past the chain's length and the switch clicks, the tug yanks the shade so the whole lamp swings, and the light cone, the pool on the desk and the page's theme all sway and follow it. The filament warms fast and fades slowly, and you can shove the shade to set it swinging.",
+  "tags": ["original", "toggle", "theme", "dark-mode", "lamp", "furniture", "architecture", "verlet", "physics", "drag", "keyboard", "aria"],
+  "heavy": false,
+  "stageHeight": 640,
+  "props": [
+    { "name": "pl:change", "default": "event", "desc": "Fired on `.ma-pendant-lamp-switch` with `detail: { on, theme }` (theme light when the lamp is on) on every click." },
+    { "name": "--pl-t", "default": "0..1", "desc": "Filament brightness written on the host for styling anything with color-mix." }
+  ],
+  "a11y": "A real role=switch button (\"Lamp on, light theme\") toggles with Enter/Space and plays the same pull; the bead and shade are pointer extras. The theme change is announced politely. Reduced motion clicks the lamp on or off at once with no swing or filament fade.",
+  "usage": "Use it as a light/dark switch with character on a portfolio, a reading app, a blog header or a cosy product page. Listen for `pl:change` to set your site theme, or read `--pl-t`. One SVG; the rope loop runs only while the lamp moves (it sleeps when still) and pauses offscreen or in a hidden tab."
+}

@@ -1,0 +1,17 @@
+{
+  "id": "hot-air-balloon-upload",
+  "title": "Balloon Upload",
+  "section": "originals",
+  "order": 529,
+  "description": "Upload progress flown, not filled: altitude is the percentage, and a pilot loop gets the balloon there only by firing the burner in bursts. Envelope air heats while the burner roars (T′ = Q·burn − k·T), buoyancy is proportional to how far it's above neutral, drag is quadratic — so the balloon lags the bytes, surges after a burst and sags in a stall, exactly as a real one would. The basket swings as a pendulum on its ropes when wind shear at each height drags the envelope sideways. Cancel pulls the rip panel: the envelope vents, deflates and settles back to the field.",
+  "tags": ["original", "upload", "progress", "loader", "balloon", "thermal", "buoyancy", "pendulum", "aria"],
+  "heavy": false,
+  "stageHeight": 640,
+  "props": [
+    { "name": "data-speed", "default": "1.4", "desc": "Simulated throughput in MB/s on `[data-hb]` (±40% noise, occasional stalls)." },
+    { "name": "Q / k / κ", "default": "1.25 / 0.42 / 0.9", "desc": "Burner heat rate, envelope cooling and buoyancy gain (normalised)." },
+    { "name": "BURST", "default": "0.4 s on · 0.25 s off min", "desc": "Shortest burner burst and the pause between bursts the pilot loop allows." }
+  ],
+  "a11y": "Choose files is a real file input (label + button); progress is a real <progress> with a text percentage and per-file rows; a polite live region announces start, each 25%, stalls, completion and cancel. Cancel is a button. Reduced motion puts the balloon at the exact progress height with no burner flicker, sway or drift.",
+  "usage": "Use it for uploads, imports, syncs and long single tasks where a little delight earns patience (portfolio uploads, photo backups). Drive it from your real upload with `root.__hb.progress(0..1)` (and `__hb.done()`), or let it simulate; listen for `hb:done` and `hb:cancel`. Pure SVG + transforms; the loop sleeps once the balloon is landed or holding at the top."
+}

@@ -1,0 +1,16 @@
+{
+  "id": "door-chain-lock",
+  "title": "Door Chain Lock",
+  "section": "originals",
+  "order": 608,
+  "description": "A privacy toggle you can feel: profile visibility is a door with a chain on it. The chain is a 16-link verlet rope; with it hooked into the door's slide track, a visitor pushing the door gets exactly a crack before the chain snaps taut and the door jolts to a stop (constraint, rebound, shudder), so they see a sliver of you. Unhook it and the knob drops and swings on its links while the door glides open. Engaging closes the door first, because that is how chains work.",
+  "tags": ["original", "toggle", "switch", "privacy", "settings", "architecture", "verlet", "physics", "drag", "keyboard", "aria"],
+  "heavy": false,
+  "stageHeight": 640,
+  "props": [
+    { "name": "dc:change", "default": "event", "desc": "Fired on `.ma-door-chain-lock` with `detail: { private }` when the chain finishes hooking or unhooking." },
+    { "name": "LINKS", "default": "16", "desc": "Links in the chain; its length sets how wide the crack is." }
+  ],
+  "a11y": "The control is a real role=switch button (\"Chain on, profile private\"); Enter/Space toggles it, and the knob can also be dragged into or out of the track. What visitors can see is spelled out in text beside the door and announced politely on every change. Reduced motion moves the chain and door straight to their end states with no swing or jolt.",
+  "usage": "Use it for visibility and sharing toggles where the in-between matters: private profiles that still show a name, link sharing that shows a preview, \"do not disturb\" with a peek. Swap the room content and listen for `dc:change`. One SVG over a DOM layer; the loop runs only while the chain or door moves and pauses offscreen or in a hidden tab."
+}

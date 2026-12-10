@@ -1,0 +1,17 @@
+{
+  "id": "hammock-cart",
+  "title": "Hammock Cart",
+  "section": "originals",
+  "order": 567,
+  "description": "A shopping cart that is a canvas hammock: added items drop in from their button and the bed sags by their real weight. The bed is a 26-node chain between spreader bars solved with compliant XPBD distance constraints (so it stretches under load) plus a soft bending link; items are discs with mass in kg that collide with the bed segments (contact split by inverse mass, nodes pushed down) and with each other, roll with low friction (angle += Δx/r) and gather in the low point, the heaviest settling deepest. Drag an item out over a post (or press ×) and the bed rebounds; tug the bed and it swings.",
+  "tags": ["original", "cart", "ecommerce", "add-to-cart", "hammock", "textile", "xpbd", "verlet", "canvas", "aria"],
+  "heavy": false,
+  "stageHeight": 660,
+  "props": [
+    { "name": "data-kg / data-r", "default": "per item", "desc": "Each add button's mass (kg) and disc radius; weight is what sags the bed." },
+    { "name": "compliance α", "default": "2.5e-3", "desc": "XPBD compliance of the bed links: larger = stretchier canvas, deeper sag per kg." },
+    { "name": "MAX", "default": "9", "desc": "Items the hammock will take before it says it's full." }
+  ],
+  "a11y": "Add buttons are real buttons; every item is also listed below the hammock as text with a labelled × remove button (focus moves to the next item when one is removed). Each add/remove announces the count, total and weight; Checkout is a real button. Reduced motion: no dropping or swinging, the hammock is solved straight to its loaded shape.",
+  "usage": "Use it as a playful cart or wishlist for physical products where weight means something (homeware, books, groceries, shipping-weight-aware stores). Give each add button data-name, data-price, data-kg and data-r, and read the list in `.hc-items`. ~26 bed nodes and up to 9 items on one canvas at 240 Hz substeps; the loop sleeps when the hammock stops swinging."
+}

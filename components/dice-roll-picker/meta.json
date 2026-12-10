@@ -1,0 +1,17 @@
+{
+  "id": "dice-roll-picker",
+  "title": "Dice Roll Picker",
+  "section": "originals",
+  "order": 644,
+  "description": "A random picker you can throw: six names on a real die in a felt tray. Flick it (or press Roll) and it tumbles as a rigid body — quaternion orientation, impulse contacts at its eight corners with restitution and Coulomb friction, rims to bounce off — until it settles and the face pointing up is the pick. Cocked against the rim? It says so and nudges itself flat. Fair because it's physics, not because a function said so.",
+  "tags": ["original", "random", "picker", "dice", "3d", "rigid-body", "physics", "css-3d", "aria"],
+  "heavy": false,
+  "stageHeight": 620,
+  "props": [
+    { "name": "FACES", "default": "Ana · Kenji · Mo · Ines · Sam · you", "desc": "The six options in script.js, opposite faces paired like a real die (1–6, 2–5, 3–4)." },
+    { "name": "E / MU", "default": "0.34 / 0.5", "desc": "Restitution and friction of the felt. Livelier felt (higher E, lower MU) = longer, bouncier rolls." },
+    { "name": "G", "default": "34 (die widths / s²)", "desc": "Gravity in die units; higher reads heavier and settles faster." }
+  ],
+  "a11y": "Roll is a button (Enter/Space; R anywhere on the card); the tray is also a button. The result is announced politely (\"Rolled 4: Ines presents\") and kept in a list of recent picks. Reduced motion skips the tumble: the die turns straight to the result face.",
+  "usage": "Use for any fair-feeling random choice: who presents, which bug to fix first, a lunch spot, a raffle tie-break. Edit FACES in script.js; `dr:result` fires with { index, label }, `root.__dr.roll()` throws from code. Pure CSS 3D cube (no WebGL) driven by a 1/600 s rigid-body solver; the loop stops when the die sleeps and pauses offscreen."
+}

@@ -1,0 +1,16 @@
+{
+  "id": "awning-crank",
+  "title": "Awning Crank",
+  "section": "originals",
+  "order": 609,
+  "description": "An expanding panel you wind out like a shop awning. The crank is a flywheel with friction that drives the fabric through a worm gear: four turns for full extension, self-locking so the awning never back-drives and stays exactly where you stop, with a hard clunk at both ends. The striped fabric unrolls from its cassette in 3D, its scalloped valance swings on a damped pendulum driven by the front bar's acceleration, and the shade it casts is the panel: the details underneath appear as the shadow grows.",
+  "tags": ["original", "expand", "disclosure", "panel", "architecture", "3d", "physics", "drag", "keyboard", "aria"],
+  "heavy": false,
+  "stageHeight": 680,
+  "props": [
+    { "name": "aw:change", "default": "event", "desc": "Fired on `.ma-awning-crank` with `detail: { extension }` (0–1) when the crank stops." },
+    { "name": "TURNS", "default": "4", "desc": "Crank turns for full extension (worm-gear ratio)." }
+  ],
+  "a11y": "The crank is a role=slider (0–100 % extended): Arrow keys wind a quarter turn, Page Up/Down a full turn, Home/End wind all the way in or out; the Open/Close button winds it fully. Content under the awning is a region that is hidden from assistive tech until the awning is mostly out. The resting extension is announced politely. Reduced motion jumps the awning to each position with no swing.",
+  "usage": "Use it for an expandable section that should feel like effort well spent: terrace or opening hours, extra details on a listing, an \"about\" drawer, advanced settings. Put your content in .aw-under and listen for `aw:change`. Pure DOM + CSS 3D; the loop runs only while the crank, fabric or valance move and pauses offscreen or in a hidden tab."
+}

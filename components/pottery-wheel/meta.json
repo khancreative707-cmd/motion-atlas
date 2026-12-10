@@ -1,0 +1,17 @@
+{
+  "id": "pottery-wheel",
+  "title": "Pottery Wheel",
+  "section": "originals",
+  "order": 486,
+  "description": "A weekly budget thrown on a pottery wheel, where the total is conserved because clay is. The pot is a stack of slices, Monday at the wheel head; each holds volume πr²·dh and a day's hours are its slices' share of the total. A finger only shapes clay that turns under it: slices in its Gaussian footprint move toward the finger at a rate ∝ ω, and the volume they give up rises into the neighbouring days (mostly upward, as squeezed clay does). The wheel is a flywheel the motor kicks up and bearing drag and your hand slow down, spinning slowly evens sharp steps, and throwing rings and wet specks ride round the surface.",
+  "tags": ["original", "budget", "allocation", "input", "chart", "pottery", "kitchen", "craft", "conservation", "canvas", "aria"],
+  "heavy": false,
+  "stageHeight": 640,
+  "props": [
+    { "name": "DAYS / TOTAL", "default": "7 days / 40 h", "desc": "Buckets stacked up the pot and the conserved total they share." },
+    { "name": "START", "default": "6,6,6,6,6,5,5", "desc": "Initial hours per bucket (the pot's starting profile)." },
+    { "name": "host.potteryWheel", "default": "{ hours, select }", "desc": "Read the current allocation (array of hours) or select a bucket." }
+  ],
+  "a11y": "The clay is a role=slider describing the selected day's hours: ↑ ↓ choose a day, ← presses it in, → pulls it out (the wheel spins briefly and the hours move to the neighbours); the DOM list mirrors every day with its hours and the conserved total; a polite live region reads the whole week whenever the wheel stops. Reduced motion shapes the clay directly with no spinning.",
+  "usage": "Use it wherever a fixed total is split across ordered buckets and moving some into one must take it from the others: weekly focus or training hours, a sprint's points across days, a budget across months, a playlist's energy curve. Read host.potteryWheel.hours() after the wheel stops (or on the live region). The loop runs only while the wheel turns and pauses offscreen or in hidden tabs; canvas DPR is capped at 1.5."
+}

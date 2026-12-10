@@ -1,0 +1,17 @@
+{
+  "id": "sailboat-trim",
+  "title": "Sail Trim Tuner",
+  "section": "originals",
+  "order": 528,
+  "description": "A sweet-spot setting tuned like a mainsail: the slider is the sheet, and the boom can only go as far out as the sheet lets it — the wind pushes it there (a one-sided rope constraint with a snatch when it goes taut). Angle of attack decides everything: under-trimmed, the luff ripples as a travelling wave and the windward telltale lifts; over-trimmed, the flow stalls and the leeward telltale spins; in between the sail fills to a smooth camber (a 12-node tensioned membrane loaded by lift), the telltales stream, the boat heels and accelerates. The wind shifts on its own (OU noise), so the right setting keeps moving — that's the point.",
+  "tags": ["original", "slider", "settings", "tuning", "sail", "membrane", "aerodynamics", "aria"],
+  "heavy": false,
+  "stageHeight": 640,
+  "props": [
+    { "name": "data-sheet", "default": "0.34", "desc": "Initial sheet (0 = hauled tight, 1 = fully eased) on `[data-st]`." },
+    { "name": "SWEET", "default": "12–24°", "desc": "Angle-of-attack band where the sail draws; below luffs, above stalls." },
+    { "name": "SHIFT σ / IDLE", "default": "7° / 9 s", "desc": "Wind-shift noise and how long after the last touch the wind settles and the loop sleeps." }
+  ],
+  "a11y": "The sheet is a native-feeling role=slider (←/→ ease and trim, PageUp/PageDown in big steps, Home/End hauled/eased) with a value text that says the setting and how the sail is drawing ('3 a week · drawing well'); the boom can be dragged too. A polite live region announces changes between luffing, drawing and stalled. Reduced motion drops flutter, telltale motion and wind shifts: the sail shows its steady shape for the current trim.",
+  "usage": "Use it for any setting with a moving sweet spot where both too little and too much are bad: notification cadence, compression/quality, ad frequency, AI creativity/temperature, difficulty. Map your value to `data-sheet` and listen for `st:trim` (detail.sheet, detail.state); feed a real signal into the 'wind' with `root.__st.wind(deg)`. One SVG; the loop sleeps when the sail and boat have settled and the wind has calmed."
+}

@@ -1,0 +1,17 @@
+{
+  "id": "knit-progress",
+  "title": "Knit Progress",
+  "section": "originals",
+  "order": 562,
+  "description": "Progress knitted onto a stockinette swatch, stitch by stitch, back and forth. The fabric is a verlet net of loops: the newest row lives on the needle, and knitting a stitch slides the old loop it was pulled through off the needle, so that loop drops one stitch-height with a bounce — every row settles stitch by stitch and the swatch lengthens and swings as it grows. The working needle chases each stitch on a spring with a wrap loop, every V springs open, and the yarn is a verlet rope to a ball that only pays out past its static friction, spinning by exactly the yarn it gives. 'Frog it' rips it back out.",
+  "tags": ["original", "progress", "loader", "export", "knit", "textile", "verlet", "canvas", "aria"],
+  "heavy": false,
+  "stageHeight": 600,
+  "props": [
+    { "name": "COLS × ROWS", "default": "12 × 10", "desc": "Stitches per row and rows; one stitch is 1/120 of the job." },
+    { "name": "kp:progress", "default": "event", "desc": "Drive it from real work: root.dispatchEvent(new CustomEvent('kp:progress', { detail: 0.42 })). The knitter catches up a stitch at a time, faster when behind." },
+    { "name": "STRIPE_ROWS", "default": "[5]", "desc": "Rows knitted in lime yarn (a halfway marker)." }
+  ],
+  "a11y": "A visually hidden role=progressbar carries aria-valuenow and 'row n of 10' text; 25/50/75/100% are announced politely. Start/Pause and Frog it are real buttons. Reduced motion: stitches still appear one by one but the fabric hangs at rest with no swing, bounce or spring-open.",
+  "usage": "Use it for exports, renders, uploads or onboarding progress where a calm, crafted wait helps: dispatch `kp:progress` with 0–1 as your job reports, or let the demo's simulated export run. The big percentage and the hidden progressbar stay in sync with the stitches actually knitted, not the raw value. Tug the swatch or roll the ball to play while waiting. ~150 fabric nodes + a 19-point yarn on one canvas; the loop sleeps when nothing is knitting or swinging."
+}

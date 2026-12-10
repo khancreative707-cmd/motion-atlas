@@ -1,0 +1,16 @@
+{
+  "id": "revolving-door-carousel",
+  "title": "Revolving Door Carousel",
+  "section": "originals",
+  "order": 601,
+  "description": "A carousel seen from above as a four-wing revolving door. Each compartment carries a picture; push a wing and the drum turns with real angular momentum: a lever-arm torque (pushing near the post barely moves it), bearing friction, a speed-governor brake that bites quadratically, and a magnetic positioner (τ = −k·sin 4Δ) that parks the wings in an X so exactly one compartment faces you. Arrow keys get the door motor's underdamped quarter-turn assist.",
+  "tags": ["original", "carousel", "gallery", "architecture", "rotation", "momentum", "physics", "drag", "keyboard", "aria"],
+  "heavy": false,
+  "stageHeight": 640,
+  "props": [
+    { "name": "rd:change", "default": "event", "desc": "Fired on `.ma-revolving-door-carousel` with `detail: { index, id, title }` when a compartment parks facing you." },
+    { "name": "WAYS", "default": "4 compartments", "desc": "Title, line, meta and photo for each compartment of the drum." }
+  ],
+  "a11y": "The drum is a focusable group with aria-roledescription \"carousel\"; Arrow Left/Right (and the round previous/next buttons) give a quarter turn each, and the compartment now facing you is announced politely with its title. Reduced motion turns the door straight to the new position with a short fade, no coasting.",
+  "usage": "Use it for a handful of featured entries that share one doorway: venue areas, collections, plan tiers, onboarding paths (\"four ways in\"). Edit WAYS and listen for `rd:change`. One SVG group rotated per frame; the loop runs only while the door turns and pauses offscreen or in a hidden tab."
+}

@@ -1,0 +1,17 @@
+{
+  "id": "whisk-loader",
+  "title": "Whisk Loader",
+  "section": "originals",
+  "order": 484,
+  "description": "An import whose progress bar is how smooth the batter is. Cocoa in cream is a concentration field advected semi-Lagrangian through the whisk's flow (a Gaussian drag of its velocity plus a Rankine vortex from the spinning wires) and a bowl-wide swirl it spins up by torque and viscosity slows, tapered to no-slip at the rim. Smoothness is measured, 1 − √(var/var₀), and a controller works the whisk harder whenever it lags the real progress; each finished batch is a flour lump the wires crush. Grab the whisk to stir and the swirl coasts down when you stop.",
+  "tags": ["original", "loader", "progress", "import", "whisk", "kitchen", "fluid", "advection", "canvas", "aria"],
+  "heavy": false,
+  "stageHeight": 580,
+  "props": [
+    { "name": "BATCHES / ROWS", "default": "24 / 2400", "desc": "Lumps of flour = batches still to fold; each crushed lump is ROWS/BATCHES rows." },
+    { "name": "G", "default": "64", "desc": "Batter grid resolution (G² cells); 48 is plenty on very slow phones." },
+    { "name": "host.whisk", "default": "{ start, progress(p), smooth }", "desc": "Drive progress from your real import with progress(0..1); read measured smoothness." }
+  ],
+  "a11y": "A real role=progressbar carries the import percentage; Start/Pause is a button; the bowl is focusable (← → stir, Enter/Space starts or pauses) and described by a polite live region announcing start, each quarter, pauses and the finish. Reduced motion skips all swirling: twice a second the batter simply evens toward its mean in step with progress and lumps disappear.",
+  "usage": "Use it for imports, syncs, migrations or any batch job where 'getting smoother' reads better than a bar: feed real progress with host.whisk.progress(p) and the whisk works to keep the batter's measured smoothness in step. The loop runs only while the whisk or swirl moves and pauses offscreen or in hidden tabs; the field is 64² (≈4k cells) for A20-class phones, and canvas DPR is capped at 1.5."
+}

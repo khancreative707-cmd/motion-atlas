@@ -1,0 +1,55 @@
+.ma-seatbelt-buckle-consent { --sc-ease: cubic-bezier(.23, 1, .32, 1); --sc-ink: #171714; container-type: inline-size; position: relative; min-height: 560px; height: 100%;
+  display: grid; place-items: center; padding: 58px clamp(12px, 4cqi, 48px) 36px; box-sizing: border-box; color: var(--ma-fg); font-family: var(--ma-font-sans); }
+.ma-seatbelt-buckle-consent *, .ma-seatbelt-buckle-consent *::before, .ma-seatbelt-buckle-consent *::after { box-sizing: border-box; }
+.ma-seatbelt-buckle-consent .sc-card { position: relative; width: min(100%, 860px); padding: clamp(16px, 3.4cqi, 36px); border-radius: 24px; border: 1px solid var(--ma-border); background: var(--ma-surface); box-shadow: var(--ma-highlight), var(--ma-shadow-lg); }
+.ma-seatbelt-buckle-consent .sc-eyebrow { margin: 0 0 10px; font: 500 11px/1 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-seatbelt-buckle-consent .sc-title { margin: 0; font-family: var(--ma-font-serif); font-weight: 560; font-variation-settings: 'opsz' 144; font-size: clamp(2rem, 1.2rem + 3.2cqi, 3.2rem); line-height: .95; letter-spacing: -.04em; }
+.ma-seatbelt-buckle-consent .sc-title em { font-style: italic; font-weight: 440; color: var(--ma-fg-muted); }
+.ma-seatbelt-buckle-consent .sc-sub { margin: 12px 0 0; font: 400 14px/1.5 var(--ma-font-sans); color: var(--ma-fg-muted); }
+.ma-seatbelt-buckle-consent .sc-sub a { color: var(--ma-fg); text-decoration-color: var(--ma-signal); text-underline-offset: 3px; }
+.ma-seatbelt-buckle-consent .sc-rig { margin: clamp(14px, 3cqi, 24px) 0 12px; border-radius: 18px; border: 1px solid var(--ma-border); background: color-mix(in oklab, var(--ma-canvas) 70%, var(--ma-surface)); outline: none; }
+.ma-seatbelt-buckle-consent .sc-rig:focus-visible { box-shadow: none; }
+.ma-seatbelt-buckle-consent.is-kbd .sc-rig:focus-visible { box-shadow: 0 0 0 2px var(--ma-border-focus); }
+.ma-seatbelt-buckle-consent.is-lock .sc-rig { animation: ma-seatbelt-buckle-consent-jolt .25s var(--sc-ease); }
+.ma-seatbelt-buckle-consent.is-click .sc-buckle { animation: ma-seatbelt-buckle-consent-click .3s var(--sc-ease); }
+@keyframes ma-seatbelt-buckle-consent-jolt { 30% { transform: translateX(-2px); } }
+@keyframes ma-seatbelt-buckle-consent-click { 30% { transform: translateX(2px); } }
+.ma-seatbelt-buckle-consent .sc-svg { display: block; width: 100%; height: auto; touch-action: none; user-select: none; -webkit-user-select: none; }
+.ma-seatbelt-buckle-consent .sc-retractor { fill: #22221f; stroke: #3a3934; }
+.ma-seatbelt-buckle-consent .sc-spool { fill: #2c2c27; stroke: #4a4943; stroke-width: 1.5; }
+.ma-seatbelt-buckle-consent .sc-spool-mark { stroke: #8d8a80; stroke-width: 3; stroke-linecap: round; }
+.ma-seatbelt-buckle-consent .sc-slotguide { fill: #4a4943; }
+.ma-seatbelt-buckle-consent .sc-strap { fill: none; stroke: #33322d; stroke-width: 26; stroke-linecap: butt; }
+.ma-seatbelt-buckle-consent .sc-stitch { fill: none; stroke: oklch(1 0 0 / .12); stroke-width: 18; stroke-dasharray: 1 3; }
+.ma-seatbelt-buckle-consent .sc-buckle-body { fill: #22221f; stroke: #3a3934; filter: drop-shadow(0 10px 12px oklch(0 0 0 / .3)); }
+.ma-seatbelt-buckle-consent .sc-mouth { fill: #0d0d0c; }
+.ma-seatbelt-buckle-consent .sc-red { fill: #d8402e; stroke: var(--sc-ink); }
+.ma-seatbelt-buckle-consent .sc-relbtn { cursor: pointer; }
+.ma-seatbelt-buckle-consent .sc-relbtn:active .sc-red { transform: translateX(2px); }
+.ma-seatbelt-buckle-consent .sc-press { font: 700 10px/1 var(--ma-font-mono); letter-spacing: .16em; fill: #fff; pointer-events: none; }
+.ma-seatbelt-buckle-consent .sc-lamp { fill: #3a3934; } .ma-seatbelt-buckle-consent .sc-lamp.is-on { fill: var(--ma-signal); }
+.ma-seatbelt-buckle-consent .sc-anchor { stroke: #33322d; stroke-width: 22; }
+.ma-seatbelt-buckle-consent .sc-plate { cursor: grab; }
+.ma-seatbelt-buckle-consent.is-drag .sc-plate { cursor: grabbing; }
+.ma-seatbelt-buckle-consent .sc-metal { fill: #c9c6bb; stroke: var(--sc-ink); stroke-width: 1.2; }
+.ma-seatbelt-buckle-consent .sc-hole { fill: #33322d; }
+.ma-seatbelt-buckle-consent .sc-window { fill: #6f6d64; }
+.ma-seatbelt-buckle-consent .sc-grip { stroke: var(--ma-signal); stroke-width: 2.5; stroke-linecap: round; }
+.ma-seatbelt-buckle-consent .sc-hit { fill: transparent; }
+.ma-seatbelt-buckle-consent .sc-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.ma-seatbelt-buckle-consent .sc-state { margin: 0; display: flex; align-items: center; gap: 9px; font: 500 12px/1 var(--ma-font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ma-fg-muted); }
+.ma-seatbelt-buckle-consent .sc-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ma-border-strong); transition: background-color .25s; }
+.ma-seatbelt-buckle-consent.is-on .sc-dot { background: var(--ma-signal); box-shadow: 0 0 0 3px color-mix(in oklab, var(--ma-signal) 25%, transparent); }
+.ma-seatbelt-buckle-consent.is-on .sc-state { color: var(--ma-fg); }
+.ma-seatbelt-buckle-consent .sc-release { appearance: none; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--ma-border-strong); background: transparent; color: var(--ma-fg); cursor: pointer; font: 560 13.5px/1 var(--ma-font-sans); transition: transform .14s var(--sc-ease); }
+.ma-seatbelt-buckle-consent .sc-release:active { transform: scale(.965); }
+.ma-seatbelt-buckle-consent .sc-release:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 2px; }
+.ma-seatbelt-buckle-consent .sc-hint { margin-left: auto; }
+.ma-seatbelt-buckle-consent .sc-caption { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--ma-border); }
+.ma-seatbelt-buckle-consent .sc-cap { font: 500 12.5px/1.35 var(--ma-font-sans); color: var(--ma-fg-subtle); }
+.ma-seatbelt-buckle-consent .sc-cap b { font-weight: 600; color: var(--ma-fg); }
+.ma-seatbelt-buckle-consent .sc-cap i { font-family: var(--ma-font-serif); font-size: 13.5px; color: var(--ma-fg-muted); }
+.ma-seatbelt-buckle-consent .sc-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
+@container (max-width: 640px) { .ma-seatbelt-buckle-consent .sc-long { display: none; } .ma-seatbelt-buckle-consent .sc-hint { margin-left: 0; width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .ma-seatbelt-buckle-consent.is-lock .sc-rig, .ma-seatbelt-buckle-consent.is-click .sc-buckle { animation: none; } .ma-seatbelt-buckle-consent .sc-dot, .ma-seatbelt-buckle-consent .sc-release { transition: none; } }
+html[data-motion="reduced"] .ma-seatbelt-buckle-consent.is-lock .sc-rig, html[data-motion="reduced"] .ma-seatbelt-buckle-consent.is-click .sc-buckle { animation: none; }

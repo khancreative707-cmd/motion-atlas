@@ -1,0 +1,59 @@
+.ma-patch-cable-router { --pc-ease: cubic-bezier(.23, 1, .32, 1); --pc-ink: #171714; container-type: inline-size; position: relative; min-height: 640px; height: 100%;
+  display: grid; place-items: center; padding: 58px clamp(10px, 4cqi, 44px) 34px; box-sizing: border-box; color: var(--ma-fg); font-family: var(--ma-font-sans); }
+.ma-patch-cable-router *, .ma-patch-cable-router *::before, .ma-patch-cable-router *::after { box-sizing: border-box; }
+.ma-patch-cable-router .pc-card { position: relative; min-width: 0; width: min(100%, 980px); display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(18px, 3.6cqi, 40px); align-items: center;
+  padding: clamp(14px, 3.2cqi, 32px); border-radius: 24px; border: 1px solid var(--ma-border); background: var(--ma-surface); box-shadow: var(--ma-highlight), var(--ma-shadow-lg); }
+.ma-patch-cable-router .pc-eyebrow { margin: 0 0 12px; font: 500 11px/1 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-patch-cable-router .pc-title { margin: 0; font-family: var(--ma-font-serif); font-weight: 560; font-variation-settings: 'opsz' 144; font-size: clamp(2.2rem, 1.2rem + 3.6cqi, 3.7rem); line-height: .94; letter-spacing: -.04em; }
+.ma-patch-cable-router .pc-title em { font-style: italic; font-weight: 450; }
+.ma-patch-cable-router .pc-lede { margin: 12px 0 0; max-width: 34ch; font: 400 14px/1.5 var(--ma-font-sans); color: var(--ma-fg-muted); }
+.ma-patch-cable-router .pc-routes { list-style: none; margin: 16px 0 0; padding: 0; border-top: 1px solid var(--ma-border); min-height: 40px; }
+.ma-patch-cable-router .pc-routes li { display: flex; align-items: baseline; gap: 9px; padding: 9px 0; border-bottom: 1px solid var(--ma-border); font: 500 13.5px/1.2 var(--ma-font-sans); color: var(--ma-fg); animation: ma-patch-cable-router-in .4s var(--pc-ease); }
+.ma-patch-cable-router .pc-routes li.is-empty { color: var(--ma-fg-subtle); font-style: italic; font-family: var(--ma-font-serif); animation: none; }
+.ma-patch-cable-router .pc-routes i { width: 10px; height: 4px; border-radius: 2px; flex: none; transform: translateY(-2px); }
+.ma-patch-cable-router .pc-routes .pc-lead { flex: 1; border-bottom: 1px dotted var(--ma-border-strong); transform: translateY(-3px); }
+.ma-patch-cable-router .pc-routes .pc-to { font: 500 10.5px/1 var(--ma-font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ma-fg-muted); }
+@keyframes ma-patch-cable-router-in { from { opacity: 0; filter: blur(6px); transform: translateY(8px); } }
+.ma-patch-cable-router .pc-row { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+.ma-patch-cable-router .pc-test { appearance: none; border: 0; border-radius: 999px; padding: 11px 16px; background: var(--ma-signal); color: var(--pc-ink); cursor: pointer; font: 600 11px/1 var(--ma-font-mono); letter-spacing: .08em; text-transform: uppercase;
+  box-shadow: 0 8px 18px -10px oklch(0 0 0 / .6), inset 0 1px 0 oklch(1 0 0 / .5); transition: transform .14s var(--pc-ease); }
+.ma-patch-cable-router .pc-test:active, .ma-patch-cable-router .pc-clear:active { transform: scale(.965); }
+.ma-patch-cable-router .pc-clear { appearance: none; border: 1px solid var(--ma-border-strong); background: transparent; color: var(--ma-fg-muted); border-radius: 999px; padding: 8px 12px; font: 500 10.5px/1 var(--ma-font-mono); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; transition: transform .14s var(--pc-ease), color .2s; }
+.ma-patch-cable-router .pc-clear:hover { color: var(--ma-fg); }
+.ma-patch-cable-router button:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 2px; }
+.ma-patch-cable-router .pc-caption { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--ma-border); }
+.ma-patch-cable-router .pc-capt { font: 500 12.5px/1.3 var(--ma-font-sans); color: var(--ma-fg-subtle); }
+.ma-patch-cable-router .pc-capt b { font-weight: 600; color: var(--ma-fg); }
+.ma-patch-cable-router .pc-capt i { font-family: var(--ma-font-serif); font-size: 13.5px; color: var(--ma-fg-muted); }
+
+.ma-patch-cable-router .pc-bay { position: relative; aspect-ratio: 600 / 470; border-radius: 18px; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none;
+  background: linear-gradient(180deg, #2b2a26, #1a1a17); box-shadow: inset 0 1px 0 oklch(1 0 0 / .08), inset 0 0 0 1px oklch(0 0 0 / .5), 0 30px 50px -30px oklch(0 0 0 / .85); }
+.ma-patch-cable-router .pc-bay::before { content: ""; position: absolute; inset: 10px; border-radius: 12px; border: 1px solid oklch(1 0 0 / .05); pointer-events: none; }
+.ma-patch-cable-router .pc-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; z-index: 2; }
+.ma-patch-cable-router .pc-col-label { position: absolute; top: 5%; font: 600 9px/1 var(--ma-font-mono); letter-spacing: .16em; text-transform: uppercase; color: #6f6d64; }
+.ma-patch-cable-router .pc-col-label.is-src { left: 6%; } .ma-patch-cable-router .pc-col-label.is-dst { right: 6%; }
+.ma-patch-cable-router .pc-jacks { position: absolute; inset: 0; z-index: 1; }
+.ma-patch-cable-router .pc-jack { appearance: none; position: absolute; transform: translate(-50%, -50%); width: 34px; height: 34px; padding: 0; border: 0; border-radius: 50%; cursor: grab; touch-action: none; -webkit-tap-highlight-color: transparent;
+  background: radial-gradient(circle, #050505 0 30%, #77756c 32% 44%, #c9c6bb 46% 56%, #4a4943 60% 100%); box-shadow: 0 2px 4px oklch(0 0 0 / .6), inset 0 1px 0 oklch(1 0 0 / .3); }
+.ma-patch-cable-router .pc-jack:focus-visible { outline: 2px solid #d0ff41; outline-offset: 3px; }
+.ma-patch-cable-router .pc-jack.is-armed { box-shadow: 0 0 0 3px #d0ff41, 0 2px 4px oklch(0 0 0 / .6); }
+.ma-patch-cable-router .pc-jack.is-target { box-shadow: 0 0 0 3px oklch(0.93 0.2 125 / .5), 0 0 18px oklch(0.93 0.2 125 / .45); }
+.ma-patch-cable-router .pc-jack-label { position: absolute; transform: translateY(-50%); pointer-events: none; display: flex; flex-direction: column; gap: 3px; white-space: nowrap; }
+.ma-patch-cable-router .pc-jack-label b { font: 600 12px/1 var(--ma-font-sans); color: #f2f1ea; }
+.ma-patch-cable-router .pc-jack-label small { font: 500 8.5px/1 var(--ma-font-mono); letter-spacing: .1em; text-transform: uppercase; color: #8a877b; }
+.ma-patch-cable-router .pc-jack-label.is-src { text-align: left; } .ma-patch-cable-router .pc-jack-label.is-dst { text-align: right; align-items: flex-end; }
+.ma-patch-cable-router .pc-led { position: absolute; width: 6px; height: 6px; border-radius: 50%; transform: translate(-50%, -50%); background: #34342e; pointer-events: none; transition: background-color .2s, box-shadow .2s; }
+.ma-patch-cable-router .pc-led.is-on { background: #3dd97c; box-shadow: 0 0 6px #3dd97c; }
+.ma-patch-cable-router .pc-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; }
+@container (max-width: 720px) {
+  .ma-patch-cable-router .pc-card { grid-template-columns: 1fr; }
+  .ma-patch-cable-router .pc-bay { order: -1; }
+  .ma-patch-cable-router .pc-long, .ma-patch-cable-router .pc-lede { display: none; }
+  .ma-patch-cable-router .pc-jack { width: 26px; height: 26px; }
+  .ma-patch-cable-router .pc-col-label { font-size: 7.5px; letter-spacing: .1em; }
+  .ma-patch-cable-router .pc-bay { aspect-ratio: 600 / 520; }
+  .ma-patch-cable-router .pc-jack-label small { display: none; }
+  .ma-patch-cable-router .pc-jack-label b { font-size: 10.5px; }
+}
+@media (prefers-reduced-motion: reduce) { .ma-patch-cable-router .pc-routes li { animation: none; } }
+html[data-motion="reduced"] .ma-patch-cable-router .pc-routes li { animation: none; }

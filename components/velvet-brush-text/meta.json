@@ -1,0 +1,17 @@
+{
+  "id": "velvet-brush-text",
+  "title": "Velvet Brush Text",
+  "section": "originals",
+  "order": 564,
+  "description": "A gift code pressed into velvet, revealed by brushing against the nap. Velvet changes shade with the way its pile leans, so every 4 px cell holds a fibre tilt and a set direction: your stroke drags the fibres along (harder when faster), each is a damped rotational spring back to its set so they spring and shimmer as they settle, and anything bent past the yield point takes a new set — which is why a finger stroke stays written. The letters were crushed when the code was pressed, so their pile is fixed lying down like the untouched panel: brush it all up and only the letters can't turn over.",
+  "tags": ["original", "reveal", "scratch-card", "gift-card", "velvet", "textile", "vector-field", "canvas", "aria"],
+  "heavy": false,
+  "stageHeight": 600,
+  "props": [
+    { "name": "CODE", "default": "ATLAS·40", "desc": "The text pressed into the pile (rendered as a soft mask at cell resolution)." },
+    { "name": "data-tone", "default": "lime", "desc": "Velvet colour on the root: lime or ink." },
+    { "name": "CELL", "default": "4", "desc": "Fibre-cell size in px; larger is cheaper on old phones." }
+  ],
+  "a11y": "The panel is described for screen readers; 'Brush it up' does the reveal with an invisible clothes brush (no gesture needed) and 'Smooth' hides it again. The code appears in real text below with a Copy button once revealed, and the reveal is announced politely. Reduced motion: no springback shimmer, strokes simply set the pile.",
+  "usage": "Use it as a tactile reveal for gift cards, promo codes, invite codes or spoilers — a scratch card that doesn't destroy anything (Smooth puts it back). Set CODE in script.js and read the revealed code from `[data-vb-code]`. The field is a few thousand cells simulated at 60 Hz and drawn as one small ImageData scaled up with a fibre texture; it sleeps as soon as the pile stops moving."
+}

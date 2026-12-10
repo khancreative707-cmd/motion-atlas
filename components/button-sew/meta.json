@@ -1,0 +1,17 @@
+{
+  "id": "button-sew",
+  "title": "Button Sew",
+  "section": "originals",
+  "order": 565,
+  "description": "Hold-to-confirm by sewing a horn button on with two crossed stitches. Holding drives the needle: each pass it rises out of one hole, arcs over and dives into the diagonal one, trailing a verlet thread that is inextensible only when taut (so it loops and sags), and each pass is laid as a stitch that snaps from sag to taut on an under-damped spring. The button floats loose (height + two-axis tilt springs), every taut stitch seats it a little more and every piercing knocks it. Let go early and the work pulls out — stitches pop from the last one back and the button falls loose again. Six stitches and a knot = confirmed.",
+  "tags": ["original", "confirm", "hold-to-confirm", "checkout", "button", "sewing", "textile", "verlet", "canvas", "aria"],
+  "heavy": false,
+  "stageHeight": 600,
+  "props": [
+    { "name": "PASSES", "default": "6", "desc": "Stitches needed (3 per diagonal); with PASS_T it sets how long the hold is." },
+    { "name": "PASS_T", "default": "0.62", "desc": "Seconds per needle pass while holding (≈4.3 s to confirm)." },
+    { "name": "bs:confirm", "default": "event", "desc": "Fired on the root when the knot is tied." }
+  ],
+  "a11y": "The cloth is a real button described as 'press and hold to confirm'; Space/Enter held does the same as a held pointer, releasing (or blurring the tab) pulls the stitches out. Stitch count, let-go and the confirmation are announced politely; Unpick resets and returns focus. Reduced motion: no thread sag, wobble or popping — stitches simply appear and vanish with the hold.",
+  "usage": "Use it for commitments that deserve a deliberate beat: confirming a tailored or custom order, signing up to a plan, accepting terms, publishing. Listen for `bs:confirm` on the root, put your order summary in `.bs-rows`, and tune PASSES/PASS_T for how long the hold should be. One canvas; the loop sleeps when the needle is parked and the button has settled."
+}

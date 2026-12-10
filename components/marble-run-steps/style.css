@@ -1,0 +1,45 @@
+.ma-marble-run-steps { --mr-ease: cubic-bezier(.23, 1, .32, 1); --mr-ink: #171714; container-type: inline-size; position: relative; min-height: 640px; height: 100%;
+  display: grid; place-items: center; padding: 58px clamp(12px, 4cqi, 48px) 36px; box-sizing: border-box; color: var(--ma-fg); font-family: var(--ma-font-sans); }
+.ma-marble-run-steps *, .ma-marble-run-steps *::before, .ma-marble-run-steps *::after { box-sizing: border-box; }
+.ma-marble-run-steps .mr-card { position: relative; width: min(100%, 900px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: clamp(20px, 4.5cqi, 52px); align-items: center;
+  padding: clamp(16px, 3.6cqi, 36px); border-radius: 24px; border: 1px solid var(--ma-border); background: var(--ma-surface); box-shadow: var(--ma-highlight), var(--ma-shadow-lg); }
+.ma-marble-run-steps .mr-eyebrow { margin: 0 0 12px; font: 500 11px/1 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-marble-run-steps .mr-title { margin: 0; font-family: var(--ma-font-serif); font-weight: 560; font-variation-settings: 'opsz' 144; font-size: clamp(2.1rem, 1.1rem + 3.4cqi, 3.2rem); line-height: .95; letter-spacing: -.035em; text-wrap: balance; }
+.ma-marble-run-steps .mr-title em { font-style: italic; font-weight: 440; color: var(--ma-fg-muted); }
+.ma-marble-run-steps .mr-meter { position: relative; height: 4px; margin: 26px 0 14px; border-radius: 4px; background: color-mix(in oklab, var(--ma-fg) 10%, transparent); overflow: hidden; }
+.ma-marble-run-steps .mr-meter span { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--ma-signal); border-radius: 4px; transition: width .6s var(--mr-ease); }
+.ma-marble-run-steps .mr-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; counter-reset: mr; }
+.ma-marble-run-steps .mr-step label { display: grid; grid-template-columns: auto auto 1fr auto; gap: 12px; align-items: center; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--ma-border); background: var(--ma-elevated); cursor: pointer;
+  font: 500 14px/1.2 var(--ma-font-sans); transition: border-color .3s var(--mr-ease), opacity .3s; -webkit-tap-highlight-color: transparent; }
+.ma-marble-run-steps .mr-step input { appearance: none; -webkit-appearance: none; margin: 0; width: 20px; height: 20px; border-radius: 6px; border: 1.5px solid var(--ma-fg-subtle); display: grid; place-items: center; cursor: pointer; transition: background-color .2s, border-color .2s; }
+.ma-marble-run-steps .mr-step input::after { content: ""; width: 9px; height: 5px; border-left: 2px solid var(--mr-ink); border-bottom: 2px solid var(--mr-ink); transform: translateY(-1px) rotate(-45deg) scale(0); transition: transform .25s var(--mr-ease); }
+.ma-marble-run-steps .mr-step input:checked { background: var(--ma-signal); border-color: var(--ma-signal); }
+.ma-marble-run-steps .mr-step input:checked::after { transform: translateY(-1px) rotate(-45deg) scale(1); }
+.ma-marble-run-steps .mr-step input:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 2px; }
+.ma-marble-run-steps .mr-num { font: 500 10.5px/1 var(--ma-font-mono); letter-spacing: .08em; color: var(--ma-fg-subtle); }
+.ma-marble-run-steps .mr-step small { font: 500 10px/1 var(--ma-font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ma-fg-subtle); white-space: nowrap; }
+.ma-marble-run-steps .mr-step.is-here label { border-color: color-mix(in oklab, var(--ma-signal) 65%, var(--ma-border)); }
+.ma-marble-run-steps .mr-step.is-here small { color: var(--ma-fg); }
+.ma-marble-run-steps .mr-step.is-done .mr-txt { color: var(--ma-fg-muted); text-decoration: line-through; text-decoration-color: color-mix(in oklab, var(--ma-fg) 35%, transparent); }
+.ma-marble-run-steps .mr-caption { display: flex; justify-content: space-between; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--ma-border); }
+.ma-marble-run-steps .mr-cap { font: 500 12.5px/1.3 var(--ma-font-sans); color: var(--ma-fg-subtle); }
+.ma-marble-run-steps .mr-cap b { font-weight: 600; color: var(--ma-fg); }
+.ma-marble-run-steps .mr-cap i { font-family: var(--ma-font-serif); font-size: 13.5px; color: var(--ma-fg-muted); }
+.ma-marble-run-steps .mr-reset { appearance: none; height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--ma-border-strong); background: transparent; color: var(--ma-fg); cursor: pointer; font: 500 10.5px/1 var(--ma-font-mono); letter-spacing: .1em; text-transform: uppercase; transition: transform .14s var(--mr-ease), background-color .2s; }
+.ma-marble-run-steps .mr-reset:hover { background: color-mix(in oklab, var(--ma-fg) 7%, transparent); }
+.ma-marble-run-steps .mr-reset:active { transform: scale(.965); }
+.ma-marble-run-steps .mr-reset:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 2px; }
+.ma-marble-run-steps .mr-board { display: grid; place-items: center; }
+.ma-marble-run-steps .mr-canvas { display: block; width: min(100%, 330px); aspect-ratio: 320 / 430; border-radius: 22px; border: 1px solid var(--ma-border-strong); background: var(--ma-canvas); cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+  box-shadow: inset 0 1px 0 oklch(1 0 0 / .04), 0 26px 40px -28px oklch(0 0 0 / .55); }
+.ma-marble-run-steps .mr-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
+@container (max-width: 640px) {
+  .ma-marble-run-steps .mr-card { grid-template-columns: 1fr; }
+  .ma-marble-run-steps .mr-long { display: none; }
+  .ma-marble-run-steps .mr-board { order: -1; }
+  .ma-marble-run-steps .mr-canvas { width: min(100%, 290px); }
+  .ma-marble-run-steps .mr-title { font-size: 2.2rem; }
+}
+@container (max-width: 420px) { .ma-marble-run-steps .mr-step small { display: none; } .ma-marble-run-steps .mr-step label { grid-template-columns: auto auto 1fr; } }
+@media (prefers-reduced-motion: reduce) { .ma-marble-run-steps .mr-meter span { transition: none; } }
+html[data-motion="reduced"] .ma-marble-run-steps .mr-meter span { transition: none; }

@@ -1,0 +1,17 @@
+{
+  "id": "jenga-stack-delete",
+  "title": "Jenga Stack Delete",
+  "section": "originals",
+  "order": 643,
+  "description": "Bulk delete as a block tower: every file is a block, and you pull blocks out to mark them. Friction scales with the weight above, a fast yank shoves the layers into a damped sway, and the stack only stands while each layer's centre of mass sits over what's left beneath it — take the wrong two from one layer and it topples, which cancels the batch. Deleting stops being a checkbox and becomes a decision with weight.",
+  "tags": ["original", "delete", "bulk-actions", "cleanup", "jenga", "physics", "stability", "aria"],
+  "heavy": false,
+  "stageHeight": 640,
+  "props": [
+    { "name": "FILES", "default": "18 files, 6 layers × 3", "desc": "Items in script.js, bottom layer first; the tower is LAYERS × 3 blocks." },
+    { "name": "KS / DAMP", "default": "520 / 3.2", "desc": "Inter-layer contact stiffness (scaled by each layer's remaining support) and sway damping. Lower = wobblier tower, more risk." },
+    { "name": "YANK", "default": "0.35", "desc": "How much pull speed × load turns into sideways shove; raise it to punish hurried pulls." }
+  ],
+  "a11y": "Every block is a real button (arrow keys move between them): Enter/Space pulls it out at a careful pace, Shift+Enter yanks it. Labels include file, size and how many blocks it carries; outcomes are announced politely (\"Marked IMG_0412, tower holding\", \"Stack fell. Nothing was deleted\"). Delete and Put back are plain buttons. Reduced motion removes blocks instantly and refuses a pull that would topple the stack, announcing why.",
+  "usage": "Use for storage cleanup, bulk-archiving or dependency pruning where a careless batch should cost something. Edit FILES in script.js; `js:commit` fires with the marked items when Delete is pressed, `js:collapse` when the tower falls; `root.__js.pull(i, fast)` pulls a block from code. DOM blocks with transforms, a 240 Hz layer-sway solver, rigid tipping then free bodies for the collapse; the loop only runs while something moves and pauses offscreen."
+}

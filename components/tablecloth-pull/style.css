@@ -1,0 +1,52 @@
+.ma-tablecloth-pull { --tc-ease: cubic-bezier(.23, 1, .32, 1); --tc-ink: #171714; container-type: inline-size; position: relative; min-height: 620px; height: 100%;
+  display: grid; place-items: center; padding: 60px clamp(12px, 4cqi, 48px) 40px; box-sizing: border-box; color: var(--ma-fg); font-family: var(--ma-font-sans); }
+.ma-tablecloth-pull *, .ma-tablecloth-pull *::before, .ma-tablecloth-pull *::after { box-sizing: border-box; }
+.ma-tablecloth-pull .tc-card { position: relative; width: min(100%, 860px); padding: clamp(18px, 4cqi, 36px) clamp(12px, 4cqi, 36px) clamp(14px, 3cqi, 22px);
+  border-radius: 24px; border: 1px solid var(--ma-border); background: var(--ma-surface); box-shadow: var(--ma-highlight), var(--ma-shadow-lg); }
+.ma-tablecloth-pull .tc-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: clamp(14px, 3cqi, 22px); }
+.ma-tablecloth-pull .tc-eyebrow { margin: 0 0 10px; font: 500 11px/1 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-tablecloth-pull .tc-title { margin: 0; font-family: var(--ma-font-serif); font-weight: 560; font-variation-settings: 'opsz' 144; font-size: clamp(1.75rem, 1rem + 3.2cqi, 3rem); line-height: .98; letter-spacing: -.035em; }
+.ma-tablecloth-pull .tc-title em { font-style: italic; font-weight: 440; color: var(--ma-fg-muted); }
+.ma-tablecloth-pull .tc-actions { display: flex; gap: 8px; flex: none; }
+.ma-tablecloth-pull .tc-btn { appearance: none; border: 1px solid var(--ma-border-strong); background: transparent; color: var(--ma-fg); border-radius: 999px; padding: 10px 15px;
+  font: 600 11px/1 var(--ma-font-mono); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; transition: transform .14s var(--tc-ease), opacity .2s; }
+.ma-tablecloth-pull .tc-go { background: var(--ma-signal); border-color: transparent; color: var(--tc-ink); }
+.ma-tablecloth-pull .tc-btn:hover { transform: translateY(-1px); }
+.ma-tablecloth-pull .tc-btn:active { transform: scale(.965); }
+.ma-tablecloth-pull .tc-btn[disabled] { opacity: .4; cursor: default; transform: none; }
+.ma-tablecloth-pull .tc-btn:focus-visible, .ma-tablecloth-pull .tc-tab:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 3px; }
+
+.ma-tablecloth-pull .tc-table { position: relative; height: 380px; border-radius: 18px; overflow: hidden; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+  background: #3a2d20; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .35), 0 14px 30px -18px rgba(0, 0, 0, .6); }
+.ma-tablecloth-pull .tc-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.ma-tablecloth-pull .tc-notes, .ma-tablecloth-pull .tc-pins { list-style: none; margin: 0; padding: 0; }
+.ma-tablecloth-pull .tc-notes li { position: absolute; left: 0; top: 0; padding: 6px 10px; border-radius: 6px; background: rgba(246, 244, 239, .82); color: var(--tc-ink); white-space: nowrap; pointer-events: none;
+  font: 500 12.5px/1.2 var(--ma-font-sans); box-shadow: 0 1px 0 rgba(0, 0, 0, .08); will-change: transform; }
+.ma-tablecloth-pull .tc-notes li b { font-weight: 650; }
+.ma-tablecloth-pull .tc-notes li i { margin-left: 6px; font: normal 500 10px/1 var(--ma-font-mono); letter-spacing: .08em; opacity: .55; }
+.ma-tablecloth-pull .tc-pins li { position: absolute; left: 0; top: 0; padding: 4px 7px 3px; border-radius: 999px; background: var(--ma-signal); color: var(--tc-ink); white-space: nowrap; pointer-events: none;
+  font: 600 9.5px/1 var(--ma-font-mono); letter-spacing: .06em; text-transform: uppercase; will-change: transform, opacity; box-shadow: 0 3px 8px -3px rgba(0, 0, 0, .5); }
+.ma-tablecloth-pull .tc-tab { position: absolute; left: 0; top: 0; width: 54px; height: 64px; margin: -32px 0 0 -14px; padding: 0; border: 0; border-radius: 10px; background: transparent; cursor: grab; touch-action: none; }
+.ma-tablecloth-pull .tc-tab span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.ma-tablecloth-pull .tc-tab.is-drag { cursor: grabbing; }
+.ma-tablecloth-pull .tc-tab[hidden] { display: none; }
+
+.ma-tablecloth-pull .tc-caption { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--ma-border); }
+.ma-tablecloth-pull .tc-cap { font: 500 12.5px/1.3 var(--ma-font-sans); color: var(--ma-fg-subtle); }
+.ma-tablecloth-pull .tc-cap b { font-weight: 600; color: var(--ma-fg); }
+.ma-tablecloth-pull .tc-cap i { font-family: var(--ma-font-serif); font-size: 13.5px; color: var(--ma-fg-muted); }
+.ma-tablecloth-pull .tc-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
+@container (max-width: 560px) {
+  .ma-tablecloth-pull .tc-long, .ma-tablecloth-pull .tc-keys { display: none; }
+  .ma-tablecloth-pull .tc-head { flex-direction: column; align-items: flex-start; }
+  .ma-tablecloth-pull .tc-table { height: 420px; }
+  .ma-tablecloth-pull .tc-notes li { font-size: 11.5px; }
+}
+@media (prefers-reduced-motion: reduce) { .ma-tablecloth-pull .tc-btn { transition: none; } }
+html[data-motion="reduced"] .ma-tablecloth-pull .tc-btn { transition: none; }
+.ma-tablecloth-pull .tc-empty { position: absolute; left: 24px; top: 22px; margin: 0; font: 500 11px/1 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: rgba(246, 244, 239, .55);
+  opacity: 0; transform: translateY(8px); filter: blur(6px); transition: opacity .46s var(--tc-ease) .3s, transform .46s var(--tc-ease) .3s, filter .46s var(--tc-ease) .3s; pointer-events: none; }
+.ma-tablecloth-pull .tc-empty em { font: italic 500 15px/1 var(--ma-font-serif); letter-spacing: 0; text-transform: none; color: rgba(246, 244, 239, .8); }
+.ma-tablecloth-pull.is-off .tc-empty { opacity: 1; transform: none; filter: none; }
+@media (prefers-reduced-motion: reduce) { .ma-tablecloth-pull .tc-empty { transition: none; } }
+html[data-motion="reduced"] .ma-tablecloth-pull .tc-empty { transition: none; }

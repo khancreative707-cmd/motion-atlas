@@ -1,0 +1,17 @@
+{
+  "id": "gear-shifter-h",
+  "title": "H-pattern Plan Shifter",
+  "section": "originals",
+  "order": 523,
+  "description": "A pricing-tier picker as a manual gearbox: the knob is a 2D mass held to your hand by a compliant grip spring and confined to the H-gate by projection onto the slots (velocity across a slot is killed), so it only goes where a real lever can. Each gear has a synchro — a potential hill at half travel then a well at full travel — so you push against resistance, it gives, and the lever is sucked into gear and knocks the end stop; across neutral a centring spring pulls it back to the 3–4 plane. Reverse sits behind a stiffer synchro.",
+  "tags": ["original", "pricing", "picker", "radio", "gearbox", "detent", "spring", "constraint", "aria"],
+  "heavy": false,
+  "stageHeight": 620,
+  "props": [
+    { "name": "data-gear", "default": "3", "desc": "Starting gear on `[data-gs]`: 1–5, R, or N." },
+    { "name": "SYNC / SYNC_R / WELL", "default": "5.5 / 9 / 7", "desc": "Synchro hill height for gears, for reverse, and the depth of the in-gear well (normalised units)." },
+    { "name": "GRIP", "default": "90", "desc": "Hand-to-knob spring stiffness; lower = squishier, more lag through the synchro." }
+  ],
+  "a11y": "The plans are a real radiogroup (arrow keys, Space) mirrored by the lever; the knob is a focusable role=slider over N,1–5,R: ←/→ move across neutral, ↑/↓ go into or out of gear, digits 1–5, R and N shift straight there along the gate. A polite live region announces 'In 3rd · Team, ₹749 a month'. Reduced motion drops the knob straight into the chosen gear with no synchro travel.",
+  "usage": "Use it as the plan/tier picker on a pricing page, a quality/speed setting with a 'reverse' (pause, downgrade) behind a stiffer gate, or any ordered choice of 4–6 where commitment should take a little effort. Listen for `gs:gear` (detail.gear, detail.plan) or call `root.__gs.shift('4')`. The lever is SVG; only the knob and its shaft move, and the loop sleeps once the knob is in gear or centred in neutral."
+}

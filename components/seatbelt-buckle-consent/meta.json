@@ -1,0 +1,17 @@
+{
+  "id": "seatbelt-buckle-consent",
+  "title": "Seatbelt Consent",
+  "section": "originals",
+  "order": 531,
+  "description": "A consent switch you have to fasten: pull the latch plate out of its retractor and push it into the buckle. The webbing is always being reeled back (spiral spring, force grows with pay-out), the plate is a 2D mass on your hand, the buckle face only accepts it when it's lined up with the slot, and inside it pushes back through the latch spring until — click — the latch catches and holds against the retractor. Yank too fast and the emergency locking retractor bites and stops the webbing, like a real one. Press the release and the ejector kicks the plate out and the retractor reels it home.",
+  "tags": ["original", "consent", "toggle", "switch", "seatbelt", "spring", "latch", "aria"],
+  "heavy": false,
+  "stageHeight": 560,
+  "props": [
+    { "name": "data-on", "default": "false", "desc": "Start buckled on `[data-sc]`." },
+    { "name": "F0 / k", "default": "220 / 0.5", "desc": "Retractor pull at rest and how much it stiffens per unit of webbing paid out." },
+    { "name": "ELR", "default": "1100 u/s", "desc": "Webbing pay-out speed that trips the emergency locking retractor (locks for 0.6 s)." }
+  ],
+  "a11y": "The whole buckle is a focusable role=switch with aria-checked and a label naming what you consent to; Space/Enter fastens or releases it (the plate is driven in or ejected by the same physics), and the release button is its own button when fastened. The policy line is real text with a link. A polite live region announces 'Fastened: sharing crash reports' / 'Released'. Reduced motion snaps the plate between its rest and latched positions.",
+  "usage": "Use it for an opt-in that deserves a deliberate act: sharing diagnostics, data processing consent, enabling auto-pay, 'I've read the safety notes'. Read `aria-checked`, listen for `sc:change` (detail.on), or call `root.__sc.set(true)`. SVG only; the loop sleeps once the plate rests in the retractor or sits in the latch."
+}
