@@ -1871,6 +1871,48 @@
   "thumb": "thumbs/iron-filings.jpg"
  },
  {
+  "id": "lava-lamp",
+  "title": "Lava-lamp Progress",
+  "section": "originals",
+  "description": "A progress indicator that is a lava lamp: progress is heat, and the wax is a metaball field on buoyant blobs. Cold, the wax sits in a pool; as heat climbs the pool swells and blobs lift off, drift and drop back, warming fast but cooling slowly. At 100% the whole column glows lime. Pause-friendly and cheap: a 104×40 field scaled by the browser.",
+  "tags": [
+   "original",
+   "progress",
+   "loader",
+   "metaball",
+   "buoyancy",
+   "canvas",
+   "thermal-lag",
+   "aria"
+  ],
+  "heavy": false,
+  "stageHeight": 560,
+  "props": [
+   {
+    "name": "N",
+    "default": "7",
+    "desc": "Number of wax blobs."
+   },
+   {
+    "name": "GW / GH",
+    "default": "104 / 40",
+    "desc": "Metaball field resolution; raise for crisper wax, lower for cheaper frames."
+   },
+   {
+    "name": "thresh",
+    "default": "0.18",
+    "desc": "Heat (0–1) above which blobs become buoyant and leave the pool."
+   }
+  ],
+  "a11y": "The heat dial is a role=slider (0–100) with spoken valuetext (\"45 percent, rising\"): arrows ±5, PageUp/PageDown ±20, Home/End the bounds; milestones are announced politely every quarter. Reduced motion draws a still field for each value and never starts the loop.",
+  "usage": "Use it for long, patient waits: exports, renders, model training, imports. Drive it from a real value with the heat dial's logic (set target to your progress percent); the Start button in the demo only simulates a job. The loop pauses offscreen and in hidden tabs, and the field is a tiny canvas so it stays light on slow phones.",
+  "order": 38,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/lava-lamp.jpg"
+ },
+ {
   "id": "light-leak",
   "title": "Light Leak Cursor",
   "section": "originals",
@@ -4175,6 +4217,48 @@
   "react": true,
   "usesCore": true,
   "thumb": "thumbs/tooltip-popover.jpg"
+ },
+ {
+  "id": "tuning-fork",
+  "title": "Tuning-fork Notification",
+  "section": "originals",
+  "description": "A notification inbox you strike like a tuning fork: both tines are damped mass-springs that ring for a few seconds, a strobed ghost pair blurs the swing, sound rings radiate from the stem, and the unread dots resonate sympathetically with the vibration. A strike loud enough counts as hearing the next message; a plucked tine sings too.",
+  "tags": [
+   "original",
+   "notification",
+   "inbox",
+   "resonance",
+   "damped-spring",
+   "svg",
+   "pluck",
+   "aria"
+  ],
+  "heavy": false,
+  "stageHeight": 560,
+  "props": [
+   {
+    "name": "W",
+    "default": "2π·7",
+    "desc": "Visual vibration frequency in rad/s; lower reads slower, higher blurs more."
+   },
+   {
+    "name": "C",
+    "default": "1.15",
+    "desc": "Damping per second: how long a strike rings before it dies."
+   },
+   {
+    "name": "HEARD_AT",
+    "default": "9",
+    "desc": "Peak amplitude a strike or pluck must reach to count the next notification as heard."
+   }
+  ],
+  "a11y": "The fork is a real button: Space or Enter strikes it, which marks the next notification heard and announces it politely. Reduced motion skips the ringing, ghost tines and rings and simply marks the next message heard on activation.",
+  "usage": "Drop it in anywhere a quiet inbox or alert digest should feel physical: list your items in `[data-tf-item]` rows, listen for the notifications being heard through the count readout, or call into the mount from your own handler. Strike weight comes from the impulse in strike(); the loop only runs while the fork rings, rings expand, or a tine is held.",
+  "order": 37,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/tuning-fork.jpg"
  },
  {
   "id": "type-scale",

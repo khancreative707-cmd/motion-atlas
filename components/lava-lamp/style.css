@@ -1,0 +1,36 @@
+.ma-lava-lamp { --ll-ease: cubic-bezier(.23, 1, .32, 1); --ll-ink: #171714; container-type: inline-size; position: relative; min-height: 560px; height: 100%;
+  display: grid; place-items: center; padding: 64px clamp(14px, 4cqi, 48px) 44px; box-sizing: border-box; color: var(--ma-fg); font-family: var(--ma-font-sans); }
+.ma-lava-lamp *, .ma-lava-lamp *::before, .ma-lava-lamp *::after { box-sizing: border-box; }
+.ma-lava-lamp .ll-card { position: relative; width: min(100%, 720px); padding: clamp(18px, 3.6cqi, 36px) clamp(14px, 3.6cqi, 36px) clamp(16px, 3cqi, 24px);
+  border-radius: 24px; border: 1px solid var(--ma-border); background: var(--ma-surface); box-shadow: var(--ma-highlight), var(--ma-shadow-lg); }
+.ma-lava-lamp .ll-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; margin-bottom: clamp(12px, 2.4cqi, 20px); }
+.ma-lava-lamp .ll-eyebrow { margin: 0 0 10px; font: 500 11px/1 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-lava-lamp .ll-big { margin: 0; font-family: var(--ma-font-serif); font-weight: 560; font-variation-settings: 'opsz' 144; font-size: clamp(2.4rem, 1.4rem + 4.4cqi, 4.2rem); line-height: .9; letter-spacing: -.04em; }
+.ma-lava-lamp .ll-big span { display: inline-block; min-width: 3.2ch; font-variant-numeric: tabular-nums lining-nums; }
+.ma-lava-lamp .ll-big em { white-space: nowrap; font-style: italic; font-weight: 440; font-size: .42em; letter-spacing: -.01em; color: var(--ma-fg-muted); }
+.ma-lava-lamp.is-done .ll-big em { background: var(--ma-signal); color: var(--ll-ink); padding: 0 .3em; border-radius: 4px; font-style: normal; font-family: var(--ma-font-mono); font-size: .26em; letter-spacing: .1em; text-transform: uppercase; vertical-align: middle; }
+.ma-lava-lamp .ll-btn { appearance: none; border: 1px solid var(--ma-border-strong); background: transparent; color: var(--ma-fg); border-radius: 999px; padding: 8px 13px; white-space: nowrap;
+  font: 500 11px/1 var(--ma-font-mono); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; transition: background-color .2s var(--ll-ease); }
+.ma-lava-lamp .ll-btn:hover { background: color-mix(in oklab, var(--ma-fg) 7%, transparent); }
+.ma-lava-lamp .ll-btn:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 2px; }
+
+.ma-lava-lamp .ll-lamp { display: grid; justify-items: center; }
+.ma-lava-lamp .ll-glass { position: relative; width: min(100%, 520px); height: 150px; border-radius: 75px 75px 18px 18px / 60px 60px 18px 18px; overflow: hidden; isolation: isolate;
+  background: linear-gradient(180deg, #1b1a16, #0f0f0d); border: 1px solid var(--ma-border-strong); box-shadow: inset 0 0 40px oklch(0 0 0 / .6); }
+.ma-lava-lamp .ll-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; image-rendering: auto; }
+.ma-lava-lamp .ll-shine { position: absolute; left: 4%; right: 4%; top: 7px; height: 14px; border-radius: 999px; background: linear-gradient(180deg, oklch(1 0 0 / .22), transparent); pointer-events: none; }
+.ma-lava-lamp .ll-base { width: min(88%, 460px); height: 18px; margin-top: -1px; border-radius: 4px 4px 14px 14px; background: linear-gradient(180deg, #55554e, #2b2b27); position: relative; box-shadow: 0 10px 24px -10px oklch(0 0 0 / .7); }
+.ma-lava-lamp .ll-bulb { position: absolute; left: 50%; top: -7px; width: 38%; height: 12px; margin-left: -19%; border-radius: 50%; background: var(--ma-signal); opacity: .15; filter: blur(9px); transition: opacity .6s var(--ll-ease); }
+.ma-lava-lamp.is-hot .ll-bulb { opacity: .85; }
+
+.ma-lava-lamp .ll-dial { position: relative; height: 34px; margin-top: 18px; cursor: ew-resize; touch-action: pan-y; outline: none; user-select: none; -webkit-user-select: none; }
+.ma-lava-lamp .ll-dial::before { content: ""; position: absolute; left: 0; right: 0; top: 14px; height: 6px; border-radius: 999px; background: var(--ma-elevated); border: 1px solid var(--ma-border); }
+.ma-lava-lamp .ll-dial-fill { position: absolute; left: 0; top: 14px; height: 6px; border-radius: 999px; background: var(--ma-signal); width: 0; }
+.ma-lava-lamp .ll-dial-knob { position: absolute; top: 7px; left: 0; width: 20px; height: 20px; margin-left: -10px; border-radius: 50%; background: var(--ma-fg); border: 3px solid var(--ma-surface); box-shadow: 0 0 0 1px var(--ma-border-strong); }
+.ma-lava-lamp .ll-dial:focus-visible .ll-dial-knob { box-shadow: 0 0 0 3px var(--ma-border-focus); }
+.ma-lava-lamp .ll-caption { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 10px; flex-wrap: wrap; }
+.ma-lava-lamp .ll-cap { font-size: 13px; color: var(--ma-fg-muted); } .ma-lava-lamp .ll-cap b { color: var(--ma-fg); font-weight: 600; } .ma-lava-lamp .ll-cap i { font-family: var(--ma-font-serif); }
+.ma-lava-lamp .ll-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; }
+@container (max-width: 520px) { .ma-lava-lamp .ll-long { display: none; } .ma-lava-lamp .ll-glass { height: 130px; } }
+@media (prefers-reduced-motion: reduce) { .ma-lava-lamp .ll-bulb { transition: none; } }
+html[data-motion="reduced"] .ma-lava-lamp .ll-bulb { transition: none; }

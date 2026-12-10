@@ -1,0 +1,17 @@
+{
+  "id": "lava-lamp",
+  "title": "Lava-lamp Progress",
+  "section": "originals",
+  "order": 38,
+  "description": "A progress indicator that is a lava lamp: progress is heat, and the wax is a metaball field on buoyant blobs. Cold, the wax sits in a pool; as heat climbs the pool swells and blobs lift off, drift and drop back, warming fast but cooling slowly. At 100% the whole column glows lime. Pause-friendly and cheap: a 104×40 field scaled by the browser.",
+  "tags": ["original", "progress", "loader", "metaball", "buoyancy", "canvas", "thermal-lag", "aria"],
+  "heavy": false,
+  "stageHeight": 560,
+  "props": [
+    { "name": "N", "default": "7", "desc": "Number of wax blobs." },
+    { "name": "GW / GH", "default": "104 / 40", "desc": "Metaball field resolution; raise for crisper wax, lower for cheaper frames." },
+    { "name": "thresh", "default": "0.18", "desc": "Heat (0–1) above which blobs become buoyant and leave the pool." }
+  ],
+  "a11y": "The heat dial is a role=slider (0–100) with spoken valuetext (\"45 percent, rising\"): arrows ±5, PageUp/PageDown ±20, Home/End the bounds; milestones are announced politely every quarter. Reduced motion draws a still field for each value and never starts the loop.",
+  "usage": "Use it for long, patient waits: exports, renders, model training, imports. Drive it from a real value with the heat dial's logic (set target to your progress percent); the Start button in the demo only simulates a job. The loop pauses offscreen and in hidden tabs, and the field is a tiny canvas so it stays light on slow phones."
+}

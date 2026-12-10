@@ -124,3 +124,12 @@ Item: tools/pw-env.mjs — leak-test, probe, peek, thumbs failed with "Executabl
 
 ## Cycle 25 — INVENT (12:05 IST)
 Item: venetian-blind (Original 36) — spring-chain slat gallery. Probe: arrow, cord drag, dot click all change picture, wave visible mid-turn, no console errors.
+
+## Cycle 26 — INVENT (12:55 IST)
+Item: tuning-fork (Original 37) — damped-spring tine notification. Probe: click/Space/pluck each hear next item, replay resets; raised strike impulse after first probe showed strikes too weak to count.
+
+## Cycle 27 — INVENT (13:10 IST)
+Item: lava-lamp (Original 38) — metaball progress. First version pinned all blobs to the ceiling at 100%; fixed with per-blob temperature (heat at floor, cool at top) so they cycle. Probe: End → 100% done, Start runs to 60% in 3 s.
+
+## Cycle 28 — HARDEN (13:15 IST)
+Item: tuning-fork gradient id made unique per mount (duplicate SVG ids break fills when one copy is hidden). leak-test clean on both new components.
