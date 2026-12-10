@@ -44,7 +44,7 @@ export default function mount(root) {
       const [name, text, img] = NEW[n++ % NEW.length];
       const li = document.createElement("li");
       li.className = "mpr-item is-new";
-      li.innerHTML = `<img class="mpr-thumb" src="/assets/img/${img}-sm.webp" width="44" height="44" alt="" decoding="async"><div><div class="mpr-row"><strong></strong><time>now</time></div><p></p></div>`;
+      li.innerHTML = `<img class="mpr-thumb" src="${new URL(`../../assets/img/${img}-sm.webp`, import.meta.url).href}" width="44" height="44" alt="" decoding="async"><div><div class="mpr-row"><strong></strong><time>now</time></div><p></p></div>`;
       li.querySelector("strong").textContent = name; li.querySelector("p").textContent = text;
       list.querySelectorAll(".is-new").forEach((el) => el.classList.remove("is-new"));
       list.prepend(li);

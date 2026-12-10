@@ -5,8 +5,8 @@ import { clamp, reduced } from "../../js/core.js";
 // faces; the hidden face is given the next picture before the turn starts.
 
 const PICS = [
-  { src: "/assets/img/dunes.webp", t: "Dunes" }, { src: "/assets/img/ocean.webp", t: "Ocean" },
-  { src: "/assets/img/forest.webp", t: "Forest" }, { src: "/assets/img/night.webp", t: "Night" },
+  { src: new URL("../../assets/img/dunes.webp", import.meta.url).href, t: "Dunes" }, { src: new URL("../../assets/img/ocean.webp", import.meta.url).href, t: "Ocean" },
+  { src: new URL("../../assets/img/forest.webp", import.meta.url).href, t: "Forest" }, { src: new URL("../../assets/img/night.webp", import.meta.url).href, t: "Night" },
 ];
 
 export default function mount(root) {

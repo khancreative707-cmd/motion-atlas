@@ -148,3 +148,4 @@ Run end 15:40 IST: 122 tests, site test green, pushed. DEPLOY BLOCKED again: Ver
 
 ## Cycle 32 — HARDEN (16:20 IST)
 Item: new tools/offscreen-test.mjs (counts rAF frames while a component is scrolled out of view). Swept all 122: toasts ran its rAF loop at ~60 fps offscreen; it now sleeps when offscreen and the IntersectionObserver wakes it. Remaining small offscreen loops (counters, loaders, origami-menu, scramble-text, 15-37 frames/1.2s) are one-shot/settling demos, left alone.
+Run end 17:15 IST: 122 tests, site green, pushed; deploy skipped (Vercel 429 until ~Fri 11 Dec 15:25 IST).
