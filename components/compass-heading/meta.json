@@ -1,0 +1,17 @@
+{
+  "id": "compass-heading",
+  "title": "Compass Heading",
+  "section": "originals",
+  "order": 204,
+  "description": "A direction picker built like a liquid-filled marine compass: you turn the knurled bezel (it coasts on its bearing when flicked), and the magnetised card underneath swings after it through the damping fluid — lagging, overshooting the lubber line, ringing down in two or three swings while the readout ticks with it. A tiny air bubble drifts against the turn. You don't pick a heading; you let it settle.",
+  "tags": ["original", "input", "direction", "heading", "bearing", "compass", "spring", "inertia", "aria"],
+  "heavy": false,
+  "stageHeight": 600,
+  "props": [
+    { "name": "data-heading", "default": "227", "desc": "Initial heading in degrees on `[data-ch-compass]`." },
+    { "name": "CARD_K / CARD_ZETA", "default": "42 / 0.34", "desc": "Stiffness (1/s²) and damping ratio of the card in its fluid: lower ζ rings longer, like a dry compass; ~0.6 feels like a modern damped one." },
+    { "name": "FRICTION", "default": "2.6", "desc": "How quickly a flicked bezel coasts to a stop (1/s)." }
+  ],
+  "a11y": "The compass is a focusable role=slider (0–359°, spoken as \"227 degrees, south-west\"): ←/→ turn 1°, Shift 10°, PageUp/PageDown 45°, Home north; the eight points are also buttons. The settled heading is announced politely. Reduced motion removes coasting, the card's swing and the bubble: the card turns exactly with the bezel.",
+  "usage": "Use it wherever a direction is the input: which way a balcony, roof or garden faces (sunlight, solar), wind or swell direction on a forecast, camera bearing for a photo, a map's rotation. Set `data-heading`, listen for `ch:change` (detail.heading, detail.point) which fires once the card settles. The card and bezel are static SVG rotated with GPU transforms; the loop runs only while something moves."
+}

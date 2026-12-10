@@ -1,0 +1,47 @@
+/* Darkroom Develop — an image placeholder that develops in a tray. */
+.ma-darkroom-develop { --dr-e: cubic-bezier(.23, 1, .32, 1); position: relative; min-height: 600px; height: 100%; box-sizing: border-box;
+  display: flex; flex-direction: column; gap: 14px; padding: 56px clamp(16px, 3vw, 30px) 18px; color: var(--ma-fg); font-family: var(--ma-font-sans); }
+.ma-darkroom-develop .dr-wrap { flex: 1; display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: clamp(20px, 4vw, 52px); align-items: center; }
+.ma-darkroom-develop .dr-eyebrow { margin: 0 0 14px; font: 500 11px/1 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-darkroom-develop .dr-title { margin: 0; max-width: 10ch; font: 560 clamp(2.3rem, 1.2rem + 3vw, 4.1rem)/.96 var(--ma-font-serif); font-variation-settings: 'opsz' 144; letter-spacing: -.035em; }
+.ma-darkroom-develop .dr-title em { font-weight: 430; color: var(--ma-fg-muted); }
+.ma-darkroom-develop .dr-lede { margin: 16px 0 0; max-width: 32ch; font: 450 14.5px/1.5 var(--ma-font-sans); color: var(--ma-fg-muted); }
+.ma-darkroom-develop .dr-read { display: flex; margin: 24px 0 0; max-width: 380px; border-top: 1px solid var(--ma-border); border-bottom: 1px solid var(--ma-border); }
+.ma-darkroom-develop .dr-read div { flex: 1; padding: 10px 14px 10px 0; min-width: 0; }
+.ma-darkroom-develop .dr-read div + div { padding-left: 14px; border-left: 1px solid var(--ma-border); }
+.ma-darkroom-develop .dr-read dt { font: 500 9.5px/1 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ma-fg-subtle); margin-bottom: 7px; }
+.ma-darkroom-develop .dr-read dd { margin: 0; font: 500 13px/1 var(--ma-font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ma-darkroom-develop .dr-ctrl { display: flex; gap: 8px; margin-top: 22px; flex-wrap: wrap; }
+.ma-darkroom-develop .dr-btn { appearance: none; display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 17px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--ma-border-strong); background: var(--ma-surface); color: var(--ma-fg); font: 560 14px/1 var(--ma-font-sans);
+  transition: transform .14s var(--dr-e), background-color .25s var(--dr-e), border-color .25s; }
+.ma-darkroom-develop .dr-btn:hover { transform: translateY(-2px); }
+.ma-darkroom-develop .dr-btn:active { transform: scale(.965); }
+.ma-darkroom-develop .dr-primary { background: var(--ma-signal); color: #171714; border-color: transparent; box-shadow: inset 0 1px 0 rgb(255 255 255 / .5), 0 10px 28px -14px rgb(208 255 65 / .6); }
+.ma-darkroom-develop :focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 2px; }
+
+/* the tray: dark plastic, a liquid pool, the sheet inside — drawn on one canvas */
+.ma-darkroom-develop .dr-tray { position: relative; margin: 0; width: 100%; aspect-ratio: 1.38; max-height: 460px; justify-self: center; border-radius: 24px; overflow: hidden; cursor: crosshair;
+  background: #121110; box-shadow: 0 0 0 1px rgb(255 255 255 / .05) inset, 0 0 0 10px #1b1a18, 0 0 0 11px rgb(255 255 255 / .06), 0 40px 70px -34px rgb(0 0 0 / .7);
+  touch-action: pan-y; -webkit-tap-highlight-color: transparent; }
+.ma-darkroom-develop .dr-tray:focus-visible { outline-offset: 14px; }
+.ma-darkroom-develop .dr-tray canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ma-darkroom-develop .dr-bar { position: absolute; left: 18px; right: 18px; bottom: 12px; height: 2px; border-radius: 2px; background: rgb(255 255 255 / .08); overflow: hidden; pointer-events: none; }
+.ma-darkroom-develop .dr-bar i { position: absolute; inset: 0; transform-origin: 0 50%; transform: scaleX(var(--p, 0)); background: #d0ff41; transition: opacity .6s var(--dr-e); }
+.ma-darkroom-develop .dr-tray.fixed .dr-bar i { opacity: 0; }
+.ma-darkroom-develop .dr-tag { position: absolute; left: 18px; right: 18px; top: 13px; display: flex; justify-content: space-between; font: 500 9.5px/1 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: rgb(242 241 234 / .4); pointer-events: none; }
+
+.ma-darkroom-develop .dr-cap { margin: 0; font: 500 12.5px/1.3 var(--ma-font-sans); color: var(--ma-fg-subtle); }
+.ma-darkroom-develop .dr-cap b { color: var(--ma-fg); font-weight: 600; }
+.ma-darkroom-develop .dr-cap i { font: italic 450 13.5px/1.3 var(--ma-font-serif); color: var(--ma-fg-muted); }
+.ma-darkroom-develop .dr-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; }
+
+@media (max-width: 760px) {
+  .ma-darkroom-develop { padding-top: 52px; }
+  .ma-darkroom-develop .dr-wrap { grid-template-columns: 1fr; gap: 26px; }
+  .ma-darkroom-develop .dr-tray { order: -1; width: calc(100% - 22px); margin-top: 10px; }
+  .ma-darkroom-develop .dr-read, .ma-darkroom-develop .dr-ctrl { margin-top: 16px; }
+  .ma-darkroom-develop .ma-scene-meta.tr { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .ma-darkroom-develop .dr-btn { transition-duration: .01s; } }
+html[data-motion="reduced"] .ma-darkroom-develop .dr-btn { transition-duration: .01s; }

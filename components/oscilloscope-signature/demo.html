@@ -1,0 +1,43 @@
+<div class="ma-oscilloscope-signature ma-scene" data-persist="med" data-period="1.6">
+  <div class="ma-scene-meta tl"><span class="ma-index">368</span><span class="ma-label">Oscilloscope signature</span></div>
+  <div class="ma-scene-meta tr"><span class="ma-label" data-os-hint>Sign inside the screen</span></div>
+
+  <div class="os-wrap">
+    <div class="os-copy">
+      <p class="os-eyebrow">Delivery · proof of receipt</p>
+      <h3 class="os-title">Sign with an <em>electron beam.</em></h3>
+      <p class="os-lede">Your pen becomes two voltages. The tube replays them at the speed you wrote.</p>
+      <label class="os-type"><span>or type your name</span><input type="text" data-os-typed maxlength="28" autocomplete="name" placeholder="Ada Lovelace"></label>
+      <div class="os-seg" role="group" aria-label="Phosphor persistence">
+        <button type="button" data-os-p="short">Short</button>
+        <button type="button" data-os-p="med" aria-pressed="true">Medium</button>
+        <button type="button" data-os-p="long">Long</button>
+      </div>
+      <div class="os-ctrl">
+        <button type="button" class="os-btn" data-os-clear>Clear</button>
+        <button type="button" class="os-btn os-sign" data-os-sign disabled>Sign &amp; confirm</button>
+      </div>
+    </div>
+
+    <div class="os-scope">
+      <div class="os-bezel">
+        <div class="os-screen" role="img" aria-label="Oscilloscope screen, empty">
+          <svg class="os-grat" viewBox="0 0 100 80" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M10 0V80M20 0V80M30 0V80M40 0V80M60 0V80M70 0V80M80 0V80M90 0V80M0 10H100M0 20H100M0 30H100M0 50H100M0 60H100M0 70H100"/>
+            <path class="axis" d="M50 0V80M0 40H100"/>
+          </svg>
+          <canvas class="os-phos" aria-hidden="true"></canvas>
+          <span class="os-stamp" data-os-stamp aria-hidden="true"></span>
+        </div>
+        <div class="os-chans" aria-hidden="true">
+          <div class="os-ch"><span>CH1 · X</span><canvas data-os-x></canvas><i class="os-head"></i></div>
+          <div class="os-ch"><span>CH2 · Y</span><canvas data-os-y></canvas><i class="os-head"></i></div>
+        </div>
+        <div class="os-knobs" aria-hidden="true"><span>XY mode</span><span data-os-state>beam · lissajous 3:2</span><span>Atlas 11</span></div>
+      </div>
+    </div>
+  </div>
+
+  <p class="os-cap"><b>Oscilloscope Signature</b> · <i>legally binding, technically glowing.</i></p>
+  <p class="os-sr" aria-live="polite" data-os-live></p>
+</div>

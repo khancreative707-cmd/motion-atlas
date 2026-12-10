@@ -1,0 +1,35 @@
+<div class="ma-pebble-balance ma-scene">
+  <div class="ma-scene-meta tl"><span class="ma-label">Fig. 405<span class="pb-long"> — Pebble balance to-do</span></span></div>
+  <div class="ma-scene-meta tr"><span class="ma-index" data-pb-readout>margin —</span></div>
+
+  <div class="pb-card">
+    <div class="pb-stage" data-pb-stage>
+      <ul class="pb-stones" role="list" aria-label="Today's stones, top first" data-pb-stones></ul>
+      <span class="pb-ledge" aria-hidden="true"></span>
+      <span class="ma-label pb-hint" aria-hidden="true">stone = done · rock = knock</span>
+    </div>
+    <div class="pb-side">
+      <p class="pb-eyebrow">Today · <span data-pb-count>5 stones</span></p>
+      <h3 class="pb-title">Finish things, <em>they settle.</em></h3>
+      <form class="pb-form" data-pb-form>
+        <label class="pb-sr" for="pb-input-x" data-pb-label>New task</label>
+        <input class="pb-input" id="pb-input-x" data-pb-input type="text" maxlength="28" placeholder="add a stone…" autocomplete="off">
+        <button type="submit" class="pb-add">Stack it</button>
+      </form>
+      <div class="pb-state">
+        <span class="pb-dot" data-pb-dot aria-hidden="true"></span><span data-pb-state>steady</span>
+        <button type="button" class="pb-clear" data-pb-clear>Clear done</button>
+      </div>
+      <div class="pb-later">
+        <p class="pb-eyebrow">Later · <span data-pb-later-n>0</span></p>
+        <ul class="pb-later-list" role="list" aria-label="Later" data-pb-later></ul>
+        <p class="pb-later-empty" data-pb-later-empty>Nothing slid off. Yet.</p>
+      </div>
+    </div>
+    <div class="pb-caption">
+      <span class="pb-cap"><b>Cairn</b> · <i>you can carry five things, maybe six</i></span>
+      <span class="ma-label pb-keys">↑ ↓ · Enter = done</span>
+    </div>
+    <p class="pb-live" aria-live="polite" data-pb-live></p>
+  </div>
+</div>

@@ -1,0 +1,77 @@
+.ma-cam-progress { --cp-ease: cubic-bezier(.23, 1, .32, 1); --cp-ink: #171714; container-type: inline-size; position: relative; min-height: 600px; height: 100%;
+  display: grid; place-items: center; padding: 58px clamp(14px, 4cqi, 48px) 40px; box-sizing: border-box; color: var(--ma-fg); font-family: var(--ma-font-sans); }
+.ma-cam-progress *, .ma-cam-progress *::before, .ma-cam-progress *::after { box-sizing: border-box; }
+.ma-cam-progress .cp-card { position: relative; width: min(100%, 980px); display: grid; column-gap: clamp(20px, 4cqi, 48px);
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  grid-template-areas: "head stage" "steps stage" "act stage" "cap cap";
+  grid-template-rows: auto 1fr auto auto;
+  padding: clamp(18px, 4cqi, 44px) clamp(16px, 4cqi, 44px) clamp(16px, 3cqi, 24px);
+  border-radius: 24px; border: 1px solid var(--ma-border); background: var(--ma-surface); box-shadow: var(--ma-highlight), var(--ma-shadow-lg); }
+.ma-cam-progress .cp-head { grid-area: head; }
+.ma-cam-progress .cp-eyebrow { margin: 0 0 12px; font: 500 11px/1 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-cam-progress .cp-title { margin: 0; font-family: var(--ma-font-serif); font-weight: 560; font-variation-settings: 'opsz' 144; font-size: clamp(1.9rem, 1.1rem + 2.6cqi, 2.8rem); line-height: .96; letter-spacing: -.035em; text-wrap: balance; }
+.ma-cam-progress .cp-title em { font-style: italic; font-weight: 440; color: var(--ma-fg-muted); }
+
+.ma-cam-progress .cp-steps { grid-area: steps; list-style: none; margin: 24px 0 0; padding: 0; position: relative; }
+.ma-cam-progress .cp-steps li { position: relative; display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 10px 0; font: 500 14px/1.2 var(--ma-font-sans); color: var(--ma-fg-subtle); transition: color .3s var(--cp-ease); }
+.ma-cam-progress .cp-steps li + li::before { content: ""; position: absolute; left: 6px; top: -10px; height: 20px; width: 1px; background: var(--ma-border-strong); }
+.ma-cam-progress .cp-steps li.is-done + li::before { background: var(--ma-fg-muted); }
+.ma-cam-progress .cp-steps .ma-index { font-size: 10px; opacity: 0; transition: opacity .3s var(--cp-ease); }
+.ma-cam-progress .cp-dot { width: 13px; height: 13px; border-radius: 50%; border: 1px solid var(--ma-border-strong); background: var(--ma-surface); transition: background-color .3s var(--cp-ease), transform .3s var(--cp-ease); }
+.ma-cam-progress .cp-steps li.is-done { color: var(--ma-fg-muted); }
+.ma-cam-progress .cp-steps li.is-done .ma-index { opacity: 1; }
+.ma-cam-progress .cp-steps li.is-done .cp-dot { background: var(--ma-fg-muted); border-color: var(--ma-fg-muted); }
+.ma-cam-progress .cp-steps li.is-now { color: var(--ma-fg); }
+.ma-cam-progress .cp-steps li.is-now .cp-dot { background: var(--ma-signal); border-color: var(--cp-ink); transform: scale(1.15); }
+.ma-cam-progress .cp-steps li.is-now b { font-weight: 640; }
+.ma-cam-progress .cp-steps b { font-weight: 520; }
+
+.ma-cam-progress .cp-actions { grid-area: act; display: flex; gap: 8px; margin-top: 20px; }
+.ma-cam-progress .cp-btn { appearance: none; flex: 1; border-radius: 999px; padding: 12px 12px; cursor: pointer; white-space: nowrap; font: 500 11.5px/1 var(--ma-font-mono); letter-spacing: .08em; text-transform: uppercase;
+  border: 1px solid var(--ma-border-strong); background: transparent; color: var(--ma-fg); transition: transform .14s var(--cp-ease), background-color .2s var(--cp-ease); -webkit-tap-highlight-color: transparent; }
+.ma-cam-progress .cp-btn:hover { background: color-mix(in oklab, var(--ma-fg) 7%, transparent); }
+.ma-cam-progress .cp-btn:active { transform: scale(.965); }
+.ma-cam-progress .cp-btn:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 2px; }
+.ma-cam-progress .cp-next { background: var(--ma-signal); color: var(--cp-ink); border-color: transparent; font-weight: 600; }
+.ma-cam-progress .cp-next:hover { background: var(--ma-signal); filter: brightness(1.04); }
+
+.ma-cam-progress .cp-stage { grid-area: stage; position: relative; align-self: center; width: 100%; aspect-ratio: 500 / 330; }
+.ma-cam-progress .cp-svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.ma-cam-progress .cp-plate { fill: var(--ma-elevated); stroke: var(--ma-border-strong); stroke-width: 1; filter: drop-shadow(0 18px 24px oklch(0 0 0 / .2)); }
+.ma-cam-progress .cp-shaft { stroke: var(--ma-border-strong); stroke-width: 8; stroke-linecap: round; }
+.ma-cam-progress .cp-axis.is-r { text-anchor: end; }
+.ma-cam-progress .cp-axis { fill: var(--ma-fg-subtle); font: 500 8.5px var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; }
+.ma-cam-progress .cp-cam { fill: var(--ma-surface); stroke: var(--ma-fg-muted); stroke-width: 1.2; stroke-linejoin: round; filter: drop-shadow(0 4px 5px oklch(0 0 0 / .25)); }
+.ma-cam-progress .cp-hub { fill: var(--ma-fg); }
+.ma-cam-progress .cp-key { stroke: var(--ma-fg-subtle); stroke-width: 1.4; stroke-linecap: round; }
+.ma-cam-progress .cp-guide { fill: var(--ma-fg-subtle); opacity: .55; }
+.ma-cam-progress .cp-rod { stroke: var(--ma-fg); stroke-width: 3; stroke-linecap: round; }
+.ma-cam-progress .cp-roller { fill: var(--ma-fg); }
+.ma-cam-progress .cp-roller-dot { fill: var(--ma-canvas); }
+.ma-cam-progress .cp-spring { fill: none; stroke: var(--ma-fg-muted); stroke-width: 1.3; stroke-linejoin: round; }
+.ma-cam-progress .cp-flag-bg { fill: var(--ma-surface); stroke: var(--ma-border-strong); stroke-width: 1; transition: fill .25s var(--cp-ease); }
+.ma-cam-progress .cp-flag-t { fill: var(--ma-fg-muted); font: 500 9.5px var(--ma-font-mono); letter-spacing: .04em; text-anchor: middle; dominant-baseline: central; }
+.ma-cam-progress .is-up .cp-flag-bg { fill: var(--ma-signal); stroke: var(--cp-ink); }
+.ma-cam-progress .is-up .cp-flag-t { fill: var(--cp-ink); }
+.ma-cam-progress .cp-float { fill: none; stroke: var(--ma-signal); stroke-width: 2; stroke-dasharray: 3 3; }
+.ma-cam-progress .cp-wheel { fill: var(--ma-surface); stroke: var(--ma-fg-muted); stroke-width: 1.2; }
+.ma-cam-progress .cp-spoke { stroke: var(--ma-fg-muted); stroke-width: 1.4; }
+.ma-cam-progress .cp-knob { fill: var(--ma-signal); stroke: var(--cp-ink); stroke-width: 1.2; }
+.ma-cam-progress .cp-hit { position: absolute; inset: 0; border-radius: 24px; cursor: ew-resize; touch-action: pan-y; outline: none; -webkit-tap-highlight-color: transparent; }
+.ma-cam-progress .cp-hit:focus-visible { box-shadow: 0 0 0 2px var(--ma-surface), 0 0 0 4px var(--ma-border-focus); }
+.ma-cam-progress.is-drag .cp-hit { cursor: grabbing; }
+
+.ma-cam-progress .cp-caption { grid-area: cap; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--ma-border); }
+.ma-cam-progress .cp-cap { font: 500 12.5px/1.3 var(--ma-font-sans); color: var(--ma-fg-subtle); }
+.ma-cam-progress .cp-cap b { font-weight: 600; color: var(--ma-fg); }
+.ma-cam-progress .cp-cap i { font-family: var(--ma-font-serif); font-size: 13.5px; color: var(--ma-fg-muted); }
+.ma-cam-progress .cp-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
+@container (max-width: 700px) {
+  .ma-cam-progress .cp-card { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "stage" "act" "steps" "cap"; grid-template-rows: none; }
+  .ma-cam-progress .cp-stage { margin-top: 18px; }
+  .ma-cam-progress .cp-title { font-size: 2rem; }
+  .ma-cam-progress .cp-btn { padding: 12px 8px; letter-spacing: .04em; }
+  .ma-cam-progress .cp-long, .ma-cam-progress .cp-keys { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .ma-cam-progress .cp-btn, .ma-cam-progress .cp-steps li, .ma-cam-progress .cp-dot { transition: none; } }
+html[data-motion="reduced"] .ma-cam-progress .cp-btn, html[data-motion="reduced"] .ma-cam-progress .cp-dot { transition: none; }

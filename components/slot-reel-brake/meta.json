@@ -1,0 +1,17 @@
+{
+  "id": "slot-reel-brake",
+  "title": "Slot Reel Brake",
+  "section": "originals",
+  "order": 324,
+  "description": "A tonight's-dinner picker built like a one-reel slot machine with a real friction brake. The spring lever's pull sets launch speed, the cylinder free-wheels on bearing drag, then a brake shoe clamps the drum with constant Coulomb deceleration solved from d = v²/2a so it runs a hair past the pick; the detent pawl then pulls it back into the notch with an underdamped bounce. The pick itself is deterministic (hash of date and spin number), so the drama is pure mechanism and nobody can reroll luck.",
+  "tags": ["original", "picker", "randomizer", "slot-machine", "brake", "mechanism", "physics", "aria"],
+  "heavy": false,
+  "stageHeight": 620,
+  "props": [
+    { "name": "SPOTS", "default": "10 places", "desc": "The reel's items: name + a mono sub-line (cuisine · distance)." },
+    { "name": "A_NOM / OVER", "default": "11 items/s² / 0.22", "desc": "Brake deceleration the stop is planned around, and how far the drum overruns before the pawl pulls it back." },
+    { "name": "seed", "default": "date + spin number", "desc": "FNV-1a hash that picks the target; swap in your own seed (user id, a server pick) to make the result reproducible." }
+  ],
+  "a11y": "The lever is a focusable button (Space/Enter pulls it fully; pressing it again while spinning applies the brake); Spin, Brake and Book are real buttons with disabled states. The result is announced politely when the reel locks. Reduced motion skips the spin and shows the pick straight away.",
+  "usage": "Use it wherever a product picks for the user and should feel fair: dinner/lunch spots, giveaway winners, who-presents-next, a random article or recipe. Replace SPOTS, seed the pick however you like, and listen for `sr:pick` (detail.index, name, spin) and `sr:book`. DOM transforms only (no canvas); the loop runs only while the reel, lever or brake moves and pauses offscreen or in a hidden tab."
+}

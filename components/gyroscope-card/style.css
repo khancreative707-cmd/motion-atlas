@@ -1,0 +1,61 @@
+.ma-gyroscope-card { --gc-ease: cubic-bezier(.23, 1, .32, 1); --gc-ink: #171714; container-type: inline-size; position: relative; min-height: 620px; height: 100%;
+  display: grid; place-items: center; padding: 60px clamp(12px, 4cqi, 48px) 40px; box-sizing: border-box; color: var(--ma-fg); font-family: var(--ma-font-sans); }
+.ma-gyroscope-card *, .ma-gyroscope-card *::before, .ma-gyroscope-card *::after { box-sizing: border-box; }
+.ma-gyroscope-card .gc-wrap { position: relative; width: min(100%, 900px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); gap: clamp(20px, 5cqi, 56px); align-items: center; }
+.ma-gyroscope-card .gc-stagearea { position: relative; display: grid; place-items: center; padding: clamp(18px, 4cqi, 40px); perspective: 900px; touch-action: none; min-height: 420px; }
+.ma-gyroscope-card .gc-shadow { position: absolute; left: 18%; right: 18%; bottom: 4%; height: 26px; border-radius: 50%; background: radial-gradient(closest-side, oklch(0 0 0 / .45), transparent); filter: blur(6px); will-change: transform; }
+.ma-gyroscope-card .gc-card { position: relative; width: min(100%, 330px); border-radius: 24px; overflow: hidden; border: 1px solid var(--ma-border); background: var(--ma-surface); outline: none; cursor: grab;
+  box-shadow: var(--ma-highlight), 0 30px 60px -30px oklch(0 0 0 / .6); transform-style: preserve-3d; will-change: transform; user-select: none; -webkit-user-select: none; }
+.ma-gyroscope-card .gc-card.is-drag { cursor: grabbing; }
+.ma-gyroscope-card.is-kbd .gc-card:focus { box-shadow: 0 0 0 2px var(--ma-surface), 0 0 0 4px var(--ma-border-focus), 0 30px 60px -30px oklch(0 0 0 / .6); }
+.ma-gyroscope-card .gc-photo { position: relative; aspect-ratio: 16 / 10; background-size: cover; background-position: center; background-color: #22221f; }
+.ma-gyroscope-card .gc-pin { position: absolute; left: 14px; top: 14px; padding: 6px 10px; border-radius: 999px; font: 600 10px/1 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase;
+  background: oklch(0.15 0 0 / .55); color: #f2f1ea; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); transition: background-color .4s var(--gc-ease), color .4s; }
+.ma-gyroscope-card.is-pinned .gc-pin { background: var(--ma-signal); color: var(--gc-ink); }
+.ma-gyroscope-card .gc-body { padding: 18px 20px 22px; }
+.ma-gyroscope-card .gc-k { margin: 0 0 8px; font: 500 10.5px/1 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-gyroscope-card .gc-title { margin: 0; font-family: var(--ma-font-serif); font-weight: 560; font-variation-settings: 'opsz' 144; font-size: 2rem; letter-spacing: -.035em; line-height: 1; }
+.ma-gyroscope-card .gc-title em { font-style: italic; font-weight: 440; color: var(--ma-fg-muted); }
+.ma-gyroscope-card .gc-meta { display: flex; gap: 12px; flex-wrap: wrap; margin: 14px 0 0; font: 500 10.5px/1 var(--ma-font-mono); letter-spacing: .06em; color: var(--ma-fg-subtle); }
+.ma-gyroscope-card .gc-rotor { position: absolute; z-index: 2; right: 16px; bottom: -30px; width: 60px; height: 60px; border-radius: 50%; padding: 4px;
+  background: linear-gradient(150deg, #3a3934, #121210); box-shadow: 0 6px 14px -6px oklch(0 0 0 / .7), inset 0 1px 0 oklch(1 0 0 / .14); }
+.ma-gyroscope-card .gc-rotor-disc { width: 100%; height: 100%; border-radius: 50%; will-change: transform;
+  background: repeating-conic-gradient(from 0deg, #2a2925 0deg 14deg, #4a4943 14deg 16deg, #2a2925 16deg 30deg), radial-gradient(circle, #34332e, #1b1a17);
+  box-shadow: inset 0 0 0 2px #77746a; }
+.ma-gyroscope-card .gc-rotor-disc { position: relative; }
+.ma-gyroscope-card .gc-rotor-disc::before { content: ""; position: absolute; left: 50%; top: 3px; width: 6px; height: 12px; margin-left: -3px; border-radius: 3px; background: var(--ma-signal); }
+.ma-gyroscope-card .gc-rotor-hub { position: absolute; left: 50%; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #c9c6bb, #4a4943); }
+.ma-gyroscope-card .gc-rotor.is-css .gc-rotor-disc { animation: ma-gyroscope-card-spin var(--gc-dur, 1s) linear infinite; animation-delay: var(--gc-delay, 0s); }
+@keyframes ma-gyroscope-card-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.ma-gyroscope-card .gc-sheen { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(var(--gc-sa, 120deg), oklch(1 0 0 / .12), transparent 45%); opacity: var(--gc-so, .4); mix-blend-mode: overlay; }
+
+.ma-gyroscope-card .gc-eyebrow { margin: 0 0 12px; font: 500 11px/1 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-gyroscope-card .gc-big { margin: 0; font-family: var(--ma-font-serif); font-weight: 560; font-variation-settings: 'opsz' 144; font-size: clamp(3rem, 1.6rem + 5.4cqi, 5.2rem); line-height: .9; letter-spacing: -.05em; }
+.ma-gyroscope-card .gc-big span { font-variant-numeric: tabular-nums lining-nums; }
+.ma-gyroscope-card .gc-big small { font: 500 .15em/1 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ma-fg-subtle); margin-left: .5em; vertical-align: .3em; }
+.ma-gyroscope-card .gc-state { margin: 10px 0 0; }
+.ma-gyroscope-card .gc-state em { font-family: var(--ma-font-serif); font-style: italic; font-weight: 460; font-size: 1.3rem; color: var(--ma-fg-muted); }
+.ma-gyroscope-card .gc-meter { height: 6px; border-radius: 999px; margin-top: 18px; background: color-mix(in oklab, var(--ma-fg) 10%, transparent); overflow: hidden; }
+.ma-gyroscope-card .gc-meter i { display: block; height: 100%; width: 100%; border-radius: inherit; background: var(--ma-signal); transform-origin: 0 50%; transform: scaleX(var(--gc-spin, 1)); }
+.ma-gyroscope-card .gc-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 22px; }
+.ma-gyroscope-card .gc-btn { appearance: none; height: 42px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--ma-border-strong); background: transparent; color: var(--ma-fg); cursor: pointer;
+  font: 500 11px/1 var(--ma-font-mono); letter-spacing: .1em; text-transform: uppercase; transition: transform .14s var(--gc-ease), background-color .2s; }
+.ma-gyroscope-card .gc-btn:hover { background: color-mix(in oklab, var(--ma-fg) 7%, transparent); }
+.ma-gyroscope-card .gc-btn-main { background: var(--ma-signal); border-color: var(--ma-signal); color: var(--gc-ink); }
+.ma-gyroscope-card .gc-btn-main:hover { background: var(--ma-signal); }
+.ma-gyroscope-card .gc-btn:active { transform: scale(.965); }
+.ma-gyroscope-card button:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 2px; }
+.ma-gyroscope-card .gc-caption { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--ma-border); }
+.ma-gyroscope-card .gc-cap { font: 500 12.5px/1.3 var(--ma-font-sans); color: var(--ma-fg-subtle); }
+.ma-gyroscope-card .gc-cap b { font-weight: 600; color: var(--ma-fg); }
+.ma-gyroscope-card .gc-cap i { font-family: var(--ma-font-serif); font-size: 13.5px; color: var(--ma-fg-muted); }
+.ma-gyroscope-card .gc-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
+@container (max-width: 640px) {
+  .ma-gyroscope-card .gc-wrap { grid-template-columns: 1fr; }
+  .ma-gyroscope-card .gc-long, .ma-gyroscope-card .gc-keys { display: none; }
+  .ma-gyroscope-card .gc-stagearea { min-height: 0; padding: 10px 6px 26px; }
+  .ma-gyroscope-card .gc-card { width: min(100%, 300px); }
+  .ma-gyroscope-card .gc-big { font-size: 3.4rem; }
+}
+@media (prefers-reduced-motion: reduce) { .ma-gyroscope-card .gc-rotor.is-css .gc-rotor-disc { animation: none; } .ma-gyroscope-card .gc-pin { transition: none; } }
+html[data-motion="reduced"] .ma-gyroscope-card .gc-rotor.is-css .gc-rotor-disc { animation: none; }

@@ -1,0 +1,55 @@
+.ma-odometer-roll { --od-ease: cubic-bezier(.23, 1, .32, 1); --od-ink: #171714; --od-h: 76px; container-type: inline-size; position: relative; min-height: 580px; height: 100%;
+  display: grid; place-items: center; padding: 60px clamp(12px, 4cqi, 48px) 40px; box-sizing: border-box; color: var(--ma-fg); font-family: var(--ma-font-sans); }
+.ma-odometer-roll *, .ma-odometer-roll *::before, .ma-odometer-roll *::after { box-sizing: border-box; }
+.ma-odometer-roll .od-card { position: relative; width: min(100%, 720px); padding: clamp(18px, 3.6cqi, 36px) clamp(14px, 3.6cqi, 36px) clamp(16px, 3cqi, 24px);
+  border-radius: 24px; border: 1px solid var(--ma-border); background: var(--ma-surface); box-shadow: var(--ma-highlight), var(--ma-shadow-lg); }
+.ma-odometer-roll .od-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; margin-bottom: 22px; }
+.ma-odometer-roll .od-eyebrow { margin: 0 0 10px; font: 500 11px/1 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-odometer-roll .od-title { margin: 0; font-family: var(--ma-font-serif); font-weight: 560; font-variation-settings: 'opsz' 144; font-size: clamp(1.9rem, 1.2rem + 3cqi, 3rem); line-height: .95; letter-spacing: -.035em; }
+.ma-odometer-roll .od-title em { font-style: italic; font-weight: 440; color: var(--ma-fg-muted); }
+.ma-odometer-roll .od-goal { margin: 0; display: grid; justify-items: end; gap: 6px; }
+.ma-odometer-roll .od-goal b { font: 600 15px/1 var(--ma-font-mono); white-space: nowrap; }
+
+.ma-odometer-roll .od-bezel { padding: 16px 16px 12px; border-radius: 18px; background: linear-gradient(170deg, #2b2a26, #121210); box-shadow: inset 0 1px 0 oklch(1 0 0 / .1), 0 22px 40px -26px oklch(0 0 0 / .8); }
+.ma-odometer-roll .od-window { position: relative; height: calc(var(--od-h) + 16px); padding: 8px; border-radius: 10px; background: #0b0b0a; outline: none; cursor: ns-resize; touch-action: none;
+  user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; box-shadow: inset 0 2px 8px oklch(0 0 0 / .9), 0 1px 0 oklch(1 0 0 / .08); }
+.ma-odometer-roll.is-kbd .od-window:focus { box-shadow: inset 0 2px 8px oklch(0 0 0 / .9), 0 0 0 2px var(--ma-border-focus); }
+.ma-odometer-roll .od-window.is-drag { cursor: grabbing; }
+.ma-odometer-roll .od-drums { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; height: 100%; perspective: 340px; }
+.ma-odometer-roll .od-drum { position: relative; height: 100%; overflow: hidden; border-radius: 4px; background: #e9e4d4; }
+.ma-odometer-roll .od-drum:nth-child(5) { margin-right: 6px; }
+.ma-odometer-roll .od-drum.is-tenths { background: var(--ma-signal); }
+.ma-odometer-roll .od-cyl { position: absolute; left: 0; right: 0; top: 50%; height: 0; transform-style: preserve-3d; will-change: transform; }
+.ma-odometer-roll .od-cyl span { position: absolute; left: 0; right: 0; top: calc(var(--od-h) / -2); height: var(--od-h); display: grid; place-items: center; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  font-family: var(--ma-font-serif); font-weight: 600; font-variation-settings: 'opsz' 144; font-size: min(calc(var(--od-h) * .74), 10.6cqi); line-height: 1; color: var(--od-ink); font-variant-numeric: tabular-nums lining-nums; }
+.ma-odometer-roll .od-drum::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, oklch(0 0 0 / .78), oklch(0 0 0 / .1) 30%, oklch(1 0 0 / .1) 48%, oklch(0 0 0 / .06) 62%, oklch(0 0 0 / .8)); }
+.ma-odometer-roll .od-glass { position: absolute; inset: 0; border-radius: 10px; pointer-events: none; background: linear-gradient(175deg, oklch(1 0 0 / .14), oklch(1 0 0 / 0) 40%); }
+.ma-odometer-roll .od-scale { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; margin-top: 9px; padding: 0 8px; font: 500 9px/1 var(--ma-font-mono); letter-spacing: .06em; color: #8a877b; text-align: center; }
+.ma-odometer-roll .od-scale span:nth-child(5) { margin-right: 6px; }
+
+.ma-odometer-roll .od-progress { position: relative; display: flex; align-items: center; gap: 12px; margin-top: 18px; }
+.ma-odometer-roll .od-progress i { flex: 1; height: 6px; border-radius: 999px; background: linear-gradient(90deg, var(--ma-signal) var(--od-p, 0%), color-mix(in oklab, var(--ma-fg) 10%, transparent) var(--od-p, 0%)); }
+.ma-odometer-roll .od-progress span { font: 500 11px/1 var(--ma-font-mono); letter-spacing: .06em; color: var(--ma-fg-subtle); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ma-odometer-roll .od-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; }
+.ma-odometer-roll .od-btn { appearance: none; height: 40px; padding: 0 15px; border-radius: 999px; border: 1px solid var(--ma-border-strong); background: transparent; color: var(--ma-fg); cursor: pointer;
+  font: 500 11px/1 var(--ma-font-mono); letter-spacing: .08em; text-transform: uppercase; transition: transform .14s var(--od-ease), background-color .2s; }
+.ma-odometer-roll .od-btn:hover { background: color-mix(in oklab, var(--ma-fg) 7%, transparent); }
+.ma-odometer-roll .od-btn-main { background: var(--ma-signal); border-color: var(--ma-signal); color: var(--od-ink); }
+.ma-odometer-roll .od-btn-main:hover { background: var(--ma-signal); }
+.ma-odometer-roll .od-btn-quiet { margin-left: auto; border-color: transparent; color: var(--ma-fg-muted); }
+.ma-odometer-roll .od-btn:active { transform: scale(.965); }
+.ma-odometer-roll .od-btn:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 2px; }
+.ma-odometer-roll .od-caption { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--ma-border); }
+.ma-odometer-roll .od-cap { font: 500 12.5px/1.3 var(--ma-font-sans); color: var(--ma-fg-subtle); }
+.ma-odometer-roll .od-cap b { font-weight: 600; color: var(--ma-fg); }
+.ma-odometer-roll .od-cap i { font-family: var(--ma-font-serif); font-size: 13.5px; color: var(--ma-fg-muted); }
+.ma-odometer-roll .od-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
+@container (max-width: 520px) {
+  .ma-odometer-roll { --od-h: 54px; }
+  .ma-odometer-roll .od-long, .ma-odometer-roll .od-keys { display: none; }
+  .ma-odometer-roll .od-bezel { padding: 10px 10px 9px; }
+  .ma-odometer-roll .od-drums, .ma-odometer-roll .od-scale { gap: 3px; }
+  .ma-odometer-roll .od-scale { display: none; }
+  .ma-odometer-roll .od-btn-quiet { margin-left: 0; }
+}

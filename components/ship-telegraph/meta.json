@@ -1,0 +1,17 @@
+{
+  "id": "ship-telegraph",
+  "title": "Ship's Telegraph Shuttle",
+  "section": "originals",
+  "order": 201,
+  "description": "A J/K/L shuttle control built as an engine-order telegraph: throw the weighted handle across Full astern … Stop … Full ahead and it lags your hand, sticks in each notch and clunks home with an overshoot; a beat later the engine room answers, its pointer swings over on its own spring and the bell rings twice. Only then does the footage pick up speed, with a ship's inertia. Segmented controls click; this one gets acknowledged.",
+  "tags": ["original", "control", "segmented", "shuttle", "video", "speed", "detent", "spring", "aria"],
+  "heavy": false,
+  "stageHeight": 600,
+  "props": [
+    { "name": "data-order", "default": "4", "desc": "Initial notch on `[data-st-telegraph]`, 0 (full astern) to 6 (full ahead); 3 is Stop." },
+    { "name": "data-speeds", "default": "-4,-2,-1,0,1,2,4", "desc": "Playback rate for each of the seven orders." },
+    { "name": "ANSWER_DELAY / INERTIA", "default": "520 ms / 0.9 s", "desc": "How long the engine room takes to answer, and the time constant the transport takes to reach the answered speed." }
+  ],
+  "a11y": "The handle is a focusable role=slider over seven orders with spoken values (\"Half ahead, 2×\"): ←/→ (↑/↓) step one order, Home/End full astern/ahead, and the editor keys J (astern), K (stop), L (ahead) work while it has focus. The engine room's answer is announced in a polite live region. Reduced motion removes the handle overshoot, the answer pointer's swing and the bell rings: orders snap, the answer follows after the same short beat, and speed changes without the long ramp.",
+  "usage": "Use it as the shuttle on a video/audio editor or a timeline, a playback-rate control, a simulation speed or a 'sync priority' setting where the change takes effect after the system confirms. Set `data-speeds`, listen for `st:order` (the handle moved; detail.index, detail.speed) and `st:answer` (the system confirmed), and call `root.__st.answer()` yourself if confirmation comes from a server. The face is SVG built once; only the handle, the answer pointer and the filmstrip move, and the loop sleeps at Stop."
+}

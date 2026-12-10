@@ -1,0 +1,17 @@
+{
+  "id": "honey-drip-text",
+  "title": "Honey Drip Text",
+  "section": "originals",
+  "order": 282,
+  "description": "A headline whose italic word is coated in honey and every letter feeds a drip. Each drip is a viscous thread stretching at the Trouton rate under its drop's weight with its volume conserved, so the neck thins as it lengthens until it snaps: the drop falls free and the stub recoils. Viscosity drops with temperature, so hovering warms a letter and its honey runs; tap for a dollop, or pull a drip by hand until it breaks.",
+  "tags": ["original", "text", "headline", "hero", "honey", "viscous", "trouton", "canvas", "aria"],
+  "heavy": false,
+  "stageHeight": 560,
+  "props": [
+    { "name": "ETA0", "default": "22", "desc": "Cold viscosity scale; higher = slower, longer threads." },
+    { "name": "RMIN", "default": "0.85", "desc": "Neck radius (px) at which the thread snaps; lower = longer, finer strings." },
+    { "name": "Warm it up", "default": "off", "desc": "Raises every letter's temperature (η = η₀·e^(−2.4T)), so drips run and fall faster." }
+  ],
+  "a11y": "The honey word is focusable (role=button with a honey-lettering description): ← → choose a letter, Enter/Space adds a dollop, and a polite live region names the letter and counts fallen drops; the full word is still read as text. The Warm toggle is a real aria-pressed button. Reduced motion draws still drips of varied length, and a dollop or warming lengthens them without animation.",
+  "usage": "Use it on a hero or an empty state where slowness is the point: a food or cosmetics brand, a 'worth the wait' loading screen, a launch teaser. Wrap any word in `.hd-honey` and it is split into letters that feed drips; the canvas sits over the card, so drops fall past the copy. It runs continuously only while visible (and pauses in hidden tabs); phones get a third fewer drips."
+}

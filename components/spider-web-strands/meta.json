@@ -1,0 +1,17 @@
+{
+  "id": "spider-web-strands",
+  "title": "Spider-web Notifications",
+  "section": "originals",
+  "order": 402,
+  "description": "A notification tray spun as an orb web. The web is a pre-tensioned verlet spring network (spokes, capture rings, anchor lines), so a pluck or an incoming notification sends real vibrations through the strands, and the spider, riding the moving web, runs the shortest path (Dijkstra over the strands) to whatever shook it, wraps it and walks back to the hub.",
+  "tags": ["original", "notifications", "feedback", "verlet", "spring-network", "canvas", "spider"],
+  "heavy": false,
+  "stageHeight": 600,
+  "props": [
+    { "name": "SPOKES / RINGS", "default": "13 / 7", "desc": "Web resolution: radial threads and capture rings (≈ 90 nodes)." },
+    { "name": "TENSION", "default": "0.9", "desc": "Rest length as a fraction of the spun length; lower = tauter, higher-pitched strands." },
+    { "name": "MAX", "default": "5", "desc": "Parcels the web holds before the oldest is cut loose." }
+  ],
+  "a11y": "The web is decorative; notifications are a real list of buttons (arrows move, Enter marks read and the spider cuts that parcel loose), 'Ping' adds one, and arrivals, plucks and reads are announced politely. Reduced motion keeps the web still and the spider simply appears where it needs to be.",
+  "usage": "Use it as a notification centre or activity tray where arrivals should be felt, not just badged: call ping({who, what}) from your socket handler and the spider fetches it; hovering a row plucks its strand so you can see where it sits. The simulation sleeps as soon as the web is still and the spider is home, so it costs nothing while idle."
+}

@@ -43,6 +43,44 @@
   "thumb": "thumbs/abacus-counter.jpg"
  },
  {
+  "id": "accordion-file",
+  "title": "Accordion File",
+  "section": "originals",
+  "description": "Tabs navigation as an expanding file: kraft covers and tabbed dividers stand on a folded base, each a hinge on a spring to where the file wants it, coupled to its neighbours through the gussets by a discrete bending term, so choosing another pocket sends a wave through the boards instead of moving them in lockstep. The base folds open under the chosen pocket, the side gussets are real quads stretched between neighbouring board edges so you watch the pleats open and close, and the page in the open pocket rises out on a spring after the old one sinks.",
+  "tags": [
+   "original",
+   "tabs",
+   "navigation",
+   "file",
+   "gusset",
+   "paper",
+   "3d",
+   "spring-chain",
+   "aria"
+  ],
+  "heavy": false,
+  "stageHeight": 600,
+  "props": [
+   {
+    "name": "SECTIONS",
+    "default": "5 pockets",
+    "desc": "key (tab label), title, italic aside and rows for each pocket's page."
+   },
+   {
+    "name": "couple",
+    "default": "60",
+    "desc": "Gusset coupling between neighbouring boards; higher makes the wave travel faster and stiffer."
+   }
+  ],
+  "a11y": "A real ARIA tablist: each tab is a button with role=tab, roving tabindex and aria-selected, ←/→/↑/↓ move between them, Home/End jump, and the risen page is the role=tabpanel labelled by its tab; the opened section is announced politely. Reduced motion: boards and page jump straight to the opened pose.",
+  "usage": "Use it as section tabs where the content is document-like: a portfolio's work/notes/press, account areas (invoices, receipts, statements), a project's files. Edit SECTIONS (or render your own page content into the panel on `af:select`, detail.index/key). Everything is CSS 3D planes; the loop only runs while boards or pages are still moving.",
+  "order": 250,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/accordion-file.jpg"
+ },
+ {
   "id": "ambient-glow",
   "title": "Ambient Glow",
   "section": "lighting",
@@ -76,6 +114,49 @@
   "react": true,
   "usesCore": true,
   "thumb": "thumbs/ambient-glow.jpg"
+ },
+ {
+  "id": "anemometer-loader",
+  "title": "Anemometer Loader",
+  "section": "originals",
+  "description": "An upload indicator that is a cup anemometer standing in the data stream: throughput is wind, and the cups turn the way real ones do — drag on the open cup minus drag on the round back (C≈1.4 vs 0.4) gives a rotor that settles at a third of the wind speed, spins up hard in a gust and coasts through a lull on its own inertia. The speed is read off the rotor, in Beaufort words; when the upload lands, the wind drops and the cups wind down.",
+  "tags": [
+   "original",
+   "loader",
+   "progress",
+   "upload",
+   "network",
+   "throughput",
+   "drag",
+   "inertia",
+   "aria"
+  ],
+  "heavy": false,
+  "stageHeight": 600,
+  "props": [
+   {
+    "name": "data-total",
+    "default": "148.6",
+    "desc": "Upload size in MB on `[data-an-loader]`."
+   },
+   {
+    "name": "data-net",
+    "default": "wifi",
+    "desc": "Demo network: 3g, 4g or wifi (mean throughput and gustiness)."
+   },
+   {
+    "name": "C_CUP / C_BACK",
+    "default": "1.4 / 0.4",
+    "desc": "Drag coefficients of the cup's mouth and back; their ratio sets the tip-speed ratio (≈ 0.30 here, like a real Robinson anemometer)."
+   }
+  ],
+  "a11y": "Progress is a role=progressbar with aria-valuenow/valuetext (\"62%, 18.4 of 48.2 MB, fresh breeze\"); network choice is a radiogroup, pause/resume a toggle button, and the anemometer is a focusable button: Space or Enter blows a gust. Beaufort changes and completion are announced politely, at most every few seconds. Reduced motion keeps the cups still and reports speed and progress as text only.",
+  "usage": "Use it for uploads, sync, backups, model downloads — any wait whose speed varies and is worth showing honestly. Feed real throughput with `root.__an.feed(mbps)` (and bytes with `root.__an.progress(done, total)`) instead of the demo network; `an:done` fires at 100%. Three SVG cups projected from a tilted orbit; one rAF while the rotor turns, asleep once it has coasted to a stop.",
+  "order": 208,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/anemometer-loader.jpg"
  },
  {
   "id": "animated-icons",
@@ -145,6 +226,49 @@
   "react": true,
   "usesCore": true,
   "thumb": "thumbs/aurora-shader.jpg"
+ },
+ {
+  "id": "barometer-forecast",
+  "title": "Barometer Theme",
+  "section": "originals",
+  "description": "A theme switch read off an aneroid barometer: pick Rain, Change or Fair and the pressure drifts there like weather does, while the needle follows the way real ones do — stick-slip, in little jerks, held back by pivot friction, often stopping a few hectopascals short until you tap the glass and it jumps true. The brass set-hand remembers where you were, so the dial also says rising or falling. The page dims for rain and brightens for fair.",
+  "tags": [
+   "original",
+   "theme",
+   "toggle",
+   "dark-mode",
+   "gauge",
+   "friction",
+   "stick-slip",
+   "dial",
+   "aria"
+  ],
+  "heavy": false,
+  "stageHeight": 620,
+  "props": [
+   {
+    "name": "data-pressure",
+    "default": "1031",
+    "desc": "Initial pressure (hPa, 950–1060) on `[data-bf-baro]`; the theme follows the zone it falls in."
+   },
+   {
+    "name": "STATIC / KINETIC",
+    "default": "3.2 / 1.6",
+    "desc": "Pivot friction in hPa-equivalents: how far the true pressure must pull before the needle breaks free, and the drag once it moves. 0 / 0 is a frictionless (boring) gauge."
+   },
+   {
+    "name": "DRIFT",
+    "default": "1.1 s",
+    "desc": "Time constant of the pressure drifting to a new forecast."
+   }
+  ],
+  "a11y": "The dial is a focusable role=slider (950–1060 hPa, spoken as \"1031 hectopascals, fair, paper theme\"): ←/→ ±1 hPa, Shift ±10, PageUp/PageDown jump a zone, Enter or Space taps the glass. Rain/Change/Fair are a radiogroup. Theme changes are announced politely. Reduced motion removes the drift, stick-slip, the tap jump and the glass shake: the needle sits on the value and the theme cross-fades.",
+  "usage": "Use it as the appearance setting of an editorial site, a weather or sailing app, or anywhere a theme toggle deserves a story: map your themes to zones (stormy/rain → ink, change → dusk, fair → paper by default) and listen for `bf:theme` (detail.theme, detail.pressure). In this demo the theme is applied to the preview window only; in a product, set your `data-theme` from the event. Static SVG face; one loop while the needle moves, asleep when stuck or settled.",
+  "order": 206,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/barometer-forecast.jpg"
  },
  {
   "id": "bead-curtain",
@@ -391,6 +515,49 @@
   "thumb": "thumbs/bottom-sheet.jpg"
  },
  {
+  "id": "breath-fog",
+  "title": "Breath Fog",
+  "section": "originals",
+  "description": "A secret that only shows when you breathe on it. Holding exhales onto a cold window: condensation deposits as a plume that widens the longer you breathe, diffuses, and evaporates thinnest-first so the fog shrinks from its edges in. An old fingertip trace on the glass wets into a clear film instead of fogging, so the hidden recovery code appears as clean letters in the mist — and anything you write in the fog leaves fresh oil, so your note comes back on the next breath.",
+  "tags": [
+   "original",
+   "reveal",
+   "secret",
+   "spoiler",
+   "condensation",
+   "evaporation",
+   "canvas",
+   "photo",
+   "aria"
+  ],
+  "heavy": false,
+  "stageHeight": 560,
+  "props": [
+   {
+    "name": "CODE",
+    "default": "ATLAS-0144",
+    "desc": "The text pre-written on the glass as an oil trace."
+   },
+   {
+    "name": "GX",
+    "default": "128 (96 on phones)",
+    "desc": "Fog grid columns; the film is upscaled smoothly, so this mostly sets cost."
+   },
+   {
+    "name": "photo",
+    "default": "night-sm.webp",
+    "desc": "What's behind the window (resolved with import.meta.url)."
+   }
+  ],
+  "a11y": "Hold to breathe is a real button that also works by holding Space/Enter (a keyboard click breathes for 1.4 s); the pane is focusable and takes Space too. When the code is legible in the fog a polite live region spells it out, and the caption shows it as text. Reduced motion fogs the pane at once and clears it in one step four seconds after you stop.",
+  "usage": "Use it for anything that deserves a small ritual to reveal: recovery codes, Wi-Fi passwords on a café page, spoilers, an easter egg on a portfolio. Change CODE and the photo; the code is always exposed to screen readers via the live region and caption. The simulation only runs while fog exists or you're breathing/writing, and pauses offscreen and in hidden tabs.",
+  "order": 284,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/breath-fog.jpg"
+ },
+ {
   "id": "breathing-layout",
   "title": "Breathing Layout",
   "section": "originals",
@@ -476,6 +643,177 @@
   "react": true,
   "usesCore": true,
   "thumb": "thumbs/buttons.jpg"
+ },
+ {
+  "id": "cam-progress",
+  "title": "Cam Progress",
+  "section": "originals",
+  "description": "An order tracker driven by a camshaft: five cams on one shaft, each a dwell–rise–dwell profile with a cycloidal rise (zero velocity and acceleration at both ends) phased 60° after the last, so turning the shaft lifts each step's follower and raises its flag in turn. Followers are masses on return springs with a one-sided contact, so if you fling the shaft or run every step at once, the cam out-decelerates the spring and the followers float off the nose and land with a bounce. Progress you can over-rev.",
+  "tags": [
+   "original",
+   "progress",
+   "stepper",
+   "order-tracking",
+   "camshaft",
+   "mechanism",
+   "physics",
+   "svg",
+   "aria"
+  ],
+  "heavy": false,
+  "stageHeight": 640,
+  "props": [
+   {
+    "name": "STEPS",
+    "default": "placed → delivered",
+    "desc": "One cam and follower per step; target(n) = 10 + 60·n degrees of shaft shows n steps done."
+   },
+   {
+    "name": "LIFT / RISE",
+    "default": "24 / 40°",
+    "desc": "Follower lift and the shaft angle each rise takes: a shorter rise is a steeper cam that floats sooner."
+   },
+   {
+    "name": "KS / PRE",
+    "default": "260 / 5",
+    "desc": "Return-spring rate and preload: weaker springs float at lower shaft speeds."
+   }
+  ],
+  "a11y": "The machine is a focusable role=progressbar (\"Step 3 of 5: Shipped\") that also takes arrows and Home/End; back/advance/run-all are buttons, the ordered list mirrors the state in text and each step change is announced politely. Reduced motion jumps the shaft to the target with followers seated, no float.",
+  "usage": "Use it for multi-stage status that moves forward over time: order and delivery tracking, onboarding checklists, build or deploy pipelines. Set STEPS and their timestamps in the list, drive it with the buttons or by setting the shaft target, and listen for `cp:change` (detail.step). Plain SVG transforms; the loop runs only while the shaft or a follower moves and pauses offscreen or in a hidden tab.",
+  "order": 329,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/cam-progress.jpg"
+ },
+ {
+  "id": "camera-iris-toggle",
+  "title": "Camera Iris Toggle",
+  "section": "originals",
+  "description": "A camera-privacy switch that is an actual lens diaphragm: nine curved blades wrap a polygonal aperture that turns as it closes, driven by an aperture ring on a spring with a hard stop at each end (blades bounce off each other, inelastically, when they shut). Drag the ring through real f-stops and the photo's exposure follows the open area; tap and the eye snaps shut into a pinwheel. Off finally looks off.",
+  "tags": [
+   "original",
+   "toggle",
+   "switch",
+   "privacy",
+   "camera",
+   "reveal",
+   "canvas",
+   "aperture",
+   "aria"
+  ],
+  "heavy": false,
+  "stageHeight": 580,
+  "props": [
+   {
+    "name": "data-blades",
+    "default": "9",
+    "desc": "Number of blades, 5–12. Fewer gives a sharper polygon (and a stronger 'vintage' look)."
+   },
+   {
+    "name": "data-open",
+    "default": "true",
+    "desc": "Start open (camera on) or closed."
+   },
+   {
+    "name": "STIFF / DAMP (script)",
+    "default": "260 / 17",
+    "desc": "Aperture-ring spring. Lower damping = more overshoot before the stop catches it."
+   }
+  ],
+  "a11y": "The toggle is a real role=switch button (aria-checked) and the lens is a focusable role=slider over f-stops (aria-valuetext like \"f/4\" or \"closed\"): ←/→ or ↑/↓ step one stop, Home/End open or close fully, Enter/Space toggle; the state is announced in a polite live region. Touch: drag around the ring to stop down, tap to toggle. Reduced motion: the blades jump straight to the new aperture with no overshoot or bounce.",
+  "usage": "Use it for a webcam privacy toggle in a call UI, a 'hide sensitive content' switch, a spoiler or NSFW cover, or as the reveal on a photography portfolio. Put any image in `.ci-photo`, listen for `ci:change` (detail.open, detail.f) on the root, or call the switch programmatically by clicking `[data-ci-switch]`. Blades are drawn on one canvas only while the ring is moving; it sleeps offscreen and in hidden tabs.",
+  "order": 361,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/camera-iris-toggle.jpg"
+ },
+ {
+  "id": "candle-wind",
+  "title": "Candle Wind Loader",
+  "section": "originals",
+  "description": "A loader that is a candle burning down with the progress. The flame is a verlet chain rooted at the wick with buoyancy on every node, so its lean is honestly atan(wind/buoyancy): come close and it leans away from you, sweep past fast and your velocity becomes a gust that makes it gutter. An Ornstein–Uhlenbeck process flickers its length and brightness, and that light warms the card. Cancel (or Dismiss when done) blows it out: a gust stretches and starves the flame, the wick ember fades and a curling smoke wisp rises.",
+  "tags": [
+   "original",
+   "loader",
+   "progress",
+   "candle",
+   "flame",
+   "verlet",
+   "wind",
+   "canvas",
+   "aria"
+  ],
+  "heavy": false,
+  "stageHeight": 580,
+  "props": [
+   {
+    "name": "N",
+    "default": "10",
+    "desc": "Flame chain nodes; more = smoother bends."
+   },
+   {
+    "name": "burn time",
+    "default": "14 s",
+    "desc": "Demo export duration; drive `progress` (0–1) from your real job instead."
+   },
+   {
+    "name": "BUOY",
+    "default": "1500",
+    "desc": "Buoyancy per node; lower = a lazier, more easily bent flame."
+   }
+  ],
+  "a11y": "Progress is a role=progressbar with value text (\"42 percent, burning\") and quarter milestones announced politely; Start/Relight and Cancel/Dismiss are real buttons with honest disabled states. The candle is focusable and ← → blow on it. Reduced motion shows a still flame, advances progress in 10 % steps, and puts the candle out instantly.",
+  "usage": "Use it for waits that can be cancelled: exports, uploads, renders, long imports. Set `progress` from your job and call the cancel path when the user aborts or the job ends. The flame loop only runs while lit and visible (hidden tabs pause it) and stops completely once the smoke has cleared.",
+  "order": 285,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/candle-wind.jpg"
+ },
+ {
+  "id": "carbon-copy",
+  "title": "Carbon Copy",
+  "section": "originals",
+  "description": "A two-part delivery note where your writing really goes through: every stroke and every typed field presses a pressure field into a carbon sheet, and carbon only sticks where that pressure beats the copy paper's tooth (a noise height map), so a quick light signature comes out grainy and a slow firm one comes out solid. Peel the corner and the original folds back over a moving crease, showing the black coated side of the carbon with your writing lifted out of it, mirrored.",
+  "tags": [
+   "original",
+   "form",
+   "signature",
+   "carbon",
+   "paper",
+   "page-curl",
+   "canvas",
+   "aria"
+  ],
+  "heavy": false,
+  "stageHeight": 600,
+  "props": [
+   {
+    "name": "SPREAD",
+    "default": "1.7",
+    "desc": "How much wider and softer the carbon line is than the pen line."
+   },
+   {
+    "name": "tooth threshold",
+    "default": "0.62 × tooth + 0.04",
+    "desc": "In resolve(): how hard you must press before carbon sticks to the copy's paper grain."
+   },
+   {
+    "name": "--cc-copy / --cc-pen",
+    "default": "#f1e9c9 / #1d2550",
+    "desc": "Copy paper tint and ballpoint ink."
+   }
+  ],
+  "a11y": "Fields are real inputs; the signature pad is focusable and Enter signs with the name typed above (scripted, still transferred through the carbon). The corner is a role=slider: Enter/End peels the original back, Home/Escape lays it down, and a polite live region announces both. Reduced motion: the fold jumps straight to its resting or peeled pose with no spring.",
+  "usage": "Use it where a signature or acknowledgement should leave the customer something: delivery receipts, rental handovers, waivers, a 'sign the guestbook, keep a copy' moment. Put your own fields in `.cc-form` (keep the copy sheet's markup in step so the carbon lands in the right place) and listen for `cc:peel` / `cc:flat` on the root. Transfer is computed only in the dirty rectangle under each stroke and the fold loop runs only while the corner moves, so it stays light on a low-end phone.",
+  "order": 241,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/carbon-copy.jpg"
  },
  {
   "id": "cassette-rewind",
@@ -744,6 +1082,49 @@
   "thumb": "thumbs/command-palette.jpg"
  },
  {
+  "id": "compass-heading",
+  "title": "Compass Heading",
+  "section": "originals",
+  "description": "A direction picker built like a liquid-filled marine compass: you turn the knurled bezel (it coasts on its bearing when flicked), and the magnetised card underneath swings after it through the damping fluid — lagging, overshooting the lubber line, ringing down in two or three swings while the readout ticks with it. A tiny air bubble drifts against the turn. You don't pick a heading; you let it settle.",
+  "tags": [
+   "original",
+   "input",
+   "direction",
+   "heading",
+   "bearing",
+   "compass",
+   "spring",
+   "inertia",
+   "aria"
+  ],
+  "heavy": false,
+  "stageHeight": 600,
+  "props": [
+   {
+    "name": "data-heading",
+    "default": "227",
+    "desc": "Initial heading in degrees on `[data-ch-compass]`."
+   },
+   {
+    "name": "CARD_K / CARD_ZETA",
+    "default": "42 / 0.34",
+    "desc": "Stiffness (1/s²) and damping ratio of the card in its fluid: lower ζ rings longer, like a dry compass; ~0.6 feels like a modern damped one."
+   },
+   {
+    "name": "FRICTION",
+    "default": "2.6",
+    "desc": "How quickly a flicked bezel coasts to a stop (1/s)."
+   }
+  ],
+  "a11y": "The compass is a focusable role=slider (0–359°, spoken as \"227 degrees, south-west\"): ←/→ turn 1°, Shift 10°, PageUp/PageDown 45°, Home north; the eight points are also buttons. The settled heading is announced politely. Reduced motion removes coasting, the card's swing and the bubble: the card turns exactly with the bezel.",
+  "usage": "Use it wherever a direction is the input: which way a balcony, roof or garden faces (sunlight, solar), wind or swell direction on a forecast, camera bearing for a photo, a map's rotation. Set `data-heading`, listen for `ch:change` (detail.heading, detail.point) which fires once the card settles. The card and bezel are static SVG rotated with GPU transforms; the loop runs only while something moves.",
+  "order": 204,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/compass-heading.jpg"
+ },
+ {
   "id": "contextual-cursor",
   "title": "Contextual Cursor",
   "section": "cursors",
@@ -868,6 +1249,44 @@
   "thumb": "thumbs/coverflow.jpg"
  },
  {
+  "id": "crank-scroll",
+  "title": "Crank Scroll",
+  "section": "originals",
+  "description": "A reading panel wound like a paper roll: a hand crank turns the take-up spool, and because the spool fattens with every layer (r² = r₀² + k·s, so r grows as an Archimedean spiral), the same turn scrolls more text the further you read while the unread spool visibly thins. The crank is a flywheel with friction that coasts and knocks against the paper's end tab; wheel, touch-drag and keys all turn the same crank. Progress you can see as a quantity of paper.",
+  "tags": [
+   "original",
+   "scroll",
+   "reader",
+   "crank",
+   "mechanism",
+   "progress",
+   "physics",
+   "svg",
+   "aria"
+  ],
+  "heavy": false,
+  "stageHeight": 640,
+  "props": [
+   {
+    "name": "R0 / RFULL",
+    "default": "14 / 40 px per radian",
+    "desc": "Take-up radius empty and full: one turn moves 2π·r px, so 88 px at the start and ~250 px at the end."
+   },
+   {
+    "name": "content",
+    "default": "release notes",
+    "desc": "Anything inside `.cs-paper`; headings with data-cs-h become the section readout."
+   }
+  ],
+  "a11y": "The paper window is a focusable document region and the crank a role=slider (\"34% read\"); arrows scroll 48 px, PageUp/PageDown/Space a window, Home/End the ends, from either. Section changes are announced politely; the mouse wheel scrolls the roll and hands back to the page at either end. Reduced motion jumps straight to the target with no coasting.",
+  "usage": "Use it for long-form that benefits from a sense of quantity: release notes, terms, a recipe, a letter, an onboarding story. Put your content in `.cs-paper` and mark headings with data-cs-h; R0/RFULL set how much a turn scrolls. Measured with a ResizeObserver so it adapts to content and width; the loop runs only while the crank moves and pauses offscreen or in a hidden tab.",
+  "order": 325,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/crank-scroll.jpg"
+ },
+ {
   "id": "crt-retro",
   "title": "CRT Terminal",
   "section": "styles",
@@ -943,6 +1362,91 @@
   "thumb": "thumbs/css-3d.jpg"
  },
  {
+  "id": "dandelion-dismiss",
+  "title": "Dandelion Dismiss",
+  "section": "originals",
+  "description": "A notification you dismiss by blowing its dandelion clock. A swipe is a breath: it leaves short-lived Gaussian gusts in a wind field, every seed lets go only when the local wind beats its own attachment strength, and loose seeds are drag-dominated parachutes that relax toward the wind with Ornstein–Uhlenbeck turbulence and a slow terminal sink. Blow off most of the head and the notification goes with it.",
+  "tags": [
+   "original",
+   "notification",
+   "dismiss",
+   "toast",
+   "particles",
+   "wind",
+   "canvas",
+   "gesture"
+  ],
+  "heavy": false,
+  "stageHeight": 560,
+  "props": [
+   {
+    "name": "SEEDS",
+    "default": "120 (72 on phones)",
+    "desc": "Seeds per head, Fibonacci-distributed on the sphere."
+   },
+   {
+    "name": "HOLD",
+    "default": "260–900 px/s",
+    "desc": "Per-seed attachment strength: the wind speed needed to free it."
+   },
+   {
+    "name": "GONE",
+    "default": "82%",
+    "desc": "Share of seeds blown before the notification counts as dismissed."
+   }
+  ],
+  "a11y": "Each notification is a real article with a 'Blow it away' button (Enter/Space); the wind is pointer-only decoration. Dismissals and the next notification are announced politely, and focus moves to the next card's button. Reduced motion fades the head and the card out without flying seeds.",
+  "usage": "Use it for soft, low-stakes notifications (tips, trial reminders, 'what's new') where dismissing should feel like a small pleasure instead of an X. Replace NOTES with your queue, call the onDismiss hook to persist, and keep it for things people are glad to let go of. The loop only runs while seeds are in the air or the stem is still swaying.",
+  "order": 407,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/dandelion-dismiss.jpg"
+ },
+ {
+  "id": "darkroom-develop",
+  "title": "Darkroom Develop",
+  "section": "originals",
+  "description": "An image-loading state that is a print in a developer tray. The photo's tones become print densities and come up the way silver does: nothing during the induction period, then shadows first and highlights last (D = Dmax·(1 − e^−k(t − t₀))). The developer is a damped 2D wave field you can stir with tongs; fresh developer where the liquid moves develops faster, so agitation shows as uneven, living emergence. When the load completes the stop bath freezes it and the safelight gives way to white light.",
+  "tags": [
+   "original",
+   "loading",
+   "image",
+   "skeleton",
+   "progress",
+   "photography",
+   "canvas",
+   "simulation",
+   "aria"
+  ],
+  "heavy": true,
+  "stageHeight": 600,
+  "props": [
+   {
+    "name": "data-simulate",
+    "default": "true",
+    "desc": "Fake a network load. Set false and dispatch `dr:progress` (detail.p 0–1) on the root from your real loader."
+   },
+   {
+    "name": "dr:load",
+    "default": "event",
+    "desc": "Dispatch `dr:load` with detail.src to start a fresh sheet with another image."
+   },
+   {
+    "name": "GX / T0 (script)",
+    "default": "72 / 0.55 s",
+    "desc": "Developer grid width (cells across the tray) and the induction time before any density shows."
+   }
+  ],
+  "a11y": "The tray is an img-role figure whose label follows the stage (\"Developing, 40 percent\" → the photo's alt text when fixed) and aria-busy while loading; a polite live region reports the stage changes. Develop and Agitate are real buttons, and Space/Enter on the focused tray agitates. Touch or mouse: drag across the tray to stir. Reduced motion: no liquid, the print comes up as an even, quiet fade and the lights simply come on.",
+  "usage": "Use it as the placeholder while a hero photo, a portfolio image or a generated image loads, or as the 'processing' state of a photo editor export. Point `dr:load` at a same-origin image (its tones are read once into a density map) and feed real progress with `dr:progress`; `dr:fixed` fires when the print is done. Everything runs on one canvas with low-res fields upscaled by the GPU, and the loop stops once the print is fixed and the developer is still.",
+  "order": 363,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/darkroom-develop.jpg"
+ },
+ {
   "id": "data-table",
   "title": "Interactive Data Table",
   "section": "data",
@@ -981,6 +1485,50 @@
   "react": true,
   "usesCore": true,
   "thumb": "thumbs/data-table.jpg"
+ },
+ {
+  "id": "derailleur-stepper",
+  "title": "Derailleur Stepper",
+  "section": "originals",
+  "description": "A multi-step signup whose progress is a bicycle cassette seen from behind: each step is a cog (34t → 14t). Shifting pulls the cable and the derailleur's parallelogram swings the cage across on a slightly under-damped spring, but the chain only walks to the next cog while it's turning, at a rate set by pedalling speed, ramping up or dropping down the cog's profile in the gap. Every shift comes with a coasting pedal stroke; shift without pedalling and the cage waits out of line, chain grinding, until you do. The step changes only when the chain lands.",
+  "tags": [
+   "original",
+   "stepper",
+   "multi-step-form",
+   "onboarding",
+   "bicycle",
+   "derailleur",
+   "mechanism",
+   "physics",
+   "svg",
+   "aria"
+  ],
+  "heavy": false,
+  "stageHeight": 640,
+  "props": [
+   {
+    "name": "TEETH / STEPS",
+    "default": "34·28·23·18·14 / 5 questions",
+    "desc": "One cog per step (radius ∝ teeth) and the question, label and placeholder each step shows."
+   },
+   {
+    "name": "cage spring",
+    "default": "k 420 · c 28",
+    "desc": "Cable + return spring through the parallelogram: a touch under-damped so the cage overshoots like a real shift."
+   },
+   {
+    "name": "rate",
+    "default": "0.55 cog per radian",
+    "desc": "How far the chain walks across per unit of crank rotation."
+   }
+  ],
+  "a11y": "Real buttons (\"shift up\" / \"shift down\") and Enter in the field advance; Left/Right arrows also shift when focus is not in the field. The chips list marks the current step with aria-current=step and each landed step is announced politely with its question. Reduced motion moves cage and chain straight to the target cog and swaps the panel without blur.",
+  "usage": "Use it for short multi-step flows with momentum: signups, checkout, onboarding, a quiz. Edit TEETH and STEPS, listen for `ds:step` (detail.step) and `ds:finish`. Plain SVG; the loop runs only while the crank, cage or chain moves and pauses offscreen or in a hidden tab.",
+  "order": 330,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/derailleur-stepper.jpg"
  },
  {
   "id": "dot-globe",
@@ -1214,6 +1762,43 @@
   "thumb": "thumbs/elastic-cursor.jpg"
  },
  {
+  "id": "envelope-open",
+  "title": "Envelope Open",
+  "section": "originals",
+  "description": "An invitation that arrives as post. The envelope lies on the table seen from above; its flap is a hinged leaf under gravity on a flat surface (torque −G·cos φ), so it is bistable: it lies shut below 90° and falls open onto the table past it, bouncing as it lands. A sticker seal holds it with an adhesion spring that stretches as you lift the tip and lets go with a pop; then the letter slides out against the pocket's friction and is lifted in an arc and laid on top, where its RSVP is live.",
+  "tags": [
+   "original",
+   "invite",
+   "envelope",
+   "reveal",
+   "paper",
+   "3d",
+   "friction",
+   "aria"
+  ],
+  "heavy": false,
+  "stageHeight": 640,
+  "props": [
+   {
+    "name": "G / SEAL",
+    "default": "60 / 0.16 rad",
+    "desc": "Gravity torque on the flap and how far the tip lifts before the seal lets go."
+   },
+   {
+    "name": "letter copy",
+    "default": "dinner invite",
+    "desc": "Anything inside `.eo-letter-in`; the RSVP button fires `eo:rsvp`."
+   }
+  ],
+  "a11y": "The envelope is a focusable role=slider (0–100 % opened): Enter/Space/↑ does the next step (unseal and open, take the letter out, put it back), Escape/Home puts it back; the step button mirrors it, the RSVP button only becomes tabbable once the letter is out, and every step is announced politely. Reduced motion: each step lands in its final state with no swing, slide or arc.",
+  "usage": "Use it for anything that should feel delivered rather than displayed: event invites, a welcome letter after sign-up, a gift message, a 'you've been accepted' moment. Put the message in `.eo-letter-in`, the addressee on the pocket, and listen for `eo:open` / `eo:rsvp` on the root. It is DOM and CSS 3D only; the loop runs while the flap or letter is moving and sleeps otherwise.",
+  "order": 246,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/envelope-open.jpg"
+ },
+ {
   "id": "expand-card",
   "title": "Expandable Cards",
   "section": "data",
@@ -1246,6 +1831,49 @@
   "react": true,
   "usesCore": true,
   "thumb": "thumbs/expand-card.jpg"
+ },
+ {
+  "id": "ferrofluid-cursor",
+  "title": "Ferrofluid Cursor",
+  "section": "originals",
+  "description": "A call-to-action made of magnetic fluid: your pointer is the magnet. The blob is tethered by surface tension and pulled toward you, stretches into a teardrop, and once the field crosses the critical strength a crown of conical spikes grows on the side facing you (the Rosensweig instability), each spike on its own damped spring, leaning along the field and migrating as you circle. The rim is a 1D wave on a circle, so yanking it sloshes the surface.",
+  "tags": [
+   "original",
+   "cta",
+   "button",
+   "ferrofluid",
+   "magnet",
+   "wave-equation",
+   "canvas",
+   "cursor",
+   "aria"
+  ],
+  "heavy": false,
+  "stageHeight": 560,
+  "props": [
+   {
+    "name": "BC",
+    "default": "0.3",
+    "desc": "Critical field (0–1) above which spikes appear; lower = spikier from further away."
+   },
+   {
+    "name": "K",
+    "default": "31",
+    "desc": "Spike sites around the rim (spacing 2π/K)."
+   },
+   {
+    "name": "W_N / R_N",
+    "default": "120 / 360",
+    "desc": "Rim wave samples and render samples; lower both for very old phones."
+   }
+  ],
+  "a11y": "The fluid is a real <button aria-pressed> that follows the blob; tabbing to it places a virtual magnet that arrow keys orbit, Enter/Space joins and a polite live region announces it. On touch the magnet appears under your finger while it is down. Reduced motion jumps straight to the equilibrium shape for each magnet position: same spikes, no slosh or crown burst.",
+  "usage": "Use it for the one CTA on a page that deserves to feel alive: a waitlist, a launch signup, an 'enter' on a portfolio. Wire your action to the button's click (aria-pressed tells you the state) and change the label text. The simulation only runs while something is moving, sleeps offscreen and in hidden tabs, and the canvas is capped at 1.5× DPR, so it costs nothing at rest.",
+  "order": 280,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/ferrofluid-cursor.jpg"
  },
  {
   "id": "file-upload",
@@ -1358,6 +1986,127 @@
   "react": true,
   "usesCore": true,
   "thumb": "thumbs/film-grain.jpg"
+ },
+ {
+  "id": "firefly-word",
+  "title": "Firefly Word",
+  "section": "originals",
+  "description": "An empty state lit by fireflies. Each fly is a pulse-coupled oscillator (Mirollo–Strogatz: phase climbs, flashes at 1, every flash nudges the others forward), drifting on Ornstein–Uhlenbeck noise and blinking out of step. Hover, focus or hold and the coupling switches on: the flashes visibly lock into one rhythm while the swarm settles into the word, then let go and they drift apart and lose the beat.",
+  "tags": [
+   "original",
+   "empty-state",
+   "text",
+   "synchronization",
+   "oscillators",
+   "canvas",
+   "particles",
+   "night"
+  ],
+  "heavy": true,
+  "stageHeight": 560,
+  "props": [
+   {
+    "name": "WORD",
+    "default": "quiet",
+    "desc": "The word they spell when called."
+   },
+   {
+    "name": "N",
+    "default": "230 (130 on phones)",
+    "desc": "Fireflies; fewer on narrow stages."
+   },
+   {
+    "name": "EPS",
+    "default": "0.09",
+    "desc": "Pulse coupling: how far one flash pushes everyone else's phase."
+   }
+  ],
+  "a11y": "The meadow is decorative; a real 'Call them' toggle button (aria-pressed) does what hover does, and when they agree the word is announced politely along with the sync value. Reduced motion shows the flies perched on the word, softly lit, with no drifting or blinking.",
+  "usage": "Use it for an empty inbox, a 'nothing scheduled' night view or a quiet-hours / do-not-disturb screen: calm by default, a small reward when someone lingers. Change WORD for your empty-state message; the coupling and frequency spread decide how fast they agree. Uses one pre-rendered glow sprite, DPR ≤ 1.5, fewer flies on phones, and pauses offscreen or in hidden tabs.",
+  "order": 401,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/firefly-word.jpg"
+ },
+ {
+  "id": "flag-banner",
+  "title": "Cloth Announcement Banner",
+  "section": "originals",
+  "description": "An announcement bar made of cloth, hung from grommets on a rod. A 3D verlet cloth (structural, shear and bend constraints) sags between its pins and catches wind gusts through its own surface normals, so it billows, ripples and twists; your pointer is a breath of wind. Dismiss it and the grommets tear free left to right and it blows away; bring it back and the rod is lowered in with the cloth swinging.",
+  "tags": [
+   "original",
+   "announcement",
+   "banner",
+   "cloth",
+   "verlet",
+   "webgl",
+   "wind",
+   "dismiss"
+  ],
+  "heavy": true,
+  "stageHeight": 600,
+  "props": [
+   {
+    "name": "GRID",
+    "default": "24 × 8 (16 × 7 on phones)",
+    "desc": "Cloth resolution in particles."
+   },
+   {
+    "name": "GUST",
+    "default": "every 4–8 s",
+    "desc": "Gusts come in episodes; between them the cloth settles and the loop sleeps."
+   },
+   {
+    "name": "TEXT",
+    "default": "Atlas 2.0 is out",
+    "desc": "Banner copy, rendered into the cloth texture (lime fill, ink type)."
+   }
+  ],
+  "a11y": "The banner text is real text in the page (a heading plus a 'Read the notes' link) and the cloth canvas is decorative; Dismiss and Hang it back are buttons, and the change is announced politely. Reduced motion shows the banner hanging still with its natural sag and dismisses instantly. Without WebGL the banner falls back to a flat printed strip.",
+  "usage": "Use it for a launch, sale or status announcement at the top of a page that should feel physical and be easy to get rid of. Change TEXT (and the texture colours) and wire the link; dismissal can persist in localStorage like any announcement bar. Gusts are episodic so the simulation sleeps most of the time, DPR is capped at 1.5 and the loop pauses offscreen.",
+  "order": 404,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/flag-banner.jpg"
+ },
+ {
+  "id": "flip-book",
+  "title": "Flip-book",
+  "section": "originals",
+  "description": "Scroll is your thumb on the corner of a flip-book: the scroll position says how many pages should have gone and the thumb lets them go one at a time, faster the further behind it is. Each page is a hinge under gravity (θ'' = −g·cos θ − drag): it springs off the stack, slows through upright, drops onto the other side and bounces, its free edge curling back with the air; pages are perspective-projected strips with the drawing on the front and its print-through on the back. Slow scrolling reads frame by frame, a flick plays the film.",
+  "tags": [
+   "original",
+   "scroll",
+   "flip-book",
+   "animation",
+   "page-curl",
+   "paper",
+   "canvas",
+   "onboarding"
+  ],
+  "heavy": false,
+  "stageHeight": 540,
+  "props": [
+   {
+    "name": "N",
+    "default": "40",
+    "desc": "Pages (frames). drawFrame(ctx, i) paints page i; swap it for your own sequence."
+   },
+   {
+    "name": "G / W0 / CURL",
+    "default": "90 / 17 / 0.055",
+    "desc": "Gravity on a page, its release speed off the thumb, and how much the free edge lags per rad/s."
+   }
+  ],
+  "a11y": "The book is a focusable scroll region: wheel, swipe, arrow keys (one page), Enter riffles to the end or back; Riffle/Rewind buttons glide the scroll; a polite live region announces the end and the cover. Reduced motion: pages land instantly on the page the scroll asks for, no flipping.",
+  "usage": "Use it for scroll-driven explainers where the user controls the pace: onboarding (‘how it works in 40 frames’), product reveals, a loading story, a portfolio sketchbook. Replace drawFrame() with your frames (or draw images into the page canvas), keep the inner `.fb-scroll` as the scroller, and size `.fb-track` for how much scroll a riffle takes. Only the pages in flight are re-projected and frames are rendered on demand into a 14-page cache.",
+  "order": 243,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/flip-book.jpg"
  },
  {
   "id": "flip-grid",
@@ -1500,6 +2249,91 @@
   "react": true,
   "usesCore": true,
   "thumb": "thumbs/fluid-cursor.jpg"
+ },
+ {
+  "id": "gear-train-settings",
+  "title": "Gear Train Settings",
+  "section": "originals",
+  "description": "Linked export settings on a real spur-gear train: an 18-tooth crank meshes with 36T, 27T and 30T settings gears, so one turn moves resolution, quality and frame rate at true tooth ratios (2:1, 3:2, 5:3), backwards and in exact tooth phase. Slide a gear out of mesh to hold its setting, turn it alone, slide it back and it rotates into the nearest tooth gap; the whole train jams with a shudder when any linked gear reaches its stop. Presets you can feel the linkage of, instead of a dropdown that hides it.",
+  "tags": [
+   "original",
+   "settings",
+   "gears",
+   "mechanism",
+   "linked-controls",
+   "physics",
+   "svg",
+   "aria"
+  ],
+  "heavy": false,
+  "stageHeight": 600,
+  "props": [
+   {
+    "name": "GEARS (T / phi / v0)",
+    "default": "36 / 27 / 30 teeth",
+    "desc": "Tooth count, mesh angle around the crank and starting value of each settings gear; the ratio TA/T is what each setting moves per crank turn."
+   },
+   {
+    "name": "RANGE",
+    "default": "300°",
+    "desc": "How far each settings gear turns between its two end stops (its whole scale)."
+   },
+   {
+    "name": "M",
+    "default": "4",
+    "desc": "Gear module in SVG units; pitch radius = M·T/2, so every gear meshes at the same tooth size."
+   }
+  ],
+  "a11y": "Each gear is a focusable role=slider with a spoken valuetext (\"1080p, linked\"): arrows step 2 % of that setting (the crank steps one tooth and moves every linked setting), PageUp/PageDown five steps, Home/End run the train to its stops, Space/Enter on a settings gear toggles hold. Hold buttons carry aria-pressed, jams and holds are announced politely. Reduced motion keeps the same ratios and stops but jumps straight to the result (no coasting, no shudder, no slide).",
+  "usage": "Use it where several settings should move together but sometimes need to be pinned: export presets, image quality vs size, audio loudness vs compression, plan tiers. Edit GEARS for tooth counts, labels and starting values and fmtVal() for how a 0–1 value reads; listen for `gt:export` on the root (detail maps each setting to its label). Plain SVG transforms, no canvas; the loop runs only while something moves and pauses offscreen or in a hidden tab.",
+  "order": 320,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/gear-train-settings.jpg"
+ },
+ {
+  "id": "geneva-pager",
+  "title": "Geneva Pager",
+  "section": "originals",
+  "description": "A carousel driven by a real Geneva drive: crank continuously and the pin catches a slot for 108° of each turn, indexing the Maltese wheel (and the photo strip) exactly one page with the mechanism's own soft start and mid-index peak, then the locking disc holds it dead still for the rest of the turn. The crank is a flywheel whose felt inertia rises while the pin is in a slot; fling it and pages tick past one per revolution; let go mid-index and it rolls on to the nearer page. Pagination that literally can't stop between pages.",
+  "tags": [
+   "original",
+   "carousel",
+   "pager",
+   "geneva-drive",
+   "mechanism",
+   "intermittent-motion",
+   "physics",
+   "svg",
+   "aria"
+  ],
+  "heavy": false,
+  "stageHeight": 620,
+  "props": [
+   {
+    "name": "N",
+    "default": "5",
+    "desc": "Slots on the Geneva wheel = pages; the pin radius follows as a = C·sin(π/N) so the pin enters each slot tangentially."
+   },
+   {
+    "name": "PAGES",
+    "default": "dunes … stars",
+    "desc": "Image (from /assets/img), title and one-liner per page."
+   },
+   {
+    "name": "friction / servo",
+    "default": "2.2 viscous, 0.6 Coulomb / k 34",
+    "desc": "How long a flung crank coasts, and how briskly the turn/back buttons run the crank one revolution."
+   }
+  ],
+  "a11y": "The crank is a focusable role=slider (\"Page 2 of 5, Forest\"): arrows/PageUp/PageDown turn one page, Home/End jump to the ends; back/turn buttons do the same, each page change is announced politely and hidden slides carry aria-hidden. Reduced motion jumps straight to the target page and a hand-crank left mid-index completes instantly; no coasting, blur or hints.",
+  "usage": "Use it for any stepped carousel where one page per gesture matters: onboarding tours, product galleries, recipe steps, story chapters. Set N and PAGES (images resolve from /assets/img via import.meta.url) and listen for `gp:change` (detail.page) on the root. The wheel and locking disc are computed SVG paths, the strip is one transformed flex row; the loop runs only while the crank moves and pauses offscreen or in a hidden tab.",
+  "order": 321,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/geneva-pager.jpg"
  },
  {
   "id": "gesture-glyphs",
@@ -1726,6 +2560,49 @@
   "thumb": "thumbs/gravity-well.jpg"
  },
  {
+  "id": "gyroscope-card",
+  "title": "Gyroscope Card",
+  "section": "originals",
+  "description": "A pinned card with a flywheel in its back: unpinned, it leans toward your cursor like any tilt card; pin it and the rotor spins up, and now a push sends it sideways — it precesses at right angles to the shove, swirls in a slow cone with a fine nutation buzz, and refuses to simply tip. Unpin and you can watch it get wobblier as the rotor coasts down. Real gyroscopic coupling, not a hover effect.",
+  "tags": [
+   "original",
+   "card",
+   "pin",
+   "tilt",
+   "gyroscope",
+   "precession",
+   "3d",
+   "physics",
+   "aria"
+  ],
+  "heavy": false,
+  "stageHeight": 620,
+  "props": [
+   {
+    "name": "data-pinned",
+    "default": "true",
+    "desc": "Start pinned (rotor at speed) on `[data-gc-card]`."
+   },
+   {
+    "name": "H_MAX / K",
+    "default": "34 / 34",
+    "desc": "Rotor angular momentum at full speed and the gimbal's restoring stiffness. Precession runs at ≈ K/H, nutation at ≈ H/I: raise H and the card gets steadier and buzzier."
+   },
+   {
+    "name": "SPIN_UP / SPIN_DOWN",
+    "default": "1.4 s / 6 s",
+    "desc": "Motor spin-up time and bearing coast-down time."
+   }
+  ],
+  "a11y": "The card is focusable: arrow keys give it a push in that direction (you'll see where a pinned one actually goes), and Pin/Unpin is a real toggle button with its state in aria-pressed; pin state and steadiness are announced politely. Reduced motion removes tilt, precession and the spinning rotor: pinning shows as a still badge and the rotor's rim fills in.",
+  "usage": "Use it for pinned or featured items — a pinned note, a sticky pricing plan, a 'locked' dashboard tile — where being pinned should feel like being steady. Toggle with the button or `root.__gc.pin(bool)`; `gc:pin` fires with detail.pinned. The equations are the linearised gyroscope (I·α'' + H·β' = τα − Kα − Cα', I·β'' − H·α' = τβ − Kβ − Cβ'); the rotor hands off to a CSS animation when steady, so a pinned, still card costs no JavaScript frames.",
+  "order": 207,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/gyroscope-card.jpg"
+ },
+ {
   "id": "hanging-mobile",
   "title": "Hanging Mobile Nav",
   "section": "originals",
@@ -1768,6 +2645,48 @@
   "thumb": "thumbs/hanging-mobile.jpg"
  },
  {
+  "id": "heartbeat-stethoscope",
+  "title": "Stethoscope Health Check",
+  "section": "originals",
+  "description": "A service-health dashboard you auscultate. Drag the chestpiece over a service and listen: each service has its own heart (synthesized PQRST complex at its own rate and rhythm), the signal strength falls off as a Gaussian from that tile's point of maximal impulse so you have to find the spot, an Ornstein–Uhlenbeck hiss is the noise floor, and every QRS knocks the spring-mounted chestpiece against your hand. The tubing is a verlet rope hanging from the headset.",
+  "tags": [
+   "original",
+   "dashboard",
+   "status",
+   "monitoring",
+   "ecg",
+   "verlet",
+   "canvas",
+   "data"
+  ],
+  "heavy": false,
+  "stageHeight": 640,
+  "props": [
+   {
+    "name": "SERVICES",
+    "default": "4",
+    "desc": "{name, bpm, rhythm: 'steady'|'racing'|'irregular', metric}. bpm can map to requests/s or queue depth."
+   },
+   {
+    "name": "SIGMA",
+    "default": "0.32 × tile",
+    "desc": "How tightly the signal is focused around each tile's impulse point."
+   },
+   {
+    "name": "SWEEP",
+    "default": "4 s",
+    "desc": "Monitor strip width in seconds."
+   }
+  ],
+  "a11y": "Services are real buttons (arrows move, Enter/Space places the chestpiece on that service's impulse point); the monitor strip is decorative and its reading — service, rate, rhythm and signal — is announced politely when it changes. Pressing Escape or 'Hang it up' parks the stethoscope and stops the loop. Reduced motion shows a still trace of the selected service's rhythm and no rope sway.",
+  "usage": "Use it for an uptime/health page, an on-call overview or an IoT fleet where 'how does it feel right now' matters more than a number: map each service's throughput to bpm and its jitter to rhythm. Replace SERVICES with live data. The loop runs only while the chestpiece is on something or the tube is swinging, pauses offscreen, and draws on a DPR-capped canvas.",
+  "order": 410,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/heartbeat-stethoscope.jpg"
+ },
+ {
   "id": "holo-card",
   "title": "Holo Card",
   "section": "effects",
@@ -1802,6 +2721,49 @@
   "thumb": "thumbs/holo-card.jpg"
  },
  {
+  "id": "honey-drip-text",
+  "title": "Honey Drip Text",
+  "section": "originals",
+  "description": "A headline whose italic word is coated in honey and every letter feeds a drip. Each drip is a viscous thread stretching at the Trouton rate under its drop's weight with its volume conserved, so the neck thins as it lengthens until it snaps: the drop falls free and the stub recoils. Viscosity drops with temperature, so hovering warms a letter and its honey runs; tap for a dollop, or pull a drip by hand until it breaks.",
+  "tags": [
+   "original",
+   "text",
+   "headline",
+   "hero",
+   "honey",
+   "viscous",
+   "trouton",
+   "canvas",
+   "aria"
+  ],
+  "heavy": false,
+  "stageHeight": 560,
+  "props": [
+   {
+    "name": "ETA0",
+    "default": "22",
+    "desc": "Cold viscosity scale; higher = slower, longer threads."
+   },
+   {
+    "name": "RMIN",
+    "default": "0.85",
+    "desc": "Neck radius (px) at which the thread snaps; lower = longer, finer strings."
+   },
+   {
+    "name": "Warm it up",
+    "default": "off",
+    "desc": "Raises every letter's temperature (η = η₀·e^(−2.4T)), so drips run and fall faster."
+   }
+  ],
+  "a11y": "The honey word is focusable (role=button with a honey-lettering description): ← → choose a letter, Enter/Space adds a dollop, and a polite live region names the letter and counts fallen drops; the full word is still read as text. The Warm toggle is a real aria-pressed button. Reduced motion draws still drips of varied length, and a dollop or warming lengthens them without animation.",
+  "usage": "Use it on a hero or an empty state where slowness is the point: a food or cosmetics brand, a 'worth the wait' loading screen, a launch teaser. Wrap any word in `.hd-honey` and it is split into letters that feed drips; the canvas sits over the card, so drops fall past the copy. It runs continuously only while visible (and pauses in hidden tabs); phones get a third fewer drips.",
+  "order": 282,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/honey-drip-text.jpg"
+ },
+ {
   "id": "horizontal-scroll",
   "title": "Horizontal Scroll",
   "section": "scroll",
@@ -1829,6 +2791,48 @@
   "react": true,
   "usesCore": true,
   "thumb": "thumbs/horizontal-scroll.jpg"
+ },
+ {
+  "id": "ice-crack-confirm",
+  "title": "Ice-crack Confirm",
+  "section": "originals",
+  "description": "A destructive action frozen under a sheet of ice. Holding loads the sheet at your finger: like a real impact on a brittle plate, radial cracks run out first (meandering random walks with branching spurs that arrest at different lengths), then circumferential cracks link them into rings as the stress keeps climbing, and the pane ticks every time a crack front jumps. Let go early and the stress relaxes and the cracks close (it refreezes). Hold to the end and the network becomes real shards that fly out spinning under gravity — and the thing underneath is done.",
+  "tags": [
+   "original",
+   "confirm",
+   "destructive",
+   "hold-to-confirm",
+   "fracture",
+   "ice",
+   "canvas",
+   "aria"
+  ],
+  "heavy": false,
+  "stageHeight": 560,
+  "props": [
+   {
+    "name": "RATE / RELAX",
+    "default": "0.4 / 0.42 per s",
+    "desc": "How fast stress builds while held (≈2 s to shatter) and relaxes on release."
+   },
+   {
+    "name": "rings",
+    "default": "4",
+    "desc": "Circumferential crack rings; they appear from 46 % stress onward."
+   },
+   {
+    "name": "events",
+    "default": "ic:confirm / ic:undo",
+    "desc": "Dispatched on the pane when it shatters and when Undo refreezes it."
+   }
+  ],
+  "a11y": "The ice is a focusable role=button: hold Space/Enter (or press and hold with pointer) to build stress; quarter-way progress, release/refreeze, the shatter and the undo are announced politely, and Undo is a real button that only becomes focusable once the ice has broken. Reduced motion keeps the cracks (they are the progress) but drops the shake and the flying shards; the ice simply disappears at full stress.",
+  "usage": "Use it for the irreversible ones: delete a project, close an account, wipe data. Listen for `ic:confirm` on the pane to run the action, and `ic:undo` if you offer a grace period. Every hold builds a new fracture pattern from where you pressed; the loop only runs while stress or shards exist and pauses offscreen and in hidden tabs.",
+  "order": 289,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/ice-crack-confirm.jpg"
  },
  {
   "id": "image-distortion",
@@ -1956,6 +2960,175 @@
   "thumb": "thumbs/iron-filings.jpg"
  },
  {
+  "id": "jellyfish-nav",
+  "title": "Jellyfish Nav",
+  "section": "originals",
+  "description": "A floating menu that swims. The bell is a jet: a fast contraction and a slow refill each pulse, with thrust proportional to the rate of contraction and heavy water drag, so it moves in surges and glides; it turns its dome toward whatever has its attention. Marginal tentacles and four oral arms are verlet chains dragged through the water, and the arms carry the menu: come close and it stops swimming, rights itself and fans its arms out so the labels hold still to be read and pressed.",
+  "tags": [
+   "original",
+   "navigation",
+   "menu",
+   "floating",
+   "verlet",
+   "swimming",
+   "canvas"
+  ],
+  "heavy": false,
+  "stageHeight": 600,
+  "props": [
+   {
+    "name": "ITEMS",
+    "default": "4 sections",
+    "desc": "One oral arm per destination; the label rides its tip."
+   },
+   {
+    "name": "PULSE",
+    "default": "1.3 s (0.3 contract / 1.0 refill)",
+    "desc": "Swim cycle; it slows when holding and stops when resting."
+   },
+   {
+    "name": "REST",
+    "default": "9 s idle",
+    "desc": "After this long without interaction it sinks into a resting pose and the loop sleeps."
+   }
+  ],
+  "a11y": "The arm labels are real buttons in a labelled nav list with aria-current on the active section; focusing the menu makes the jellyfish hold still with its arms fanned, arrows move between items, Enter selects, and the new section is announced politely. Reduced motion shows the jellyfish at rest with its arms fanned and no swimming.",
+  "usage": "Use it as a playful floating section menu on a portfolio, aquarium-calm landing page or kids' product, where navigation can have a personality. Swap ITEMS for your routes and call select(i) from your router. The loop sleeps when it rests, pauses offscreen, and draws a handful of chains on a DPR-capped canvas.",
+  "order": 409,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/jellyfish-nav.jpg"
+ },
+ {
+  "id": "kaleidoscope-gallery",
+  "title": "Kaleidoscope Gallery",
+  "section": "originals",
+  "description": "A photo gallery seen down a two-mirror kaleidoscope. One wedge of the photo is real; every other segment is its reflection, built the way mirrors build it (alternating flips, each bounce a little darker, faint seams where the glass meets). Drag to turn the tube: it is a flywheel with bearing friction, so a flick keeps the pattern blooming and slowly coasts still; the object cell drifts eccentrically as it turns, so the pattern never repeats. A side window shows the sliver of the photo you're actually looking at.",
+  "tags": [
+   "original",
+   "gallery",
+   "carousel",
+   "image",
+   "photo",
+   "canvas",
+   "mirror",
+   "inertia",
+   "aria"
+  ],
+  "heavy": true,
+  "stageHeight": 600,
+  "props": [
+   {
+    "name": "data-fold",
+    "default": "6",
+    "desc": "Mirror angle 180°/fold: 4 (45°), 6 (30°), 8 (22.5°). More folds = more, smaller segments."
+   },
+   {
+    "name": "data-loss",
+    "default": "0.93",
+    "desc": "Mirror reflectance per bounce; segments further from the real wedge darken by loss^bounces."
+   },
+   {
+    "name": "FRICTION (script)",
+    "default": "1.6 /s",
+    "desc": "How fast a flicked tube coasts to a stop."
+   }
+  ],
+  "a11y": "Photos are a role=radiogroup of real buttons with alt-text labels (arrow keys move between them), and the eyepiece is a focusable role=slider for the tube angle: ←/→ turn it 15° (Shift 45°), and a polite live region names the photo and mirror setup. The canvas is aria-hidden; the current photo's alt text is the eyepiece's description. Reduced motion: no coasting or cross-fade spin, the tube turns in steps and photos swap instantly.",
+  "usage": "Use it for a portfolio or brand gallery cover, an album/playlist art picker, a 'surprise me' photo of the day, or a playful loading screen. Put your images in the `.kg-thumb` buttons (data-src + aria-label) and set data-fold; listen for `kg:change` (detail.index). Each photo is pre-scaled once to a square source canvas so the per-frame cost is 2×fold clipped drawImage calls, and it only redraws while the tube is turning.",
+  "order": 364,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/kaleidoscope-gallery.jpg"
+ },
+ {
+  "id": "kite-scroll",
+  "title": "Kite Reading Progress",
+  "section": "originals",
+  "description": "Reading progress as a kite on a line. Scrolling pays out (or reels in) line from a reel, so the kite climbs the sky as you read; it rides the wind window at an elevation set by wind speed, gusts arrive as Ornstein–Uhlenbeck noise, the line is a verlet chain that sags into a catenary and bows downwind, the tail streams behind, and a fast scroll is a tug that makes it surge.",
+  "tags": [
+   "original",
+   "scroll",
+   "progress",
+   "reading",
+   "kite",
+   "verlet",
+   "wind",
+   "canvas"
+  ],
+  "heavy": false,
+  "stageHeight": 600,
+  "props": [
+   {
+    "name": "CHAPTERS",
+    "default": "4",
+    "desc": "Sections of the article; each becomes an altitude flag in the sky that scrolls to it."
+   },
+   {
+    "name": "WIND",
+    "default": "1.0 ± OU gusts",
+    "desc": "Mean wind; elevation θ = θ₀ + 0.55·tanh(w) rad (θ₀ 0.72 in a tall sky, 0.5 in a wide one)."
+   },
+   {
+    "name": "LINE",
+    "default": "22 segments",
+    "desc": "Verlet chain resolution of the kite line."
+   }
+  ],
+  "a11y": "The article is a normal focusable scroll region (arrows, Page keys, Space); the sky is decorative except its chapter flags, which are buttons that scroll to their section. Chapter changes and progress are announced politely. Reduced motion keeps the kite steady at the altitude for the current progress, with a still line and no gusts.",
+  "usage": "Use it as the reading-progress indicator for long articles, docs or onboarding stories, in a sidebar or above the text on phones. Point it at your own scroll container and chapter headings. When the reader stops, the wind lulls and the kite settles so the loop sleeps; it pauses offscreen and caps canvas DPR at 1.5.",
+  "order": 406,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/kite-scroll.jpg"
+ },
+ {
+  "id": "knife-fan-menu",
+  "title": "Knife Fan Menu",
+  "section": "originals",
+  "description": "A photo-edit menu folded into a pocket knife. Every tool turns on one pivot against the knife's backspring cam (τ = −K·sin 2θ), so it is stable folded or fully open with a hill at 90°. Fanning is your thumb holding each tool on a soft spring; pick one and it is pushed over the hill, snaps open and clacks on its stop while the rest are let go and snap shut one layer after another. Drag a tool yourself: let go before halfway and it folds, after and it opens, and the open tool is the edit applied to the photo.",
+  "tags": [
+   "original",
+   "menu",
+   "context-menu",
+   "photo-editor",
+   "pocket-knife",
+   "mechanism",
+   "physics",
+   "svg",
+   "aria"
+  ],
+  "heavy": false,
+  "stageHeight": 700,
+  "props": [
+   {
+    "name": "TOOLS",
+    "default": "trim, crop, adjust, uncork RAW, smooth",
+    "desc": "Each tool's id, label, one-liner, fan angle (°) and shape/effect key."
+   },
+   {
+    "name": "K / DAMP",
+    "default": "38 / 5",
+    "desc": "Backspring strength on the cam and pivot friction: how violently tools snap open and shut."
+   },
+   {
+    "name": "HAND / HAND_D",
+    "default": "110 / 16",
+    "desc": "The thumb spring that holds the fan open."
+   }
+  ],
+  "a11y": "The knife has a full twin: a \"Fan the tools\" button (aria-expanded, controls the menu) and a role=menu of menuitemradio buttons (arrows/Home/End move, Escape closes the fan, aria-checked marks the open tool); choosing announces the edit politely. Reduced motion skips the springs: tools appear fanned, open or folded instantly and the photo effect still applies.",
+  "usage": "Use it as a compact action menu with a strong one-thing-at-a-time model: photo or video quick edits, text transforms, a tools palette on mobile. Edit TOOLS (and their SHAPES), listen for `kf:select` (detail.id, label) on the root; the root's data-fx attribute carries the open tool for CSS. One SVG in a 520×320 world scaled to fit; the loop runs only while a tool moves and pauses offscreen or in a hidden tab.",
+  "order": 327,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/knife-fan-menu.jpg"
+ },
+ {
   "id": "lava-lamp",
   "title": "Lava-lamp Progress",
   "section": "originals",
@@ -1996,6 +3169,92 @@
   "react": true,
   "usesCore": true,
   "thumb": "thumbs/lava-lamp.jpg"
+ },
+ {
+  "id": "lever-binder",
+  "title": "Lever Binder",
+  "section": "originals",
+  "description": "A document pack held in a lever-arch file. The lever is an over-centre toggle in a double-well potential (U = A·φ²(1−φ)²), so a half lift falls back shut and a committed one snaps open, and a cam swings the rings' moving halves apart in their own plane. Closed, a page is pinned by its punched holes: tug it and it only stretches a few px and rattles the rings. Open, a page comes off as a free rigid body dragged by the point you grabbed (r × F torque), so it swings round your finger; drop it on the binder to file it, or in the tray to pull it. Editing a collection with a physical safety catch.",
+  "tags": [
+   "original",
+   "documents",
+   "collection",
+   "lock",
+   "binder",
+   "mechanism",
+   "drag-and-drop",
+   "physics",
+   "aria"
+  ],
+  "heavy": false,
+  "stageHeight": 680,
+  "props": [
+   {
+    "name": "DOCS",
+    "default": "6 sheets, 4 filed",
+    "desc": "Pages with title and kind (letter, doc, table, sig, img); the first four start in the binder."
+   },
+   {
+    "name": "A",
+    "default": "60",
+    "desc": "Height of the toggle's over-centre hill: how decisively the lever snaps open or shut."
+   },
+   {
+    "name": "TS",
+    "default": "0.46",
+    "desc": "Scale of loose sheets in the tray (they lie further from the camera)."
+   }
+  ],
+  "a11y": "Everything on the desk has a list twin: \"in the binder\" and \"loose\" lists with pull/file buttons that are disabled (and say why when tried) while the rings are closed; the lever is a role=switch button (\"Lift lever\" / \"Close rings\"). Filing, pulling, refusals and ring state are announced politely. Reduced motion snaps the lever and pages straight to their places with no swing or rattle.",
+  "usage": "Use it where a set of attachments should be editable only on purpose: proposal or contract packs, application documents, a portfolio sent to a client, compliance folders. Edit DOCS, listen for `lb:change` (detail.pages, ids in order) and `lb:send`. The desk is one 480×360 world scaled to fit (DOM pages + two SVG layers); the loop runs only while the lever or a page moves and pauses offscreen or in a hidden tab.",
+  "order": 326,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/lever-binder.jpg"
+ },
+ {
+  "id": "library-card",
+  "title": "Library Card",
+  "section": "originals",
+  "description": "A loan flow on a real book card: pulling it from its manila pocket is stick-slip friction (your finger drags it through a skin spring, the pocket holds until the pull beats static friction, then it slides and catches again), and clear of the pocket it lifts off. Stamping drops a rubber stamper on a spring: impact speed sets the ink pressure, a rocking tilt prints one side heavier, ink only takes where pressure beats the card's paper tooth, and a hard hit bounces and kisses the card again a hair to the side.",
+  "tags": [
+   "original",
+   "history",
+   "stamp",
+   "loan",
+   "friction",
+   "paper",
+   "ink",
+   "canvas",
+   "aria"
+  ],
+  "heavy": false,
+  "stageHeight": 600,
+  "props": [
+   {
+    "name": "HISTORY",
+    "default": "6 past loans",
+    "desc": "Earlier stamps (date text, borrower) printed on the card at mount."
+   },
+   {
+    "name": "MS / MK",
+    "default": "1.2 / 0.85",
+    "desc": "Static and kinetic pocket friction; a bigger gap stutters more."
+   },
+   {
+    "name": "ROWS",
+    "default": "11",
+    "desc": "Rows on the card; Renew is disabled when it is full."
+   }
+  ],
+  "a11y": "The card is a focusable role=slider (0–100 % out of the pocket): ↑/↓ pull or push a sixth, End pulls it out, Home tucks it back, Enter pulls it out or stamps once out; Stamp/Renew and Tuck back are real buttons and each stamp's due date is announced politely. Reduced motion: no stamper flight or bounce, the impression appears at once and the card moves straight to where it is put.",
+  "usage": "Use it wherever a history of dated actions is the point: loans and returns, subscription renewals, visit logs, a 'last checked in' audit trail. Edit HISTORY and the card head, listen for `lc:stamp` (detail.due) on the root, and set the loan period in doStamp(). Impressions are computed only inside the stamp's own bounding box, and the loop sleeps once the card, lift and stamper are still.",
+  "order": 245,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/library-card.jpg"
  },
  {
   "id": "light-leak",
@@ -2073,6 +3332,49 @@
   "react": true,
   "usesCore": true,
   "thumb": "thumbs/lightbox.jpg"
+ },
+ {
+  "id": "lighthouse-search",
+  "title": "Lighthouse Search",
+  "section": "originals",
+  "description": "A search field with a lighthouse in it. The list sits in the dark; a rotating lens throws a beam (Gaussian angular profile, 1/r falloff) across it and rows are lit only by how much of that beam reaches them. Type and the lamp abandons its rotation, scans the list top to bottom on a heavy spring, and every match it passes charges like a phosphor and fades slowly; then it settles on the best match and tracks your arrow keys. Search that feels like looking for something.",
+  "tags": [
+   "original",
+   "search",
+   "filter",
+   "list",
+   "light",
+   "canvas",
+   "listbox",
+   "keyboard",
+   "aria"
+  ],
+  "heavy": false,
+  "stageHeight": 600,
+  "props": [
+   {
+    "name": "data-period",
+    "default": "9",
+    "desc": "Seconds per idle rotation of the lens."
+   },
+   {
+    "name": "rows",
+    "default": "li.lh-row[data-k]",
+    "desc": "Any list: each row's text (plus its data-k keywords) is what the query matches."
+   },
+   {
+    "name": "SIGMA (script)",
+    "default": "6.5°",
+    "desc": "Beam half-width. Narrow beams feel like a searchlight, wide ones like a lantern."
+   }
+  ],
+  "a11y": "The input is a real combobox (role=combobox, aria-expanded, aria-controls) over a role=listbox; ↑/↓ move between matches with aria-activedescendant, Enter picks, Escape clears; a polite live region reports the match count and the row the beam is on. Matches are always marked (underline) even before the beam reaches them, so light is never the only signal. Rows are clickable and the beam follows the pointer over the list. Reduced motion: no rotation and no scan, the beam points straight at the selected match.",
+  "usage": "Use it for a docs/command search, a file finder, a store locator or any filter over a short list where finding should feel rewarding. Replace the rows (keep `.lh-row` with `.lh-t` title text, optional data-k keywords) and listen for `lh:pick` (detail.id, detail.title). The lamp position comes from `.lh-lamp` in the SVG, so the lighthouse can move anywhere. The idle rotation parks after 12 s without interaction and everything pauses offscreen.",
+  "order": 362,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/lighthouse-search.jpg"
  },
  {
   "id": "line-draw",
@@ -2197,6 +3499,48 @@
   "thumb": "thumbs/loaders.jpg"
  },
  {
+  "id": "magic-lantern",
+  "title": "Magic Lantern",
+  "section": "originals",
+  "description": "A slide carousel that is projected, not swiped. Changing slides pushes the glass carrier across the gate on a weighted spring, so the old picture slides off past the black mount while the next slides in; the operator then pulls focus — an underdamped hunt through sharp and back, with focus breathing — and the oil lamp flickers (Ornstein–Uhlenbeck flame noise with occasional gutters) before it steadies and the loop stops. A focus ring lets you rack it yourself.",
+  "tags": [
+   "original",
+   "carousel",
+   "slides",
+   "gallery",
+   "projector",
+   "light",
+   "focus",
+   "aria"
+  ],
+  "heavy": false,
+  "stageHeight": 600,
+  "props": [
+   {
+    "name": "slides",
+    "default": ".ml-slide figure",
+    "desc": "Each slide is an <img> in the carrier strip plus a data-title/data-note pair; any number works."
+   },
+   {
+    "name": "data-hunt",
+    "default": "0.42",
+    "desc": "Damping ratio of the focus pull. Lower hunts longer (older operator), 1 lands dead sharp."
+   },
+   {
+    "name": "MAX_BLUR (script)",
+    "default": "14 px",
+    "desc": "Blur at full defocus; scaled down on narrow screens."
+   }
+  ],
+  "a11y": "The projector is a role=region carousel with aria-roledescription; slides are role=group \"3 of 5\" with real alt text and only the current one is exposed. Prev/Next are buttons, ←/→ change slides when the screen is focused, the focus ring is a role=slider (↑/↓ or drag), and a polite live region announces each slide's title. Touch: swipe the screen horizontally. Reduced motion: slides swap with a short cross-fade, no flicker and no focus hunt.",
+  "usage": "Use it for case-study and portfolio carousels, onboarding stories, event recaps or a 'then and now' archive — anywhere a slideshow should feel like an evening, not an app. Put slides in `.ml-strip` (img + data-title + data-note) and listen for `ml:change` (detail.index). Only transform, opacity and one blur filter animate, and only during a change; the lamp settles and the loop stops after ~3 s.",
+  "order": 367,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/magic-lantern.jpg"
+ },
+ {
   "id": "magnetic-button",
   "title": "Magnetic Button",
   "section": "gestures",
@@ -2270,6 +3614,49 @@
   "thumb": "thumbs/marquee.jpg"
  },
  {
+  "id": "mercury-chips",
+  "title": "Mercury Chips",
+  "section": "originals",
+  "description": "Filter chips made of mercury. Each chip is a capsule-shaped metaball with a compact kernel, so beads only fuse when their skins nearly touch: active filters pack edge-to-edge in the top tray and coalesce into one long drop, inactive ones sit apart as beads. Toggling springs a bead across; a neck forms and pinches off as it leaves, and the arrival excites its surface-tension squash mode so the pool wobbles. Shaded as chrome from the field normal: sky, dark horizon band, floor and a hard specular.",
+  "tags": [
+   "original",
+   "filters",
+   "chips",
+   "tags",
+   "mercury",
+   "metaball",
+   "surface-tension",
+   "canvas",
+   "aria"
+  ],
+  "heavy": false,
+  "stageHeight": 560,
+  "props": [
+   {
+    "name": "R",
+    "default": "18",
+    "desc": "Bead radius (half the chip height)."
+   },
+   {
+    "name": "gapA / gapB",
+    "default": "−10 / 12 px",
+    "desc": "Spacing in the active tray (negative = fused) and among inactive beads (positive = separate)."
+   },
+   {
+    "name": "cell",
+    "default": "2 px (2.5 on phones)",
+    "desc": "Field resolution; the field is upscaled smoothly."
+   }
+  ],
+  "a11y": "Every chip is a real toggle button (aria-pressed) inside a labelled group, with a lime dot as a non-colour-only marker; arrow keys move between chips in visual order; each change announces the filter, the number active and the result count politely. Reduced motion moves beads instantly with no wobble.",
+  "usage": "Use it for faceted search, tag pickers, playlist moods: anywhere a handful of filters combine into one query. Read the pressed chips for your query; result counts here are illustrative. The field is only recomputed while beads move, then the loop sleeps (and pauses offscreen and in hidden tabs).",
+  "order": 287,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/mercury-chips.jpg"
+ },
+ {
   "id": "meteor-beams",
   "title": "Meteors & Border Beams",
   "section": "lighting",
@@ -2303,6 +3690,48 @@
   "react": true,
   "usesCore": false,
   "thumb": "thumbs/meteor-beams.jpg"
+ },
+ {
+  "id": "metronome-tempo",
+  "title": "Metronome Tempo",
+  "section": "originals",
+  "description": "A BPM input you set the way musicians always have: slide the weight up the swinging rod. The rod is a real compound pendulum (ω² = g(M·D − m·r)/(M·D² + m·r²)), so moving the weight changes the swing as it swings, the printed Maelzel scale falls out of that same formula, an escapement kicks at each crossing to keep it going, and a tap-tempo button glides the weight to your rhythm. The number is a reading, not the control.",
+  "tags": [
+   "original",
+   "input",
+   "tempo",
+   "bpm",
+   "music",
+   "pendulum",
+   "physics",
+   "aria"
+  ],
+  "heavy": false,
+  "stageHeight": 620,
+  "props": [
+   {
+    "name": "data-bpm",
+    "default": "96",
+    "desc": "Initial tempo on `[data-mt-metronome]` (40–208)."
+   },
+   {
+    "name": "data-beats",
+    "default": "4",
+    "desc": "Beats per bar; beat one gets the accent dot and the accent click."
+   },
+   {
+    "name": "M·D / m",
+    "default": "0.2·0.05 / 0.01",
+    "desc": "Counterweight moment and sliding-weight mass of the pendulum model; the scale marks are solved from them, so changing them re-prints the scale."
+   }
+  ],
+  "a11y": "The metronome is a focusable role=slider (40–208 BPM, spoken as \"96 beats per minute, andante\"): ↑/↓ step to the next Maelzel mark, PageUp/PageDown ten marks, Home/End the ends, Space starts/stops. Start/stop and Tap are real buttons; the tempo name change is announced politely. Reduced motion keeps the rod upright and still: the beat is shown by the bar dots only, and the weight moves without spring.",
+  "usage": "Use it for a practice app, a DAW or drum-machine tempo, a breathing or interval pacer, or any 'speed' setting that deserves a feel. Read `mt:change` (detail.bpm, detail.name) and `mt:beat` (detail.beat, detail.accent) on the root; ticks fire on the rod's actual centre crossings, so visuals and clicks agree. Sound is opt-in Web Audio; the loop sleeps when stopped and settled, and pauses offscreen.",
+  "order": 202,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/metronome-tempo.jpg"
  },
  {
   "id": "modal",
@@ -2379,6 +3808,174 @@
   "thumb": "thumbs/morphing-navbar.jpg"
  },
  {
+  "id": "morse-lamp-copy",
+  "title": "Morse Lamp Copy",
+  "section": "originals",
+  "description": "A copy button that answers by signal lamp. The value is copied instantly; then an Aldis-style lamp blinks the acknowledgement in Morse through a louvre shutter — seven slats on a shared linkage, each a damped spring with a little play, so the light opens as a ripple and the slats ring against their stops. A receiver on the other side reads the light itself (on-time > 2 units = dah, gaps split letters) and spells out what it saw. Hold the lamp to key your own message.",
+  "tags": [
+   "original",
+   "copy",
+   "clipboard",
+   "button",
+   "feedback",
+   "light",
+   "morse",
+   "aria"
+  ],
+  "heavy": false,
+  "stageHeight": 580,
+  "props": [
+   {
+    "name": "data-msg",
+    "default": "OK",
+    "desc": "What the lamp signals after a copy (letters and digits; keep it short — 2–4 characters)."
+   },
+   {
+    "name": "data-unit",
+    "default": "130",
+    "desc": "Morse unit in ms. 130 ms keeps the flash rate under ~4 Hz on a small lens."
+   },
+   {
+    "name": "data-value",
+    "default": "sk_live_…",
+    "desc": "The value the Copy button puts on the clipboard."
+   }
+  ],
+  "a11y": "Copy is a real button; the result (\"Copied\" and the received message) is announced in a polite live region, so the lamp is never the only feedback. The lamp is a focusable button: hold Space/Enter (or press and hold with mouse/touch) to key your own Morse, which the receiver decodes into text. Reduced motion: no flashing at all — the lamp glows steadily for a moment and the Morse tape and decoded message appear at once. The lens is kept small and the flash rate below 4 Hz.",
+  "usage": "Use it on API keys, invite links, coupon codes and wallet addresses, or anywhere 'Copied!' deserves a moment. Set data-value and data-msg, and listen for `mc:copied` and `mc:received` (detail.text). Slats are DOM elements scaled on one axis and the beam is a gradient whose opacity follows the shutter, so it's cheap; the loop runs only while the shutter moves.",
+  "order": 369,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/morse-lamp-copy.jpg"
+ },
+ {
+  "id": "moss-idle",
+  "title": "Moss Idle",
+  "section": "originals",
+  "description": "Staleness you can see: leave the panel alone and moss creeps across it. Growth is a logistic reaction–diffusion field on a cell grid, seeded in the crevices — the edges and corners of the UI, where a moisture map built from the real element rects is highest — so it starts in the seams and spreads over the flat parts last. Brush the pointer across it to scrub a path; click, type or refresh and a cleaning wave rolls out from where you touched.",
+  "tags": [
+   "original",
+   "idle",
+   "staleness",
+   "reaction-diffusion",
+   "growth",
+   "canvas",
+   "dashboard"
+  ],
+  "heavy": false,
+  "stageHeight": 600,
+  "props": [
+   {
+    "name": "IDLE",
+    "default": "3 s (demo)",
+    "desc": "Inactivity before spores take; in a product use minutes, matched to how fast your data goes stale."
+   },
+   {
+    "name": "r / D",
+    "default": "0.32 /s · 0.9 cells²/s",
+    "desc": "Logistic growth rate and diffusion; moisture multiplies r per cell."
+   },
+   {
+    "name": "CELL",
+    "default": "7 px (9 on phones)",
+    "desc": "Grid resolution of the moss field."
+   }
+  ],
+  "a11y": "The moss is a decorative canvas over a normal, fully usable form (it never blocks clicks or focus). Staleness is stated in text ('updated 12 s ago · 18% mossy') and announced politely when it gets mossy and when it's cleaned; 'Refresh' is a real button. Reduced motion skips the creeping: after the idle time the moss appears in one soft step, and any interaction clears it at once.",
+  "usage": "Use it on dashboards, kiosks or long-lived tabs to show that what you're looking at has gone stale, and to make refreshing satisfying: hook the wipe to your real refresh. Set IDLE to your data's freshness window. The simulation runs at 15 Hz while growing and stops when the field saturates or is clean, and it pauses offscreen.",
+  "order": 411,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/moss-idle.jpg"
+ },
+ {
+  "id": "murmuration-text",
+  "title": "Murmuration Headline",
+  "section": "originals",
+  "description": "A headline written by a flock of starlings. Each bird is a boid (separation, alignment, cohesion on a spatial grid) swirling round a wandering roost; when the word is called the flock pours in from its own side, each bird steering to an arrival point on the glyphs, and your pointer is a hawk that tears a hole the birds close behind it.",
+  "tags": [
+   "original",
+   "text",
+   "headline",
+   "boids",
+   "flocking",
+   "canvas",
+   "particles",
+   "hero"
+  ],
+  "heavy": true,
+  "stageHeight": 560,
+  "props": [
+   {
+    "name": "WORDS",
+    "default": "launch · gather · home",
+    "desc": "Headline words the flock can write; any short word fits (it is scaled to the stage)."
+   },
+   {
+    "name": "N",
+    "default": "760 (360 on phones)",
+    "desc": "Bird count; capped on narrow stages for slow phones."
+   },
+   {
+    "name": "HAWK",
+    "default": "74px",
+    "desc": "Flee radius around the pointer."
+   }
+  ],
+  "a11y": "The canvas is decorative; the current word is a real heading and changes are announced politely. Word choices are buttons with aria-pressed, Scatter is a button, all keyboard reachable. Reduced motion draws the birds already perched on the word, with no flight.",
+  "usage": "Use it as a launch or campaign hero where the headline itself is the event: the flock gathers into 'launch' when the page is ready, or into the visitor's choice. Change WORDS, call write(word) from your code, and the loop sleeps once every bird has landed. Bird count drops on small screens, DPR is capped at 1.5 and the loop pauses offscreen.",
+  "order": 400,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/murmuration-text.jpg"
+ },
+ {
+  "id": "music-box-sequencer",
+  "title": "Music Box Sequencer",
+  "section": "originals",
+  "description": "A 16-step × 8-note sequencer that is a music-box movement: steps are pin rows around a cylinder, notes are tines of a steel comb resting on its crest. Each pin lifts its tine as it comes over the top and releases it to ring as a damped oscillator (low tines slower), the drum is a flywheel wound toward tempo by a spring motor and coasts down on pause, and you can crank it by hand, backwards too. Tap the drum or the flat score to place pins; sound is opt-in. Composing an alert chime with your thumb on a cylinder instead of a piano roll.",
+  "tags": [
+   "original",
+   "sequencer",
+   "music-box",
+   "audio",
+   "mechanism",
+   "canvas",
+   "physics",
+   "sound",
+   "aria"
+  ],
+  "heavy": false,
+  "stageHeight": 620,
+  "props": [
+   {
+    "name": "STEPS / NOTES / FREQ",
+    "default": "16 / 8 / C-major pentatonic C5–E6",
+    "desc": "Rows around the drum, tines on the comb and each tine's pitch."
+   },
+   {
+    "name": "START",
+    "default": "11 pins",
+    "desc": "The opening pattern as [step, note] pairs."
+   },
+   {
+    "name": "bpm",
+    "default": "96 (60–168, ±12)",
+    "desc": "Tempo in 16th notes: the governor drives the drum to 4 steps per beat."
+   }
+  ],
+  "a11y": "The drum is a focusable application region with a visible cursor: Left/Right move steps (the row turns to the front), Up/Down move notes, Space/Enter set or pull a pin, P plays/pauses; changes are announced politely. Play is a toggle button (aria-pressed), tempo buttons announce the bpm, and the Web Audio context only exists after the Sound switch is turned on. Reduced motion advances the drum one whole step per tick with no ringing or coasting.",
+  "usage": "Use it for anything that wants a tiny custom tune: notification chimes, timer alarms, doorbells, game jingles, onboarding fun. Listen for `mb:change` (detail.pins, a 16×8 boolean grid) to save a pattern and `mb:note` (step, note, freq) to trigger your own sounds. One 2D canvas at DPR ≤ 1.5 redrawn only while something moves; it pauses offscreen and in hidden tabs and re-reads theme colours when the theme changes.",
+  "order": 323,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/music-box-sequencer.jpg"
+ },
+ {
   "id": "neo-brutalism",
   "title": "Neo-Brutalism Kit",
   "section": "styles",
@@ -2414,6 +4011,48 @@
   "thumb": "thumbs/neo-brutalism.jpg"
  },
  {
+  "id": "neon-ignite",
+  "title": "Neon Ignite",
+  "section": "originals",
+  "description": "A call-to-action that powers a neon sign. Hovering the button charges the transformer (RC ramp); every glass tube strikes on its own at a random striking voltage above its maintaining voltage, so letters catch one by one with stochastic dropouts while the gas is cold, then warm up from dim to full. Let go and the voltage sags through the unstable band: tubes stutter, re-strike, and buzz out with a phosphor afterglow. One tube is always a little tired. No loop runs once the sign is warm.",
+  "tags": [
+   "original",
+   "button",
+   "cta",
+   "hover",
+   "neon",
+   "light",
+   "sign",
+   "aria"
+  ],
+  "heavy": false,
+  "stageHeight": 560,
+  "props": [
+   {
+    "name": "data-latch",
+    "default": "false",
+    "desc": "Start latched on (sign stays lit without hover)."
+   },
+   {
+    "name": "data-tired",
+    "default": "6",
+    "desc": "Index of the tired tube that flickers longer before it settles (-1 for none)."
+   },
+   {
+    "name": "VS / VM (script)",
+    "default": "0.72–0.95 / 0.5",
+    "desc": "Per-tube striking voltage range and the maintaining voltage below which a lit tube goes out."
+   }
+  ],
+  "a11y": "The CTA is a real button (aria-pressed for the latched state); the sign is decorative text with an aria-label, the glow layers are aria-hidden. Keyboard focus powers the sign like hover does, and Enter/Space latches it; a polite live region says \"sign on\" / \"sign off\". Touch: tapping the button latches the sign on or off. Reduced motion: no flicker or striking, the sign fades on and off in 200 ms.",
+  "usage": "Use it on a restaurant or bar booking CTA, an 'open now' status, a late-night mode toggle, a launch countdown's final button, or any hero where the button deserves an event. Edit the letters in `.ni-sign` (each `.ni-l` is one tube) and listen for `ni:latch` (detail.on). Glow is pre-blurred layers whose opacity is the only thing animated, so it is cheap on phones, and the loop stops once every tube is warm or dark.",
+  "order": 365,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/neon-ignite.jpg"
+ },
+ {
   "id": "neumorphism",
   "title": "Tactile Hardware Panel",
   "section": "styles",
@@ -2447,6 +4086,135 @@
   "react": true,
   "usesCore": true,
   "thumb": "thumbs/neumorphism.jpg"
+ },
+ {
+  "id": "newtons-cradle",
+  "title": "Newton's Cradle Inbox",
+  "section": "originals",
+  "description": "An unread badge with momentum: every new message lifts the first ball of a Newton's cradle and lets it fall; the knock travels through the row in a chain of near-elastic collisions and the last ball — the one wearing the count — swings out with the new number. Grab any ball (or two) and the real thing happens: two out, two back. Badges blink; this one gets hit.",
+  "tags": [
+   "original",
+   "notification",
+   "badge",
+   "inbox",
+   "count",
+   "pendulum",
+   "collision",
+   "physics",
+   "aria"
+  ],
+  "heavy": false,
+  "stageHeight": 600,
+  "props": [
+   {
+    "name": "data-unread",
+    "default": "2",
+    "desc": "Initial unread count on `[data-nc-cradle]` (the list starts with that many rows)."
+   },
+   {
+    "name": "RESTITUTION / AIR",
+    "default": "0.965 / 0.12",
+    "desc": "Coefficient of restitution at each clack and air damping (1/s): lower restitution and the row shuffles to a stop sooner, like cheaper steel."
+   },
+   {
+    "name": "data-auto",
+    "default": "true",
+    "desc": "Demo only: a few messages arrive by themselves while the cradle is on screen."
+   }
+  ],
+  "a11y": "The cradle is a focusable button group: Enter/Space lifts and drops the first ball (a ping), ←/→ pull the end balls; \"Mark all read\" is a button. Each arrival is announced in a polite live region (\"New from Ana: left a comment. 3 unread\"), and the count is also in the button label. Reduced motion keeps the balls still: the count ball nudges once and the number changes.",
+  "usage": "Use it as the unread indicator in a header, a support inbox, a chat or build-notification panel — anywhere arrivals deserve a little ceremony. Call `root.__nc.push({ from, text })` when something arrives and `root.__nc.clear()` when read; `nc:count` fires with detail.count. Five SVG balls on pendulums with sequential-impulse collisions; the loop stops the moment the row is at rest and pauses offscreen.",
+  "order": 205,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/newtons-cradle.jpg"
+ },
+ {
+  "id": "odometer-roll",
+  "title": "Odometer Roll",
+  "section": "originals",
+  "description": "A number input geared like a real mechanical odometer: six printed drums on one shaft, the lime tenths drum turning continuously, and every higher drum moved only by its transfer pinion during the last tenth of the drum below — so 0999.9 → 1000.0 is three wheels rolling over together in one tidy cascade, never a flicker of digits. Grab any drum and roll it (the hundreds drum moves hundreds), flick and the shaft coasts; Trip reset snaps every wheel forward to zero on its heart cam.",
+  "tags": [
+   "original",
+   "counter",
+   "number",
+   "input",
+   "odometer",
+   "gearing",
+   "3d",
+   "inertia",
+   "aria"
+  ],
+  "heavy": false,
+  "stageHeight": 580,
+  "props": [
+   {
+    "name": "data-value",
+    "default": "1284.6",
+    "desc": "Initial reading on `[data-od-meter]` (0–99 999.9)."
+   },
+   {
+    "name": "data-unit",
+    "default": "km",
+    "desc": "Unit label under the window."
+   },
+   {
+    "name": "CARRY",
+    "default": "0.1",
+    "desc": "Fraction of the lower drum's turn during which the pinion carries into the next drum (real odometers: about a tenth)."
+   }
+  ],
+  "a11y": "The window is a focusable role=spinbutton (aria-valuenow with one decimal, spoken with the unit): ↑/↓ ±0.1, Shift ±1, PageUp/PageDown ±10, Home zero. Log buttons are plain buttons; the settled reading is announced politely. Reduced motion removes drum inertia and the rolling: digits change in place.",
+  "usage": "Use it for totals that grow — distance logged, money raised, signatures, downloads — or as a satisfying number input. Call `root.__od.add(n)` to roll on, `root.__od.set(v)`, and listen for `od:change` (detail.value) once the drums settle. Drums are CSS 3D cylinders (60 spans, transform-only per frame); the loop runs only while a drum moves.",
+  "order": 210,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/odometer-roll.jpg"
+ },
+ {
+  "id": "oil-slick-hover",
+  "title": "Oil-slick Hover",
+  "section": "originals",
+  "description": "A product card whose image is a petrol film on a wet forecourt, and your pointer stirs it. Film thickness is carried by a 2D velocity field with semi-Lagrangian advection: the pointer drags the surface along in a soft footprint, the flow diffuses and decays, and the bands fold into swirls and stretch into filaments. The colour is computed thin-film interference of oil on water per R, G and B — thinnest film nearly invisible, thicker film cycling magenta, gold and teal and washing out to pastel — so every hover leaves a different picture.",
+  "tags": [
+   "original",
+   "card",
+   "hover",
+   "product",
+   "thin-film-interference",
+   "advection",
+   "fluid",
+   "canvas",
+   "aria"
+  ],
+  "heavy": false,
+  "stageHeight": 600,
+  "props": [
+   {
+    "name": "GX",
+    "default": "88 (64 on phones)",
+    "desc": "Film grid columns; upscaled smoothly, so this mostly sets cost."
+   },
+   {
+    "name": "HMAX",
+    "default": "760 nm",
+    "desc": "Thickest film; raise for more interference orders (more bands)."
+   },
+   {
+    "name": "decay",
+    "default": "e^(−1.3 t)",
+    "desc": "How quickly the stirring dies down; lower = longer swirls."
+   }
+  ],
+  "a11y": "The card is a focusable article labelled by its title and described by its text; with it focused, arrow keys stir the film and a polite live region confirms. Reserve is a real aria-pressed button with its own announcement. On touch, dragging on the picture stirs it. Reduced motion has no flow: the pointer only thins the film gently where it rests.",
+  "usage": "Use it for a collectible, a print, a car-care product or a limited drop: anywhere a product card should reward hovering. Change the copy and the seed() puddle shape; wire Reserve to your cart. The simulation runs only while the film is moving (it settles within a few seconds), and pauses offscreen and in hidden tabs.",
+  "order": 291,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/oil-slick-hover.jpg"
  },
  {
   "id": "origami-menu",
@@ -2490,6 +4258,49 @@
   "react": true,
   "usesCore": true,
   "thumb": "thumbs/origami-menu.jpg"
+ },
+ {
+  "id": "oscilloscope-signature",
+  "title": "Oscilloscope Signature",
+  "section": "originals",
+  "description": "A signature pad that is an XY oscilloscope. Your strokes become two voltages, X(t) and Y(t), replayed at the speed you wrote them; the electron beam is brightest where it moves slowest (energy per unit length ∝ 1/v), blanked between strokes except for a faint retrace, and the lime phosphor decays exponentially with a persistence you choose. The two channel traces sit under the screen with a running playhead. When it's quiet the beam parks and the tube cools; the loop stops.",
+  "tags": [
+   "original",
+   "signature",
+   "input",
+   "form",
+   "draw",
+   "canvas",
+   "crt",
+   "phosphor",
+   "aria"
+  ],
+  "heavy": true,
+  "stageHeight": 620,
+  "props": [
+   {
+    "name": "data-persist",
+    "default": "med",
+    "desc": "Phosphor persistence: short (τ 0.07 s), med (0.22 s), long (0.9 s)."
+   },
+   {
+    "name": "data-period",
+    "default": "1.6",
+    "desc": "Seconds per replay of the whole signature (your writing speed is kept, time-scaled to fit)."
+   },
+   {
+    "name": "os:sign",
+    "default": "event",
+    "desc": "Fires on Sign with detail.svg (a path d in a 0–1000 box), detail.points and detail.typed."
+   }
+  ],
+  "a11y": "Drawing is pointer/touch only, so a real text field is offered as an equal alternative ('or type your name'), which the scope writes in a script face; Clear and Sign are buttons, Sign is disabled until there is a signature. The screen is a role=img whose label says whether it holds a drawn or typed signature, and a polite live region confirms signing. Reduced motion: no replay or decay — the signature is drawn once as a still trace.",
+  "usage": "Use it for e-sign steps, delivery confirmation, guestbooks, consent forms or a playful 'sign the wall' page. Listen for `os:sign` and store detail.svg; set data-persist and data-period to taste. Strokes are kept as timed points, the phosphor is one canvas faded with destination-out, and the beam only runs for a few replays after each change before it parks.",
+  "order": 368,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/oscilloscope-signature.jpg"
  },
  {
   "id": "otp-input",
@@ -2708,6 +4519,48 @@
   "thumb": "thumbs/path-morph.jpg"
  },
  {
+  "id": "pebble-balance",
+  "title": "Pebble Balance To-do",
+  "section": "originals",
+  "description": "A to-do list stacked as a cairn. Every contact is a Housner rocking block: a stone pivots on the edge of its seat, rocks back with energy lost at each impact, and tips over once its lean passes the seat. Finished tasks settle flat and slide into balance, unfinished ones sit round and off-centre, so piling on too much makes the cairn teeter until the top stone slides off into 'later'.",
+  "tags": [
+   "original",
+   "todo",
+   "list",
+   "rocking",
+   "balance",
+   "physics",
+   "dom",
+   "wip-limit"
+  ],
+  "heavy": false,
+  "stageHeight": 620,
+  "props": [
+   {
+    "name": "SEAT",
+    "default": "0.09w open · 0.30w done",
+    "desc": "Half-width of each stone's seat; flatter seats (done) give a wider rocking angle α = atan(seat / COM height)."
+   },
+   {
+    "name": "OFFSET",
+    "default": "8–16% of width",
+    "desc": "How off-centre unfinished stones are placed; done stones slide to centre."
+   },
+   {
+    "name": "g",
+    "default": "2600 px/s²",
+    "desc": "Gravity; rocking frequency p = √(3g / 4R)."
+   }
+  ],
+  "a11y": "Stones are real buttons in a labelled list (top of the cairn first) with aria-pressed for done; arrows move between them, Enter/Space toggles done. Adding uses a normal form field; shedding, balance and margin are announced politely, and 'later' items are buttons that put the task back. Reduced motion shows every state immediately: no rocking, a shed stone simply moves to Later.",
+  "usage": "Use it for a personal to-do, today's focus list or a WIP-limited board where the limit should be felt rather than enforced by a modal: finishing things literally steadies the stack, adding too much makes it shed. Replace the seed TASKS, persist on change, and tune SEAT/OFFSET to set how many open items fit. Stones are plain DOM transforms, and the loop sleeps when the cairn is at rest.",
+  "order": 405,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/pebble-balance.jpg"
+ },
+ {
   "id": "pendulum-scheduler",
   "title": "Pendulum Scheduler",
   "section": "originals",
@@ -2788,6 +4641,170 @@
   "react": true,
   "usesCore": true,
   "thumb": "thumbs/pill-tabs.jpg"
+ },
+ {
+  "id": "plant-progress",
+  "title": "Phototropic Vine Progress",
+  "section": "originals",
+  "description": "Onboarding progress grown as a vine. Each finished step adds stem length; the tip steers by phototropism toward the light (your pointer, or the window when you're away) with a capped curvature, gravitropism and a slow circumnutation wobble, and the tissue it leaves behind lignifies — so the finished vine is a record of where the light was while you worked. Leaves unfurl on underdamped springs at alternating nodes, tendrils coil, and the last step opens a flower.",
+  "tags": [
+   "original",
+   "progress",
+   "onboarding",
+   "checklist",
+   "growth",
+   "canvas",
+   "plant"
+  ],
+  "heavy": false,
+  "stageHeight": 620,
+  "props": [
+   {
+    "name": "STEPS",
+    "default": "5",
+    "desc": "Checklist items; each is an equal share of the stem."
+   },
+   {
+    "name": "KAPPA",
+    "default": "0.03 rad/px",
+    "desc": "Maximum curvature of the growing tip (how sharply it can turn toward the light)."
+   },
+   {
+    "name": "NODE",
+    "default": "30 px",
+    "desc": "Internode length: a leaf (or tendril) every node, alternating sides."
+   }
+  ],
+  "a11y": "The checklist is real checkboxes with labels; the vine is decorative and progress is a real progressbar (aria-valuenow) whose changes are announced politely ('3 of 5 · two leaves unfurling'). The light follows a mouse, or a tap/drag in the pot on touch; without a pointer it comes from the window. Reduced motion grows the stem to the new length immediately with no unfurling.",
+  "usage": "Use it for onboarding checklists, profile completeness or a long multi-step setup where progress should feel cumulative and personal. Bind STEPS to your own tasks and call set(done) when they change; unchecking prunes the vine back. The loop runs only while the tip is growing or leaves are unfurling, pauses offscreen, and draws a few hundred segments on a DPR-capped canvas.",
+  "order": 408,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/plant-progress.jpg"
+ },
+ {
+  "id": "polarizer-reveal",
+  "title": "Polarizer Reveal",
+  "section": "originals",
+  "description": "A secret code printed in invisible half-wave ink on a card that glows with polarized light. To the naked eye it isn't there. Slide the polarizing filter over it and turn it: the card follows Malus's law (cos²θ) while the ink, which rotates polarization, follows the Jones-matrix result cos²θ − cos2θ·sin²(δ/2) per colour channel — so the code fades in dark-on-light at one angle, light-on-dark at the other, vanishes at 45°, and carries the faint violet tint of a retarder tuned for green. Shoulder-surfing-proof by optics.",
+  "tags": [
+   "original",
+   "reveal",
+   "secret",
+   "password",
+   "spoiler",
+   "light",
+   "polarization",
+   "canvas",
+   "aria"
+  ],
+  "heavy": false,
+  "stageHeight": 580,
+  "props": [
+   {
+    "name": "data-secret",
+    "default": "K7Q4-9XRM-2D",
+    "desc": "The code printed in the invisible ink (drawn on canvas; never shown in the DOM until revealed)."
+   },
+   {
+    "name": "data-angle",
+    "default": "45",
+    "desc": "Starting filter angle in degrees (45 = perfectly hidden)."
+   },
+   {
+    "name": "FRICTION (script)",
+    "default": "3.2 /s",
+    "desc": "How quickly a flicked filter ring coasts to rest."
+   }
+  ],
+  "a11y": "The filter is a focusable role=slider over its angle (aria-valuetext like \"30°, code readable\"): ←/→ turn it 5° (Shift 15°), Home sets 0°, and focusing it parks the filter over the code. When the code reaches readable contrast it is put into a polite live region and the copy button is enabled; it stays out of the DOM otherwise. Mouse/touch: drag the glass to move it, drag the knurled tab (or the rim) to turn it; the wheel turns it too. Reduced motion: no coasting, the ring turns in steps.",
+  "usage": "Use it for recovery codes, gift-card PINs, API keys or spoilers that should only be read on purpose, or as a 'show password' that's more deliberate than an eye icon. Set data-secret, style the card underneath however you like (the effect is a multiply layer only inside the glass), and listen for `pr:reveal` / `pr:hide`. The per-frame work is a few clipped fills on one small canvas, and it only runs while the filter moves.",
+  "order": 366,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/polarizer-reveal.jpg"
+ },
+ {
+  "id": "popup-card",
+  "title": "Pop-up Card",
+  "section": "originals",
+  "description": "An invitation whose paper engineering actually works: each building is a parallel box fold, a parallelogram linkage between the floor and the back leaf, so its front stays parallel to the back and its roof parallel to the floor, and the whole street stands up, leans and flattens exactly as the opening angle says. That angle is the card's own dynamics: a hinged leaf with inertia that lags your hand, then springs open or shut (the folds push it open a little near closed) and bounces as it lands.",
+  "tags": [
+   "original",
+   "invite",
+   "pop-up",
+   "paper",
+   "3d",
+   "linkage",
+   "reveal",
+   "aria"
+  ],
+  "heavy": false,
+  "stageHeight": 580,
+  "props": [
+   {
+    "name": "BUILDINGS",
+    "default": "5 box folds",
+    "desc": "x / width (fractions of the card width), a = depth forward and b = height (fractions of the leaf), plus colours; keep a + b ≤ 1 so it closes flat."
+   },
+   {
+    "name": "OPEN",
+    "default": "88°",
+    "desc": "Resting opening angle."
+   }
+  ],
+  "a11y": "The card is a focusable role=slider (0–100 % open): ↑/↓ open or close an eighth, Home/End, Enter/Space toggles; the Open/Close button does the same and the opened invitation is read out in a polite live region. Reduced motion: the card jumps to the chosen angle with no bounce.",
+  "usage": "Use it where an invitation or announcement deserves a reveal: event invites, launch announcements, a 'thank you' after checkout, onboarding's first screen. Print your message on the floor and back leaf (`.pc-floor-in`, `.pc-wall-in`, `.pc-cover-in`), edit BUILDINGS for your own pop-up, and listen for `pc:open` on the root. Faces are plain CSS 3D planes, so it costs a handful of transforms per frame and the loop sleeps once the card settles.",
+  "order": 244,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/popup-card.jpg"
+ },
+ {
+  "id": "prism-headline",
+  "title": "Prism Headline",
+  "section": "originals",
+  "description": "A hero headline that is lit, not animated: a collimated lamp shines into a glass prism and every ray is traced through it with Snell's law, a wavelength-dependent index (Cauchy, n = A + B/λ²), Fresnel losses and total internal reflection, so white light fans into a real spectrum that falls across the words. Move the lamp and the rainbow walks; turn the prism and it can vanish into TIR. Words only glow where light actually lands.",
+  "tags": [
+   "original",
+   "headline",
+   "hero",
+   "light",
+   "optics",
+   "canvas",
+   "refraction",
+   "spectrum",
+   "aria"
+  ],
+  "heavy": true,
+  "stageHeight": 580,
+  "props": [
+   {
+    "name": "data-glass",
+    "default": "atlas",
+    "desc": "crown (real BK7: barely splits) · flint (dense flint) · atlas (a glass with 8× the dispersion, for headlines)."
+   },
+   {
+    "name": "words",
+    "default": "span.ph-w",
+    "desc": "Wrap each word of the headline in .ph-w; the readout reports which word the spectrum is on and in which wavelength."
+   },
+   {
+    "name": "BANDS (script)",
+    "default": "20",
+    "desc": "Wavelength samples from 405 to 690 nm. Fewer is cheaper; 12 still looks continuous."
+   }
+  ],
+  "a11y": "The headline is real, selectable HTML text; both canvases and the lamp glyph are aria-hidden decoration. The bench is focusable: ←/→ turn the prism (Shift for 10°), ↑/↓ swing the lamp around it, Enter re-aims at the headline, and a polite live region says which word the light is on and its wavelength. The lamp handle drags with touch or mouse; a tap anywhere moves the lamp there. Reduced motion: no intro sweep and no hover-follow, the lamp jumps on tap or key and the spectrum is drawn once per change.",
+  "usage": "Use it for a launch or landing hero, a photography or optics brand, a pricing page headline that wants one moment of wonder, or as an easter-egg cover on a colour/theming tool. Put your words in `.ph-knock h3` as `.ph-w` spans and pick a glass with data-glass. The light layer is drawn into a low-res canvas and shown only through the glyphs with a multiply knockout, so the text stays crisp, selectable and accessible. Rendering runs only while the lamp or prism is settling and pauses offscreen.",
+  "order": 360,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/prism-headline.jpg"
  },
  {
   "id": "pull-to-refresh",
@@ -2987,6 +5004,50 @@
   "thumb": "thumbs/range-slider.jpg"
  },
  {
+  "id": "ratchet-volume",
+  "title": "Ratchet Volume",
+  "section": "originals",
+  "description": "A volume control that is a ratchet wheel, a spring pawl and a wound clock spring. Turning clockwise winds the spring; the pawl tip is a damped mass that rides each sawtooth ramp, falls off the face and lands with a click, then the spring settles the wheel back onto that tooth. Turning back is blocked by contact, not by a rule. Hold the release lever and the spring unwinds the wheel through a fan governor until you let go; tap it and the pawl escapes exactly one tooth. Volume you can only raise on purpose.",
+  "tags": [
+   "original",
+   "volume",
+   "slider",
+   "ratchet",
+   "pawl",
+   "mechanism",
+   "physics",
+   "svg",
+   "aria",
+   "sound"
+  ],
+  "heavy": false,
+  "stageHeight": 600,
+  "props": [
+   {
+    "name": "TEETH / MAXN",
+    "default": "24 / 16",
+    "desc": "Teeth on the wheel and how many of them are volume steps (the end pin sits after the last)."
+   },
+   {
+    "name": "K / GOV",
+    "default": "7 / 5.5",
+    "desc": "Clock-spring rate and the governor's drag: together they set how fast the volume runs down while the lever is held."
+   },
+   {
+    "name": "PK / PC",
+    "default": "2600 / 26",
+    "desc": "Pawl spring and damping: how hard and fast the pawl drops into each tooth (and how loud the click lands)."
+   }
+  ],
+  "a11y": "The wheel is a focusable role=slider (0–16, \"muted\" at zero): Up/Right clicks one tooth up, Down/Left escapes one tooth, Home runs it down, End winds it to the stop; the release lever is a real button (hold Space/Enter or press-and-hold to run down, tap for one click). Changes are announced politely. Sound is off until the Sound switch is turned on. Reduced motion steps whole teeth with no spring, fall or flash.",
+  "usage": "Use it where a level should go up deliberately and come down fast: volume, alert severity, brightness, intensity of a workout plan. Listen for `rv:change` (detail.volume 0–1, detail.clicks) on the root. Plain SVG transforms; the loop runs only while the wheel or pawl moves and pauses offscreen or in a hidden tab, and the AudioContext exists only after the Sound switch is pressed.",
+  "order": 322,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/ratchet-volume.jpg"
+ },
+ {
   "id": "receipt-toast",
   "title": "Thermal Receipts",
   "section": "originals",
@@ -3061,6 +5122,45 @@
   "react": true,
   "usesCore": true,
   "thumb": "thumbs/reduced-motion.jpg"
+ },
+ {
+  "id": "rolodex-contacts",
+  "title": "Rolodex Contacts",
+  "section": "originals",
+  "description": "A contact picker that is the desk object: twenty cards ride a rail around an axle, the wheel is a flywheel you drag or fling (bearing friction, a soft detent per card), and every card hangs loosely in its slot as a little inverted pendulum (gravity tips it away from upright, its neighbours prop it near vertical, a hard stop limits the slop). So each card stands up, passes the balance point and flops onto its stop with a bounce, and a hard fling makes the whole fan lag behind the wheel.",
+  "tags": [
+   "original",
+   "contacts",
+   "picker",
+   "listbox",
+   "rolodex",
+   "3d",
+   "inertia",
+   "detent",
+   "pendulum",
+   "aria"
+  ],
+  "heavy": false,
+  "stageHeight": 540,
+  "props": [
+   {
+    "name": "DATA",
+    "default": "20 contacts",
+    "desc": "Name, role, phone, email per card, sorted A–Z; the first card of each letter gets an index tab."
+   },
+   {
+    "name": "SLOP / G / PROP",
+    "default": "0.2 / 26 / 3.2",
+    "desc": "How far a card can swing in its slot, how hard gravity tips it, and how firmly the neighbours prop it upright."
+   }
+  ],
+  "a11y": "The wheel is a focusable role=listbox with aria-activedescendant on the upright card (role=option, aria-selected): ↑/↓ flip one card, PageUp/PageDown five, Home/End, any letter jumps to the first contact with it, Enter fires the action; the card on top is announced politely. Reduced motion: the wheel seats straight on the chosen card and the cards sit at their rest lean with no flop.",
+  "usage": "Use it as a playful but genuinely fast contact or client picker (letters jump, flings coast): CRM quick-dial, studio supplier lists, team directories, a portfolio 'who we work with'. Replace DATA in script.js (or pass contacts in the React wrapper) and listen for `rx:pick` on the root, whose detail holds the chosen contact. Only cards within view are transformed and the loop sleeps once the wheel seats and the last card stops wobbling.",
+  "order": 242,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/rolodex-contacts.jpg"
  },
  {
   "id": "rotary-dial",
@@ -3298,6 +5398,49 @@
   "thumb": "thumbs/seismograph-activity.jpg"
  },
  {
+  "id": "ship-telegraph",
+  "title": "Ship's Telegraph Shuttle",
+  "section": "originals",
+  "description": "A J/K/L shuttle control built as an engine-order telegraph: throw the weighted handle across Full astern … Stop … Full ahead and it lags your hand, sticks in each notch and clunks home with an overshoot; a beat later the engine room answers, its pointer swings over on its own spring and the bell rings twice. Only then does the footage pick up speed, with a ship's inertia. Segmented controls click; this one gets acknowledged.",
+  "tags": [
+   "original",
+   "control",
+   "segmented",
+   "shuttle",
+   "video",
+   "speed",
+   "detent",
+   "spring",
+   "aria"
+  ],
+  "heavy": false,
+  "stageHeight": 600,
+  "props": [
+   {
+    "name": "data-order",
+    "default": "4",
+    "desc": "Initial notch on `[data-st-telegraph]`, 0 (full astern) to 6 (full ahead); 3 is Stop."
+   },
+   {
+    "name": "data-speeds",
+    "default": "-4,-2,-1,0,1,2,4",
+    "desc": "Playback rate for each of the seven orders."
+   },
+   {
+    "name": "ANSWER_DELAY / INERTIA",
+    "default": "520 ms / 0.9 s",
+    "desc": "How long the engine room takes to answer, and the time constant the transport takes to reach the answered speed."
+   }
+  ],
+  "a11y": "The handle is a focusable role=slider over seven orders with spoken values (\"Half ahead, 2×\"): ←/→ (↑/↓) step one order, Home/End full astern/ahead, and the editor keys J (astern), K (stop), L (ahead) work while it has focus. The engine room's answer is announced in a polite live region. Reduced motion removes the handle overshoot, the answer pointer's swing and the bell rings: orders snap, the answer follows after the same short beat, and speed changes without the long ramp.",
+  "usage": "Use it as the shuttle on a video/audio editor or a timeline, a playback-rate control, a simulation speed or a 'sync priority' setting where the change takes effect after the system confirms. Set `data-speeds`, listen for `st:order` (the handle moved; detail.index, detail.speed) and `st:answer` (the system confirmed), and call `root.__st.answer()` yourself if confirmation comes from a server. The face is SVG built once; only the handle, the answer pointer and the filmstrip move, and the loop sleeps at Stop.",
+  "order": 201,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/ship-telegraph.jpg"
+ },
+ {
   "id": "shutter-scroll",
   "title": "Shutter Speed",
   "section": "originals",
@@ -3339,6 +5482,214 @@
   "thumb": "thumbs/shutter-scroll.jpg"
  },
  {
+  "id": "slide-rule",
+  "title": "Slide Rule",
+  "section": "originals",
+  "description": "A quick-multiply that is a real slide rule: true log-spaced A, B, C and D scales, a slide that runs on felt (it lags the hand a hair, coasts a few millimetres and stops dead) and a glass cursor whose hairline reads every scale at once, through a lens that magnifies what's under it. Set the 1 of C over one number, run the cursor to the other, read the product. Three significant figures, as nature intended.",
+  "tags": [
+   "original",
+   "calculator",
+   "input",
+   "logarithm",
+   "drag",
+   "inertia",
+   "friction",
+   "canvas",
+   "aria"
+  ],
+  "heavy": false,
+  "stageHeight": 560,
+  "props": [
+   {
+    "name": "data-a / data-b",
+    "default": "2.4 / 3.15",
+    "desc": "Initial factors on `[data-sr-rule]`: the slide is set to a, the cursor to b."
+   },
+   {
+    "name": "FELT / LENS",
+    "default": "10 / 1.7",
+    "desc": "Friction (1/s) the slide and cursor coast against, and the magnification of the cursor glass."
+   }
+  ],
+  "a11y": "Slide and cursor are two focusable role=slider handles laid over the canvas, with spoken readings (\"slide set to 2.40\", \"cursor on 3.15, reads 7.56\"): ←/→ move by the rule's own graduation at that point, Shift moves ten times as far, Home/End go to the indices. Changes to the product are announced politely. Reduced motion drops the lag and the coast: both parts move exactly with the hand or key.",
+  "usage": "Use it where a proportion matters more than a single answer: recipe or dosage scaling, unit-price and currency conversions, print sizes, gear ratios — once the slide is set every cursor position is another answer at the same ratio. Listen for `sr:change` (detail.a, detail.b, detail.product). The scales are painted once per size into offscreen canvases (DPR ≤ 1.5); a frame is three drawImage calls, and the loop only runs while something is moving.",
+  "order": 203,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/slide-rule.jpg"
+ },
+ {
+  "id": "slot-reel-brake",
+  "title": "Slot Reel Brake",
+  "section": "originals",
+  "description": "A tonight's-dinner picker built like a one-reel slot machine with a real friction brake. The spring lever's pull sets launch speed, the cylinder free-wheels on bearing drag, then a brake shoe clamps the drum with constant Coulomb deceleration solved from d = v²/2a so it runs a hair past the pick; the detent pawl then pulls it back into the notch with an underdamped bounce. The pick itself is deterministic (hash of date and spin number), so the drama is pure mechanism and nobody can reroll luck.",
+  "tags": [
+   "original",
+   "picker",
+   "randomizer",
+   "slot-machine",
+   "brake",
+   "mechanism",
+   "physics",
+   "aria"
+  ],
+  "heavy": false,
+  "stageHeight": 620,
+  "props": [
+   {
+    "name": "SPOTS",
+    "default": "10 places",
+    "desc": "The reel's items: name + a mono sub-line (cuisine · distance)."
+   },
+   {
+    "name": "A_NOM / OVER",
+    "default": "11 items/s² / 0.22",
+    "desc": "Brake deceleration the stop is planned around, and how far the drum overruns before the pawl pulls it back."
+   },
+   {
+    "name": "seed",
+    "default": "date + spin number",
+    "desc": "FNV-1a hash that picks the target; swap in your own seed (user id, a server pick) to make the result reproducible."
+   }
+  ],
+  "a11y": "The lever is a focusable button (Space/Enter pulls it fully; pressing it again while spinning applies the brake); Spin, Brake and Book are real buttons with disabled states. The result is announced politely when the reel locks. Reduced motion skips the spin and shows the pick straight away.",
+  "usage": "Use it wherever a product picks for the user and should feel fair: dinner/lunch spots, giveaway winners, who-presents-next, a random article or recipe. Replace SPOTS, seed the pick however you like, and listen for `sr:pick` (detail.index, name, spin) and `sr:book`. DOM transforms only (no canvas); the loop runs only while the reel, lever or brake moves and pauses offscreen or in a hidden tab.",
+  "order": 324,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/slot-reel-brake.jpg"
+ },
+ {
+  "id": "smoke-type",
+  "title": "Smoke Type",
+  "section": "originals",
+  "description": "A text field where the smoke writes your letters. Each keystroke lets a wisp out of the caret: tracer particles advected by a divergence-free curl-noise flow plus buoyancy, each carrying a target point sampled from its glyph and a spring that ramps in, so the smoke rises, curls and condenses into the letter, which sharpens out of a blur as the wisps arrive before they let go and drift off. Delete a letter (or send the wish) and the glyph goes back up in smoke.",
+  "tags": [
+   "original",
+   "input",
+   "text-field",
+   "typing",
+   "smoke",
+   "curl-noise",
+   "particles",
+   "canvas",
+   "aria"
+  ],
+  "heavy": false,
+  "stageHeight": 560,
+  "props": [
+   {
+    "name": "PER",
+    "default": "22 (12 on phones)",
+    "desc": "Wisps per typed letter."
+   },
+   {
+    "name": "MAXP",
+    "default": "900 (420 on phones)",
+    "desc": "Particle cap; the oldest wisp is recycled first."
+   },
+   {
+    "name": "maxlength",
+    "default": "26",
+    "desc": "Keep the value on one visible line; if it overflows, the field falls back to plain text."
+   }
+  ],
+  "a11y": "The real <input> (with a proper label) holds the value, caret, selection, IME and paste; the canvas only draws it and is aria-hidden. Sending is a real form submit announced politely, and sent wishes are listed as text. Reduced motion skips the smoke entirely: letters appear immediately and deleting is instant.",
+  "usage": "Use it where typing should feel ceremonial: a wish or intention field, a guestbook line, a 'name your project' moment, a search on a fragrance or tea site. Handle the form's submit like any other. Particles only exist while you type or delete, then the loop sleeps; it pauses offscreen and in hidden tabs.",
+  "order": 290,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/smoke-type.jpg"
+ },
+ {
+  "id": "snow-globe",
+  "title": "Snow Globe Gallery",
+  "section": "originals",
+  "description": "A gallery you reshuffle by shaking it. The globe follows your hand on a heavy spring, and every flake feels the opposite of the glass's acceleration, net gravity after buoyancy and Stokes drag toward a swirling, sloshing fluid. Flakes flutter down at terminal velocity and build a drift on the curved floor; a hard enough shake lifts the drift back up, and once most of the snow is in the air the postcard inside changes — you only ever see the swap through a blizzard.",
+  "tags": [
+   "original",
+   "gallery",
+   "shuffle",
+   "snow-globe",
+   "particles",
+   "fluid-drag",
+   "photo",
+   "aria"
+  ],
+  "heavy": false,
+  "stageHeight": 600,
+  "props": [
+   {
+    "name": "PLACES",
+    "default": "5 photos",
+    "desc": "[asset key, caption] pairs shown inside the glass."
+   },
+   {
+    "name": "N",
+    "default": "240 (130 on phones)",
+    "desc": "Flake count."
+   },
+   {
+    "name": "swap threshold",
+    "default": "55 % airborne",
+    "desc": "How much of the snow must be in the air before the picture changes; gentle shakes only stir."
+   }
+  ],
+  "a11y": "The globe is a focusable role=button: Space/Enter shakes it (← → nudge it), and the Shake button does the same; each new postcard is announced politely and the caption and label update with the place name. Reduced motion swaps the postcard instantly with the snow already settled and never moves the globe.",
+  "usage": "Use it where randomness is the feature: 'surprise me' galleries, random destination/recipe/quote pickers, a portfolio easter egg. Replace PLACES with your images (resolved with import.meta.url). The simulation runs only while snow is falling or the globe moves, then sleeps; offscreen and hidden tabs pause it.",
+  "order": 288,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/snow-globe.jpg"
+ },
+ {
+  "id": "soap-bubble-modal",
+  "title": "Soap-bubble Modal",
+  "section": "originals",
+  "description": "A dialog that is a soap bubble: it is blown out of the button that opened it, its outline rings in real Rayleigh shape modes (low modes wobble slowly, high ones shiver), dragging stretches it toward your finger, and the film colour is computed thin-film interference — thickness drains under gravity, swirls, and thins to black at the cap the longer it stays open. Dismiss it and it pops from where you touched: the hole races across, the film retracts behind a bright rim and flings droplets.",
+  "tags": [
+   "original",
+   "modal",
+   "dialog",
+   "overlay",
+   "soap-film",
+   "thin-film-interference",
+   "rayleigh-modes",
+   "canvas",
+   "aria"
+  ],
+  "heavy": false,
+  "stageHeight": 560,
+  "props": [
+   {
+    "name": "GW",
+    "default": "104 (72 on phones)",
+    "desc": "Film field resolution, upscaled by the browser; lower for cheaper frames."
+   },
+   {
+    "name": "MODES",
+    "default": "[2,3,4,5,6]",
+    "desc": "Rayleigh shape modes in the outline; drop 5 and 6 for a calmer bubble."
+   },
+   {
+    "name": "pop duration",
+    "default": "0.3 s",
+    "desc": "Time for the hole to cross the film (real bubbles pop in ~1 ms; slowed so you can see it)."
+   }
+  ],
+  "a11y": "A real role=dialog aria-modal labelled by its title: opening moves focus to 'Got it', Tab is trapped between the two buttons, Esc or a click on the scrim pops it, and focus returns to the opener; a polite live region says it opened and popped. Reduced motion opens it already full-size with no wobble, keeps a still film, and closes without the pop.",
+  "usage": "Use it for light, skippable dialogs: what's-new notes, tips, a one-time announcement — anything that shouldn't feel heavy. Put your content in `.sb-content` (keep it short; it sits in the inscribed square) and hook your own logic to the 'Got it' / 'Later' buttons. The loop sleeps when the bubble is closed, drops to 30 fps when it is only swirling, and pauses offscreen and in hidden tabs.",
+  "order": 281,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/soap-bubble-modal.jpg"
+ },
+ {
   "id": "spacing-scale",
   "title": "Spacing Scale",
   "section": "foundations",
@@ -3370,6 +5721,90 @@
   "react": true,
   "usesCore": false,
   "thumb": "thumbs/spacing-scale.jpg"
+ },
+ {
+  "id": "speedometer-scroll",
+  "title": "Speedometer Scroll",
+  "section": "originals",
+  "description": "A reading-speed gauge for long articles: your scroll velocity, converted to words per minute from the text actually passing by, drives a real speedometer movement — an eddy-current cup dragging the needle against its hairspring, so it lifts with a little lag, overshoots a flick, and drops back to bounce gently off the zero peg when you stop. Lime band for reading, hatched redline for 'scrolling for the pictures'. Progress bars tell you where you are; this tells you how you're reading.",
+  "tags": [
+   "original",
+   "scroll",
+   "reading",
+   "progress",
+   "gauge",
+   "velocity",
+   "spring",
+   "article",
+   "aria"
+  ],
+  "heavy": false,
+  "stageHeight": 600,
+  "props": [
+   {
+    "name": "data-max",
+    "default": "1200",
+    "desc": "Full-scale reading in words per minute on `[data-ss-gauge]`."
+   },
+   {
+    "name": "WN / ZETA",
+    "default": "8 / 0.5",
+    "desc": "The movement's natural frequency (rad/s) and damping: lower ζ and a flick throws the needle further past the reading."
+   },
+   {
+    "name": "data-read",
+    "default": "180,320",
+    "desc": "The wpm band printed in lime as comfortable reading; above it is skimming, above 600 the redline."
+   }
+  ],
+  "a11y": "The article is a focusable scroll region (arrows, Page Up/Down, Space work natively); the gauge is a role=meter with the current words per minute and a word for the pace. Pace changes (reading, skimming, scrolling for the pictures) are announced politely only after they hold for over a second, at most every few seconds. Reduced motion shows a calm averaged reading with no overshoot or zero-peg bounce.",
+  "usage": "Put it beside long reads, docs, terms pages or onboarding copy: it nudges skimmers without nagging, and doubles as a progress and time-left readout. It measures its own scroll container (`[data-ss-view]`), so it works inside any layout; read `ss:pace` (detail.wpm, detail.pace). One rAF only while scrolling or while the needle settles; asleep otherwise and offscreen.",
+  "order": 211,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/speedometer-scroll.jpg"
+ },
+ {
+  "id": "spider-web-strands",
+  "title": "Spider-web Notifications",
+  "section": "originals",
+  "description": "A notification tray spun as an orb web. The web is a pre-tensioned verlet spring network (spokes, capture rings, anchor lines), so a pluck or an incoming notification sends real vibrations through the strands, and the spider, riding the moving web, runs the shortest path (Dijkstra over the strands) to whatever shook it, wraps it and walks back to the hub.",
+  "tags": [
+   "original",
+   "notifications",
+   "feedback",
+   "verlet",
+   "spring-network",
+   "canvas",
+   "spider"
+  ],
+  "heavy": false,
+  "stageHeight": 600,
+  "props": [
+   {
+    "name": "SPOKES / RINGS",
+    "default": "13 / 7",
+    "desc": "Web resolution: radial threads and capture rings (≈ 90 nodes)."
+   },
+   {
+    "name": "TENSION",
+    "default": "0.9",
+    "desc": "Rest length as a fraction of the spun length; lower = tauter, higher-pitched strands."
+   },
+   {
+    "name": "MAX",
+    "default": "5",
+    "desc": "Parcels the web holds before the oldest is cut loose."
+   }
+  ],
+  "a11y": "The web is decorative; notifications are a real list of buttons (arrows move, Enter marks read and the spider cuts that parcel loose), 'Ping' adds one, and arrivals, plucks and reads are announced politely. Reduced motion keeps the web still and the spider simply appears where it needs to be.",
+  "usage": "Use it as a notification centre or activity tray where arrivals should be felt, not just badged: call ping({who, what}) from your socket handler and the spider fetches it; hovering a row plucks its strand so you can see where it sits. The simulation sleeps as soon as the web is still and the spider is home, so it costs nothing while idle.",
+  "order": 402,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/spider-web-strands.jpg"
  },
  {
   "id": "spirit-level",
@@ -3562,6 +5997,43 @@
   "thumb": "thumbs/stagger-system.jpg"
  },
  {
+  "id": "stamp-perforation",
+  "title": "Stamp Perforation",
+  "section": "originals",
+  "description": "An image picker on a sheet of photo stamps. Each stamp is a rigid plate held to the sheet by the paper bridges between its perforation holes; every frame its pose (lift plus two slopes) is the least-squares equilibrium of those bridge springs against your finger, a 3×3 solve, chased on an under-damped spring. Hover presses it down a hair so it tilts toward you; press and pull and the bridges nearest your pull stretch most and snap first, so the tear runs around the edge until the stamp comes free and is carried onto the postcard as the chosen cover.",
+  "tags": [
+   "original",
+   "gallery",
+   "picker",
+   "stamp",
+   "perforation",
+   "paper",
+   "tear",
+   "aria"
+  ],
+  "heavy": false,
+  "stageHeight": 580,
+  "props": [
+   {
+    "name": "STAMPS",
+    "default": "6 photos",
+    "desc": "Image name (from /assets/img, loaded with new URL) and caption per stamp."
+   },
+   {
+    "name": "lim",
+    "default": "2.6–4.8 px",
+    "desc": "Per-bridge stretch before it snaps (randomised in makeBridges); raise it for tougher paper."
+   }
+  ],
+  "a11y": "Each stamp is a focusable role=button named by its caption; Enter, Space or a tap tears it out and sets it as the cover, focus moves to the next stamp, 'New sheet' restores them, and the choice is announced politely. Reduced motion: no tilt or wobble; a pull past a short distance (or Enter) moves the stamp straight onto the card.",
+  "usage": "Use it to choose one image from a few with a sense of commitment: a cover photo, an avatar, a theme, a gift-card design, a postcard front. Edit STAMPS and listen for `sf:pick` (detail.index, detail.name) on the root. Perforations are a pure CSS mask (holes on a 12 px pitch), the physics only runs for stamps being hovered, pulled or settling, and the fly to the card is a FLIP onto the real DOM slot.",
+  "order": 249,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/stamp-perforation.jpg"
+ },
+ {
   "id": "stamp-press",
   "title": "Rubber Stamp Button",
   "section": "originals",
@@ -3651,6 +6123,48 @@
   "thumb": "thumbs/stepper.jpg"
  },
  {
+  "id": "sticky-note-peel",
+  "title": "Sticky-note Peel",
+  "section": "originals",
+  "description": "A to-do board where done means peeling the note off. Sticky notes are only glued along the top, so you peel from the bottom: the paper curls around a small radius at the fold and the free part rises toward you in perspective, showing its back as it turns over, with the fold following your finger on a lagging spring. At the glue band the paper stops and the adhesive stretches into thinning strands instead; pull past their limit and the note lets go and flutters off the board. Let go early and it re-sticks.",
+  "tags": [
+   "original",
+   "todo",
+   "dismiss",
+   "sticky-note",
+   "peel",
+   "paper",
+   "canvas",
+   "aria"
+  ],
+  "heavy": false,
+  "stageHeight": 560,
+  "props": [
+   {
+    "name": "data-tone",
+    "default": "lime / cream / ash",
+    "desc": "Paper colour per `.sp-slot`."
+   },
+   {
+    "name": "SNAP",
+    "default": "30",
+    "desc": "How far (px) the adhesive stretches before the note lets go."
+   },
+   {
+    "name": "F",
+    "default": "900",
+    "desc": "Camera focal length for the lifted paper; smaller exaggerates the lift."
+   }
+  ],
+  "a11y": "Each note is a focusable role=button labelled with its text; Enter, Space or Delete peels it off (also a tap), focus moves to the next note, 'Stick it back' restores the last one, and each change is announced politely. Reduced motion: the note follows the hand without spring and simply disappears when it lets go, no flutter.",
+  "usage": "Use it as the dismiss gesture for small, physical-feeling items: to-dos, reminders, notifications on a dashboard, feedback cards on a retro board. Put the text in `.sp-txt` / `.sp-meta` of each note, colour it with data-tone, and listen for `sp:done` (detail.text) on the root. Each note paints itself once to an offscreen canvas; only notes that are moving are redrawn and the loop sleeps when the board is still.",
+  "order": 247,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/sticky-note-peel.jpg"
+ },
+ {
   "id": "sticky-story",
   "title": "Sticky Story",
   "section": "scroll",
@@ -3682,6 +6196,43 @@
   "react": true,
   "usesCore": true,
   "thumb": "thumbs/sticky-story.jpg"
+ },
+ {
+  "id": "stopwatch-crown",
+  "title": "Stopwatch Crown",
+  "section": "originals",
+  "description": "A timer you operate like a split-seconds chronograph: press the crown and the hand steps off at 8 beats a second (each beat a tiny damped flick, not a sweep); press the split pusher and a second hand stops dead to mark the lap while the first runs on, press again and it snaps back onto its twin. Reset drops the heart-cam hammer and every hand flies home the short way with a bounce. Pushers travel, spring back, and click.",
+  "tags": [
+   "original",
+   "timer",
+   "stopwatch",
+   "laps",
+   "chronograph",
+   "escapement",
+   "spring",
+   "aria"
+  ],
+  "heavy": false,
+  "stageHeight": 620,
+  "props": [
+   {
+    "name": "data-beat",
+    "default": "8",
+    "desc": "Escapement beats per second on `[data-sw-watch]` (4 = 14 400 vph vintage, 8 = 28 800, 10 = 36 000 high-beat)."
+   },
+   {
+    "name": "HAND_K / HAND_ZETA",
+    "default": "2600 / 0.42",
+    "desc": "Stiffness and damping of each hand's step: lower ζ and every beat rings a little longer."
+   }
+  ],
+  "a11y": "Crown, split and reset are real buttons with labels and pressed state; Space starts/stops, L splits/rejoins, R or Escape resets while the watch is focused. The elapsed time is the watch's accessible name and laps are a list; each lap and start/stop is announced politely. Reduced motion removes the beat flick, the hammer bounce and the pusher travel: hands move in plain steps and snap to zero.",
+  "usage": "Use it for workouts and intervals, cooking, speed-runs, timed tests or anywhere laps matter. Listen for `sw:lap` (detail.lap, detail.split ms, detail.total ms), `sw:start`, `sw:stop`, `sw:reset`. Timekeeping uses performance.now() so it stays exact when the tab or the watch is offscreen; only the drawing pauses.",
+  "order": 209,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/stopwatch-crown.jpg"
  },
  {
   "id": "string-nav",
@@ -4065,6 +6616,49 @@
   "thumb": "thumbs/thread-stitch.jpg"
  },
  {
+  "id": "ticket-tear",
+  "title": "Ticket Tear",
+  "section": "originals",
+  "description": "A check-in you do with your hands: the stub hangs on a real perforation, punched holes joined by paper bridges of uneven strength. Pull it and the torn flap lifts about the tear tip on an elastic, lagging angle, creased over the paper beneath; the tear runs as far as your pull can feed it, a hole at a time, so a slow pull ticks and a yank rips. When the last bridge goes the stub falls away as a sheet of paper, fluttering under drag and lift.",
+  "tags": [
+   "original",
+   "ticket",
+   "check-in",
+   "tear",
+   "perforation",
+   "paper",
+   "flutter",
+   "canvas",
+   "aria"
+  ],
+  "heavy": false,
+  "stageHeight": 520,
+  "props": [
+   {
+    "name": "data-no",
+    "default": "0193",
+    "desc": "Ticket number on `[data-tt-ticket]`; seeds the fibre pattern, bridge strengths and barcode, and increments on each reprint."
+   },
+   {
+    "name": "HS / HR / NR",
+    "default": "9 / 1.7 / 10",
+    "desc": "Hole pitch, hole radius and end-notch radius of the perforation (px)."
+   },
+   {
+    "name": "KAPPA",
+    "default": "1.5",
+    "desc": "Tear length per px of pull; lower makes the paper feel tougher."
+   }
+  ],
+  "a11y": "The stub is a focusable role=slider (0–100 % torn): ↓/→ tears one hole, PageDown four, Enter/Space/End tears it off; a polite live region announces the check-in time and the reprint. Reduced motion: the stub follows the hand with no spring and simply fades away instead of fluttering.",
+  "usage": "Use it as the moment of commitment in a ticketing, event or redemption flow: check in at the door, redeem a voucher, use a one-time pass. Drop the markup in, put your show details in `.tt-main-in`, and listen for `tt:checkin` on the root (detail.no is the ticket number). The stub is a canvas pre-rendered once per layout; each frame is two drawImage calls while it bends, and the loop sleeps when nothing moves, offscreen or in a hidden tab. Sound is off until the switch is turned on.",
+  "order": 240,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/ticket-tear.jpg"
+ },
+ {
   "id": "tide-text",
   "title": "Floating Type",
   "section": "originals",
@@ -4304,6 +6898,42 @@
   "thumb": "thumbs/tooltip-popover.jpg"
  },
  {
+  "id": "tree-rings-timeline",
+  "title": "Tree-ring Timeline",
+  "section": "originals",
+  "description": "A company history read off a cross-section of a trunk. Each year is a ring grown by accretion: its boundary is the previous ring pushed outward by that year's growth, with a lean, per-ring irregularity, pale earlywood and a dark latewood line that only forms as the season closes; a hard year leaves a fire scar that the next rings grow over. Scrub and the cambium grows (or un-grows) on a critically damped spring.",
+  "tags": [
+   "original",
+   "timeline",
+   "data",
+   "history",
+   "canvas",
+   "growth",
+   "slider"
+  ],
+  "heavy": false,
+  "stageHeight": 620,
+  "props": [
+   {
+    "name": "YEARS",
+    "default": "2014–2026",
+    "desc": "One entry per ring: {y, growth 0–1, note, mark?}. Growth sets ring width; mark adds a milestone pin; scar leaves a wound."
+   },
+   {
+    "name": "LEAN",
+    "default": "0.16",
+    "desc": "Eccentricity: how off-centre the pith sits, as a fraction of ring width."
+   }
+  ],
+  "a11y": "The year scrubber is a real slider (role=slider, aria-valuetext with the year and its note) driven by arrows, Home/End and PageUp/Down; dragging the slice or the track does the same. The canvas is decorative and the selected year's story is announced politely. Reduced motion jumps straight to the selected year's rings without growing.",
+  "usage": "Use it for an About / history page, an account-age or anniversary screen, or any yearly dataset where thickness carries meaning (revenue, rainfall, commits). Replace YEARS with your data; growth maps to ring width so lean years literally read as thin rings. The loop only runs while the rings are growing.",
+  "order": 403,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/tree-rings-timeline.jpg"
+ },
+ {
   "id": "tuning-fork",
   "title": "Tuning-fork Notification",
   "section": "originals",
@@ -4344,6 +6974,45 @@
   "react": true,
   "usesCore": true,
   "thumb": "thumbs/tuning-fork.jpg"
+ },
+ {
+  "id": "turnstile-gate",
+  "title": "Turnstile Gate",
+  "section": "originals",
+  "description": "Onboarding steps behind a tripod turnstile seen from above. The three arms ride an indexing cam (detent torque τ = −K·sin 3φ: a rest every 120°, a hill every 60°), a ratchet pawl stops the rotor going back past the rest it left, and a solenoid holds it 6° in until the current step's task is done. Push while locked and it thunks into the stop and springs back; unlocked, you have to shove it over the hill, then the cam pulls it into the next rest and carries exactly one person (you) through. Gating steps with a mechanism everyone already understands.",
+  "tags": [
+   "original",
+   "onboarding",
+   "stepper",
+   "gate",
+   "turnstile",
+   "ratchet",
+   "mechanism",
+   "physics",
+   "svg",
+   "aria"
+  ],
+  "heavy": false,
+  "stageHeight": 640,
+  "props": [
+   {
+    "name": "TASKS",
+    "default": "3 setup tasks",
+    "desc": "Each locked step's label and the value its task shows; the last step is the open gate."
+   },
+   {
+    "name": "K / C",
+    "default": "900 / 7",
+    "desc": "Indexing-cam strength and pivot damping: how hard a push must be to clear the 60° hill and how briskly it settles."
+   }
+  ],
+  "a11y": "The turnstile is a focusable role=button whose label says whether it is locked and what unlocks it; Enter/Space/Up shoves it. The Done button unlocks the current step, the steps list marks aria-current=step, and locks, unlocks and passes are announced politely. Reduced motion passes straight to the next step (or announces the lock) with no swing or bounce.",
+  "usage": "Use it when steps must be completed in order and each one should feel like a threshold: workspace setup, KYC, safety briefings, course modules. Edit TASKS, call the Done button's logic from your own validation, and listen for `tg:unlock` and `tg:pass` (detail.step). Plain SVG; the loop runs only while the rotor moves and pauses offscreen or in a hidden tab.",
+  "order": 331,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/turnstile-gate.jpg"
  },
  {
   "id": "type-scale",
@@ -4602,6 +7271,129 @@
   "thumb": "thumbs/view-transitions.jpg"
  },
  {
+  "id": "vu-meter",
+  "title": "VU Meter",
+  "section": "originals",
+  "description": "A mic-check that reads like a studio desk: a real VU needle with standard ballistics (a damped second-order movement that rises in ~300 ms and overshoots a hair), a voltage-true scale where 0 VU sits at 71% of the swing, a mechanical pin it bangs against when you're too hot, and a peak lamp that catches what the needle is too slow for. Tap the glass and the needle jiggles on its spring. Level meters are always bars; this one has mass.",
+  "tags": [
+   "original",
+   "audio",
+   "meter",
+   "gauge",
+   "level",
+   "mic",
+   "ballistics",
+   "spring",
+   "aria"
+  ],
+  "heavy": false,
+  "stageHeight": 600,
+  "props": [
+   {
+    "name": "data-source",
+    "default": "voice",
+    "desc": "Demo programme on `[data-vu-meter]`: voice, drums or room. In a product, call `root.__vu.feed(level)` each frame with your own RMS (linear, 1 = 0 VU) from an AnalyserNode."
+   },
+   {
+    "name": "WN / ZETA",
+    "default": "13 / 0.8",
+    "desc": "Natural frequency (rad/s) and damping of the movement: the IEC VU spec is roughly these, ~300 ms to 0 VU with ~1% overshoot."
+   },
+   {
+    "name": "data-gain",
+    "default": "0",
+    "desc": "Initial input gain in dB (−12 to +12) on the gain slider."
+   }
+  ],
+  "a11y": "Play/pause is a toggle button, the programme picker a radiogroup, gain a native range input (arrows ±1 dB) with spoken dB; Space or Enter on the focused meter knocks it. A polite live region announces level changes in words (too quiet, sitting pretty, too hot) only after they hold for over a second. Reduced motion does not autoplay and swaps the ballistics for a calm averaged reading with no overshoot or pin bounce.",
+  "usage": "Use it for a pre-call mic check, a voice-memo or podcast recorder, a karaoke or dictation input: anywhere a person needs to set a gain and trust it. Feed it your own level with `root.__vu.feed()` from a Web Audio AnalyserNode (no mic is requested by the demo), read the state from the `vu:level` event (detail.vu, detail.state). The face is static SVG; only the needle, its shadow and the lamp move, and the loop sleeps once the needle rests.",
+  "order": 200,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/vu-meter.jpg"
+ },
+ {
+  "id": "washi-tape",
+  "title": "Washi Tape",
+  "section": "originals",
+  "description": "Save to board as taping a photo down. Pull tape off a roll lying on the desk: the strip leaves the roll on the tangent toward your finger, the roll spins by exactly the length unwound and coasts on its axle after, and the held end floats off the board so its shadow falls away. Let go and it tears with a serrated edge and lays itself down from the far end back to the tear, each station settling on a damped spring so it ripples flat. It is translucent, so crossings show through; a strip across the photo's edge pins it, and two pins far enough apart save it.",
+  "tags": [
+   "original",
+   "save",
+   "pin",
+   "tape",
+   "paper",
+   "translucent",
+   "canvas",
+   "moodboard",
+   "aria"
+  ],
+  "heavy": false,
+  "stageHeight": 600,
+  "props": [
+   {
+    "name": "TONES",
+    "default": "lime / cream / mist",
+    "desc": "Tape colours, cycled per strip, each with its own printed washi pattern."
+   },
+   {
+    "name": "ZMAX / NS",
+    "default": "22 / 14",
+    "desc": "How high the held end floats, and how many stations lay down in the settle ripple."
+   }
+  ],
+  "a11y": "The roll is a real button: Enter/Space (or a tap) lays a strip across the next untaped corner of the photo; 'Peel tape off' clears it; pin progress is shown as text ('loose', '1 of 2', 'pinned') and announced politely. Reduced motion: strips stick at once with no float, ripple or roll spin.",
+  "usage": "Use it for a tactile 'save' or 'pin' on moodboards, scrapbooks, inspiration walls, or attaching a reference image to a brief. Swap the photo, listen for `wt:pinned` on the root, and change the pin rule in evaluate() (e.g. one strip is enough). Stuck strips live on a static canvas redrawn only when one is added; the live canvas only draws while you pull, a strip settles, or the roll coasts. The photo is loaded with new URL(..., import.meta.url).",
+  "order": 248,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/washi-tape.jpg"
+ },
+ {
+  "id": "water-tank-button",
+  "title": "Water-tank Button",
+  "section": "originals",
+  "description": "A button at the bottom of a shallow tank: you reach through the water to press it. The surface is a 2D height field solved with the damped discrete wave equation and reflecting walls, so rings bounce off the glass and interfere; the floor tiles, the button and its label are drawn through it by refraction (each patch displaced by the local slope), with specular light from the normals. Pressing drops a deep impulse and sinks the button, trailing a finger leaves a wake, and the arrow keys tip the tank so the whole body sloshes.",
+  "tags": [
+   "original",
+   "button",
+   "cta",
+   "water",
+   "wave-equation",
+   "refraction",
+   "canvas",
+   "aria"
+  ],
+  "heavy": false,
+  "stageHeight": 580,
+  "props": [
+   {
+    "name": "cell",
+    "default": "5 px (6 on phones)",
+    "desc": "Height-field cell size; bigger = cheaper, softer ripples."
+   },
+   {
+    "name": "c² / damp",
+    "default": "0.42 / 0.993",
+    "desc": "Wave speed (must stay ≤ 0.5) and per-step damping."
+   },
+   {
+    "name": "depth",
+    "default": "46",
+    "desc": "Refraction strength: how far the floor appears to shift under a slope."
+   }
+  ],
+  "a11y": "A real <button aria-pressed> sits exactly over the drawn one, so Tab, Enter and Space work and its label changes; the subscriber count and state are announced politely. While focused, ← → tip the tank. Reduced motion keeps the water flat: the button still toggles and redraws, with no ripples or slosh.",
+  "usage": "Use it for one playful, high-intent CTA: newsletter signup, 'join', 'make a wish', a game start. Hook your logic to the button's click and change the label drawn in paintFloor(). The simulation runs only while the surface is moving, then sleeps (and pauses offscreen and in hidden tabs).",
+  "order": 286,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/water-tank-button.jpg"
+ },
+ {
   "id": "wave-dividers",
   "title": "Living Section Dividers",
   "section": "backgrounds",
@@ -4684,6 +7476,49 @@
   "thumb": "thumbs/wax-seal.jpg"
  },
  {
+  "id": "zen-rake",
+  "title": "Zen Rake Signature",
+  "section": "originals",
+  "description": "A signature pad that is a raked-sand garden. The sand is a heightfield lit from its own normals; your stroke drags a three-tine rake held square to its travel, each tine digging a groove and heaping the displaced sand into ridges either side (volume conserved), so the signature comes out as a ribbed calligraphic track. Afterwards the sand settles: any slope steeper than the angle of repose avalanches until it holds. 'Rake smooth' sweeps the garden back to its parallel lines and rings around the stones.",
+  "tags": [
+   "original",
+   "signature",
+   "input",
+   "drawing",
+   "sand",
+   "heightfield",
+   "angle-of-repose",
+   "canvas",
+   "aria"
+  ],
+  "heavy": false,
+  "stageHeight": 580,
+  "props": [
+   {
+    "name": "TINES",
+    "default": "3",
+    "desc": "Rake tines; 1 gives a single groove, 4–5 a wide ribbon."
+   },
+   {
+    "name": "REPOSE",
+    "default": "0.34",
+    "desc": "Angle-of-repose threshold (height per cell); lower = softer, faster-slumping grooves."
+   },
+   {
+    "name": "cs",
+    "default": "2.6 px (2.2 on phones)",
+    "desc": "Sand cell size; larger cells are cheaper on slow phones."
+   }
+  ],
+  "a11y": "The tray is a focusable application region: arrow keys rake from a start point, Enter ends a stroke or (with nothing drawn) rakes a sample signature; strokes, smoothing and signing are announced politely, and Sign is a real button that stays disabled until there is a stroke. Reduced motion skips the avalanche animation and the sweep: grooves appear already settled and smoothing is instant.",
+  "usage": "Use it wherever a signature or a deliberate mark should feel considered: leases, waivers, guestbooks, a 'sign the wall' page. Listen for the `zk:sign` event on the tray (detail.path is an SVG path in a 1000×400 box) or read `data-signature`. The sand only simulates while you rake or it settles, then sleeps; it pauses offscreen and in hidden tabs.",
+  "order": 283,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/zen-rake.jpg"
+ },
+ {
   "id": "zipper-reveal",
   "title": "Zipper Reveal",
   "section": "originals",
@@ -4725,5 +7560,49 @@
   "react": true,
   "usesCore": true,
   "thumb": "thumbs/zipper-reveal.jpg"
+ },
+ {
+  "id": "zoetrope-loader",
+  "title": "Zoetrope Loader",
+  "section": "originals",
+  "description": "A loader you watch through the slits of a spinning zoetrope. Twelve hop frames line the drum, one behind each slit; the drum is a flywheel whose motor torque follows the work in flight, so it spins up against bearing drag and coasts down when the upload finishes. The view through the slit is lit only while a slit passes the eye (aperture averaged per rendered frame, then ~70 ms persistence of vision), so a slow drum honestly stutters with dark gaps and an up-to-speed drum fuses into smooth motion. A spinner whose smoothness is the throughput.",
+  "tags": [
+   "original",
+   "loader",
+   "progress",
+   "upload",
+   "zoetrope",
+   "stroboscope",
+   "persistence-of-vision",
+   "canvas",
+   "physics",
+   "aria"
+  ],
+  "heavy": false,
+  "stageHeight": 660,
+  "props": [
+   {
+    "name": "N / APER",
+    "default": "12 / 0.16 rad",
+    "desc": "Frames (= slits) around the drum and each slit's half-width: narrower slits are sharper but darker."
+   },
+   {
+    "name": "TORQUE / C / FR",
+    "default": "7 / 0.55 / 0.3 (I = 2.4)",
+    "desc": "Motor torque at full load, viscous drag and bearing friction: how fast it spins up and how long it coasts."
+   },
+   {
+    "name": "PERSIST",
+    "default": "0.07 s",
+    "desc": "Persistence of vision: how long a lit frame lingers before the next slit arrives."
+   }
+  ],
+  "a11y": "The real state is text: a big percentage, per-file bars, a state line (\"spinning up\", \"up to speed\", \"done\") and polite announcements at 25 % steps and on completion; the drum is role=img with a live label. Start and Reset are buttons. Reduced motion never spins the drum: the frame steps once a second while the transfer runs.",
+  "usage": "Use it for waits with a real rate behind them: uploads, imports, exports, syncs. Drive `prog` from your transfer (or replace the simulated step()) and listen for `zl:done`. Two small 2D canvases at DPR ≤ 1.5, redrawn only while the drum turns; the loop pauses offscreen and in hidden tabs, and colours follow the theme.",
+  "order": 328,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/zoetrope-loader.jpg"
  }
 ]

@@ -1,0 +1,49 @@
+.ma-soap-bubble-modal { --sb-ease: cubic-bezier(.23, 1, .32, 1); --sb-ink: #171714; --sb-paper: #f6f4ef; container-type: inline-size; position: relative; min-height: 560px; height: 100%;
+  display: grid; place-items: center; padding: 60px clamp(12px, 4cqi, 48px) 40px; box-sizing: border-box; color: var(--ma-fg); font-family: var(--ma-font-sans); }
+.ma-soap-bubble-modal *, .ma-soap-bubble-modal *::before, .ma-soap-bubble-modal *::after { box-sizing: border-box; }
+.ma-soap-bubble-modal .sb-page { position: relative; width: min(100%, 880px); display: grid; grid-template-columns: minmax(0, .8fr) 1fr; gap: clamp(18px, 4cqi, 48px); align-items: center;
+  padding: clamp(16px, 3cqi, 28px); border-radius: 24px; border: 1px solid var(--ma-border); background: var(--ma-surface); box-shadow: var(--ma-highlight), var(--ma-shadow-lg);
+  transition: filter .5s var(--sb-ease), transform .5s var(--sb-ease); }
+.ma-soap-bubble-modal.is-open .sb-page { transform: scale(.975); filter: blur(3px) saturate(.8); }
+.ma-soap-bubble-modal .sb-photo { position: relative; aspect-ratio: 4 / 5; border-radius: 16px; overflow: hidden; background: var(--ma-elevated); }
+.ma-soap-bubble-modal .sb-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.ma-soap-bubble-modal .sb-eyebrow { margin: 0 0 14px; font: 500 11px/1 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-soap-bubble-modal .sb-title { margin: 0; font-family: var(--ma-font-serif); font-weight: 560; font-variation-settings: 'opsz' 144; font-size: clamp(2.3rem, 1.1rem + 4.6cqi, 4.2rem); line-height: .94; letter-spacing: -.045em; }
+.ma-soap-bubble-modal .sb-title em { font-style: italic; font-weight: 460; }
+.ma-soap-bubble-modal .sb-sub { margin: 16px 0 0; max-width: 36ch; font-size: 14.5px; line-height: 1.55; color: var(--ma-fg-muted); }
+.ma-soap-bubble-modal .sb-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 24px; }
+.ma-soap-bubble-modal .sb-open { appearance: none; border: 0; height: 44px; padding: 0 20px; border-radius: 999px; background: var(--ma-signal); color: var(--sb-ink); font: 600 14px/1 var(--ma-font-sans); cursor: pointer;
+  box-shadow: inset 0 1px 0 oklch(1 0 0 / .5), 0 10px 28px -12px oklch(0.94 0.2 125 / .6); transition: transform .14s var(--sb-ease); }
+.ma-soap-bubble-modal .sb-open:hover { transform: translateY(-2px); } .ma-soap-bubble-modal .sb-open:active { transform: scale(.965); }
+.ma-soap-bubble-modal .sb-open:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 3px; }
+
+.ma-soap-bubble-modal .sb-scrim { position: absolute; inset: 0; z-index: 10; background: rgba(23, 23, 20, .74); opacity: 0; pointer-events: none; transition: opacity .45s var(--sb-ease); }
+.ma-soap-bubble-modal.is-open .sb-scrim { opacity: 1; pointer-events: auto; }
+.ma-soap-bubble-modal .sb-canvas { position: absolute; inset: 0; z-index: 11; width: 100%; height: 100%; pointer-events: none; display: block; }
+.ma-soap-bubble-modal .sb-bubble { position: absolute; left: 0; top: 0; z-index: 12; width: 300px; height: 300px; border-radius: 50%; display: grid; place-items: center; touch-action: none; cursor: grab;
+  color: var(--sb-paper); will-change: transform; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; outline: none; }
+.ma-soap-bubble-modal .sb-bubble[hidden] { display: none; }
+.ma-soap-bubble-modal .sb-bubble.is-drag { cursor: grabbing; }
+.ma-soap-bubble-modal .sb-content { width: 70%; text-align: center; transition: opacity .16s linear, filter .16s linear; text-shadow: 0 1px 12px rgba(23, 23, 20, .55); }
+.ma-soap-bubble-modal.is-popping .sb-content { opacity: 0; filter: blur(6px); }
+.ma-soap-bubble-modal .sb-b-eyebrow { margin: 0 0 10px; font: 500 10.5px/1 var(--ma-font-mono); letter-spacing: .16em; text-transform: uppercase; color: rgba(246, 244, 239, .72); }
+.ma-soap-bubble-modal .sb-b-title { margin: 0; font-family: var(--ma-font-serif); font-weight: 560; font-variation-settings: 'opsz' 144; font-size: clamp(1.5rem, 1rem + 2.4cqi, 2.2rem); line-height: .96; letter-spacing: -.04em; }
+.ma-soap-bubble-modal .sb-b-title em { font-style: italic; font-weight: 440; }
+.ma-soap-bubble-modal .sb-list { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 6px; font-size: 12.5px; color: rgba(246, 244, 239, .82); }
+.ma-soap-bubble-modal .sb-list span { display: inline-block; min-width: 2.6em; margin-right: 6px; padding: 2px 5px; border-radius: 6px; border: 1px solid rgba(246, 244, 239, .3); font: 500 10.5px/1.3 var(--ma-font-mono); }
+.ma-soap-bubble-modal .sb-actions { display: flex; justify-content: center; gap: 8px; margin-top: 16px; }
+.ma-soap-bubble-modal .sb-pop, .ma-soap-bubble-modal .sb-later { appearance: none; height: 34px; padding: 0 15px; border-radius: 999px; font: 600 12.5px/1 var(--ma-font-sans); cursor: pointer; transition: transform .14s var(--sb-ease); text-shadow: none; }
+.ma-soap-bubble-modal .sb-pop { border: 0; background: var(--ma-signal); color: var(--sb-ink); }
+.ma-soap-bubble-modal .sb-later { border: 1px solid rgba(246, 244, 239, .34); background: rgba(23, 23, 20, .25); color: var(--sb-paper); }
+.ma-soap-bubble-modal .sb-pop:active, .ma-soap-bubble-modal .sb-later:active { transform: scale(.965); }
+.ma-soap-bubble-modal .sb-pop:focus-visible, .ma-soap-bubble-modal .sb-later:focus-visible { outline: 2px solid var(--ma-signal); outline-offset: 2px; }
+.ma-soap-bubble-modal .sb-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; }
+@container (max-width: 620px) {
+  .ma-soap-bubble-modal .sb-page { grid-template-columns: 1fr; }
+  .ma-soap-bubble-modal .sb-photo { aspect-ratio: 16 / 9; }
+  .ma-soap-bubble-modal .sb-long, .ma-soap-bubble-modal .sb-hint { display: none; }
+  .ma-soap-bubble-modal .sb-content { width: 76%; }
+  .ma-soap-bubble-modal .sb-list { font-size: 11.5px; } .ma-soap-bubble-modal .sb-actions { margin-top: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .ma-soap-bubble-modal .sb-page, .ma-soap-bubble-modal .sb-scrim { transition-duration: .01s; } }
+html[data-motion="reduced"] .ma-soap-bubble-modal .sb-page, html[data-motion="reduced"] .ma-soap-bubble-modal .sb-scrim { transition-duration: .01s; }

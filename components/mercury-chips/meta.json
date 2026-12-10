@@ -1,0 +1,17 @@
+{
+  "id": "mercury-chips",
+  "title": "Mercury Chips",
+  "section": "originals",
+  "order": 287,
+  "description": "Filter chips made of mercury. Each chip is a capsule-shaped metaball with a compact kernel, so beads only fuse when their skins nearly touch: active filters pack edge-to-edge in the top tray and coalesce into one long drop, inactive ones sit apart as beads. Toggling springs a bead across; a neck forms and pinches off as it leaves, and the arrival excites its surface-tension squash mode so the pool wobbles. Shaded as chrome from the field normal: sky, dark horizon band, floor and a hard specular.",
+  "tags": ["original", "filters", "chips", "tags", "mercury", "metaball", "surface-tension", "canvas", "aria"],
+  "heavy": false,
+  "stageHeight": 560,
+  "props": [
+    { "name": "R", "default": "18", "desc": "Bead radius (half the chip height)." },
+    { "name": "gapA / gapB", "default": "−10 / 12 px", "desc": "Spacing in the active tray (negative = fused) and among inactive beads (positive = separate)." },
+    { "name": "cell", "default": "2 px (2.5 on phones)", "desc": "Field resolution; the field is upscaled smoothly." }
+  ],
+  "a11y": "Every chip is a real toggle button (aria-pressed) inside a labelled group, with a lime dot as a non-colour-only marker; arrow keys move between chips in visual order; each change announces the filter, the number active and the result count politely. Reduced motion moves beads instantly with no wobble.",
+  "usage": "Use it for faceted search, tag pickers, playlist moods: anywhere a handful of filters combine into one query. Read the pressed chips for your query; result counts here are illustrative. The field is only recomputed while beads move, then the loop sleeps (and pauses offscreen and in hidden tabs)."
+}

@@ -1,0 +1,17 @@
+{
+  "id": "gear-train-settings",
+  "title": "Gear Train Settings",
+  "section": "originals",
+  "order": 320,
+  "description": "Linked export settings on a real spur-gear train: an 18-tooth crank meshes with 36T, 27T and 30T settings gears, so one turn moves resolution, quality and frame rate at true tooth ratios (2:1, 3:2, 5:3), backwards and in exact tooth phase. Slide a gear out of mesh to hold its setting, turn it alone, slide it back and it rotates into the nearest tooth gap; the whole train jams with a shudder when any linked gear reaches its stop. Presets you can feel the linkage of, instead of a dropdown that hides it.",
+  "tags": ["original", "settings", "gears", "mechanism", "linked-controls", "physics", "svg", "aria"],
+  "heavy": false,
+  "stageHeight": 600,
+  "props": [
+    { "name": "GEARS (T / phi / v0)", "default": "36 / 27 / 30 teeth", "desc": "Tooth count, mesh angle around the crank and starting value of each settings gear; the ratio TA/T is what each setting moves per crank turn." },
+    { "name": "RANGE", "default": "300°", "desc": "How far each settings gear turns between its two end stops (its whole scale)." },
+    { "name": "M", "default": "4", "desc": "Gear module in SVG units; pitch radius = M·T/2, so every gear meshes at the same tooth size." }
+  ],
+  "a11y": "Each gear is a focusable role=slider with a spoken valuetext (\"1080p, linked\"): arrows step 2 % of that setting (the crank steps one tooth and moves every linked setting), PageUp/PageDown five steps, Home/End run the train to its stops, Space/Enter on a settings gear toggles hold. Hold buttons carry aria-pressed, jams and holds are announced politely. Reduced motion keeps the same ratios and stops but jumps straight to the result (no coasting, no shudder, no slide).",
+  "usage": "Use it where several settings should move together but sometimes need to be pinned: export presets, image quality vs size, audio loudness vs compression, plan tiers. Edit GEARS for tooth counts, labels and starting values and fmtVal() for how a 0–1 value reads; listen for `gt:export` on the root (detail maps each setting to its label). Plain SVG transforms, no canvas; the loop runs only while something moves and pauses offscreen or in a hidden tab."
+}

@@ -1,0 +1,17 @@
+{
+  "id": "zoetrope-loader",
+  "title": "Zoetrope Loader",
+  "section": "originals",
+  "order": 328,
+  "description": "A loader you watch through the slits of a spinning zoetrope. Twelve hop frames line the drum, one behind each slit; the drum is a flywheel whose motor torque follows the work in flight, so it spins up against bearing drag and coasts down when the upload finishes. The view through the slit is lit only while a slit passes the eye (aperture averaged per rendered frame, then ~70 ms persistence of vision), so a slow drum honestly stutters with dark gaps and an up-to-speed drum fuses into smooth motion. A spinner whose smoothness is the throughput.",
+  "tags": ["original", "loader", "progress", "upload", "zoetrope", "stroboscope", "persistence-of-vision", "canvas", "physics", "aria"],
+  "heavy": false,
+  "stageHeight": 660,
+  "props": [
+    { "name": "N / APER", "default": "12 / 0.16 rad", "desc": "Frames (= slits) around the drum and each slit's half-width: narrower slits are sharper but darker." },
+    { "name": "TORQUE / C / FR", "default": "7 / 0.55 / 0.3 (I = 2.4)", "desc": "Motor torque at full load, viscous drag and bearing friction: how fast it spins up and how long it coasts." },
+    { "name": "PERSIST", "default": "0.07 s", "desc": "Persistence of vision: how long a lit frame lingers before the next slit arrives." }
+  ],
+  "a11y": "The real state is text: a big percentage, per-file bars, a state line (\"spinning up\", \"up to speed\", \"done\") and polite announcements at 25 % steps and on completion; the drum is role=img with a live label. Start and Reset are buttons. Reduced motion never spins the drum: the frame steps once a second while the transfer runs.",
+  "usage": "Use it for waits with a real rate behind them: uploads, imports, exports, syncs. Drive `prog` from your transfer (or replace the simulated step()) and listen for `zl:done`. Two small 2D canvases at DPR ≤ 1.5, redrawn only while the drum turns; the loop pauses offscreen and in hidden tabs, and colours follow the theme."
+}

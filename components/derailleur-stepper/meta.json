@@ -1,0 +1,17 @@
+{
+  "id": "derailleur-stepper",
+  "title": "Derailleur Stepper",
+  "section": "originals",
+  "order": 330,
+  "description": "A multi-step signup whose progress is a bicycle cassette seen from behind: each step is a cog (34t → 14t). Shifting pulls the cable and the derailleur's parallelogram swings the cage across on a slightly under-damped spring, but the chain only walks to the next cog while it's turning, at a rate set by pedalling speed, ramping up or dropping down the cog's profile in the gap. Every shift comes with a coasting pedal stroke; shift without pedalling and the cage waits out of line, chain grinding, until you do. The step changes only when the chain lands.",
+  "tags": ["original", "stepper", "multi-step-form", "onboarding", "bicycle", "derailleur", "mechanism", "physics", "svg", "aria"],
+  "heavy": false,
+  "stageHeight": 640,
+  "props": [
+    { "name": "TEETH / STEPS", "default": "34·28·23·18·14 / 5 questions", "desc": "One cog per step (radius ∝ teeth) and the question, label and placeholder each step shows." },
+    { "name": "cage spring", "default": "k 420 · c 28", "desc": "Cable + return spring through the parallelogram: a touch under-damped so the cage overshoots like a real shift." },
+    { "name": "rate", "default": "0.55 cog per radian", "desc": "How far the chain walks across per unit of crank rotation." }
+  ],
+  "a11y": "Real buttons (\"shift up\" / \"shift down\") and Enter in the field advance; Left/Right arrows also shift when focus is not in the field. The chips list marks the current step with aria-current=step and each landed step is announced politely with its question. Reduced motion moves cage and chain straight to the target cog and swaps the panel without blur.",
+  "usage": "Use it for short multi-step flows with momentum: signups, checkout, onboarding, a quiz. Edit TEETH and STEPS, listen for `ds:step` (detail.step) and `ds:finish`. Plain SVG; the loop runs only while the crank, cage or chain moves and pauses offscreen or in a hidden tab."
+}

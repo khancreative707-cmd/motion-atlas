@@ -1,0 +1,16 @@
+{
+  "id": "slide-rule",
+  "title": "Slide Rule",
+  "section": "originals",
+  "order": 203,
+  "description": "A quick-multiply that is a real slide rule: true log-spaced A, B, C and D scales, a slide that runs on felt (it lags the hand a hair, coasts a few millimetres and stops dead) and a glass cursor whose hairline reads every scale at once, through a lens that magnifies what's under it. Set the 1 of C over one number, run the cursor to the other, read the product. Three significant figures, as nature intended.",
+  "tags": ["original", "calculator", "input", "logarithm", "drag", "inertia", "friction", "canvas", "aria"],
+  "heavy": false,
+  "stageHeight": 560,
+  "props": [
+    { "name": "data-a / data-b", "default": "2.4 / 3.15", "desc": "Initial factors on `[data-sr-rule]`: the slide is set to a, the cursor to b." },
+    { "name": "FELT / LENS", "default": "10 / 1.7", "desc": "Friction (1/s) the slide and cursor coast against, and the magnification of the cursor glass." }
+  ],
+  "a11y": "Slide and cursor are two focusable role=slider handles laid over the canvas, with spoken readings (\"slide set to 2.40\", \"cursor on 3.15, reads 7.56\"): ←/→ move by the rule's own graduation at that point, Shift moves ten times as far, Home/End go to the indices. Changes to the product are announced politely. Reduced motion drops the lag and the coast: both parts move exactly with the hand or key.",
+  "usage": "Use it where a proportion matters more than a single answer: recipe or dosage scaling, unit-price and currency conversions, print sizes, gear ratios — once the slide is set every cursor position is another answer at the same ratio. Listen for `sr:change` (detail.a, detail.b, detail.product). The scales are painted once per size into offscreen canvases (DPR ≤ 1.5); a frame is three drawImage calls, and the loop only runs while something is moving."
+}

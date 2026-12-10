@@ -1,0 +1,16 @@
+{
+  "id": "stopwatch-crown",
+  "title": "Stopwatch Crown",
+  "section": "originals",
+  "order": 209,
+  "description": "A timer you operate like a split-seconds chronograph: press the crown and the hand steps off at 8 beats a second (each beat a tiny damped flick, not a sweep); press the split pusher and a second hand stops dead to mark the lap while the first runs on, press again and it snaps back onto its twin. Reset drops the heart-cam hammer and every hand flies home the short way with a bounce. Pushers travel, spring back, and click.",
+  "tags": ["original", "timer", "stopwatch", "laps", "chronograph", "escapement", "spring", "aria"],
+  "heavy": false,
+  "stageHeight": 620,
+  "props": [
+    { "name": "data-beat", "default": "8", "desc": "Escapement beats per second on `[data-sw-watch]` (4 = 14 400 vph vintage, 8 = 28 800, 10 = 36 000 high-beat)." },
+    { "name": "HAND_K / HAND_ZETA", "default": "2600 / 0.42", "desc": "Stiffness and damping of each hand's step: lower ζ and every beat rings a little longer." }
+  ],
+  "a11y": "Crown, split and reset are real buttons with labels and pressed state; Space starts/stops, L splits/rejoins, R or Escape resets while the watch is focused. The elapsed time is the watch's accessible name and laps are a list; each lap and start/stop is announced politely. Reduced motion removes the beat flick, the hammer bounce and the pusher travel: hands move in plain steps and snap to zero.",
+  "usage": "Use it for workouts and intervals, cooking, speed-runs, timed tests or anywhere laps matter. Listen for `sw:lap` (detail.lap, detail.split ms, detail.total ms), `sw:start`, `sw:stop`, `sw:reset`. Timekeeping uses performance.now() so it stays exact when the tab or the watch is offscreen; only the drawing pauses."
+}

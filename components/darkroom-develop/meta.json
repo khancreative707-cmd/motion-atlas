@@ -1,0 +1,17 @@
+{
+  "id": "darkroom-develop",
+  "title": "Darkroom Develop",
+  "section": "originals",
+  "order": 363,
+  "description": "An image-loading state that is a print in a developer tray. The photo's tones become print densities and come up the way silver does: nothing during the induction period, then shadows first and highlights last (D = Dmax·(1 − e^−k(t − t₀))). The developer is a damped 2D wave field you can stir with tongs; fresh developer where the liquid moves develops faster, so agitation shows as uneven, living emergence. When the load completes the stop bath freezes it and the safelight gives way to white light.",
+  "tags": ["original", "loading", "image", "skeleton", "progress", "photography", "canvas", "simulation", "aria"],
+  "heavy": true,
+  "stageHeight": 600,
+  "props": [
+    { "name": "data-simulate", "default": "true", "desc": "Fake a network load. Set false and dispatch `dr:progress` (detail.p 0–1) on the root from your real loader." },
+    { "name": "dr:load", "default": "event", "desc": "Dispatch `dr:load` with detail.src to start a fresh sheet with another image." },
+    { "name": "GX / T0 (script)", "default": "72 / 0.55 s", "desc": "Developer grid width (cells across the tray) and the induction time before any density shows." }
+  ],
+  "a11y": "The tray is an img-role figure whose label follows the stage (\"Developing, 40 percent\" → the photo's alt text when fixed) and aria-busy while loading; a polite live region reports the stage changes. Develop and Agitate are real buttons, and Space/Enter on the focused tray agitates. Touch or mouse: drag across the tray to stir. Reduced motion: no liquid, the print comes up as an even, quiet fade and the lights simply come on.",
+  "usage": "Use it as the placeholder while a hero photo, a portfolio image or a generated image loads, or as the 'processing' state of a photo editor export. Point `dr:load` at a same-origin image (its tones are read once into a density map) and feed real progress with `dr:progress`; `dr:fixed` fires when the print is done. Everything runs on one canvas with low-res fields upscaled by the GPU, and the loop stops once the print is fixed and the developer is still."
+}

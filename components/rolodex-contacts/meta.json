@@ -1,0 +1,16 @@
+{
+  "id": "rolodex-contacts",
+  "title": "Rolodex Contacts",
+  "section": "originals",
+  "order": 242,
+  "description": "A contact picker that is the desk object: twenty cards ride a rail around an axle, the wheel is a flywheel you drag or fling (bearing friction, a soft detent per card), and every card hangs loosely in its slot as a little inverted pendulum (gravity tips it away from upright, its neighbours prop it near vertical, a hard stop limits the slop). So each card stands up, passes the balance point and flops onto its stop with a bounce, and a hard fling makes the whole fan lag behind the wheel.",
+  "tags": ["original", "contacts", "picker", "listbox", "rolodex", "3d", "inertia", "detent", "pendulum", "aria"],
+  "heavy": false,
+  "stageHeight": 540,
+  "props": [
+    { "name": "DATA", "default": "20 contacts", "desc": "Name, role, phone, email per card, sorted A–Z; the first card of each letter gets an index tab." },
+    { "name": "SLOP / G / PROP", "default": "0.2 / 26 / 3.2", "desc": "How far a card can swing in its slot, how hard gravity tips it, and how firmly the neighbours prop it upright." }
+  ],
+  "a11y": "The wheel is a focusable role=listbox with aria-activedescendant on the upright card (role=option, aria-selected): ↑/↓ flip one card, PageUp/PageDown five, Home/End, any letter jumps to the first contact with it, Enter fires the action; the card on top is announced politely. Reduced motion: the wheel seats straight on the chosen card and the cards sit at their rest lean with no flop.",
+  "usage": "Use it as a playful but genuinely fast contact or client picker (letters jump, flings coast): CRM quick-dial, studio supplier lists, team directories, a portfolio 'who we work with'. Replace DATA in script.js (or pass contacts in the React wrapper) and listen for `rx:pick` on the root, whose detail holds the chosen contact. Only cards within view are transformed and the loop sleeps once the wheel seats and the last card stops wobbling."
+}

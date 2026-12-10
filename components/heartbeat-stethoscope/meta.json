@@ -1,0 +1,17 @@
+{
+  "id": "heartbeat-stethoscope",
+  "title": "Stethoscope Health Check",
+  "section": "originals",
+  "order": 410,
+  "description": "A service-health dashboard you auscultate. Drag the chestpiece over a service and listen: each service has its own heart (synthesized PQRST complex at its own rate and rhythm), the signal strength falls off as a Gaussian from that tile's point of maximal impulse so you have to find the spot, an Ornstein–Uhlenbeck hiss is the noise floor, and every QRS knocks the spring-mounted chestpiece against your hand. The tubing is a verlet rope hanging from the headset.",
+  "tags": ["original", "dashboard", "status", "monitoring", "ecg", "verlet", "canvas", "data"],
+  "heavy": false,
+  "stageHeight": 640,
+  "props": [
+    { "name": "SERVICES", "default": "4", "desc": "{name, bpm, rhythm: 'steady'|'racing'|'irregular', metric}. bpm can map to requests/s or queue depth." },
+    { "name": "SIGMA", "default": "0.32 × tile", "desc": "How tightly the signal is focused around each tile's impulse point." },
+    { "name": "SWEEP", "default": "4 s", "desc": "Monitor strip width in seconds." }
+  ],
+  "a11y": "Services are real buttons (arrows move, Enter/Space places the chestpiece on that service's impulse point); the monitor strip is decorative and its reading — service, rate, rhythm and signal — is announced politely when it changes. Pressing Escape or 'Hang it up' parks the stethoscope and stops the loop. Reduced motion shows a still trace of the selected service's rhythm and no rope sway.",
+  "usage": "Use it for an uptime/health page, an on-call overview or an IoT fleet where 'how does it feel right now' matters more than a number: map each service's throughput to bpm and its jitter to rhythm. Replace SERVICES with live data. The loop runs only while the chestpiece is on something or the tube is swinging, pauses offscreen, and draws on a DPR-capped canvas."
+}

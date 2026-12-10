@@ -1,0 +1,17 @@
+{
+  "id": "ferrofluid-cursor",
+  "title": "Ferrofluid Cursor",
+  "section": "originals",
+  "order": 280,
+  "description": "A call-to-action made of magnetic fluid: your pointer is the magnet. The blob is tethered by surface tension and pulled toward you, stretches into a teardrop, and once the field crosses the critical strength a crown of conical spikes grows on the side facing you (the Rosensweig instability), each spike on its own damped spring, leaning along the field and migrating as you circle. The rim is a 1D wave on a circle, so yanking it sloshes the surface.",
+  "tags": ["original", "cta", "button", "ferrofluid", "magnet", "wave-equation", "canvas", "cursor", "aria"],
+  "heavy": false,
+  "stageHeight": 560,
+  "props": [
+    { "name": "BC", "default": "0.3", "desc": "Critical field (0–1) above which spikes appear; lower = spikier from further away." },
+    { "name": "K", "default": "31", "desc": "Spike sites around the rim (spacing 2π/K)." },
+    { "name": "W_N / R_N", "default": "120 / 360", "desc": "Rim wave samples and render samples; lower both for very old phones." }
+  ],
+  "a11y": "The fluid is a real <button aria-pressed> that follows the blob; tabbing to it places a virtual magnet that arrow keys orbit, Enter/Space joins and a polite live region announces it. On touch the magnet appears under your finger while it is down. Reduced motion jumps straight to the equilibrium shape for each magnet position: same spikes, no slosh or crown burst.",
+  "usage": "Use it for the one CTA on a page that deserves to feel alive: a waitlist, a launch signup, an 'enter' on a portfolio. Wire your action to the button's click (aria-pressed tells you the state) and change the label text. The simulation only runs while something is moving, sleeps offscreen and in hidden tabs, and the canvas is capped at 1.5× DPR, so it costs nothing at rest."
+}

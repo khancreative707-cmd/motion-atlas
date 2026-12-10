@@ -1,0 +1,60 @@
+.ma-zoetrope-loader { --zl-ease: cubic-bezier(.23, 1, .32, 1); --zl-ink: #171714; container-type: inline-size; position: relative; min-height: 600px; height: 100%;
+  display: grid; place-items: center; padding: 58px clamp(14px, 4cqi, 48px) 40px; box-sizing: border-box; color: var(--ma-fg); font-family: var(--ma-font-sans); }
+.ma-zoetrope-loader *, .ma-zoetrope-loader *::before, .ma-zoetrope-loader *::after { box-sizing: border-box; }
+
+.ma-zoetrope-loader .zl-card { position: relative; width: min(100%, 940px); display: grid; column-gap: clamp(20px, 4.5cqi, 52px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  grid-template-areas: "head stage" "files stage" "read stage" "act stage" "cap cap";
+  grid-template-rows: auto auto 1fr auto auto;
+  padding: clamp(18px, 4cqi, 44px) clamp(16px, 4cqi, 44px) clamp(16px, 3cqi, 24px);
+  border-radius: 24px; border: 1px solid var(--ma-border); background: var(--ma-surface); box-shadow: var(--ma-highlight), var(--ma-shadow-lg); }
+
+.ma-zoetrope-loader .zl-head { grid-area: head; }
+.ma-zoetrope-loader .zl-eyebrow { margin: 0 0 12px; font: 500 11px/1 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-zoetrope-loader .zl-title { margin: 0; font-family: var(--ma-font-serif); font-weight: 560; font-variation-settings: 'opsz' 144; font-size: clamp(1.9rem, 1.1rem + 2.6cqi, 2.8rem); line-height: .96; letter-spacing: -.035em; text-wrap: balance; }
+.ma-zoetrope-loader .zl-title em { font-style: italic; font-weight: 440; color: var(--ma-fg-muted); }
+
+.ma-zoetrope-loader .zl-files { grid-area: files; list-style: none; margin: 24px 0 0; padding: 0; border-top: 1px solid var(--ma-border); }
+.ma-zoetrope-loader .zl-files li { position: relative; display: flex; justify-content: space-between; gap: 10px; padding: 11px 0 13px; border-bottom: 1px solid var(--ma-border); font: 500 13px/1.2 var(--ma-font-sans); }
+.ma-zoetrope-loader .zl-bar { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; overflow: hidden; }
+.ma-zoetrope-loader .zl-bar i { position: absolute; inset: 0; background: var(--ma-signal); transform-origin: 0 50%; transform: scaleX(0); }
+
+.ma-zoetrope-loader .zl-read { grid-area: read; align-self: end; margin-top: 20px; }
+.ma-zoetrope-loader .zl-pct { margin: 0 0 8px; display: flex; align-items: baseline; gap: .15em; font: 500 clamp(3rem, 1.8rem + 4.4cqi, 4.4rem)/1 var(--ma-font-mono); letter-spacing: -.06em; font-variant-numeric: tabular-nums; }
+.ma-zoetrope-loader .zl-pct small { font-size: .35em; color: var(--ma-fg-subtle); }
+.ma-zoetrope-loader .zl-state { margin: 0; }
+.ma-zoetrope-loader.is-done .zl-state { color: var(--ma-fg); }
+
+.ma-zoetrope-loader .zl-actions { grid-area: act; display: flex; gap: 8px; margin-top: 20px; }
+.ma-zoetrope-loader .zl-actions button { appearance: none; border-radius: 999px; padding: 12px 16px; cursor: pointer; font: 500 11.5px/1 var(--ma-font-mono); letter-spacing: .08em; text-transform: uppercase;
+  border: 1px solid var(--ma-border-strong); background: transparent; color: var(--ma-fg); transition: transform .14s var(--zl-ease), background-color .2s var(--zl-ease); -webkit-tap-highlight-color: transparent; }
+.ma-zoetrope-loader .zl-actions button:hover:not(:disabled) { background: color-mix(in oklab, var(--ma-fg) 7%, transparent); }
+.ma-zoetrope-loader .zl-actions button:active:not(:disabled) { transform: scale(.965); }
+.ma-zoetrope-loader .zl-actions button:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 2px; }
+.ma-zoetrope-loader .zl-actions .zl-go { flex: 1; background: var(--ma-signal); color: var(--zl-ink); border-color: transparent; font-weight: 600; }
+.ma-zoetrope-loader .zl-actions .zl-go:hover:not(:disabled) { background: var(--ma-signal); filter: brightness(1.04); }
+.ma-zoetrope-loader .zl-actions .zl-go:disabled { cursor: default; }
+.ma-zoetrope-loader.is-running .zl-actions .zl-go, .ma-zoetrope-loader.is-done .zl-actions .zl-go { background: var(--zl-ink); color: var(--ma-signal); border-color: color-mix(in oklab, var(--ma-signal) 50%, transparent); }
+
+.ma-zoetrope-loader .zl-stage { grid-area: stage; display: grid; gap: 14px; align-self: center; }
+.ma-zoetrope-loader .zl-drum { position: relative; aspect-ratio: 1.6; border-radius: 20px; border: 1px solid var(--ma-border-strong); background: var(--ma-elevated); cursor: ew-resize; touch-action: pan-y; overflow: hidden; }
+.ma-zoetrope-loader.is-drag .zl-drum { cursor: grabbing; }
+.ma-zoetrope-loader .zl-drum canvas, .ma-zoetrope-loader .zl-eye canvas { display: block; width: 100%; height: 100%; }
+.ma-zoetrope-loader .zl-eye { position: relative; aspect-ratio: 2.4; border-radius: 20px; overflow: hidden; border: 1px solid var(--ma-border-strong); box-shadow: inset 0 0 40px oklch(0 0 0 / .5); }
+.ma-zoetrope-loader .zl-eye::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; box-shadow: inset 0 0 0 6px var(--ma-canvas), inset 0 0 30px 10px oklch(0 0 0 / .45); }
+.ma-zoetrope-loader .zl-eye-lbl { position: absolute; left: 16px; top: 14px; z-index: 1; }
+
+.ma-zoetrope-loader .zl-caption { grid-area: cap; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--ma-border); }
+.ma-zoetrope-loader .zl-cap { font: 500 12.5px/1.3 var(--ma-font-sans); color: var(--ma-fg-subtle); }
+.ma-zoetrope-loader .zl-cap b { font-weight: 600; color: var(--ma-fg); }
+.ma-zoetrope-loader .zl-cap i { font-family: var(--ma-font-serif); font-size: 13.5px; color: var(--ma-fg-muted); }
+.ma-zoetrope-loader .zl-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
+
+@container (max-width: 640px) {
+  .ma-zoetrope-loader .zl-card { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "stage" "files" "read" "act" "cap"; grid-template-rows: none; }
+  .ma-zoetrope-loader .zl-stage { margin-top: 18px; }
+  .ma-zoetrope-loader .zl-title { font-size: 2rem; }
+  .ma-zoetrope-loader .zl-long, .ma-zoetrope-loader .zl-keys { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .ma-zoetrope-loader .zl-actions button { transition: none; } }
+html[data-motion="reduced"] .ma-zoetrope-loader .zl-actions button { transition: none; }

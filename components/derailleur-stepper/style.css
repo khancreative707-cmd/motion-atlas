@@ -1,0 +1,77 @@
+.ma-derailleur-stepper { --ds-ease: cubic-bezier(.23, 1, .32, 1); --ds-ink: #171714; container-type: inline-size; position: relative; min-height: 600px; height: 100%;
+  display: grid; place-items: center; padding: 58px clamp(14px, 4cqi, 48px) 40px; box-sizing: border-box; color: var(--ma-fg); font-family: var(--ma-font-sans); }
+.ma-derailleur-stepper *, .ma-derailleur-stepper *::before, .ma-derailleur-stepper *::after { box-sizing: border-box; }
+.ma-derailleur-stepper .ds-card { position: relative; width: min(100%, 960px); display: grid; column-gap: clamp(20px, 4cqi, 48px);
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  grid-template-areas: "head stage" "chips stage" "panel stage" "act stage" "cap cap";
+  grid-template-rows: auto auto 1fr auto auto;
+  padding: clamp(18px, 4cqi, 44px) clamp(16px, 4cqi, 44px) clamp(16px, 3cqi, 24px);
+  border-radius: 24px; border: 1px solid var(--ma-border); background: var(--ma-surface); box-shadow: var(--ma-highlight), var(--ma-shadow-lg); }
+.ma-derailleur-stepper .ds-head { grid-area: head; }
+.ma-derailleur-stepper .ds-eyebrow { margin: 0 0 12px; font: 500 11px/1 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-derailleur-stepper .ds-title { margin: 0; font-family: var(--ma-font-serif); font-weight: 560; font-variation-settings: 'opsz' 144; font-size: clamp(1.9rem, 1.1rem + 2.8cqi, 2.9rem); line-height: .96; letter-spacing: -.035em; text-wrap: balance; }
+.ma-derailleur-stepper .ds-title em { font-style: italic; font-weight: 440; color: var(--ma-fg-muted); }
+.ma-derailleur-stepper .ds-chips { grid-area: chips; list-style: none; display: flex; gap: 6px; margin: 22px 0 0; padding: 0; flex-wrap: wrap; }
+.ma-derailleur-stepper .ds-chips li { display: inline-flex; align-items: center; gap: 6px; padding: 7px 10px; border-radius: 999px; border: 1px solid var(--ma-border); font: 500 11px/1 var(--ma-font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ma-fg-subtle); transition: background-color .25s var(--ds-ease), color .25s var(--ds-ease); }
+.ma-derailleur-stepper .ds-chips li span { opacity: .6; }
+.ma-derailleur-stepper .ds-chips li.is-done { color: var(--ma-fg-muted); border-color: var(--ma-border-strong); }
+.ma-derailleur-stepper .ds-chips li.is-on { background: var(--ma-signal); color: var(--ds-ink); border-color: transparent; }
+.ma-derailleur-stepper .ds-panel { grid-area: panel; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--ma-border); }
+.ma-derailleur-stepper .ds-q { margin: 0 0 14px; font-family: var(--ma-font-serif); font-weight: 520; font-variation-settings: 'opsz' 144; font-size: clamp(1.3rem, 1rem + 1cqi, 1.6rem); letter-spacing: -.02em; line-height: 1.1; }
+.ma-derailleur-stepper .ds-field { display: grid; gap: 8px; }
+.ma-derailleur-stepper .ds-field input { appearance: none; width: 100%; border: 0; border-bottom: 1px solid var(--ma-border-strong); background: transparent; color: var(--ma-fg); padding: 8px 0 10px; font: 500 1.1rem/1.2 var(--ma-font-sans); outline: none; border-radius: 0; }
+.ma-derailleur-stepper .ds-field input::placeholder { color: var(--ma-fg-subtle); }
+.ma-derailleur-stepper .ds-field input:focus-visible { border-bottom-color: var(--ma-fg); box-shadow: 0 1px 0 var(--ma-fg); }
+.ma-derailleur-stepper .ds-panel.is-in > * { animation: ma-derailleur-stepper-in .46s var(--ds-ease) both; }
+.ma-derailleur-stepper .ds-panel.is-in > * + * { animation-delay: .05s; }
+@keyframes ma-derailleur-stepper-in { from { opacity: 0; filter: blur(9px); transform: translateY(12px); } to { opacity: 1; filter: none; transform: none; } }
+.ma-derailleur-stepper .ds-actions { grid-area: act; display: flex; gap: 8px; margin-top: 22px; }
+.ma-derailleur-stepper .ds-btn { appearance: none; flex: 1; border-radius: 999px; padding: 12px 14px; cursor: pointer; white-space: nowrap; font: 500 11.5px/1 var(--ma-font-mono); letter-spacing: .08em; text-transform: uppercase;
+  border: 1px solid var(--ma-border-strong); background: transparent; color: var(--ma-fg); transition: transform .14s var(--ds-ease), background-color .2s var(--ds-ease), opacity .2s; -webkit-tap-highlight-color: transparent; }
+.ma-derailleur-stepper .ds-btn:hover:not(:disabled) { background: color-mix(in oklab, var(--ma-fg) 7%, transparent); }
+.ma-derailleur-stepper .ds-btn:active:not(:disabled) { transform: scale(.965); }
+.ma-derailleur-stepper .ds-btn:disabled { opacity: .4; cursor: default; }
+.ma-derailleur-stepper .ds-btn:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 2px; }
+.ma-derailleur-stepper .ds-next { background: var(--ma-signal); color: var(--ds-ink); border-color: transparent; font-weight: 600; }
+.ma-derailleur-stepper .ds-next:hover:not(:disabled) { background: var(--ma-signal); filter: brightness(1.04); }
+.ma-derailleur-stepper.is-finished .ds-next { background: var(--ds-ink); color: var(--ma-signal); border-color: color-mix(in oklab, var(--ma-signal) 50%, transparent); }
+
+.ma-derailleur-stepper .ds-stage { grid-area: stage; position: relative; align-self: center; width: 100%; aspect-ratio: 460 / 330; }
+.ma-derailleur-stepper .ds-svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.ma-derailleur-stepper .ds-plate { fill: var(--ma-elevated); stroke: var(--ma-border-strong); stroke-width: 1; filter: drop-shadow(0 18px 24px oklch(0 0 0 / .2)); }
+.ma-derailleur-stepper .ds-axle { stroke: var(--ma-border-strong); stroke-width: 6; stroke-linecap: round; }
+.ma-derailleur-stepper .ds-cog { fill: var(--ma-surface); stroke: var(--ma-fg-muted); stroke-width: 1; }
+.ma-derailleur-stepper .is-on .ds-cog { fill: color-mix(in oklab, var(--ma-signal) 26%, var(--ma-surface)); stroke: var(--ma-fg); }
+.ma-derailleur-stepper .is-aim .ds-cog { stroke-dasharray: 3 3; stroke: var(--ma-fg); }
+.ma-derailleur-stepper .ds-teeth { stroke: var(--ma-fg-muted); stroke-width: 3; }
+.ma-derailleur-stepper .ds-t { fill: var(--ma-fg-subtle); font: 500 9.5px var(--ma-font-mono); letter-spacing: .06em; text-anchor: middle; }
+.ma-derailleur-stepper .ds-t.is-l { text-anchor: start; text-transform: uppercase; letter-spacing: .14em; font-size: 8.5px; }
+.ma-derailleur-stepper .is-on .ds-t { fill: var(--ma-fg); font-weight: 700; }
+.ma-derailleur-stepper .ds-chain { fill: none; stroke: var(--ma-fg); stroke-width: 5; stroke-linecap: round; opacity: .9; }
+.ma-derailleur-stepper .ds-chain-links { fill: none; stroke: var(--ma-canvas); stroke-width: 2; stroke-dasharray: 2 4; }
+.ma-derailleur-stepper .ds-hanger { fill: var(--ma-fg-subtle); opacity: .6; }
+.ma-derailleur-stepper .ds-link { stroke: var(--ma-fg-muted); stroke-width: 5; stroke-linecap: round; }
+.ma-derailleur-stepper .ds-cage { fill: var(--ma-fg); opacity: .92; }
+.ma-derailleur-stepper .ds-jockey { fill: var(--ma-surface); stroke: var(--ma-fg); stroke-width: 1.5; }
+.ma-derailleur-stepper .ds-jspoke { stroke: var(--ma-fg-muted); stroke-width: 1.5; }
+.ma-derailleur-stepper .ds-cable { fill: none; stroke: var(--ma-fg-subtle); stroke-width: 1.5; stroke-dasharray: 1 0; }
+.ma-derailleur-stepper .ds-grind { fill: none; stroke: var(--ma-signal); stroke-width: 2; stroke-dasharray: 3 3; transition: opacity .2s; }
+.ma-derailleur-stepper .ds-ring { fill: none; stroke: var(--ma-fg-muted); stroke-width: 3; stroke-dasharray: 3 3; }
+.ma-derailleur-stepper .ds-crank { fill: var(--ma-fg); }
+.ma-derailleur-stepper .ds-pedal { fill: var(--ma-signal); stroke: var(--ds-ink); stroke-width: 1; }
+.ma-derailleur-stepper .ds-axle-dot { fill: var(--ma-canvas); }
+.ma-derailleur-stepper .ds-hit { position: absolute; inset: 0; border-radius: 24px; cursor: grab; touch-action: pan-y; -webkit-tap-highlight-color: transparent; }
+
+.ma-derailleur-stepper .ds-caption { grid-area: cap; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--ma-border); }
+.ma-derailleur-stepper .ds-cap { font: 500 12.5px/1.3 var(--ma-font-sans); color: var(--ma-fg-subtle); }
+.ma-derailleur-stepper .ds-cap b { font-weight: 600; color: var(--ma-fg); }
+.ma-derailleur-stepper .ds-cap i { font-family: var(--ma-font-serif); font-size: 13.5px; color: var(--ma-fg-muted); }
+.ma-derailleur-stepper .ds-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
+@container (max-width: 700px) {
+  .ma-derailleur-stepper .ds-card { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "chips" "stage" "panel" "act" "cap"; grid-template-rows: none; }
+  .ma-derailleur-stepper .ds-stage { margin-top: 18px; }
+  .ma-derailleur-stepper .ds-title { font-size: 2rem; }
+  .ma-derailleur-stepper .ds-long, .ma-derailleur-stepper .ds-keys { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .ma-derailleur-stepper .ds-panel.is-in > * { animation: none; } .ma-derailleur-stepper .ds-btn, .ma-derailleur-stepper .ds-chips li { transition: none; } }
+html[data-motion="reduced"] .ma-derailleur-stepper .ds-panel.is-in > * { animation: none; }

@@ -1,0 +1,35 @@
+.ma-jellyfish-nav { --jn-ease: cubic-bezier(.23, 1, .32, 1); --jn-ink: #171714; container-type: inline-size; position: relative; min-height: 600px; height: 100%;
+  display: grid; place-items: center; padding: 60px clamp(12px, 4cqi, 48px) 40px; box-sizing: border-box; color: var(--ma-fg); font-family: var(--ma-font-sans); }
+.ma-jellyfish-nav *, .ma-jellyfish-nav *::before, .ma-jellyfish-nav *::after { box-sizing: border-box; }
+.ma-jellyfish-nav .jn-card { position: relative; width: min(100%, 880px); padding: clamp(10px, 2cqi, 16px); border-radius: 24px; border: 1px solid var(--ma-border); background: var(--ma-surface); box-shadow: var(--ma-highlight), var(--ma-shadow-lg); }
+.ma-jellyfish-nav .jn-water { position: relative; height: 460px; border-radius: 16px; overflow: hidden; border: 1px solid var(--ma-border); touch-action: pan-y;
+  background: radial-gradient(90% 70% at 70% 0%, color-mix(in oklab, var(--ma-fg) 7%, transparent), transparent 60%), linear-gradient(180deg, var(--ma-canvas), color-mix(in oklab, var(--ma-canvas) 85%, #000)); }
+.ma-jellyfish-nav .jn-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ma-jellyfish-nav .jn-nav { position: absolute; inset: 0; pointer-events: none; z-index: 3; }
+.ma-jellyfish-nav .jn-items { list-style: none; margin: 0; padding: 0; }
+.ma-jellyfish-nav .jn-item { appearance: none; position: absolute; left: 0; top: 0; pointer-events: auto; min-height: 34px; padding: 0 13px; border-radius: 999px; border: 1px solid var(--ma-border-strong);
+  background: color-mix(in oklab, var(--ma-surface) 82%, transparent); color: var(--ma-fg); font: 500 11px/1 var(--ma-font-mono); letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; cursor: pointer;
+  backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); will-change: transform; transition: background-color .3s var(--jn-ease), color .3s var(--jn-ease), border-color .3s var(--jn-ease); }
+.ma-jellyfish-nav .jn-item:hover { border-color: var(--ma-fg-muted); }
+.ma-jellyfish-nav .jn-item[aria-current="true"] { background: var(--ma-signal); color: var(--jn-ink); border-color: transparent; }
+.ma-jellyfish-nav .jn-item:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 3px; }
+.ma-jellyfish-nav .jn-page { position: absolute; z-index: 2; left: clamp(16px, 3.4cqi, 30px); bottom: clamp(16px, 3.4cqi, 28px); max-width: min(380px, 70%); pointer-events: none; }
+.ma-jellyfish-nav .jn-eyebrow { margin: 0 0 10px; font: 500 11px/1 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-jellyfish-nav .jn-title { margin: 0; font-family: var(--ma-font-serif); font-weight: 560; font-variation-settings: 'opsz' 144; font-size: clamp(1.9rem, 1.1rem + 3cqi, 3rem); line-height: .96; letter-spacing: -.04em; }
+.ma-jellyfish-nav .jn-title em { font-style: italic; font-weight: 440; color: var(--ma-fg-muted); }
+.ma-jellyfish-nav .jn-blurb { margin: 10px 0 0; font-size: 14px; line-height: 1.5; color: var(--ma-fg-muted); }
+.ma-jellyfish-nav.is-swap .jn-page { animation: ma-jellyfish-nav-in .55s var(--jn-ease); }
+@keyframes ma-jellyfish-nav-in { from { opacity: 0; transform: translateY(10px); filter: blur(8px); } to { opacity: 1; transform: none; filter: none; } }
+.ma-jellyfish-nav .jn-hint { position: absolute; z-index: 2; right: 14px; top: 12px; color: var(--ma-fg-subtle); pointer-events: none; }
+.ma-jellyfish-nav .jn-caption { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 12px 6px 2px; flex-wrap: wrap; }
+.ma-jellyfish-nav .jn-cap { font-size: 13px; color: var(--ma-fg-muted); } .ma-jellyfish-nav .jn-cap b { color: var(--ma-fg); font-weight: 600; } .ma-jellyfish-nav .jn-cap i { font-family: var(--ma-font-serif); }
+.ma-jellyfish-nav .jn-keys { color: var(--ma-fg-subtle); }
+.ma-jellyfish-nav .jn-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; white-space: nowrap; }
+@container (max-width: 560px) {
+  .ma-jellyfish-nav .jn-long, .ma-jellyfish-nav .jn-keys, .ma-jellyfish-nav .jn-hint { display: none; }
+  .ma-jellyfish-nav .jn-water { height: 470px; }
+  .ma-jellyfish-nav .jn-page { max-width: 88%; }
+  .ma-jellyfish-nav .jn-item { padding: 0 10px; min-height: 32px; font-size: 10px; letter-spacing: .06em; }
+}
+@media (prefers-reduced-motion: reduce) { .ma-jellyfish-nav.is-swap .jn-page { animation: none; } .ma-jellyfish-nav .jn-item { transition: none; } }
+html[data-motion="reduced"] .ma-jellyfish-nav.is-swap .jn-page { animation: none; }

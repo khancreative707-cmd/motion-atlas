@@ -1,0 +1,17 @@
+{
+  "id": "anemometer-loader",
+  "title": "Anemometer Loader",
+  "section": "originals",
+  "order": 208,
+  "description": "An upload indicator that is a cup anemometer standing in the data stream: throughput is wind, and the cups turn the way real ones do — drag on the open cup minus drag on the round back (C≈1.4 vs 0.4) gives a rotor that settles at a third of the wind speed, spins up hard in a gust and coasts through a lull on its own inertia. The speed is read off the rotor, in Beaufort words; when the upload lands, the wind drops and the cups wind down.",
+  "tags": ["original", "loader", "progress", "upload", "network", "throughput", "drag", "inertia", "aria"],
+  "heavy": false,
+  "stageHeight": 600,
+  "props": [
+    { "name": "data-total", "default": "148.6", "desc": "Upload size in MB on `[data-an-loader]`." },
+    { "name": "data-net", "default": "wifi", "desc": "Demo network: 3g, 4g or wifi (mean throughput and gustiness)." },
+    { "name": "C_CUP / C_BACK", "default": "1.4 / 0.4", "desc": "Drag coefficients of the cup's mouth and back; their ratio sets the tip-speed ratio (≈ 0.30 here, like a real Robinson anemometer)." }
+  ],
+  "a11y": "Progress is a role=progressbar with aria-valuenow/valuetext (\"62%, 18.4 of 48.2 MB, fresh breeze\"); network choice is a radiogroup, pause/resume a toggle button, and the anemometer is a focusable button: Space or Enter blows a gust. Beaufort changes and completion are announced politely, at most every few seconds. Reduced motion keeps the cups still and reports speed and progress as text only.",
+  "usage": "Use it for uploads, sync, backups, model downloads — any wait whose speed varies and is worth showing honestly. Feed real throughput with `root.__an.feed(mbps)` (and bytes with `root.__an.progress(done, total)`) instead of the demo network; `an:done` fires at 100%. Three SVG cups projected from a tilted orbit; one rAF while the rotor turns, asleep once it has coasted to a stop."
+}

@@ -1,0 +1,36 @@
+.ma-murmuration-text { --mt-ease: cubic-bezier(.23, 1, .32, 1); --mt-ink: #171714; container-type: inline-size; position: relative; min-height: 560px; height: 100%;
+  display: grid; place-items: center; padding: 60px clamp(12px, 4cqi, 48px) 40px; box-sizing: border-box; color: var(--ma-fg); font-family: var(--ma-font-sans); }
+.ma-murmuration-text *, .ma-murmuration-text *::before, .ma-murmuration-text *::after { box-sizing: border-box; }
+.ma-murmuration-text .mt-card { position: relative; width: min(100%, 860px); padding: clamp(16px, 3.4cqi, 32px); border-radius: 24px; border: 1px solid var(--ma-border);
+  background: var(--ma-surface); box-shadow: var(--ma-highlight), var(--ma-shadow-lg); }
+.ma-murmuration-text .mt-eyebrow { margin: 0 0 12px; font: 500 11px/1 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-murmuration-text .mt-sky { position: relative; width: 100%; aspect-ratio: 16 / 7.2; border-radius: 16px; overflow: hidden; border: 1px solid var(--ma-border);
+  background: radial-gradient(120% 90% at 50% 120%, color-mix(in oklab, var(--ma-fg) 7%, transparent), transparent 62%), var(--ma-canvas);
+  touch-action: pan-y; cursor: crosshair; -webkit-tap-highlight-color: transparent; }
+.ma-murmuration-text .mt-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ma-murmuration-text .mt-horizon { position: absolute; left: 6%; right: 6%; bottom: 13%; height: 1px; background: linear-gradient(90deg, transparent, var(--ma-border-strong) 20%, var(--ma-border-strong) 80%, transparent); pointer-events: none; }
+.ma-murmuration-text .mt-hint { position: absolute; left: 14px; bottom: 10px; color: var(--ma-fg-subtle); pointer-events: none; opacity: .8; }
+.ma-murmuration-text .mt-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+.ma-murmuration-text .mt-words { display: flex; gap: 6px; padding: 4px; border-radius: 999px; border: 1px solid var(--ma-border); background: var(--ma-canvas); }
+.ma-murmuration-text .mt-chip, .ma-murmuration-text .mt-scatter { appearance: none; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid transparent; background: transparent;
+  color: var(--ma-fg-muted); font: italic 500 17px/1 var(--ma-font-serif); font-variation-settings: 'opsz' 144; letter-spacing: -.01em; cursor: pointer;
+  transition: background-color .25s var(--mt-ease), color .25s var(--mt-ease), transform .14s var(--mt-ease), border-color .25s var(--mt-ease); }
+.ma-murmuration-text .mt-chip:hover { color: var(--ma-fg); }
+.ma-murmuration-text .mt-chip[aria-pressed="true"] { background: var(--ma-signal); color: var(--mt-ink); }
+.ma-murmuration-text .mt-scatter { border-color: var(--ma-border-strong); color: var(--ma-fg); font: 500 11px/1 var(--ma-font-mono); letter-spacing: .12em; text-transform: uppercase; }
+.ma-murmuration-text .mt-scatter:hover { border-color: var(--ma-fg-muted); transform: translateY(-1px); }
+.ma-murmuration-text .mt-chip:active, .ma-murmuration-text .mt-scatter:active { transform: scale(.965); }
+.ma-murmuration-text .mt-chip:focus-visible, .ma-murmuration-text .mt-scatter:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 2px; }
+.ma-murmuration-text .mt-caption { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--ma-border); flex-wrap: wrap; }
+.ma-murmuration-text .mt-cap { font-size: 13px; color: var(--ma-fg-muted); } .ma-murmuration-text .mt-cap b { color: var(--ma-fg); font-weight: 600; }
+.ma-murmuration-text .mt-cap i { font-family: var(--ma-font-serif); }
+.ma-murmuration-text .mt-count { color: var(--ma-fg-subtle); }
+.ma-murmuration-text .mt-sr, .ma-murmuration-text .mt-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; white-space: nowrap; }
+@container (max-width: 560px) {
+  .ma-murmuration-text .mt-long { display: none; }
+  .ma-murmuration-text .mt-sky { aspect-ratio: 4 / 2.9; }
+  .ma-murmuration-text .mt-chip { padding: 0 12px; font-size: 15px; }
+  .ma-murmuration-text .mt-bar { justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) { .ma-murmuration-text .mt-chip, .ma-murmuration-text .mt-scatter { transition: none; } .ma-murmuration-text .mt-hint { display: none; } }
+html[data-motion="reduced"] .ma-murmuration-text .mt-hint { display: none; }

@@ -1,0 +1,17 @@
+{
+  "id": "pebble-balance",
+  "title": "Pebble Balance To-do",
+  "section": "originals",
+  "order": 405,
+  "description": "A to-do list stacked as a cairn. Every contact is a Housner rocking block: a stone pivots on the edge of its seat, rocks back with energy lost at each impact, and tips over once its lean passes the seat. Finished tasks settle flat and slide into balance, unfinished ones sit round and off-centre, so piling on too much makes the cairn teeter until the top stone slides off into 'later'.",
+  "tags": ["original", "todo", "list", "rocking", "balance", "physics", "dom", "wip-limit"],
+  "heavy": false,
+  "stageHeight": 620,
+  "props": [
+    { "name": "SEAT", "default": "0.09w open · 0.30w done", "desc": "Half-width of each stone's seat; flatter seats (done) give a wider rocking angle α = atan(seat / COM height)." },
+    { "name": "OFFSET", "default": "8–16% of width", "desc": "How off-centre unfinished stones are placed; done stones slide to centre." },
+    { "name": "g", "default": "2600 px/s²", "desc": "Gravity; rocking frequency p = √(3g / 4R)." }
+  ],
+  "a11y": "Stones are real buttons in a labelled list (top of the cairn first) with aria-pressed for done; arrows move between them, Enter/Space toggles done. Adding uses a normal form field; shedding, balance and margin are announced politely, and 'later' items are buttons that put the task back. Reduced motion shows every state immediately: no rocking, a shed stone simply moves to Later.",
+  "usage": "Use it for a personal to-do, today's focus list or a WIP-limited board where the limit should be felt rather than enforced by a modal: finishing things literally steadies the stack, adding too much makes it shed. Replace the seed TASKS, persist on change, and tune SEAT/OFFSET to set how many open items fit. Stones are plain DOM transforms, and the loop sleeps when the cairn is at rest."
+}

@@ -1,0 +1,17 @@
+{
+  "id": "moss-idle",
+  "title": "Moss Idle",
+  "section": "originals",
+  "order": 411,
+  "description": "Staleness you can see: leave the panel alone and moss creeps across it. Growth is a logistic reaction–diffusion field on a cell grid, seeded in the crevices — the edges and corners of the UI, where a moisture map built from the real element rects is highest — so it starts in the seams and spreads over the flat parts last. Brush the pointer across it to scrub a path; click, type or refresh and a cleaning wave rolls out from where you touched.",
+  "tags": ["original", "idle", "staleness", "reaction-diffusion", "growth", "canvas", "dashboard"],
+  "heavy": false,
+  "stageHeight": 600,
+  "props": [
+    { "name": "IDLE", "default": "3 s (demo)", "desc": "Inactivity before spores take; in a product use minutes, matched to how fast your data goes stale." },
+    { "name": "r / D", "default": "0.32 /s · 0.9 cells²/s", "desc": "Logistic growth rate and diffusion; moisture multiplies r per cell." },
+    { "name": "CELL", "default": "7 px (9 on phones)", "desc": "Grid resolution of the moss field." }
+  ],
+  "a11y": "The moss is a decorative canvas over a normal, fully usable form (it never blocks clicks or focus). Staleness is stated in text ('updated 12 s ago · 18% mossy') and announced politely when it gets mossy and when it's cleaned; 'Refresh' is a real button. Reduced motion skips the creeping: after the idle time the moss appears in one soft step, and any interaction clears it at once.",
+  "usage": "Use it on dashboards, kiosks or long-lived tabs to show that what you're looking at has gone stale, and to make refreshing satisfying: hook the wipe to your real refresh. Set IDLE to your data's freshness window. The simulation runs at 15 Hz while growing and stops when the field saturates or is clean, and it pauses offscreen."
+}

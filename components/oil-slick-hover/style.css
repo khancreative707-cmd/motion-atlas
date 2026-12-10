@@ -1,0 +1,33 @@
+.ma-oil-slick-hover { --os-ease: cubic-bezier(.23, 1, .32, 1); --os-ink: #171714; container-type: inline-size; position: relative; min-height: 600px; height: 100%;
+  display: grid; place-items: center; padding: 60px clamp(12px, 4cqi, 48px) 40px; box-sizing: border-box; color: var(--ma-fg); font-family: var(--ma-font-sans); }
+.ma-oil-slick-hover *, .ma-oil-slick-hover *::before, .ma-oil-slick-hover *::after { box-sizing: border-box; }
+.ma-oil-slick-hover .os-wrap { width: min(100%, 760px); }
+.ma-oil-slick-hover .os-card { display: grid; grid-template-columns: minmax(0, 1.15fr) 1fr; border-radius: 24px; border: 1px solid var(--ma-border); background: var(--ma-surface); overflow: hidden; outline: none;
+  box-shadow: var(--ma-highlight), var(--ma-shadow-lg); transition: transform .5s var(--os-ease), box-shadow .5s var(--os-ease); }
+.ma-oil-slick-hover .os-card:hover { transform: translateY(-3px); }
+.ma-oil-slick-hover .os-card:focus-visible { box-shadow: 0 0 0 3px var(--ma-border-focus), var(--ma-shadow-lg); }
+.ma-oil-slick-hover .os-slick { position: relative; min-height: 340px; background: #0c0d0e; touch-action: none; cursor: crosshair; }
+.ma-oil-slick-hover .os-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ma-oil-slick-hover .os-tag { position: absolute; left: 16px; top: 16px; padding: 6px 9px; border-radius: 999px; background: var(--ma-signal); color: var(--os-ink); }
+.ma-oil-slick-hover .os-body { display: flex; flex-direction: column; padding: clamp(20px, 3.6cqi, 34px); }
+.ma-oil-slick-hover .os-eyebrow { margin: 0 0 12px; font: 500 11px/1.4 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-oil-slick-hover .os-title { margin: 0; font-family: var(--ma-font-serif); font-weight: 560; font-variation-settings: 'opsz' 144; font-size: clamp(2rem, 1.2rem + 3cqi, 3rem); line-height: .95; letter-spacing: -.04em; }
+.ma-oil-slick-hover .os-title em { font-style: italic; font-weight: 460; }
+.ma-oil-slick-hover .os-desc { margin: 14px 0 20px; font-size: 14px; line-height: 1.55; color: var(--ma-fg-muted); }
+.ma-oil-slick-hover .os-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: auto; padding-top: 22px; border-top: 1px dotted var(--ma-border-strong); }
+.ma-oil-slick-hover .os-price { font-family: var(--ma-font-serif); font-size: 26px; letter-spacing: -.02em; font-variant-numeric: lining-nums; }
+.ma-oil-slick-hover .os-buy { appearance: none; border: 0; height: 40px; padding: 0 18px; border-radius: 999px; background: var(--ma-signal); color: var(--os-ink); font: 600 13.5px/1 var(--ma-font-sans); cursor: pointer; transition: transform .14s var(--os-ease); }
+.ma-oil-slick-hover .os-buy[aria-pressed="true"] { background: var(--ma-fg); color: var(--ma-canvas); }
+.ma-oil-slick-hover .os-buy:active { transform: scale(.965); }
+.ma-oil-slick-hover .os-buy:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 3px; }
+.ma-oil-slick-hover .os-caption { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-top: 14px; padding: 0 4px; }
+.ma-oil-slick-hover .os-cap { font-size: 13px; color: var(--ma-fg-muted); } .ma-oil-slick-hover .os-cap b { color: var(--ma-fg); font-weight: 600; } .ma-oil-slick-hover .os-cap i { font-family: var(--ma-font-serif); }
+.ma-oil-slick-hover .os-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; }
+@container (max-width: 600px) {
+  .ma-oil-slick-hover .os-card { grid-template-columns: 1fr; }
+  .ma-oil-slick-hover .os-slick { min-height: 240px; }
+  .ma-oil-slick-hover .os-long, .ma-oil-slick-hover .os-keys { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .ma-oil-slick-hover .os-card { transition: none; } .ma-oil-slick-hover .os-card:hover { transform: none; } }
+html[data-motion="reduced"] .ma-oil-slick-hover .os-card { transition: none; }
+html[data-motion="reduced"] .ma-oil-slick-hover .os-card:hover { transform: none; }

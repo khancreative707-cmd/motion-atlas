@@ -1,0 +1,16 @@
+{
+  "id": "tree-rings-timeline",
+  "title": "Tree-ring Timeline",
+  "section": "originals",
+  "order": 403,
+  "description": "A company history read off a cross-section of a trunk. Each year is a ring grown by accretion: its boundary is the previous ring pushed outward by that year's growth, with a lean, per-ring irregularity, pale earlywood and a dark latewood line that only forms as the season closes; a hard year leaves a fire scar that the next rings grow over. Scrub and the cambium grows (or un-grows) on a critically damped spring.",
+  "tags": ["original", "timeline", "data", "history", "canvas", "growth", "slider"],
+  "heavy": false,
+  "stageHeight": 620,
+  "props": [
+    { "name": "YEARS", "default": "2014–2026", "desc": "One entry per ring: {y, growth 0–1, note, mark?}. Growth sets ring width; mark adds a milestone pin; scar leaves a wound." },
+    { "name": "LEAN", "default": "0.16", "desc": "Eccentricity: how off-centre the pith sits, as a fraction of ring width." }
+  ],
+  "a11y": "The year scrubber is a real slider (role=slider, aria-valuetext with the year and its note) driven by arrows, Home/End and PageUp/Down; dragging the slice or the track does the same. The canvas is decorative and the selected year's story is announced politely. Reduced motion jumps straight to the selected year's rings without growing.",
+  "usage": "Use it for an About / history page, an account-age or anniversary screen, or any yearly dataset where thickness carries meaning (revenue, rainfall, commits). Replace YEARS with your data; growth maps to ring width so lean years literally read as thin rings. The loop only runs while the rings are growing."
+}

@@ -1,0 +1,17 @@
+{
+  "id": "dandelion-dismiss",
+  "title": "Dandelion Dismiss",
+  "section": "originals",
+  "order": 407,
+  "description": "A notification you dismiss by blowing its dandelion clock. A swipe is a breath: it leaves short-lived Gaussian gusts in a wind field, every seed lets go only when the local wind beats its own attachment strength, and loose seeds are drag-dominated parachutes that relax toward the wind with Ornstein–Uhlenbeck turbulence and a slow terminal sink. Blow off most of the head and the notification goes with it.",
+  "tags": ["original", "notification", "dismiss", "toast", "particles", "wind", "canvas", "gesture"],
+  "heavy": false,
+  "stageHeight": 560,
+  "props": [
+    { "name": "SEEDS", "default": "120 (72 on phones)", "desc": "Seeds per head, Fibonacci-distributed on the sphere." },
+    { "name": "HOLD", "default": "260–900 px/s", "desc": "Per-seed attachment strength: the wind speed needed to free it." },
+    { "name": "GONE", "default": "82%", "desc": "Share of seeds blown before the notification counts as dismissed." }
+  ],
+  "a11y": "Each notification is a real article with a 'Blow it away' button (Enter/Space); the wind is pointer-only decoration. Dismissals and the next notification are announced politely, and focus moves to the next card's button. Reduced motion fades the head and the card out without flying seeds.",
+  "usage": "Use it for soft, low-stakes notifications (tips, trial reminders, 'what's new') where dismissing should feel like a small pleasure instead of an X. Replace NOTES with your queue, call the onDismiss hook to persist, and keep it for things people are glad to let go of. The loop only runs while seeds are in the air or the stem is still swaying."
+}

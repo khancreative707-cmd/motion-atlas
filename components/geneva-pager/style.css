@@ -1,0 +1,83 @@
+.ma-geneva-pager { --gp-ease: cubic-bezier(.23, 1, .32, 1); --gp-ink: #171714; container-type: inline-size; position: relative; min-height: 620px; height: 100%;
+  display: grid; place-items: center; padding: 58px clamp(14px, 4cqi, 48px) 40px; box-sizing: border-box; color: var(--ma-fg); font-family: var(--ma-font-sans); }
+.ma-geneva-pager *, .ma-geneva-pager *::before, .ma-geneva-pager *::after { box-sizing: border-box; }
+
+.ma-geneva-pager .gp-card { position: relative; width: min(100%, 940px); display: grid; column-gap: clamp(20px, 4.5cqi, 52px);
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  grid-template-areas: "head view" "mech view" "cap cap";
+  grid-template-rows: auto 1fr auto;
+  padding: clamp(18px, 4cqi, 44px) clamp(16px, 4cqi, 44px) clamp(16px, 3cqi, 24px);
+  border-radius: 24px; border: 1px solid var(--ma-border); background: var(--ma-surface); box-shadow: var(--ma-highlight), var(--ma-shadow-lg); }
+
+.ma-geneva-pager .gp-head { grid-area: head; }
+.ma-geneva-pager .gp-eyebrow { margin: 0 0 12px; font: 500 11px/1 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-geneva-pager .gp-title { margin: 0; font-family: var(--ma-font-serif); font-weight: 560; font-variation-settings: 'opsz' 144; font-size: clamp(2rem, 1.1rem + 3.2cqi, 3.1rem); line-height: .95; letter-spacing: -.035em; text-wrap: balance; }
+.ma-geneva-pager .gp-title em { font-style: italic; font-weight: 440; color: var(--ma-fg-muted); }
+
+.ma-geneva-pager .gp-mech { grid-area: mech; position: relative; align-self: center; width: 100%; aspect-ratio: 372 / 248; margin-top: 22px; }
+.ma-geneva-pager .gp-svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.ma-geneva-pager .gp-plate { fill: var(--ma-elevated); stroke: var(--ma-border-strong); stroke-width: 1; filter: drop-shadow(0 18px 24px oklch(0 0 0 / .2)); }
+.ma-geneva-pager .gp-ring { fill: none; stroke: var(--ma-border); stroke-width: 1; stroke-dasharray: 2 4; }
+.ma-geneva-pager .gp-index { fill: var(--ma-signal); stroke: var(--gp-ink); stroke-width: 1; stroke-linejoin: round; }
+.ma-geneva-pager .gp-wheel { fill: var(--ma-surface); stroke: var(--ma-fg-muted); stroke-width: 1.1; stroke-linejoin: round; filter: drop-shadow(0 4px 6px oklch(0 0 0 / .25)); }
+.ma-geneva-pager .gp-wheel-hub { fill: none; stroke: var(--ma-border-strong); stroke-width: 1; }
+.ma-geneva-pager .gp-num { fill: var(--ma-fg-muted); font: 500 10px var(--ma-font-mono); letter-spacing: .08em; text-anchor: middle; dominant-baseline: central; }
+.ma-geneva-pager .gp-axle { fill: var(--ma-fg); }
+.ma-geneva-pager .gp-num.is-on { fill: var(--ma-fg); font-weight: 600; }
+.ma-geneva-pager .gp-lock { fill: var(--ma-fg); opacity: .92; }
+.ma-geneva-pager .gp-arm { fill: var(--ma-fg); filter: drop-shadow(0 3px 4px oklch(0 0 0 / .3)); }
+.ma-geneva-pager .gp-hub { fill: var(--ma-fg); stroke: var(--ma-canvas); stroke-width: 1; stroke-opacity: .4; }
+.ma-geneva-pager .gp-hub + .gp-pin-ring { fill: var(--ma-fg); }
+.ma-geneva-pager .gp-pin { fill: var(--ma-signal); stroke: var(--gp-ink); stroke-width: 1.3; }
+.ma-geneva-pager .gp-crank .gp-axle, .ma-geneva-pager .gp-hub ~ .gp-axle { fill: var(--ma-canvas); }
+.ma-geneva-pager .gp-halo { fill: none; stroke: var(--ma-signal); stroke-width: 2; }
+.ma-geneva-pager .gp-hit { position: absolute; left: 3.76%; top: 13.71%; width: 48.39%; height: 72.58%; border-radius: 50%; cursor: grab; touch-action: none; outline: none; -webkit-tap-highlight-color: transparent; }
+.ma-geneva-pager .gp-hit:focus-visible { box-shadow: 0 0 0 2px var(--ma-surface), 0 0 0 4px var(--ma-border-focus); }
+.ma-geneva-pager.is-drag .gp-hit { cursor: grabbing; }
+.ma-geneva-pager .gp-hit::after { content: ""; position: absolute; inset: 22%; border-radius: 50%; border: 1.5px solid var(--ma-signal); opacity: 0; animation: ma-geneva-pager-hint 2.4s var(--gp-ease) 1s 4 both; pointer-events: none; }
+.ma-geneva-pager.is-touched .gp-hit::after { animation: none; opacity: 0; }
+@keyframes ma-geneva-pager-hint { 0% { transform: scale(.6); opacity: .8; } 70%, 100% { transform: scale(1.15); opacity: 0; } }
+
+.ma-geneva-pager .gp-view { grid-area: view; margin: 0; display: grid; grid-template-rows: auto auto 1fr auto; align-self: stretch; }
+.ma-geneva-pager .gp-window { position: relative; overflow: hidden; border-radius: 16px; aspect-ratio: 4 / 3.4; border: 1px solid var(--ma-border); background: var(--ma-elevated); }
+.ma-geneva-pager .gp-strip { display: flex; width: 500%; height: 100%; will-change: transform; }
+.ma-geneva-pager .gp-slide { flex: 0 0 20%; height: 100%; padding: 0; }
+.ma-geneva-pager .gp-slide img { display: block; width: 100%; height: 100%; object-fit: cover; user-select: none; -webkit-user-drag: none; }
+.ma-geneva-pager .gp-gate { position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 0 1px oklch(1 0 0 / .06), inset 0 -60px 60px -40px oklch(0 0 0 / .35); }
+.ma-geneva-pager .gp-meta { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; }
+.ma-geneva-pager .gp-ticks { display: flex; gap: 5px; }
+.ma-geneva-pager .gp-ticks i { --f: 0; width: calc(8px + 16px * var(--f)); height: 4px; border-radius: 4px; background: color-mix(in oklab, var(--ma-fg) calc(18% + 82% * var(--f)), transparent); }
+.ma-geneva-pager .gp-text { margin-top: 14px; }
+.ma-geneva-pager .gp-ptitle { margin: 0; font-family: var(--ma-font-serif); font-weight: 560; font-variation-settings: 'opsz' 144; font-size: clamp(1.5rem, 1.1rem + 1.4cqi, 2rem); letter-spacing: -.03em; line-height: 1; }
+.ma-geneva-pager .gp-pdesc { margin: 8px 0 0; font: 400 14px/1.45 var(--ma-font-sans); color: var(--ma-fg-muted); }
+.ma-geneva-pager .gp-text.is-in > * { animation: ma-geneva-pager-in .46s var(--gp-ease) both; }
+.ma-geneva-pager .gp-text.is-in > * + * { animation-delay: .05s; }
+@keyframes ma-geneva-pager-in { from { opacity: 0; filter: blur(9px); transform: translateY(10px); } to { opacity: 1; filter: none; transform: none; } }
+.ma-geneva-pager .gp-actions { display: flex; gap: 8px; margin-top: 18px; }
+.ma-geneva-pager .gp-btn { appearance: none; flex: 1; border: 1px solid var(--ma-border-strong); background: transparent; color: var(--ma-fg); border-radius: 999px; padding: 12px 14px; cursor: pointer;
+  font: 500 11.5px/1 var(--ma-font-mono); letter-spacing: .1em; text-transform: uppercase; transition: transform .14s var(--gp-ease), background-color .2s var(--gp-ease); -webkit-tap-highlight-color: transparent; }
+.ma-geneva-pager .gp-btn:hover { background: color-mix(in oklab, var(--ma-fg) 7%, transparent); }
+.ma-geneva-pager .gp-next { background: var(--ma-signal); color: var(--gp-ink); border-color: transparent; font-weight: 600; }
+.ma-geneva-pager .gp-next:hover { background: var(--ma-signal); filter: brightness(1.04); }
+.ma-geneva-pager .gp-btn:active { transform: scale(.965); }
+.ma-geneva-pager .gp-btn:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 2px; }
+
+.ma-geneva-pager .gp-caption { grid-area: cap; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--ma-border); }
+.ma-geneva-pager .gp-cap { font: 500 12.5px/1.3 var(--ma-font-sans); color: var(--ma-fg-subtle); }
+.ma-geneva-pager .gp-cap b { font-weight: 600; color: var(--ma-fg); }
+.ma-geneva-pager .gp-cap i { font-family: var(--ma-font-serif); font-size: 13.5px; color: var(--ma-fg-muted); }
+.ma-geneva-pager .gp-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
+
+@container (max-width: 640px) {
+  .ma-geneva-pager .gp-card { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "view" "mech" "cap"; grid-template-rows: none; }
+  .ma-geneva-pager .gp-view { margin-top: 20px; }
+  .ma-geneva-pager .gp-window { aspect-ratio: 4 / 3; }
+  .ma-geneva-pager .gp-title { font-size: 2.05rem; }
+  .ma-geneva-pager .gp-long, .ma-geneva-pager .gp-keys { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ma-geneva-pager .gp-hit::after, .ma-geneva-pager .gp-text.is-in > * { animation: none; }
+  .ma-geneva-pager .gp-btn { transition: none; }
+}
+html[data-motion="reduced"] .ma-geneva-pager .gp-hit::after, html[data-motion="reduced"] .ma-geneva-pager .gp-text.is-in > * { animation: none; }

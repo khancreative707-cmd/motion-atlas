@@ -1,0 +1,17 @@
+{
+  "id": "firefly-word",
+  "title": "Firefly Word",
+  "section": "originals",
+  "order": 401,
+  "description": "An empty state lit by fireflies. Each fly is a pulse-coupled oscillator (Mirollo–Strogatz: phase climbs, flashes at 1, every flash nudges the others forward), drifting on Ornstein–Uhlenbeck noise and blinking out of step. Hover, focus or hold and the coupling switches on: the flashes visibly lock into one rhythm while the swarm settles into the word, then let go and they drift apart and lose the beat.",
+  "tags": ["original", "empty-state", "text", "synchronization", "oscillators", "canvas", "particles", "night"],
+  "heavy": true,
+  "stageHeight": 560,
+  "props": [
+    { "name": "WORD", "default": "quiet", "desc": "The word they spell when called." },
+    { "name": "N", "default": "230 (130 on phones)", "desc": "Fireflies; fewer on narrow stages." },
+    { "name": "EPS", "default": "0.09", "desc": "Pulse coupling: how far one flash pushes everyone else's phase." }
+  ],
+  "a11y": "The meadow is decorative; a real 'Call them' toggle button (aria-pressed) does what hover does, and when they agree the word is announced politely along with the sync value. Reduced motion shows the flies perched on the word, softly lit, with no drifting or blinking.",
+  "usage": "Use it for an empty inbox, a 'nothing scheduled' night view or a quiet-hours / do-not-disturb screen: calm by default, a small reward when someone lingers. Change WORD for your empty-state message; the coupling and frequency spread decide how fast they agree. Uses one pre-rendered glow sprite, DPR ≤ 1.5, fewer flies on phones, and pauses offscreen or in hidden tabs."
+}

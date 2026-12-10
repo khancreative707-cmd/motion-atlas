@@ -1,0 +1,17 @@
+{
+  "id": "jellyfish-nav",
+  "title": "Jellyfish Nav",
+  "section": "originals",
+  "order": 409,
+  "description": "A floating menu that swims. The bell is a jet: a fast contraction and a slow refill each pulse, with thrust proportional to the rate of contraction and heavy water drag, so it moves in surges and glides; it turns its dome toward whatever has its attention. Marginal tentacles and four oral arms are verlet chains dragged through the water, and the arms carry the menu: come close and it stops swimming, rights itself and fans its arms out so the labels hold still to be read and pressed.",
+  "tags": ["original", "navigation", "menu", "floating", "verlet", "swimming", "canvas"],
+  "heavy": false,
+  "stageHeight": 600,
+  "props": [
+    { "name": "ITEMS", "default": "4 sections", "desc": "One oral arm per destination; the label rides its tip." },
+    { "name": "PULSE", "default": "1.3 s (0.3 contract / 1.0 refill)", "desc": "Swim cycle; it slows when holding and stops when resting." },
+    { "name": "REST", "default": "9 s idle", "desc": "After this long without interaction it sinks into a resting pose and the loop sleeps." }
+  ],
+  "a11y": "The arm labels are real buttons in a labelled nav list with aria-current on the active section; focusing the menu makes the jellyfish hold still with its arms fanned, arrows move between items, Enter selects, and the new section is announced politely. Reduced motion shows the jellyfish at rest with its arms fanned and no swimming.",
+  "usage": "Use it as a playful floating section menu on a portfolio, aquarium-calm landing page or kids' product, where navigation can have a personality. Swap ITEMS for your routes and call select(i) from your router. The loop sleeps when it rests, pauses offscreen, and draws a handful of chains on a DPR-capped canvas."
+}

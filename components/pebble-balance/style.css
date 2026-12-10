@@ -1,0 +1,62 @@
+.ma-pebble-balance { --pb-ease: cubic-bezier(.23, 1, .32, 1); --pb-ink: #171714; container-type: inline-size; position: relative; min-height: 620px; height: 100%;
+  display: grid; place-items: center; padding: 60px clamp(12px, 4cqi, 48px) 40px; box-sizing: border-box; color: var(--ma-fg); font-family: var(--ma-font-sans); }
+.ma-pebble-balance *, .ma-pebble-balance *::before, .ma-pebble-balance *::after { box-sizing: border-box; }
+.ma-pebble-balance .pb-card { position: relative; width: min(100%, 880px); padding: clamp(16px, 3.2cqi, 30px); border-radius: 24px; border: 1px solid var(--ma-border);
+  background: var(--ma-surface); box-shadow: var(--ma-highlight), var(--ma-shadow-lg); display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(16px, 3cqi, 30px); }
+.ma-pebble-balance .pb-stage { position: relative; height: 430px; border-radius: 16px; overflow: hidden; border: 1px solid var(--ma-border);
+  background: radial-gradient(70% 55% at 50% 100%, color-mix(in oklab, var(--ma-fg) 7%, transparent), transparent 70%), var(--ma-canvas); cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.ma-pebble-balance .pb-stones { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; pointer-events: none; }
+.ma-pebble-balance .pb-stones li { position: absolute; left: 0; top: 0; }
+.ma-pebble-balance .pb-ledge { position: absolute; left: 50%; bottom: 0; width: 64%; height: 46px; transform: translateX(-50%); border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  background: linear-gradient(180deg, color-mix(in oklab, var(--ma-fg) 22%, var(--ma-canvas)), color-mix(in oklab, var(--ma-fg) 8%, var(--ma-canvas)));
+  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--ma-fg) 25%, transparent); pointer-events: none; }
+.ma-pebble-balance .pb-hint { position: absolute; left: 14px; top: 12px; color: var(--ma-fg-subtle); pointer-events: none; }
+.ma-pebble-balance .pb-stone { appearance: none; position: absolute; left: 0; top: 0; transform-origin: 0 0; pointer-events: auto; display: grid; place-items: center; padding: 0 16px;
+  border: 1px solid color-mix(in oklab, var(--ma-fg) 18%, transparent); color: var(--ma-fg); font: 500 13px/1.1 var(--ma-font-sans); letter-spacing: -.005em; white-space: nowrap; cursor: pointer;
+  background: radial-gradient(120% 95% at 34% 22%, color-mix(in oklab, var(--ma-fg) 16%, var(--ma-elevated)), var(--ma-elevated) 55%, color-mix(in oklab, var(--ma-fg) 4%, var(--ma-canvas)));
+  box-shadow: inset 0 -5px 9px rgba(0,0,0,.22), inset 0 2px 2px color-mix(in oklab, var(--ma-fg) 12%, transparent), 0 6px 10px -6px rgba(0,0,0,.45);
+  transition: background-color .35s var(--pb-ease), color .35s var(--pb-ease); will-change: transform; -webkit-tap-highlight-color: transparent; }
+.ma-pebble-balance .pb-stone span { overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.ma-pebble-balance .pb-stone[aria-pressed="true"] { background: radial-gradient(120% 95% at 34% 22%, #e6ff93, #d0ff41 55%, #a9d02a); color: var(--pb-ink); border-color: rgba(23,23,20,.35);
+  box-shadow: inset 0 -4px 8px rgba(40,60,0,.28), inset 0 2px 2px rgba(255,255,255,.45), 0 6px 10px -6px rgba(0,0,0,.45); }
+.ma-pebble-balance .pb-stone[aria-pressed="true"] span::before { content: "✓ "; }
+.ma-pebble-balance .pb-stone:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 3px; }
+.ma-pebble-balance .pb-stone.is-falling { pointer-events: none; }
+.ma-pebble-balance .pb-eyebrow { margin: 4px 0 10px; font: 500 11px/1 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-pebble-balance .pb-title { margin: 0 0 18px; font-family: var(--ma-font-serif); font-weight: 560; font-variation-settings: 'opsz' 144; font-size: clamp(1.8rem, 1.1rem + 2.6cqi, 2.7rem); line-height: .98; letter-spacing: -.035em; }
+.ma-pebble-balance .pb-title em { font-style: italic; font-weight: 440; color: var(--ma-fg-muted); }
+.ma-pebble-balance .pb-form { display: flex; gap: 6px; padding: 5px; border-radius: 999px; border: 1px solid var(--ma-border-strong); background: var(--ma-canvas); }
+.ma-pebble-balance .pb-form:focus-within { border-color: var(--ma-fg-muted); }
+.ma-pebble-balance .pb-input { flex: 1; min-width: 0; height: 38px; padding: 0 12px; border: 0; background: transparent; color: var(--ma-fg); font: 400 15px/1 var(--ma-font-sans); outline: none; }
+.ma-pebble-balance .pb-input::placeholder { color: var(--ma-fg-subtle); font-family: var(--ma-font-serif); font-style: italic; }
+.ma-pebble-balance .pb-add { appearance: none; flex: none; height: 38px; padding: 0 16px; border-radius: 999px; border: 0; background: var(--ma-signal); color: var(--pb-ink); font: 500 11px/1 var(--ma-font-mono); letter-spacing: .12em; text-transform: uppercase; cursor: pointer; transition: transform .14s var(--pb-ease); }
+.ma-pebble-balance .pb-add:active { transform: scale(.965); }
+.ma-pebble-balance .pb-add:focus-visible { outline: 2px solid var(--ma-fg); outline-offset: 2px; }
+.ma-pebble-balance .pb-state { display: flex; align-items: center; gap: 10px; margin: 16px 0 0; font: 500 12px/1 var(--ma-font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ma-fg-muted); }
+.ma-pebble-balance .pb-dot { width: 8px; height: 8px; border-radius: 50%; background: #35c26e; transition: background-color .3s var(--pb-ease); }
+.ma-pebble-balance .pb-dot.is-wobbly { background: #e0b23a; } .ma-pebble-balance .pb-dot.is-teeter { background: #e5484d; }
+.ma-pebble-balance .pb-clear { appearance: none; margin-left: auto; min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--ma-border-strong); background: transparent; color: var(--ma-fg);
+  font: 500 11px/1 var(--ma-font-mono); letter-spacing: .12em; text-transform: uppercase; cursor: pointer; transition: transform .14s var(--pb-ease), border-color .2s; }
+.ma-pebble-balance .pb-clear:hover { border-color: var(--ma-fg-muted); } .ma-pebble-balance .pb-clear:active { transform: scale(.965); }
+.ma-pebble-balance .pb-clear:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 2px; }
+.ma-pebble-balance .pb-later { margin-top: 22px; padding-top: 16px; border-top: 1px dashed var(--ma-border-strong); }
+.ma-pebble-balance .pb-later-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.ma-pebble-balance .pb-chip { appearance: none; min-height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--ma-border-strong); background: var(--ma-elevated); color: var(--ma-fg-muted);
+  font: 400 13px/1 var(--ma-font-sans); cursor: pointer; animation: ma-pebble-balance-in .5s var(--pb-ease); }
+.ma-pebble-balance .pb-chip:hover { color: var(--ma-fg); border-color: var(--ma-fg-muted); }
+.ma-pebble-balance .pb-chip:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 2px; }
+.ma-pebble-balance .pb-later-empty { margin: 0; color: var(--ma-fg-subtle); font: italic 400 14px/1.4 var(--ma-font-serif); }
+.ma-pebble-balance .pb-later-empty[hidden] { display: none; }
+@keyframes ma-pebble-balance-in { from { opacity: 0; transform: translateY(-8px) rotate(-4deg); } to { opacity: 1; transform: none; } }
+.ma-pebble-balance .pb-caption { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-top: 12px; border-top: 1px solid var(--ma-border); flex-wrap: wrap; }
+.ma-pebble-balance .pb-cap { font-size: 13px; color: var(--ma-fg-muted); } .ma-pebble-balance .pb-cap b { color: var(--ma-fg); font-weight: 600; } .ma-pebble-balance .pb-cap i { font-family: var(--ma-font-serif); }
+.ma-pebble-balance .pb-keys { color: var(--ma-fg-subtle); }
+.ma-pebble-balance .pb-sr, .ma-pebble-balance .pb-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; white-space: nowrap; }
+@container (max-width: 620px) {
+  .ma-pebble-balance .pb-card { grid-template-columns: minmax(0, 1fr); }
+  .ma-pebble-balance .pb-long, .ma-pebble-balance .pb-keys { display: none; }
+  .ma-pebble-balance .pb-stage { height: 380px; }
+  .ma-pebble-balance .pb-stone { font-size: 12px; padding: 0 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .ma-pebble-balance .pb-chip { animation: none; } .ma-pebble-balance .pb-stone { transition: none; } }
+html[data-motion="reduced"] .ma-pebble-balance .pb-chip { animation: none; }

@@ -1,0 +1,53 @@
+<div class="ma-vu-meter ma-scene" data-vu-meter data-source="voice" data-gain="0">
+  <div class="ma-scene-meta tl"><span class="ma-label">Fig. 200<span class="vu-long"> — VU meter</span></span></div>
+  <div class="ma-scene-meta tr"><span class="ma-index" data-vu-readout>−∞ vu</span></div>
+
+  <div class="vu-card">
+    <div class="vu-head">
+      <div>
+        <p class="vu-eyebrow">Input · mic check<span class="vu-take"> · take 03</span></p>
+        <p class="vu-big"><span data-vu-num>−20</span><small>vu</small> <em data-vu-state>barely a whisper</em></p>
+      </div>
+      <div class="vu-btns">
+        <button type="button" class="vu-sound" data-vu-sound aria-pressed="false"><span class="vu-sound-dot" aria-hidden="true"></span><span data-vu-sound-label>Monitor off</span></button>
+        <button type="button" class="vu-play" data-vu-play aria-pressed="false" aria-label="Play demo signal">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path class="vu-i-play" d="M8 5.5v13l10.5-6.5z" fill="currentColor"/><g class="vu-i-pause" fill="currentColor"><rect x="7" y="5.5" width="3.6" height="13" rx="1"/><rect x="13.4" y="5.5" width="3.6" height="13" rx="1"/></g></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="vu-housing">
+      <div class="vu-window" tabindex="0" role="img" aria-label="VU meter, tap to knock the needle" data-vu-window>
+        <div class="vu-face-bg" aria-hidden="true"></div>
+        <svg class="vu-face" viewBox="0 0 400 220" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
+          <g class="vu-scale" data-vu-scale></g>
+          <text class="vu-brand" x="200" y="150" text-anchor="middle">VU</text>
+          <text class="vu-sub" x="200" y="168" text-anchor="middle">atlas · 600 Ω</text>
+          <g data-vu-shadow class="vu-needle-shadow"><line x1="200" y1="246" x2="200" y2="40"/></g>
+          <g data-vu-needle class="vu-needle"><line x1="200" y1="258" x2="200" y2="38"/><line class="vu-cw" x1="200" y1="258" x2="200" y2="270"/></g>
+        </svg>
+        <div class="vu-cover" aria-hidden="true"><span class="vu-screw"></span></div>
+        <div class="vu-glass" aria-hidden="true"></div>
+        <div class="vu-lamp" aria-hidden="true"><i></i><span>peak</span></div>
+      </div>
+    </div>
+
+    <div class="vu-controls">
+      <div class="vu-src" role="radiogroup" aria-label="Demo programme">
+        <button type="button" role="radio" aria-checked="true" data-vu-src="voice">Voice</button>
+        <button type="button" role="radio" aria-checked="false" data-vu-src="drums" tabindex="-1">Drums</button>
+        <button type="button" role="radio" aria-checked="false" data-vu-src="room" tabindex="-1">Room tone</button>
+      </div>
+      <label class="vu-gain"><span class="ma-label">Gain</span>
+        <input type="range" min="-12" max="12" step="1" value="0" data-vu-gain aria-valuetext="0 dB">
+        <output class="vu-gain-out" data-vu-gain-out>+0 dB</output>
+      </label>
+    </div>
+
+    <div class="vu-caption">
+      <span class="vu-cap"><b>Gain</b> · <i>aim for the zero, not the ceiling</i></span>
+      <span class="ma-label vu-keys">play · gain · tap the glass</span>
+    </div>
+    <p class="vu-sr" aria-live="polite" data-vu-live></p>
+  </div>
+</div>

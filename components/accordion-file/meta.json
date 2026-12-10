@@ -1,0 +1,16 @@
+{
+  "id": "accordion-file",
+  "title": "Accordion File",
+  "section": "originals",
+  "order": 250,
+  "description": "Tabs navigation as an expanding file: kraft covers and tabbed dividers stand on a folded base, each a hinge on a spring to where the file wants it, coupled to its neighbours through the gussets by a discrete bending term, so choosing another pocket sends a wave through the boards instead of moving them in lockstep. The base folds open under the chosen pocket, the side gussets are real quads stretched between neighbouring board edges so you watch the pleats open and close, and the page in the open pocket rises out on a spring after the old one sinks.",
+  "tags": ["original", "tabs", "navigation", "file", "gusset", "paper", "3d", "spring-chain", "aria"],
+  "heavy": false,
+  "stageHeight": 600,
+  "props": [
+    { "name": "SECTIONS", "default": "5 pockets", "desc": "key (tab label), title, italic aside and rows for each pocket's page." },
+    { "name": "couple", "default": "60", "desc": "Gusset coupling between neighbouring boards; higher makes the wave travel faster and stiffer." }
+  ],
+  "a11y": "A real ARIA tablist: each tab is a button with role=tab, roving tabindex and aria-selected, ←/→/↑/↓ move between them, Home/End jump, and the risen page is the role=tabpanel labelled by its tab; the opened section is announced politely. Reduced motion: boards and page jump straight to the opened pose.",
+  "usage": "Use it as section tabs where the content is document-like: a portfolio's work/notes/press, account areas (invoices, receipts, statements), a project's files. Edit SECTIONS (or render your own page content into the panel on `af:select`, detail.index/key). Everything is CSS 3D planes; the loop only runs while boards or pages are still moving."
+}

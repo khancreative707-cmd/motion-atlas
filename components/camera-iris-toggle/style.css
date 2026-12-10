@@ -1,0 +1,56 @@
+/* Camera Iris Toggle — a privacy switch that is a lens diaphragm. */
+.ma-camera-iris-toggle { --ci-e: cubic-bezier(.23, 1, .32, 1); position: relative; min-height: 580px; height: 100%; box-sizing: border-box;
+  display: flex; flex-direction: column; gap: 14px; padding: 56px clamp(16px, 3vw, 30px) 18px; color: var(--ma-fg); font-family: var(--ma-font-sans); }
+.ma-camera-iris-toggle .ci-wrap { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(20px, 4vw, 56px); align-items: center; }
+.ma-camera-iris-toggle .ci-eyebrow { margin: 0 0 14px; font: 500 11px/1 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-camera-iris-toggle .ci-title { margin: 0; max-width: 11ch; font: 560 clamp(2.3rem, 1.2rem + 3vw, 4.1rem)/.96 var(--ma-font-serif); font-variation-settings: 'opsz' 144; letter-spacing: -.035em; text-wrap: balance; }
+.ma-camera-iris-toggle .ci-title em { font-weight: 430; color: var(--ma-fg-muted); }
+.ma-camera-iris-toggle .ci-lede { margin: 16px 0 0; max-width: 32ch; font: 450 14.5px/1.5 var(--ma-font-sans); color: var(--ma-fg-muted); }
+.ma-camera-iris-toggle .ci-row { display: flex; align-items: center; gap: 12px; margin-top: 24px; }
+
+.ma-camera-iris-toggle .ci-switch { appearance: none; display: inline-flex; align-items: center; gap: 12px; height: 46px; padding: 0 18px 0 5px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--ma-border-strong); background: var(--ma-surface); color: var(--ma-fg); font: 600 14px/1 var(--ma-font-sans);
+  transition: background-color .3s var(--ci-e), color .3s var(--ci-e), border-color .3s var(--ci-e), transform .14s var(--ci-e); }
+.ma-camera-iris-toggle .ci-switch:hover { transform: translateY(-2px); }
+.ma-camera-iris-toggle .ci-switch:active { transform: scale(.965); }
+.ma-camera-iris-toggle .ci-switch[aria-checked="true"] { background: var(--ma-signal); color: #171714; border-color: transparent; box-shadow: inset 0 1px 0 rgb(255 255 255 / .5), 0 10px 28px -14px rgb(208 255 65 / .7); }
+.ma-camera-iris-toggle .ci-knob { position: relative; width: 36px; height: 36px; border-radius: 50%; flex: none;
+  background: radial-gradient(circle at 50% 50%, #0b0b0a 0 32%, transparent 33%), conic-gradient(from 20deg, #34342f, #1c1c1a, #3d3d38, #1c1c1a, #34342f);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .12), 0 2px 6px rgb(0 0 0 / .35); transition: background-size .4s var(--ci-e); }
+.ma-camera-iris-toggle .ci-switch[aria-checked="false"] .ci-knob { background: conic-gradient(from 20deg, #34342f, #1c1c1a, #3d3d38, #1c1c1a, #34342f); }
+.ma-camera-iris-toggle .ci-live-dot { width: 8px; height: 8px; border-radius: 50%; background: #3dd97c; box-shadow: 0 0 0 4px rgb(61 217 124 / .16); transition: background-color .3s, box-shadow .3s; }
+.ma-camera-iris-toggle .ci-live-dot.off { background: var(--ma-fg-subtle); box-shadow: 0 0 0 4px transparent; }
+
+.ma-camera-iris-toggle .ci-read { display: flex; margin: 26px 0 0; max-width: 360px; border-top: 1px solid var(--ma-border); border-bottom: 1px solid var(--ma-border); }
+.ma-camera-iris-toggle .ci-read div { flex: 1; padding: 10px 14px 10px 0; }
+.ma-camera-iris-toggle .ci-read div + div { padding-left: 14px; border-left: 1px solid var(--ma-border); }
+.ma-camera-iris-toggle .ci-read dt { font: 500 9.5px/1 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ma-fg-subtle); margin-bottom: 7px; }
+.ma-camera-iris-toggle .ci-read dd { margin: 0; font: 500 13px/1 var(--ma-font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.ma-camera-iris-toggle .ci-stage { display: flex; flex-direction: column; align-items: center; gap: 14px; min-width: 0; }
+.ma-camera-iris-toggle .ci-lens { position: relative; width: min(100%, 420px, 58vh); aspect-ratio: 1; border-radius: 50%; background: #0d0d0c; cursor: grab; touch-action: none; outline: none;
+  box-shadow: 0 30px 60px -28px rgb(0 0 0 / .55), 0 0 0 1px var(--ma-border); -webkit-tap-highlight-color: transparent; }
+.ma-camera-iris-toggle .ci-lens:active { cursor: grabbing; }
+.ma-camera-iris-toggle .ci-lens:focus-visible { box-shadow: 0 0 0 3px var(--ma-canvas), 0 0 0 5px var(--ma-border-focus), 0 30px 60px -28px rgb(0 0 0 / .55); }
+.ma-camera-iris-toggle .ci-photo { position: absolute; inset: 14%; width: 72%; height: 72%; border-radius: 50%; object-fit: cover; object-position: 50% 38%;
+  filter: brightness(var(--ci-exp, 1)) saturate(.95) contrast(1.05); background: #1a1a18; }
+.ma-camera-iris-toggle .ci-lens canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+.ma-camera-iris-toggle .ci-tag { display: flex; gap: 18px; margin: 0; font: 500 10px/1 var(--ma-font-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+
+.ma-camera-iris-toggle .ci-cap { margin: 0; font: 500 12.5px/1.3 var(--ma-font-sans); color: var(--ma-fg-subtle); }
+.ma-camera-iris-toggle .ci-cap b { color: var(--ma-fg); font-weight: 600; }
+.ma-camera-iris-toggle .ci-cap i { font: italic 450 13.5px/1.3 var(--ma-font-serif); color: var(--ma-fg-muted); }
+.ma-camera-iris-toggle .ci-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; }
+.ma-camera-iris-toggle :focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 2px; }
+
+@media (max-width: 760px) {
+  .ma-camera-iris-toggle { padding-top: 52px; }
+  .ma-camera-iris-toggle .ci-wrap { grid-template-columns: 1fr; gap: 22px; }
+  .ma-camera-iris-toggle .ci-stage { order: -1; }
+  .ma-camera-iris-toggle .ci-lens { width: min(100%, 300px); }
+  .ma-camera-iris-toggle .ci-row { margin-top: 18px; }
+  .ma-camera-iris-toggle .ci-read { margin-top: 18px; }
+  .ma-camera-iris-toggle .ma-scene-meta.tr { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .ma-camera-iris-toggle .ci-switch, .ma-camera-iris-toggle .ci-live-dot { transition-duration: .01s; } }
+html[data-motion="reduced"] .ma-camera-iris-toggle .ci-switch { transition-duration: .01s; }

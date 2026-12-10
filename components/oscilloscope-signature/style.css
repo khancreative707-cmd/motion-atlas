@@ -1,0 +1,63 @@
+/* Oscilloscope Signature — a signature pad that is an XY scope. */
+.ma-oscilloscope-signature { --os-e: cubic-bezier(.23, 1, .32, 1); position: relative; min-height: 620px; height: 100%; box-sizing: border-box;
+  display: flex; flex-direction: column; gap: 14px; padding: 56px clamp(16px, 3vw, 30px) 18px; color: var(--ma-fg); font-family: var(--ma-font-sans); }
+.ma-oscilloscope-signature .os-wrap { flex: 1; display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(20px, 4vw, 52px); align-items: center; }
+.ma-oscilloscope-signature .os-eyebrow { margin: 0 0 14px; font: 500 11px/1 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-oscilloscope-signature .os-title { margin: 0; max-width: 11ch; font: 560 clamp(2.1rem, 1.1rem + 2.8vw, 3.8rem)/.96 var(--ma-font-serif); font-variation-settings: 'opsz' 144; letter-spacing: -.035em; text-wrap: balance; }
+.ma-oscilloscope-signature .os-title em { font-weight: 430; color: var(--ma-fg-muted); }
+.ma-oscilloscope-signature .os-lede { margin: 16px 0 0; max-width: 32ch; font: 450 14.5px/1.5 var(--ma-font-sans); color: var(--ma-fg-muted); }
+.ma-oscilloscope-signature .os-type { display: flex; flex-direction: column; gap: 7px; margin-top: 20px; max-width: 320px; }
+.ma-oscilloscope-signature .os-type span { font: 500 9.5px/1 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-oscilloscope-signature .os-type input { height: 42px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--ma-border-strong); background: var(--ma-surface); color: var(--ma-fg); font: italic 500 17px/1 var(--ma-font-serif); outline: none; transition: border-color .2s; }
+.ma-oscilloscope-signature .os-type input:focus { border-color: var(--ma-border-focus); }
+.ma-oscilloscope-signature .os-seg { display: inline-flex; margin-top: 14px; padding: 3px; gap: 2px; border-radius: 999px; background: var(--ma-surface); border: 1px solid var(--ma-border); }
+.ma-oscilloscope-signature .os-seg button { appearance: none; border: 0; cursor: pointer; border-radius: 999px; padding: 8px 11px; background: transparent; color: var(--ma-fg-muted);
+  font: 500 10.5px/1 var(--ma-font-mono); letter-spacing: .08em; text-transform: uppercase; transition: color .2s, background-color .25s var(--os-e), transform .14s var(--os-e); }
+.ma-oscilloscope-signature .os-seg button:hover { color: var(--ma-fg); }
+.ma-oscilloscope-signature .os-seg button:active { transform: scale(.965); }
+.ma-oscilloscope-signature .os-seg button[aria-pressed="true"] { background: var(--ma-fg); color: var(--ma-canvas); }
+.ma-oscilloscope-signature .os-ctrl { display: flex; gap: 8px; margin-top: 18px; }
+.ma-oscilloscope-signature .os-btn { appearance: none; height: 42px; padding: 0 17px; border-radius: 999px; cursor: pointer; border: 1px solid var(--ma-border-strong); background: var(--ma-surface); color: var(--ma-fg);
+  font: 560 14px/1 var(--ma-font-sans); transition: transform .14s var(--os-e), opacity .25s, background-color .25s; }
+.ma-oscilloscope-signature .os-btn:hover:not(:disabled) { transform: translateY(-2px); }
+.ma-oscilloscope-signature .os-btn:active:not(:disabled) { transform: scale(.965); }
+.ma-oscilloscope-signature .os-sign { background: var(--ma-signal); color: #171714; border-color: transparent; }
+.ma-oscilloscope-signature .os-btn:disabled { opacity: .4; cursor: not-allowed; }
+.ma-oscilloscope-signature :focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 2px; }
+
+/* the instrument: dark in every theme (a CRT is a light source) */
+.ma-oscilloscope-signature .os-scope { min-width: 0; display: grid; place-items: center; }
+.ma-oscilloscope-signature .os-bezel { width: min(100%, 560px); padding: 14px; border-radius: 24px; background: linear-gradient(180deg, #252522, #151513);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .08), 0 0 0 1px rgb(0 0 0 / .4), 0 40px 70px -34px rgb(0 0 0 / .7); }
+.ma-oscilloscope-signature .os-screen { position: relative; aspect-ratio: 5 / 4; border-radius: 14px; overflow: hidden; cursor: crosshair; touch-action: none; user-select: none;
+  background: radial-gradient(90% 90% at 50% 45%, #0f1a0c, #060805 80%); box-shadow: inset 0 0 0 1px rgb(208 255 65 / .08), inset 0 0 40px rgb(0 0 0 / .8); }
+.ma-oscilloscope-signature .os-grat { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ma-oscilloscope-signature .os-grat path { fill: none; stroke: rgb(208 255 65 / .1); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.ma-oscilloscope-signature .os-grat .axis { stroke: rgb(208 255 65 / .2); stroke-dasharray: 2 3; }
+.ma-oscilloscope-signature .os-phos { position: absolute; inset: 0; width: 100%; height: 100%; display: block; mix-blend-mode: screen; }
+.ma-oscilloscope-signature .os-screen::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+  background: radial-gradient(120% 90% at 20% 0%, rgb(255 255 255 / .07), transparent 40%), radial-gradient(100% 100% at 50% 50%, transparent 60%, rgb(0 0 0 / .45)); }
+.ma-oscilloscope-signature .os-stamp { position: absolute; right: 12px; bottom: 10px; padding: 5px 8px; border-radius: 6px; font: 600 9.5px/1 var(--ma-font-mono); letter-spacing: .12em; text-transform: uppercase;
+  background: #d0ff41; color: #171714; opacity: 0; transform: translateY(4px); transition: opacity .35s var(--os-e), transform .45s var(--os-e); }
+.ma-oscilloscope-signature .os-stamp.on { opacity: 1; transform: none; }
+.ma-oscilloscope-signature .os-chans { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.ma-oscilloscope-signature .os-ch { position: relative; height: 46px; border-radius: 10px; overflow: hidden; background: #0a0c09; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .06); }
+.ma-oscilloscope-signature .os-ch span { position: absolute; left: 8px; top: 6px; font: 600 8.5px/1 var(--ma-font-mono); letter-spacing: .14em; color: rgb(208 255 65 / .5); }
+.ma-oscilloscope-signature .os-ch canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ma-oscilloscope-signature .os-head { position: absolute; top: 0; bottom: 0; left: 0; width: 1px; background: rgb(242 241 234 / .55); transform: translateX(var(--x, -2px)); }
+.ma-oscilloscope-signature .os-knobs { display: flex; justify-content: space-between; margin-top: 10px; padding: 0 4px; font: 500 9px/1 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: rgb(242 241 234 / .4); }
+
+.ma-oscilloscope-signature .os-cap { margin: 0; font: 500 12.5px/1.3 var(--ma-font-sans); color: var(--ma-fg-subtle); }
+.ma-oscilloscope-signature .os-cap b { color: var(--ma-fg); font-weight: 600; }
+.ma-oscilloscope-signature .os-cap i { font: italic 450 13.5px/1.3 var(--ma-font-serif); color: var(--ma-fg-muted); }
+.ma-oscilloscope-signature .os-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; }
+
+@media (max-width: 760px) {
+  .ma-oscilloscope-signature { padding-top: 52px; }
+  .ma-oscilloscope-signature .os-wrap { grid-template-columns: 1fr; gap: 22px; }
+  .ma-oscilloscope-signature .os-scope { order: -1; margin-top: 8px; }
+  .ma-oscilloscope-signature .os-bezel { padding: 10px; }
+  .ma-oscilloscope-signature .os-lede, .ma-oscilloscope-signature .ma-scene-meta.tr { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .ma-oscilloscope-signature .os-stamp { transition: none; } }
+html[data-motion="reduced"] .ma-oscilloscope-signature .os-stamp { transition: none; }

@@ -1,0 +1,17 @@
+{
+  "id": "speedometer-scroll",
+  "title": "Speedometer Scroll",
+  "section": "originals",
+  "order": 211,
+  "description": "A reading-speed gauge for long articles: your scroll velocity, converted to words per minute from the text actually passing by, drives a real speedometer movement — an eddy-current cup dragging the needle against its hairspring, so it lifts with a little lag, overshoots a flick, and drops back to bounce gently off the zero peg when you stop. Lime band for reading, hatched redline for 'scrolling for the pictures'. Progress bars tell you where you are; this tells you how you're reading.",
+  "tags": ["original", "scroll", "reading", "progress", "gauge", "velocity", "spring", "article", "aria"],
+  "heavy": false,
+  "stageHeight": 600,
+  "props": [
+    { "name": "data-max", "default": "1200", "desc": "Full-scale reading in words per minute on `[data-ss-gauge]`." },
+    { "name": "WN / ZETA", "default": "8 / 0.5", "desc": "The movement's natural frequency (rad/s) and damping: lower ζ and a flick throws the needle further past the reading." },
+    { "name": "data-read", "default": "180,320", "desc": "The wpm band printed in lime as comfortable reading; above it is skimming, above 600 the redline." }
+  ],
+  "a11y": "The article is a focusable scroll region (arrows, Page Up/Down, Space work natively); the gauge is a role=meter with the current words per minute and a word for the pace. Pace changes (reading, skimming, scrolling for the pictures) are announced politely only after they hold for over a second, at most every few seconds. Reduced motion shows a calm averaged reading with no overshoot or zero-peg bounce.",
+  "usage": "Put it beside long reads, docs, terms pages or onboarding copy: it nudges skimmers without nagging, and doubles as a progress and time-left readout. It measures its own scroll container (`[data-ss-view]`), so it works inside any layout; read `ss:pace` (detail.wpm, detail.pace). One rAF only while scrolling or while the needle settles; asleep otherwise and offscreen."
+}

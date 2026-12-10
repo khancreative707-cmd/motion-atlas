@@ -1,0 +1,17 @@
+{
+  "id": "metronome-tempo",
+  "title": "Metronome Tempo",
+  "section": "originals",
+  "order": 202,
+  "description": "A BPM input you set the way musicians always have: slide the weight up the swinging rod. The rod is a real compound pendulum (ω² = g(M·D − m·r)/(M·D² + m·r²)), so moving the weight changes the swing as it swings, the printed Maelzel scale falls out of that same formula, an escapement kicks at each crossing to keep it going, and a tap-tempo button glides the weight to your rhythm. The number is a reading, not the control.",
+  "tags": ["original", "input", "tempo", "bpm", "music", "pendulum", "physics", "aria"],
+  "heavy": false,
+  "stageHeight": 620,
+  "props": [
+    { "name": "data-bpm", "default": "96", "desc": "Initial tempo on `[data-mt-metronome]` (40–208)." },
+    { "name": "data-beats", "default": "4", "desc": "Beats per bar; beat one gets the accent dot and the accent click." },
+    { "name": "M·D / m", "default": "0.2·0.05 / 0.01", "desc": "Counterweight moment and sliding-weight mass of the pendulum model; the scale marks are solved from them, so changing them re-prints the scale." }
+  ],
+  "a11y": "The metronome is a focusable role=slider (40–208 BPM, spoken as \"96 beats per minute, andante\"): ↑/↓ step to the next Maelzel mark, PageUp/PageDown ten marks, Home/End the ends, Space starts/stops. Start/stop and Tap are real buttons; the tempo name change is announced politely. Reduced motion keeps the rod upright and still: the beat is shown by the bar dots only, and the weight moves without spring.",
+  "usage": "Use it for a practice app, a DAW or drum-machine tempo, a breathing or interval pacer, or any 'speed' setting that deserves a feel. Read `mt:change` (detail.bpm, detail.name) and `mt:beat` (detail.beat, detail.accent) on the root; ticks fire on the rod's actual centre crossings, so visuals and clicks agree. Sound is opt-in Web Audio; the loop sleeps when stopped and settled, and pauses offscreen."
+}

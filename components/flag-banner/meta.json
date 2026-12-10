@@ -1,0 +1,17 @@
+{
+  "id": "flag-banner",
+  "title": "Cloth Announcement Banner",
+  "section": "originals",
+  "order": 404,
+  "description": "An announcement bar made of cloth, hung from grommets on a rod. A 3D verlet cloth (structural, shear and bend constraints) sags between its pins and catches wind gusts through its own surface normals, so it billows, ripples and twists; your pointer is a breath of wind. Dismiss it and the grommets tear free left to right and it blows away; bring it back and the rod is lowered in with the cloth swinging.",
+  "tags": ["original", "announcement", "banner", "cloth", "verlet", "webgl", "wind", "dismiss"],
+  "heavy": true,
+  "stageHeight": 600,
+  "props": [
+    { "name": "GRID", "default": "24 × 8 (16 × 7 on phones)", "desc": "Cloth resolution in particles." },
+    { "name": "GUST", "default": "every 4–8 s", "desc": "Gusts come in episodes; between them the cloth settles and the loop sleeps." },
+    { "name": "TEXT", "default": "Atlas 2.0 is out", "desc": "Banner copy, rendered into the cloth texture (lime fill, ink type)." }
+  ],
+  "a11y": "The banner text is real text in the page (a heading plus a 'Read the notes' link) and the cloth canvas is decorative; Dismiss and Hang it back are buttons, and the change is announced politely. Reduced motion shows the banner hanging still with its natural sag and dismisses instantly. Without WebGL the banner falls back to a flat printed strip.",
+  "usage": "Use it for a launch, sale or status announcement at the top of a page that should feel physical and be easy to get rid of. Change TEXT (and the texture colours) and wire the link; dismissal can persist in localStorage like any announcement bar. Gusts are episodic so the simulation sleeps most of the time, DPR is capped at 1.5 and the loop pauses offscreen."
+}

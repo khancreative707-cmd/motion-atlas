@@ -1,0 +1,71 @@
+.ma-music-box-sequencer { --mb-ease: cubic-bezier(.23, 1, .32, 1); --mb-ink: #171714; container-type: inline-size; position: relative; min-height: 620px; height: 100%;
+  display: grid; place-items: center; padding: 58px clamp(14px, 4cqi, 48px) 40px; box-sizing: border-box; color: var(--ma-fg); font-family: var(--ma-font-sans); }
+.ma-music-box-sequencer *, .ma-music-box-sequencer *::before, .ma-music-box-sequencer *::after { box-sizing: border-box; }
+
+.ma-music-box-sequencer .mb-card { position: relative; width: min(100%, 940px); display: grid; column-gap: clamp(20px, 4.5cqi, 52px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  grid-template-areas: "head stage" "score stage" "notes stage" "act stage" "cap cap";
+  grid-template-rows: auto auto auto 1fr auto;
+  padding: clamp(18px, 4cqi, 44px) clamp(16px, 4cqi, 44px) clamp(16px, 3cqi, 24px);
+  border-radius: 24px; border: 1px solid var(--ma-border); background: var(--ma-surface); box-shadow: var(--ma-highlight), var(--ma-shadow-lg); }
+
+.ma-music-box-sequencer .mb-head { grid-area: head; }
+.ma-music-box-sequencer .mb-eyebrow { margin: 0 0 12px; font: 500 11px/1 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-music-box-sequencer .mb-title { margin: 0; font-family: var(--ma-font-serif); font-weight: 560; font-variation-settings: 'opsz' 144; font-size: clamp(2rem, 1.1rem + 3.2cqi, 3.1rem); line-height: .95; letter-spacing: -.035em; text-wrap: balance; }
+.ma-music-box-sequencer .mb-title em { font-style: italic; font-weight: 440; color: var(--ma-fg-muted); }
+
+.ma-music-box-sequencer .mb-score { grid-area: score; display: grid; grid-template-columns: repeat(16, 1fr); gap: 3px; margin-top: clamp(20px, 3cqi, 30px); padding: 10px; border: 1px solid var(--ma-border); border-radius: 14px; background: color-mix(in oklab, var(--ma-canvas) 40%, transparent); }
+.ma-music-box-sequencer .mb-score i { aspect-ratio: 1; border-radius: 3px; cursor: pointer; background: color-mix(in oklab, var(--ma-fg) 8%, transparent); transition: background-color .15s var(--mb-ease), transform .15s var(--mb-ease); }
+.ma-music-box-sequencer .mb-score i.is-beat { background: color-mix(in oklab, var(--ma-fg) 13%, transparent); }
+.ma-music-box-sequencer .mb-score i:hover { background: color-mix(in oklab, var(--ma-fg) 22%, transparent); }
+.ma-music-box-sequencer .mb-score i.is-head { box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ma-fg) 45%, transparent); }
+.ma-music-box-sequencer .mb-score i.is-on { background: var(--ma-signal); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--mb-ink) 25%, transparent); }
+.ma-music-box-sequencer.is-playing .mb-score i.is-on.is-head { transform: scale(1.25); }
+.ma-music-box-sequencer .mb-notes { grid-area: notes; display: flex; justify-content: space-between; align-items: center; margin-top: 10px; padding: 0 4px; }
+.ma-music-box-sequencer .mb-notes .ma-index { font-size: 10px; }
+.ma-music-box-sequencer .mb-clear { appearance: none; border: 0; background: none; padding: 4px 0; cursor: pointer; font: 500 10.5px/1 var(--ma-font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ma-fg-subtle); text-decoration: underline; text-underline-offset: 3px; }
+.ma-music-box-sequencer .mb-clear:hover { color: var(--ma-fg); }
+.ma-music-box-sequencer .mb-clear:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 2px; }
+
+.ma-music-box-sequencer .mb-actions { grid-area: act; align-self: end; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 22px; }
+.ma-music-box-sequencer .mb-actions button { appearance: none; border-radius: 999px; padding: 11px 14px; cursor: pointer; white-space: nowrap; font: 500 11.5px/1 var(--ma-font-mono); letter-spacing: .08em; text-transform: uppercase;
+  border: 1px solid var(--ma-border-strong); background: transparent; color: var(--ma-fg); transition: transform .14s var(--mb-ease), background-color .2s var(--mb-ease), color .2s var(--mb-ease); -webkit-tap-highlight-color: transparent; }
+.ma-music-box-sequencer .mb-actions button:hover { background: color-mix(in oklab, var(--ma-fg) 7%, transparent); }
+.ma-music-box-sequencer .mb-actions button:active { transform: scale(.965); }
+.ma-music-box-sequencer .mb-actions button:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 2px; }
+.ma-music-box-sequencer .mb-actions .mb-play { min-width: 92px; background: var(--ma-signal); color: var(--mb-ink); border-color: transparent; font-weight: 600; }
+.ma-music-box-sequencer .mb-actions .mb-play:hover { background: var(--ma-signal); filter: brightness(1.04); }
+.ma-music-box-sequencer.is-playing .mb-actions .mb-play { background: var(--mb-ink); color: var(--ma-signal); border-color: color-mix(in oklab, var(--ma-signal) 50%, transparent); }
+.ma-music-box-sequencer .mb-tempo { display: inline-flex; align-items: center; gap: 2px; border: 1px solid var(--ma-border-strong); border-radius: 999px; padding: 2px; }
+.ma-music-box-sequencer .mb-tempo span { padding: 0 6px; min-width: 7ch; text-align: center; }
+.ma-music-box-sequencer .mb-actions .mb-tempo button { border: 0; padding: 8px 11px; font-size: 14px; }
+.ma-music-box-sequencer .mb-sound { display: inline-flex; align-items: center; gap: 8px; }
+.ma-music-box-sequencer .mb-sound-dot { width: 7px; height: 7px; border-radius: 50%; border: 1px solid var(--ma-fg-subtle); }
+.ma-music-box-sequencer .mb-sound[aria-checked="true"] .mb-sound-dot { background: var(--ma-signal); border-color: color-mix(in oklab, var(--mb-ink) 40%, transparent); }
+
+.ma-music-box-sequencer .mb-stage { grid-area: stage; position: relative; align-self: center; width: 100%; aspect-ratio: 1 / .92; border-radius: 20px; border: 1px solid var(--ma-border-strong); background: var(--ma-elevated);
+  box-shadow: 0 18px 30px -18px oklch(0 0 0 / .45); cursor: grab; touch-action: none; outline: none; overflow: hidden; -webkit-tap-highlight-color: transparent; }
+.ma-music-box-sequencer .mb-stage:focus-visible { box-shadow: 0 0 0 2px var(--ma-surface), 0 0 0 4px var(--ma-border-focus); }
+.ma-music-box-sequencer.is-drag .mb-stage { cursor: grabbing; }
+.ma-music-box-sequencer .mb-canvas { display: block; width: 100%; height: 100%; }
+
+.ma-music-box-sequencer .mb-caption { grid-area: cap; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--ma-border); }
+.ma-music-box-sequencer .mb-cap { font: 500 12.5px/1.3 var(--ma-font-sans); color: var(--ma-fg-subtle); }
+.ma-music-box-sequencer .mb-cap b { font-weight: 600; color: var(--ma-fg); }
+.ma-music-box-sequencer .mb-cap i { font-family: var(--ma-font-serif); font-size: 13.5px; color: var(--ma-fg-muted); }
+.ma-music-box-sequencer .mb-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
+
+@container (max-width: 640px) {
+  .ma-music-box-sequencer .mb-card { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "stage" "score" "notes" "act" "cap"; grid-template-rows: none; }
+  .ma-music-box-sequencer .mb-stage { margin-top: 18px; aspect-ratio: 1 / .82; }
+  .ma-music-box-sequencer .mb-score { gap: 2px; padding: 8px; }
+  .ma-music-box-sequencer .mb-title { font-size: 2.05rem; }
+  .ma-music-box-sequencer .mb-long, .ma-music-box-sequencer .mb-keys, .ma-music-box-sequencer .mb-notes .ma-index { display: none; }
+  .ma-music-box-sequencer .mb-notes { justify-content: flex-end; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ma-music-box-sequencer .mb-score i, .ma-music-box-sequencer .mb-actions button { transition: none; }
+  .ma-music-box-sequencer.is-playing .mb-score i.is-on.is-head { transform: none; }
+}
+html[data-motion="reduced"] .ma-music-box-sequencer .mb-score i, html[data-motion="reduced"] .ma-music-box-sequencer .mb-actions button { transition: none; }

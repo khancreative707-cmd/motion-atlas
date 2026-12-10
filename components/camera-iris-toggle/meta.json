@@ -1,0 +1,17 @@
+{
+  "id": "camera-iris-toggle",
+  "title": "Camera Iris Toggle",
+  "section": "originals",
+  "order": 361,
+  "description": "A camera-privacy switch that is an actual lens diaphragm: nine curved blades wrap a polygonal aperture that turns as it closes, driven by an aperture ring on a spring with a hard stop at each end (blades bounce off each other, inelastically, when they shut). Drag the ring through real f-stops and the photo's exposure follows the open area; tap and the eye snaps shut into a pinwheel. Off finally looks off.",
+  "tags": ["original", "toggle", "switch", "privacy", "camera", "reveal", "canvas", "aperture", "aria"],
+  "heavy": false,
+  "stageHeight": 580,
+  "props": [
+    { "name": "data-blades", "default": "9", "desc": "Number of blades, 5–12. Fewer gives a sharper polygon (and a stronger 'vintage' look)." },
+    { "name": "data-open", "default": "true", "desc": "Start open (camera on) or closed." },
+    { "name": "STIFF / DAMP (script)", "default": "260 / 17", "desc": "Aperture-ring spring. Lower damping = more overshoot before the stop catches it." }
+  ],
+  "a11y": "The toggle is a real role=switch button (aria-checked) and the lens is a focusable role=slider over f-stops (aria-valuetext like \"f/4\" or \"closed\"): ←/→ or ↑/↓ step one stop, Home/End open or close fully, Enter/Space toggle; the state is announced in a polite live region. Touch: drag around the ring to stop down, tap to toggle. Reduced motion: the blades jump straight to the new aperture with no overshoot or bounce.",
+  "usage": "Use it for a webcam privacy toggle in a call UI, a 'hide sensitive content' switch, a spoiler or NSFW cover, or as the reveal on a photography portfolio. Put any image in `.ci-photo`, listen for `ci:change` (detail.open, detail.f) on the root, or call the switch programmatically by clicking `[data-ci-switch]`. Blades are drawn on one canvas only while the ring is moving; it sleeps offscreen and in hidden tabs."
+}

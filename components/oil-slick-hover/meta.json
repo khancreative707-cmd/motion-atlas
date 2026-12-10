@@ -1,0 +1,17 @@
+{
+  "id": "oil-slick-hover",
+  "title": "Oil-slick Hover",
+  "section": "originals",
+  "order": 291,
+  "description": "A product card whose image is a petrol film on a wet forecourt, and your pointer stirs it. Film thickness is carried by a 2D velocity field with semi-Lagrangian advection: the pointer drags the surface along in a soft footprint, the flow diffuses and decays, and the bands fold into swirls and stretch into filaments. The colour is computed thin-film interference of oil on water per R, G and B — thinnest film nearly invisible, thicker film cycling magenta, gold and teal and washing out to pastel — so every hover leaves a different picture.",
+  "tags": ["original", "card", "hover", "product", "thin-film-interference", "advection", "fluid", "canvas", "aria"],
+  "heavy": false,
+  "stageHeight": 600,
+  "props": [
+    { "name": "GX", "default": "88 (64 on phones)", "desc": "Film grid columns; upscaled smoothly, so this mostly sets cost." },
+    { "name": "HMAX", "default": "760 nm", "desc": "Thickest film; raise for more interference orders (more bands)." },
+    { "name": "decay", "default": "e^(−1.3 t)", "desc": "How quickly the stirring dies down; lower = longer swirls." }
+  ],
+  "a11y": "The card is a focusable article labelled by its title and described by its text; with it focused, arrow keys stir the film and a polite live region confirms. Reserve is a real aria-pressed button with its own announcement. On touch, dragging on the picture stirs it. Reduced motion has no flow: the pointer only thins the film gently where it rests.",
+  "usage": "Use it for a collectible, a print, a car-care product or a limited drop: anywhere a product card should reward hovering. Change the copy and the seed() puddle shape; wire Reserve to your cart. The simulation runs only while the film is moving (it settles within a few seconds), and pauses offscreen and in hidden tabs."
+}

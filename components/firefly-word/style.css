@@ -1,0 +1,38 @@
+.ma-firefly-word { --fw-ease: cubic-bezier(.23, 1, .32, 1); --fw-ink: #171714; container-type: inline-size; position: relative; min-height: 560px; height: 100%;
+  display: grid; place-items: center; padding: 60px clamp(12px, 4cqi, 48px) 40px; box-sizing: border-box; color: var(--ma-fg); font-family: var(--ma-font-sans); }
+.ma-firefly-word *, .ma-firefly-word *::before, .ma-firefly-word *::after { box-sizing: border-box; }
+.ma-firefly-word .fw-card { position: relative; width: min(100%, 860px); padding: clamp(16px, 3.4cqi, 32px); border-radius: 24px; border: 1px solid var(--ma-border);
+  background: var(--ma-surface); box-shadow: var(--ma-highlight), var(--ma-shadow-lg); }
+.ma-firefly-word .fw-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: clamp(14px, 2.6cqi, 22px); }
+.ma-firefly-word .fw-eyebrow { margin: 0 0 10px; font: 500 11px/1 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-firefly-word .fw-title { margin: 0; font-family: var(--ma-font-serif); font-weight: 560; font-variation-settings: 'opsz' 144; font-size: clamp(1.8rem, 1.1rem + 3.2cqi, 3rem); line-height: .98; letter-spacing: -.035em; }
+.ma-firefly-word .fw-title em { font-style: italic; font-weight: 440; color: var(--ma-fg-muted); }
+.ma-firefly-word .fw-call { appearance: none; flex: none; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px 0 14px; border-radius: 999px;
+  border: 1px solid var(--ma-border-strong); background: var(--ma-elevated); color: var(--ma-fg); font: 500 11px/1 var(--ma-font-mono); letter-spacing: .12em; text-transform: uppercase; cursor: pointer;
+  transition: background-color .3s var(--fw-ease), color .3s var(--fw-ease), border-color .3s var(--fw-ease), transform .14s var(--fw-ease); }
+.ma-firefly-word .fw-call:hover { transform: translateY(-1px); border-color: var(--ma-fg-muted); }
+.ma-firefly-word .fw-call:active { transform: scale(.965); }
+.ma-firefly-word .fw-call:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 2px; }
+.ma-firefly-word .fw-call[aria-pressed="true"] { background: var(--ma-signal); color: var(--fw-ink); border-color: transparent; }
+.ma-firefly-word .fw-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ma-signal); box-shadow: 0 0 0 1px color-mix(in oklab, var(--ma-fg) 28%, transparent), 0 0 0 4px color-mix(in oklab, var(--ma-signal) 22%, transparent); }
+.ma-firefly-word .fw-call[aria-pressed="true"] .fw-dot { background: var(--fw-ink); box-shadow: none; }
+/* the meadow is always night, in both themes */
+.ma-firefly-word .fw-meadow { position: relative; width: 100%; aspect-ratio: 16 / 7.4; border-radius: 16px; overflow: hidden; background: #0f0f0d;
+  border: 1px solid var(--ma-border); touch-action: pan-y; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+.ma-firefly-word .fw-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%; opacity: .34; filter: grayscale(.6) brightness(.55) contrast(1.1); }
+.ma-firefly-word .fw-meadow::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(15,15,13,.92) 0%, rgba(15,15,13,.35) 45%, rgba(15,15,13,.75) 100%); }
+.ma-firefly-word .fw-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 1; }
+.ma-firefly-word .fw-hint { position: absolute; z-index: 2; left: 14px; bottom: 11px; color: rgba(242,241,234,.55); pointer-events: none; transition: opacity .5s var(--fw-ease); }
+.ma-firefly-word.is-called .fw-hint { opacity: 0; }
+.ma-firefly-word .fw-caption { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--ma-border); flex-wrap: wrap; }
+.ma-firefly-word .fw-cap { font-size: 13px; color: var(--ma-fg-muted); } .ma-firefly-word .fw-cap b { color: var(--ma-fg); font-weight: 600; }
+.ma-firefly-word .fw-cap i { font-family: var(--ma-font-serif); }
+.ma-firefly-word .fw-meta { color: var(--ma-fg-subtle); font-variant-numeric: tabular-nums; }
+.ma-firefly-word .fw-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; white-space: nowrap; }
+@container (max-width: 560px) {
+  .ma-firefly-word .fw-long { display: none; }
+  .ma-firefly-word .fw-head { flex-direction: column; align-items: flex-start; }
+  .ma-firefly-word .fw-meadow { aspect-ratio: 4 / 3; }
+}
+@media (prefers-reduced-motion: reduce) { .ma-firefly-word .fw-call, .ma-firefly-word .fw-hint { transition: none; } }
+html[data-motion="reduced"] .ma-firefly-word .fw-call { transition: none; }

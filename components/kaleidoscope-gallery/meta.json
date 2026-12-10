@@ -1,0 +1,17 @@
+{
+  "id": "kaleidoscope-gallery",
+  "title": "Kaleidoscope Gallery",
+  "section": "originals",
+  "order": 364,
+  "description": "A photo gallery seen down a two-mirror kaleidoscope. One wedge of the photo is real; every other segment is its reflection, built the way mirrors build it (alternating flips, each bounce a little darker, faint seams where the glass meets). Drag to turn the tube: it is a flywheel with bearing friction, so a flick keeps the pattern blooming and slowly coasts still; the object cell drifts eccentrically as it turns, so the pattern never repeats. A side window shows the sliver of the photo you're actually looking at.",
+  "tags": ["original", "gallery", "carousel", "image", "photo", "canvas", "mirror", "inertia", "aria"],
+  "heavy": true,
+  "stageHeight": 600,
+  "props": [
+    { "name": "data-fold", "default": "6", "desc": "Mirror angle 180°/fold: 4 (45°), 6 (30°), 8 (22.5°). More folds = more, smaller segments." },
+    { "name": "data-loss", "default": "0.93", "desc": "Mirror reflectance per bounce; segments further from the real wedge darken by loss^bounces." },
+    { "name": "FRICTION (script)", "default": "1.6 /s", "desc": "How fast a flicked tube coasts to a stop." }
+  ],
+  "a11y": "Photos are a role=radiogroup of real buttons with alt-text labels (arrow keys move between them), and the eyepiece is a focusable role=slider for the tube angle: ←/→ turn it 15° (Shift 45°), and a polite live region names the photo and mirror setup. The canvas is aria-hidden; the current photo's alt text is the eyepiece's description. Reduced motion: no coasting or cross-fade spin, the tube turns in steps and photos swap instantly.",
+  "usage": "Use it for a portfolio or brand gallery cover, an album/playlist art picker, a 'surprise me' photo of the day, or a playful loading screen. Put your images in the `.kg-thumb` buttons (data-src + aria-label) and set data-fold; listen for `kg:change` (detail.index). Each photo is pre-scaled once to a square source canvas so the per-frame cost is 2×fold clipped drawImage calls, and it only redraws while the tube is turning."
+}

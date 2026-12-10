@@ -1,0 +1,16 @@
+{
+  "id": "envelope-open",
+  "title": "Envelope Open",
+  "section": "originals",
+  "order": 246,
+  "description": "An invitation that arrives as post. The envelope lies on the table seen from above; its flap is a hinged leaf under gravity on a flat surface (torque −G·cos φ), so it is bistable: it lies shut below 90° and falls open onto the table past it, bouncing as it lands. A sticker seal holds it with an adhesion spring that stretches as you lift the tip and lets go with a pop; then the letter slides out against the pocket's friction and is lifted in an arc and laid on top, where its RSVP is live.",
+  "tags": ["original", "invite", "envelope", "reveal", "paper", "3d", "friction", "aria"],
+  "heavy": false,
+  "stageHeight": 640,
+  "props": [
+    { "name": "G / SEAL", "default": "60 / 0.16 rad", "desc": "Gravity torque on the flap and how far the tip lifts before the seal lets go." },
+    { "name": "letter copy", "default": "dinner invite", "desc": "Anything inside `.eo-letter-in`; the RSVP button fires `eo:rsvp`." }
+  ],
+  "a11y": "The envelope is a focusable role=slider (0–100 % opened): Enter/Space/↑ does the next step (unseal and open, take the letter out, put it back), Escape/Home puts it back; the step button mirrors it, the RSVP button only becomes tabbable once the letter is out, and every step is announced politely. Reduced motion: each step lands in its final state with no swing, slide or arc.",
+  "usage": "Use it for anything that should feel delivered rather than displayed: event invites, a welcome letter after sign-up, a gift message, a 'you've been accepted' moment. Put the message in `.eo-letter-in`, the addressee on the pocket, and listen for `eo:open` / `eo:rsvp` on the root. It is DOM and CSS 3D only; the loop runs while the flap or letter is moving and sleeps otherwise."
+}

@@ -1,0 +1,16 @@
+{
+  "id": "stamp-perforation",
+  "title": "Stamp Perforation",
+  "section": "originals",
+  "order": 249,
+  "description": "An image picker on a sheet of photo stamps. Each stamp is a rigid plate held to the sheet by the paper bridges between its perforation holes; every frame its pose (lift plus two slopes) is the least-squares equilibrium of those bridge springs against your finger, a 3×3 solve, chased on an under-damped spring. Hover presses it down a hair so it tilts toward you; press and pull and the bridges nearest your pull stretch most and snap first, so the tear runs around the edge until the stamp comes free and is carried onto the postcard as the chosen cover.",
+  "tags": ["original", "gallery", "picker", "stamp", "perforation", "paper", "tear", "aria"],
+  "heavy": false,
+  "stageHeight": 580,
+  "props": [
+    { "name": "STAMPS", "default": "6 photos", "desc": "Image name (from /assets/img, loaded with new URL) and caption per stamp." },
+    { "name": "lim", "default": "2.6–4.8 px", "desc": "Per-bridge stretch before it snaps (randomised in makeBridges); raise it for tougher paper." }
+  ],
+  "a11y": "Each stamp is a focusable role=button named by its caption; Enter, Space or a tap tears it out and sets it as the cover, focus moves to the next stamp, 'New sheet' restores them, and the choice is announced politely. Reduced motion: no tilt or wobble; a pull past a short distance (or Enter) moves the stamp straight onto the card.",
+  "usage": "Use it to choose one image from a few with a sense of commitment: a cover photo, an avatar, a theme, a gift-card design, a postcard front. Edit STAMPS and listen for `sf:pick` (detail.index, detail.name) on the root. Perforations are a pure CSS mask (holes on a 12 px pitch), the physics only runs for stamps being hovered, pulled or settling, and the fly to the card is a FLIP onto the real DOM slot."
+}

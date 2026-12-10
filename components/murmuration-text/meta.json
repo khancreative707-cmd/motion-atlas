@@ -1,0 +1,17 @@
+{
+  "id": "murmuration-text",
+  "title": "Murmuration Headline",
+  "section": "originals",
+  "order": 400,
+  "description": "A headline written by a flock of starlings. Each bird is a boid (separation, alignment, cohesion on a spatial grid) swirling round a wandering roost; when the word is called the flock pours in from its own side, each bird steering to an arrival point on the glyphs, and your pointer is a hawk that tears a hole the birds close behind it.",
+  "tags": ["original", "text", "headline", "boids", "flocking", "canvas", "particles", "hero"],
+  "heavy": true,
+  "stageHeight": 560,
+  "props": [
+    { "name": "WORDS", "default": "launch · gather · home", "desc": "Headline words the flock can write; any short word fits (it is scaled to the stage)." },
+    { "name": "N", "default": "760 (360 on phones)", "desc": "Bird count; capped on narrow stages for slow phones." },
+    { "name": "HAWK", "default": "74px", "desc": "Flee radius around the pointer." }
+  ],
+  "a11y": "The canvas is decorative; the current word is a real heading and changes are announced politely. Word choices are buttons with aria-pressed, Scatter is a button, all keyboard reachable. Reduced motion draws the birds already perched on the word, with no flight.",
+  "usage": "Use it as a launch or campaign hero where the headline itself is the event: the flock gathers into 'launch' when the page is ready, or into the visitor's choice. Change WORDS, call write(word) from your code, and the loop sleeps once every bird has landed. Bird count drops on small screens, DPR is capped at 1.5 and the loop pauses offscreen."
+}

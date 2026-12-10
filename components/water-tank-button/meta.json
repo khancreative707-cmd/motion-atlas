@@ -1,0 +1,17 @@
+{
+  "id": "water-tank-button",
+  "title": "Water-tank Button",
+  "section": "originals",
+  "order": 286,
+  "description": "A button at the bottom of a shallow tank: you reach through the water to press it. The surface is a 2D height field solved with the damped discrete wave equation and reflecting walls, so rings bounce off the glass and interfere; the floor tiles, the button and its label are drawn through it by refraction (each patch displaced by the local slope), with specular light from the normals. Pressing drops a deep impulse and sinks the button, trailing a finger leaves a wake, and the arrow keys tip the tank so the whole body sloshes.",
+  "tags": ["original", "button", "cta", "water", "wave-equation", "refraction", "canvas", "aria"],
+  "heavy": false,
+  "stageHeight": 580,
+  "props": [
+    { "name": "cell", "default": "5 px (6 on phones)", "desc": "Height-field cell size; bigger = cheaper, softer ripples." },
+    { "name": "c² / damp", "default": "0.42 / 0.993", "desc": "Wave speed (must stay ≤ 0.5) and per-step damping." },
+    { "name": "depth", "default": "46", "desc": "Refraction strength: how far the floor appears to shift under a slope." }
+  ],
+  "a11y": "A real <button aria-pressed> sits exactly over the drawn one, so Tab, Enter and Space work and its label changes; the subscriber count and state are announced politely. While focused, ← → tip the tank. Reduced motion keeps the water flat: the button still toggles and redraws, with no ripples or slosh.",
+  "usage": "Use it for one playful, high-intent CTA: newsletter signup, 'join', 'make a wish', a game start. Hook your logic to the button's click and change the label drawn in paintFloor(). The simulation runs only while the surface is moving, then sleeps (and pauses offscreen and in hidden tabs)."
+}

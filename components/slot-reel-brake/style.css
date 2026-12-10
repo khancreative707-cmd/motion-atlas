@@ -1,0 +1,83 @@
+.ma-slot-reel-brake { --sr-ease: cubic-bezier(.23, 1, .32, 1); --sr-ink: #171714; container-type: inline-size; position: relative; min-height: 620px; height: 100%;
+  display: grid; place-items: center; padding: 58px clamp(14px, 4cqi, 48px) 40px; box-sizing: border-box; color: var(--ma-fg); font-family: var(--ma-font-sans); }
+.ma-slot-reel-brake *, .ma-slot-reel-brake *::before, .ma-slot-reel-brake *::after { box-sizing: border-box; }
+
+.ma-slot-reel-brake .sr-card { position: relative; width: min(100%, 900px); display: grid; column-gap: clamp(20px, 4.5cqi, 52px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas: "head machine" "result machine" "act machine" "cap cap";
+  grid-template-rows: auto 1fr auto auto;
+  padding: clamp(18px, 4cqi, 44px) clamp(16px, 4cqi, 44px) clamp(16px, 3cqi, 24px);
+  border-radius: 24px; border: 1px solid var(--ma-border); background: var(--ma-surface); box-shadow: var(--ma-highlight), var(--ma-shadow-lg); }
+
+.ma-slot-reel-brake .sr-head { grid-area: head; }
+.ma-slot-reel-brake .sr-eyebrow { margin: 0 0 12px; font: 500 11px/1 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-slot-reel-brake .sr-title { margin: 0; font-family: var(--ma-font-serif); font-weight: 560; font-variation-settings: 'opsz' 144; font-size: clamp(2rem, 1.1rem + 3.2cqi, 3.1rem); line-height: .95; letter-spacing: -.035em; text-wrap: balance; }
+.ma-slot-reel-brake .sr-title em { font-style: italic; font-weight: 440; color: var(--ma-fg-muted); }
+
+.ma-slot-reel-brake .sr-result { grid-area: result; align-self: center; margin-top: clamp(20px, 3cqi, 30px); padding: 18px 0; border-top: 1px solid var(--ma-border); border-bottom: 1px solid var(--ma-border); }
+.ma-slot-reel-brake .sr-kicker { margin: 0 0 10px; }
+.ma-slot-reel-brake .sr-pick { margin: 0; font-family: var(--ma-font-serif); font-weight: 560; font-variation-settings: 'opsz' 144; font-size: clamp(1.8rem, 1.2rem + 2.2cqi, 2.5rem); letter-spacing: -.035em; line-height: 1; min-height: 1em; }
+.ma-slot-reel-brake.is-picked .sr-pick { display: inline; background: var(--ma-signal); color: var(--sr-ink); padding: 0 .12em; border-radius: 4px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.ma-slot-reel-brake .sr-sub { margin: 12px 0 0; }
+.ma-slot-reel-brake .sr-result.is-in > * { animation: ma-slot-reel-brake-in .46s var(--sr-ease) both; }
+.ma-slot-reel-brake .sr-result.is-in > * + * { animation-delay: .05s; }
+@keyframes ma-slot-reel-brake-in { from { opacity: 0; filter: blur(9px); transform: translateY(12px); } to { opacity: 1; filter: none; transform: none; } }
+
+.ma-slot-reel-brake .sr-actions { grid-area: act; display: flex; gap: 8px; flex-wrap: wrap; margin-top: 22px; }
+.ma-slot-reel-brake .sr-actions button { appearance: none; border-radius: 999px; padding: 12px 15px; cursor: pointer; white-space: nowrap; font: 500 11.5px/1 var(--ma-font-mono); letter-spacing: .08em; text-transform: uppercase;
+  border: 1px solid var(--ma-border-strong); background: transparent; color: var(--ma-fg); transition: transform .14s var(--sr-ease), background-color .2s var(--sr-ease), opacity .2s var(--sr-ease); -webkit-tap-highlight-color: transparent; }
+.ma-slot-reel-brake .sr-actions button:hover:not(:disabled) { background: color-mix(in oklab, var(--ma-fg) 7%, transparent); }
+.ma-slot-reel-brake .sr-actions button:active:not(:disabled) { transform: scale(.965); }
+.ma-slot-reel-brake .sr-actions button:disabled { opacity: .4; cursor: default; }
+.ma-slot-reel-brake .sr-actions button:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 2px; }
+.ma-slot-reel-brake .sr-actions .sr-book { margin-left: auto; background: var(--ma-signal); color: var(--sr-ink); border-color: transparent; font-weight: 600; }
+.ma-slot-reel-brake .sr-actions .sr-book:hover:not(:disabled) { background: var(--ma-signal); filter: brightness(1.04); }
+.ma-slot-reel-brake.is-booked .sr-actions .sr-book { background: var(--sr-ink); color: var(--ma-signal); border-color: color-mix(in oklab, var(--ma-signal) 50%, transparent); }
+
+/* the machine */
+.ma-slot-reel-brake .sr-machine { grid-area: machine; display: flex; align-items: center; justify-content: center; gap: clamp(10px, 2cqi, 18px); }
+.ma-slot-reel-brake .sr-cab { position: relative; flex: 1; max-width: 330px; padding: 16px; border-radius: 24px; border: 1px solid var(--ma-border-strong); background: var(--ma-elevated); box-shadow: 0 18px 30px -18px oklch(0 0 0 / .5), inset 0 1px 0 oklch(1 0 0 / .05); }
+.ma-slot-reel-brake .sr-window { position: relative; height: clamp(240px, 34cqi, 300px); overflow: hidden; border-radius: 14px; border: 1px solid var(--ma-border); background: var(--ma-surface); }
+.ma-slot-reel-brake .sr-reel { position: absolute; inset: 0; }
+.ma-slot-reel-brake .sr-item { position: absolute; left: 0; right: 0; top: 50%; height: 66px; margin-top: -33px; display: grid; place-content: center; text-align: center; gap: 6px; will-change: transform; backface-visibility: hidden; }
+.ma-slot-reel-brake .sr-item b { font-family: var(--ma-font-serif); font-weight: 560; font-variation-settings: 'opsz' 144; font-size: clamp(1.15rem, .9rem + 1cqi, 1.45rem); letter-spacing: -.02em; line-height: 1; white-space: nowrap; }
+.ma-slot-reel-brake .sr-item small { font: 500 10px/1 var(--ma-font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-slot-reel-brake .sr-shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(var(--ma-surface), transparent 30%, transparent 70%, var(--ma-surface)); opacity: .85; }
+.ma-slot-reel-brake .sr-payline { position: absolute; left: 8px; right: 8px; top: 50%; height: 70px; margin-top: -35px; border-radius: 10px; border: 1px solid color-mix(in oklab, var(--ma-fg) 30%, transparent); pointer-events: none; }
+.ma-slot-reel-brake.is-picked .sr-payline { border-color: var(--ma-signal); box-shadow: 0 0 0 3px color-mix(in oklab, var(--ma-signal) 25%, transparent); transition: box-shadow .3s var(--sr-ease); }
+.ma-slot-reel-brake .sr-pawl { position: absolute; left: 4px; top: 50%; width: 16px; height: 12px; margin-top: -6px; background: var(--ma-fg); clip-path: polygon(0 0, 100% 50%, 0 100%); transform-origin: 0 50%; }
+.ma-slot-reel-brake .sr-shoe { position: absolute; right: -9px; top: 50%; width: 14px; height: 110px; margin-top: -55px; border-radius: 6px; background: var(--ma-fg-muted); box-shadow: 0 6px 12px -4px oklch(0 0 0 / .45); }
+.ma-slot-reel-brake .sr-shoe i { position: absolute; left: -2px; top: 10px; bottom: 10px; width: 4px; border-radius: 2px; background: var(--ma-signal); opacity: var(--heat, 0); box-shadow: 0 0 calc(var(--heat, 0) * 14px) var(--ma-signal); }
+
+.ma-slot-reel-brake .sr-lever { position: relative; flex: 0 0 auto; width: 44px; height: clamp(220px, 30cqi, 280px); cursor: grab; touch-action: none; outline: none; -webkit-tap-highlight-color: transparent; }
+.ma-slot-reel-brake .sr-lever:focus-visible { border-radius: 14px; box-shadow: 0 0 0 2px var(--ma-surface), 0 0 0 4px var(--ma-border-focus); }
+.ma-slot-reel-brake .sr-slot { position: absolute; left: 50%; top: 14%; bottom: 8%; width: 8px; margin-left: -4px; border-radius: 6px; background: var(--ma-canvas); box-shadow: inset 0 1px 3px oklch(0 0 0 / .5); border: 1px solid var(--ma-border); }
+.ma-slot-reel-brake .sr-arm { position: absolute; left: 0; right: 0; top: 0; height: 62%; display: block; will-change: transform; }
+.ma-slot-reel-brake .sr-arm::before { content: ""; position: absolute; left: 50%; top: 22px; bottom: 0; width: 6px; margin-left: -3px; border-radius: 3px; background: linear-gradient(90deg, var(--ma-fg-muted), var(--ma-fg)); }
+.ma-slot-reel-brake .sr-ball { position: absolute; left: 50%; top: 0; width: 40px; height: 40px; margin-left: -20px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, oklch(1 0 0 / .65), transparent 42%), var(--ma-signal); border: 1px solid var(--sr-ink); box-shadow: 0 8px 14px -6px oklch(0 0 0 / .55); }
+.ma-slot-reel-brake .sr-lever::after { content: ""; position: absolute; left: 50%; top: 20px; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; border: 1.5px solid var(--ma-signal); opacity: 0; animation: ma-slot-reel-brake-hint 2.4s var(--sr-ease) 1.2s 4 both; pointer-events: none; }
+.ma-slot-reel-brake.is-spinning .sr-lever::after, .ma-slot-reel-brake.is-picked .sr-lever::after, .ma-slot-reel-brake.is-drag .sr-lever::after { animation: none; opacity: 0; }
+@keyframes ma-slot-reel-brake-hint { 0% { transform: scale(.8); opacity: .9; } 70%, 100% { transform: scale(1.7); opacity: 0; } }
+.ma-slot-reel-brake.is-drag .sr-lever { cursor: grabbing; }
+
+.ma-slot-reel-brake .sr-caption { grid-area: cap; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--ma-border); }
+.ma-slot-reel-brake .sr-cap { font: 500 12.5px/1.3 var(--ma-font-sans); color: var(--ma-fg-subtle); }
+.ma-slot-reel-brake .sr-cap b { font-weight: 600; color: var(--ma-fg); }
+.ma-slot-reel-brake .sr-cap i { font-family: var(--ma-font-serif); font-size: 13.5px; color: var(--ma-fg-muted); }
+.ma-slot-reel-brake .sr-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
+
+@container (max-width: 640px) {
+  .ma-slot-reel-brake .sr-card { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "machine" "result" "act" "cap"; grid-template-rows: none; }
+  .ma-slot-reel-brake .sr-machine { margin-top: 20px; }
+  .ma-slot-reel-brake .sr-window { height: 230px; }
+  .ma-slot-reel-brake .sr-lever { height: 230px; }
+  .ma-slot-reel-brake .sr-title { font-size: 2.05rem; }
+  .ma-slot-reel-brake .sr-actions .sr-book { flex: 1 0 100%; margin-left: 0; }
+  .ma-slot-reel-brake .sr-long, .ma-slot-reel-brake .sr-keys { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ma-slot-reel-brake .sr-lever::after, .ma-slot-reel-brake .sr-result.is-in > * { animation: none; }
+  .ma-slot-reel-brake .sr-actions button { transition: none; }
+}
+html[data-motion="reduced"] .ma-slot-reel-brake .sr-lever::after, html[data-motion="reduced"] .ma-slot-reel-brake .sr-result.is-in > * { animation: none; }

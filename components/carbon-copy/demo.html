@@ -1,0 +1,50 @@
+<div class="ma-carbon-copy ma-scene">
+  <div class="ma-scene-meta tl"><span class="ma-label">Fig. 241<span class="cc-long"> — Carbon copy</span></span></div>
+  <div class="ma-scene-meta tr"><span class="ma-index" data-cc-readout>original · unsigned</span></div>
+
+  <div class="cc-card">
+    <div class="cc-head">
+      <p class="cc-eyebrow">Delivery · note 0241</p>
+      <h3 class="cc-title">Sign once, <em>keep a copy.</em></h3>
+    </div>
+
+    <div class="cc-stack" data-cc-stack>
+      <!-- the copy underneath: same printed form, writing arrives only as carbon -->
+      <div class="cc-sheet cc-copy" aria-hidden="true">
+        <div class="cc-form">
+          <div class="cc-top-row"><span class="cc-no">No. 0241</span><span class="cc-tag cc-tag-copy">Customer copy</span></div>
+          <div class="cc-field cc-f-to"><span class="cc-lbl">Deliver to</span><span class="cc-in"></span></div>
+          <div class="cc-field cc-f-date"><span class="cc-lbl">Date</span><span class="cc-in"></span></div>
+          <div class="cc-field cc-f-items"><span class="cc-lbl">Items</span><span class="cc-in"></span><span class="cc-in"></span></div>
+          <div class="cc-field cc-f-sign"><span class="cc-lbl">Received, signed</span><span class="cc-sigbox"><span class="cc-sigx">×</span></span></div>
+        </div>
+        <canvas class="cc-carbon"></canvas>
+        <span class="cc-cast"></span>
+      </div>
+
+      <!-- the original on top (with the carbon sheet bound under it) -->
+      <div class="cc-sheet cc-top" data-cc-top>
+        <div class="cc-form">
+          <div class="cc-top-row"><span class="cc-no">No. 0241</span><span class="cc-tag">Original</span></div>
+          <label class="cc-field cc-f-to"><span class="cc-lbl">Deliver to</span><input class="cc-in" data-cc-in maxlength="26" value="" placeholder="your name" autocomplete="off" spellcheck="false"></label>
+          <label class="cc-field cc-f-date"><span class="cc-lbl">Date</span><input class="cc-in" data-cc-in maxlength="10" value="10.12.26" autocomplete="off" spellcheck="false"></label>
+          <div class="cc-field cc-f-items"><span class="cc-lbl">Items</span><input class="cc-in" data-cc-in maxlength="26" value="1 × oak side table" aria-label="Item 1" autocomplete="off" spellcheck="false"><input class="cc-in" data-cc-in maxlength="26" value="2 × linen cushion" aria-label="Item 2" autocomplete="off" spellcheck="false"></div>
+          <div class="cc-field cc-f-sign"><span class="cc-lbl">Received, signed</span><span class="cc-sigbox"><span class="cc-sigx">×</span><canvas class="cc-sig" tabindex="0" role="img" aria-label="Signature pad. Draw to sign, or press Enter to sign with the name above." data-cc-sig></canvas></span></div>
+        </div>
+      </div>
+
+      <div class="cc-flap" aria-hidden="true"><canvas class="cc-flapc"></canvas><span class="cc-shade"></span></div>
+      <div class="cc-ear" role="slider" tabindex="0" aria-label="Peel the original back to see your carbon copy" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="Lying flat"></div>
+    </div>
+
+    <div class="cc-caption">
+      <span class="cc-cap"><b>Carbon</b> · <i>pressing harder, finally useful</i></span>
+      <span class="cc-actions">
+        <span class="ma-label cc-keys">sign · drag the corner</span>
+        <button type="button" class="cc-btn" data-cc-clear>Clear</button>
+        <button type="button" class="cc-btn cc-btn-main" data-cc-peel>Peel copy</button>
+      </span>
+    </div>
+    <p class="cc-sr" aria-live="polite" data-cc-live></p>
+  </div>
+</div>

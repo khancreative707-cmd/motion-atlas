@@ -1,0 +1,62 @@
+/* Morse Lamp Copy — a copy button answered by a louvred signal lamp. */
+.ma-morse-lamp-copy { --mc-e: cubic-bezier(.23, 1, .32, 1); --mc-t: 0; position: relative; min-height: 580px; height: 100%; box-sizing: border-box;
+  display: flex; flex-direction: column; gap: 14px; padding: 56px clamp(16px, 3vw, 30px) 18px; color: var(--ma-fg); font-family: var(--ma-font-sans); }
+.ma-morse-lamp-copy .mc-wrap { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(20px, 4vw, 52px); align-items: center; }
+.ma-morse-lamp-copy .mc-eyebrow { margin: 0 0 14px; font: 500 11px/1 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-morse-lamp-copy .mc-title { margin: 0; font: 560 clamp(2.3rem, 1.2rem + 3vw, 4.1rem)/.96 var(--ma-font-serif); font-variation-settings: 'opsz' 144; letter-spacing: -.035em; }
+.ma-morse-lamp-copy .mc-title em { font-weight: 430; color: var(--ma-fg-muted); }
+.ma-morse-lamp-copy .mc-field { display: flex; align-items: center; gap: 8px; margin-top: 24px; max-width: 420px; padding: 6px 6px 6px 16px; border-radius: 999px; background: var(--ma-surface); border: 1px solid var(--ma-border-strong); }
+.ma-morse-lamp-copy .mc-val { flex: 1; min-width: 0; font: 500 13px/1 var(--ma-font-mono); letter-spacing: .02em; color: var(--ma-fg-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ma-morse-lamp-copy .mc-btn { appearance: none; display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 16px; border: 0; border-radius: 999px; cursor: pointer; flex: none;
+  background: var(--ma-signal); color: #171714; font: 600 13.5px/1 var(--ma-font-sans); box-shadow: inset 0 1px 0 rgb(255 255 255 / .5); transition: transform .14s var(--mc-e); }
+.ma-morse-lamp-copy .mc-btn:hover { transform: translateY(-2px); }
+.ma-morse-lamp-copy .mc-btn:active { transform: scale(.965); }
+.ma-morse-lamp-copy .mc-rx { margin-top: 22px; max-width: 420px; padding: 14px 16px; border-radius: 16px; border: 1px solid var(--ma-border); background: var(--ma-surface); }
+.ma-morse-lamp-copy .mc-rx-h { display: flex; justify-content: space-between; font: 500 9.5px/1 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-morse-lamp-copy .mc-tape { position: relative; height: 14px; margin: 12px 0 10px; overflow: hidden; display: flex; align-items: center; gap: 0;
+  background: repeating-linear-gradient(90deg, var(--ma-border) 0 1px, transparent 1px 14px); border-radius: 3px; }
+.ma-morse-lamp-copy .mc-tape b { flex: none; height: 6px; border-radius: 3px; background: var(--ma-fg); margin-right: 5px; animation: ma-morse-lamp-copy-in .25s var(--mc-e) both; }
+.ma-morse-lamp-copy .mc-tape b.dit { width: 6px; } .ma-morse-lamp-copy .mc-tape b.dah { width: 20px; }
+.ma-morse-lamp-copy .mc-tape s { flex: none; width: 1px; height: 12px; margin: 0 8px 0 3px; background: var(--ma-fg-subtle); opacity: .5; }
+@keyframes ma-morse-lamp-copy-in { from { opacity: 0; transform: scaleX(.3); } to { opacity: 1; transform: none; } }
+.ma-morse-lamp-copy .mc-text { margin: 0; min-height: 1.2em; font: 560 22px/1.1 var(--ma-font-serif); letter-spacing: .06em; }
+.ma-morse-lamp-copy .mc-text .mc-ph { font: italic 450 15px/1.2 var(--ma-font-serif); letter-spacing: 0; color: var(--ma-fg-subtle); }
+.ma-morse-lamp-copy .mc-text .ok { display: inline-block; margin-left: 10px; padding: 3px 7px; border-radius: 6px; vertical-align: 3px; font: 600 9.5px/1 var(--ma-font-mono); letter-spacing: .12em; background: var(--ma-signal); color: #171714; }
+.ma-morse-lamp-copy :focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 3px; }
+
+/* the lamp */
+.ma-morse-lamp-copy .mc-stage { position: relative; display: flex; flex-direction: column; align-items: center; gap: 22px; min-width: 0; }
+.ma-morse-lamp-copy .mc-beam { position: absolute; left: 50%; top: calc(50% - 30px); width: 200%; height: 340px; transform: translate(-50%, -50%); pointer-events: none; opacity: calc(var(--mc-t) * .9);
+  background: radial-gradient(closest-side, rgb(255 244 214 / .28), rgb(255 236 190 / .08) 45%, transparent 75%); }
+.ma-morse-lamp-copy .mc-lamp { appearance: none; position: relative; width: 210px; height: 210px; padding: 0; border: 0; border-radius: 50%; cursor: pointer; touch-action: none; -webkit-tap-highlight-color: transparent;
+  background: radial-gradient(circle at 35% 30%, #3c3b36, #1a1a18 60%, #0f0f0e); box-shadow: inset 0 2px 0 rgb(255 255 255 / .08), inset 0 -10px 24px rgb(0 0 0 / .5), 0 0 0 1px rgb(0 0 0 / .4), 0 34px 60px -26px rgb(0 0 0 / .7);
+  transition: transform .14s var(--mc-e); }
+.ma-morse-lamp-copy .mc-lamp:active { transform: scale(.985); }
+.ma-morse-lamp-copy .mc-hood { position: absolute; left: 50%; top: -12px; width: 150px; height: 34px; margin-left: -75px; border-radius: 75px 75px 8px 8px / 30px 30px 8px 8px; background: linear-gradient(#2c2b27, #161614); box-shadow: 0 1px 0 rgb(255 255 255 / .06) inset; }
+.ma-morse-lamp-copy .mc-grip { position: absolute; right: -26px; top: 50%; width: 30px; height: 70px; margin-top: -35px; border-radius: 10px; background: repeating-linear-gradient(#22221f 0 4px, #191917 4px 7px); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .06); }
+.ma-morse-lamp-copy .mc-lens { position: absolute; inset: 26px; border-radius: 50%; overflow: hidden; background: #0b0b0a; box-shadow: inset 0 0 0 3px #2a2a26, inset 0 0 0 4px rgb(255 255 255 / .06); }
+.ma-morse-lamp-copy .mc-glow { position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, #fffdf2, #ffe9b8 35%, #f2b45c 70%, #7a4a1a); opacity: calc(.12 + .88 * var(--mc-t)); }
+.ma-morse-lamp-copy .mc-slats { position: absolute; inset: 0; display: flex; flex-direction: column; }
+.ma-morse-lamp-copy .mc-slats i { flex: 1; transform: scaleY(var(--s, 1)); transform-origin: 50% 50%; will-change: transform;
+  background: linear-gradient(#3a3934, #1b1b19 55%, #0e0e0d); box-shadow: 0 1px 0 rgb(255 255 255 / .07) inset; }
+.ma-morse-lamp-copy .mc-glass { position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(60% 50% at 30% 25%, rgb(255 255 255 / .22), transparent 60%); }
+.ma-morse-lamp-copy .mc-lamp.keying { box-shadow: inset 0 2px 0 rgb(255 255 255 / .08), 0 0 0 2px #d0ff41, 0 34px 60px -26px rgb(0 0 0 / .7); }
+.ma-morse-lamp-copy .mc-key { margin: 0; font: 500 10px/1 var(--ma-font-mono); letter-spacing: .1em; color: var(--ma-fg-subtle); text-transform: uppercase; }
+.ma-morse-lamp-copy .mc-key span { color: var(--ma-fg-muted); letter-spacing: .02em; }
+
+.ma-morse-lamp-copy .mc-cap { margin: 0; font: 500 12.5px/1.3 var(--ma-font-sans); color: var(--ma-fg-subtle); }
+.ma-morse-lamp-copy .mc-cap b { color: var(--ma-fg); font-weight: 600; }
+.ma-morse-lamp-copy .mc-cap i { font: italic 450 13.5px/1.3 var(--ma-font-serif); color: var(--ma-fg-muted); }
+.ma-morse-lamp-copy .mc-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; }
+
+@media (max-width: 760px) {
+  .ma-morse-lamp-copy { padding-top: 52px; }
+  .ma-morse-lamp-copy .mc-wrap { grid-template-columns: 1fr; gap: 26px; }
+  .ma-morse-lamp-copy .mc-stage { order: -1; padding-top: 14px; }
+  .ma-morse-lamp-copy .mc-lamp { width: 168px; height: 168px; }
+  .ma-morse-lamp-copy .mc-lens { inset: 20px; }
+  .ma-morse-lamp-copy .mc-key, .ma-morse-lamp-copy .ma-scene-meta.tr { display: none; }
+  .ma-morse-lamp-copy .mc-title { font-size: 2.4rem; }
+}
+@media (prefers-reduced-motion: reduce) { .ma-morse-lamp-copy .mc-tape b { animation: none; } }
+html[data-motion="reduced"] .ma-morse-lamp-copy .mc-tape b { animation: none; }

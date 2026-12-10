@@ -1,0 +1,50 @@
+.ma-speedometer-scroll { --ss-ease: cubic-bezier(.23, 1, .32, 1); --ss-ink: #171714; container-type: inline-size; position: relative; min-height: 600px; height: 100%;
+  display: grid; place-items: center; padding: 60px clamp(12px, 4cqi, 48px) 40px; box-sizing: border-box; color: var(--ma-fg); font-family: var(--ma-font-sans); }
+.ma-speedometer-scroll *, .ma-speedometer-scroll *::before, .ma-speedometer-scroll *::after { box-sizing: border-box; }
+.ma-speedometer-scroll .ss-card { position: relative; width: min(100%, 940px); display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(16px, 3.6cqi, 40px); align-items: center;
+  padding: clamp(14px, 3cqi, 30px); border-radius: 24px; border: 1px solid var(--ma-border); background: var(--ma-surface); box-shadow: var(--ma-highlight), var(--ma-shadow-lg); }
+
+.ma-speedometer-scroll .ss-view { height: 440px; overflow-y: auto; overscroll-behavior: contain; border-radius: 16px; border: 1px solid var(--ma-border); background: var(--ma-elevated); outline: none; scrollbar-width: thin;
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 28px, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(180deg, transparent, #000 28px, #000 calc(100% - 40px), transparent); }
+.ma-speedometer-scroll .ss-view:focus-visible { box-shadow: 0 0 0 2px var(--ma-border-focus); }
+.ma-speedometer-scroll .ss-article { padding: 34px clamp(18px, 3cqi, 30px) 60px; }
+.ma-speedometer-scroll .ss-article p { margin: 0 0 1.05em; font: 400 15.5px/1.62 var(--ma-font-sans); color: var(--ma-fg-muted); text-wrap: pretty; }
+.ma-speedometer-scroll .ss-article .ss-k { font: 500 10.5px/1 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ma-fg-subtle); margin-bottom: 12px; }
+.ma-speedometer-scroll .ss-h { margin: 0 0 18px; font-family: var(--ma-font-serif); font-weight: 560; font-variation-settings: 'opsz' 144; font-size: clamp(1.9rem, 1.2rem + 2.6cqi, 2.7rem); line-height: .98; letter-spacing: -.035em; color: var(--ma-fg); }
+.ma-speedometer-scroll .ss-h em { font-style: italic; font-weight: 440; }
+.ma-speedometer-scroll .ss-fig { aspect-ratio: 16 / 9; border-radius: 12px; margin: 22px 0 8px; background-size: cover; background-position: center; background-color: #22221f; }
+.ma-speedometer-scroll .ss-article .ss-figcap { font: italic 500 13px/1.3 var(--ma-font-serif); color: var(--ma-fg-subtle); margin-bottom: 1.6em; }
+.ma-speedometer-scroll .ss-article .ss-end { font: italic 500 15px/1 var(--ma-font-serif); color: var(--ma-fg-subtle); }
+
+.ma-speedometer-scroll .ss-dial { width: 100%; max-width: 330px; margin: 0 auto; filter: drop-shadow(0 22px 26px oklch(0 0 0 / .4)); }
+.ma-speedometer-scroll .ss-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.ma-speedometer-scroll .ss-tick { stroke: #f2f1ea; stroke-width: .6; }
+.ma-speedometer-scroll .ss-tick.is-major { stroke-width: 1.6; }
+.ma-speedometer-scroll .ss-num { font-family: var(--ma-font-mono); font-size: 8.5px; font-weight: 600; fill: #f2f1ea; }
+.ma-speedometer-scroll .ss-unit { font-family: var(--ma-font-mono); font-size: 5.4px; letter-spacing: .26em; fill: #8a877b; }
+.ma-speedometer-scroll .ss-brand { font-family: var(--ma-font-serif); font-style: italic; font-weight: 560; font-size: 11px; fill: #b3b0a4; }
+.ma-speedometer-scroll .ss-band { fill: none; stroke: var(--ma-signal); stroke-width: 4.5; }
+.ma-speedometer-scroll .ss-red { fill: none; stroke-width: 4.5; }
+.ma-speedometer-scroll .ss-needle path { fill: var(--ma-signal); stroke: var(--ss-ink); stroke-width: .6; }
+.ma-speedometer-scroll .ss-hub { fill: #2b2a26; stroke: #77746a; stroke-width: 1.2; } .ma-speedometer-scroll .ss-hub-in { fill: #0c0c0b; }
+.ma-speedometer-scroll .ss-big { margin: 4px 0 0; text-align: center; font-family: var(--ma-font-serif); font-weight: 560; font-variation-settings: 'opsz' 144; font-size: clamp(2.6rem, 1.6rem + 3.4cqi, 3.8rem); line-height: .9; letter-spacing: -.045em; }
+.ma-speedometer-scroll .ss-big span { font-variant-numeric: tabular-nums lining-nums; }
+.ma-speedometer-scroll .ss-big small { font: 500 .2em/1 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ma-fg-subtle); margin-left: .35em; vertical-align: .3em; }
+.ma-speedometer-scroll .ss-big em { display: block; margin-top: 8px; font-style: italic; font-weight: 440; font-size: .38em; letter-spacing: -.01em; color: var(--ma-fg-muted); }
+.ma-speedometer-scroll.is-red .ss-big em { font-style: normal; display: inline-block; font-family: var(--ma-font-mono); font-size: .22em; letter-spacing: .1em; text-transform: uppercase; background: var(--ma-signal); color: var(--ss-ink); padding: .3em .55em; border-radius: 4px; margin-top: 12px; }
+.ma-speedometer-scroll .ss-trip { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin-top: 16px; font: 500 10.5px/1 var(--ma-font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-speedometer-scroll .ss-trip b { color: var(--ma-fg); font-weight: 600; font-variant-numeric: tabular-nums; }
+.ma-speedometer-scroll .ss-caption { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--ma-border); text-align: center; }
+.ma-speedometer-scroll .ss-cap { font: 500 12.5px/1.3 var(--ma-font-sans); color: var(--ma-fg-subtle); }
+.ma-speedometer-scroll .ss-cap b { font-weight: 600; color: var(--ma-fg); }
+.ma-speedometer-scroll .ss-cap i { font-family: var(--ma-font-serif); font-size: 13.5px; color: var(--ma-fg-muted); }
+.ma-speedometer-scroll .ss-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
+@container (max-width: 640px) {
+  .ma-speedometer-scroll .ss-card { grid-template-columns: 1fr; }
+  .ma-speedometer-scroll .ss-side { order: -1; display: grid; grid-template-columns: 150px 1fr; align-items: center; gap: 4px 14px; }
+  .ma-speedometer-scroll .ss-dial { grid-row: span 2; }
+  .ma-speedometer-scroll .ss-big { text-align: left; font-size: 2.4rem; }
+  .ma-speedometer-scroll .ss-trip { justify-content: flex-start; gap: 10px; margin-top: 0; font-size: 9.5px; }
+  .ma-speedometer-scroll .ss-caption, .ma-speedometer-scroll .ss-long { display: none; }
+  .ma-speedometer-scroll .ss-view { height: 360px; }
+}

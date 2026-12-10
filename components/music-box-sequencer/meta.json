@@ -1,0 +1,17 @@
+{
+  "id": "music-box-sequencer",
+  "title": "Music Box Sequencer",
+  "section": "originals",
+  "order": 323,
+  "description": "A 16-step × 8-note sequencer that is a music-box movement: steps are pin rows around a cylinder, notes are tines of a steel comb resting on its crest. Each pin lifts its tine as it comes over the top and releases it to ring as a damped oscillator (low tines slower), the drum is a flywheel wound toward tempo by a spring motor and coasts down on pause, and you can crank it by hand, backwards too. Tap the drum or the flat score to place pins; sound is opt-in. Composing an alert chime with your thumb on a cylinder instead of a piano roll.",
+  "tags": ["original", "sequencer", "music-box", "audio", "mechanism", "canvas", "physics", "sound", "aria"],
+  "heavy": false,
+  "stageHeight": 620,
+  "props": [
+    { "name": "STEPS / NOTES / FREQ", "default": "16 / 8 / C-major pentatonic C5–E6", "desc": "Rows around the drum, tines on the comb and each tine's pitch." },
+    { "name": "START", "default": "11 pins", "desc": "The opening pattern as [step, note] pairs." },
+    { "name": "bpm", "default": "96 (60–168, ±12)", "desc": "Tempo in 16th notes: the governor drives the drum to 4 steps per beat." }
+  ],
+  "a11y": "The drum is a focusable application region with a visible cursor: Left/Right move steps (the row turns to the front), Up/Down move notes, Space/Enter set or pull a pin, P plays/pauses; changes are announced politely. Play is a toggle button (aria-pressed), tempo buttons announce the bpm, and the Web Audio context only exists after the Sound switch is turned on. Reduced motion advances the drum one whole step per tick with no ringing or coasting.",
+  "usage": "Use it for anything that wants a tiny custom tune: notification chimes, timer alarms, doorbells, game jingles, onboarding fun. Listen for `mb:change` (detail.pins, a 16×8 boolean grid) to save a pattern and `mb:note` (step, note, freq) to trigger your own sounds. One 2D canvas at DPR ≤ 1.5 redrawn only while something moves; it pauses offscreen and in hidden tabs and re-reads theme colours when the theme changes."
+}

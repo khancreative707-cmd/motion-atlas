@@ -1,0 +1,16 @@
+{
+  "id": "popup-card",
+  "title": "Pop-up Card",
+  "section": "originals",
+  "order": 244,
+  "description": "An invitation whose paper engineering actually works: each building is a parallel box fold, a parallelogram linkage between the floor and the back leaf, so its front stays parallel to the back and its roof parallel to the floor, and the whole street stands up, leans and flattens exactly as the opening angle says. That angle is the card's own dynamics: a hinged leaf with inertia that lags your hand, then springs open or shut (the folds push it open a little near closed) and bounces as it lands.",
+  "tags": ["original", "invite", "pop-up", "paper", "3d", "linkage", "reveal", "aria"],
+  "heavy": false,
+  "stageHeight": 580,
+  "props": [
+    { "name": "BUILDINGS", "default": "5 box folds", "desc": "x / width (fractions of the card width), a = depth forward and b = height (fractions of the leaf), plus colours; keep a + b ≤ 1 so it closes flat." },
+    { "name": "OPEN", "default": "88°", "desc": "Resting opening angle." }
+  ],
+  "a11y": "The card is a focusable role=slider (0–100 % open): ↑/↓ open or close an eighth, Home/End, Enter/Space toggles; the Open/Close button does the same and the opened invitation is read out in a polite live region. Reduced motion: the card jumps to the chosen angle with no bounce.",
+  "usage": "Use it where an invitation or announcement deserves a reveal: event invites, launch announcements, a 'thank you' after checkout, onboarding's first screen. Print your message on the floor and back leaf (`.pc-floor-in`, `.pc-wall-in`, `.pc-cover-in`), edit BUILDINGS for your own pop-up, and listen for `pc:open` on the root. Faces are plain CSS 3D planes, so it costs a handful of transforms per frame and the loop sleeps once the card settles."
+}

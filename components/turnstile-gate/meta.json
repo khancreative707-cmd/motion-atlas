@@ -1,0 +1,16 @@
+{
+  "id": "turnstile-gate",
+  "title": "Turnstile Gate",
+  "section": "originals",
+  "order": 331,
+  "description": "Onboarding steps behind a tripod turnstile seen from above. The three arms ride an indexing cam (detent torque τ = −K·sin 3φ: a rest every 120°, a hill every 60°), a ratchet pawl stops the rotor going back past the rest it left, and a solenoid holds it 6° in until the current step's task is done. Push while locked and it thunks into the stop and springs back; unlocked, you have to shove it over the hill, then the cam pulls it into the next rest and carries exactly one person (you) through. Gating steps with a mechanism everyone already understands.",
+  "tags": ["original", "onboarding", "stepper", "gate", "turnstile", "ratchet", "mechanism", "physics", "svg", "aria"],
+  "heavy": false,
+  "stageHeight": 640,
+  "props": [
+    { "name": "TASKS", "default": "3 setup tasks", "desc": "Each locked step's label and the value its task shows; the last step is the open gate." },
+    { "name": "K / C", "default": "900 / 7", "desc": "Indexing-cam strength and pivot damping: how hard a push must be to clear the 60° hill and how briskly it settles." }
+  ],
+  "a11y": "The turnstile is a focusable role=button whose label says whether it is locked and what unlocks it; Enter/Space/Up shoves it. The Done button unlocks the current step, the steps list marks aria-current=step, and locks, unlocks and passes are announced politely. Reduced motion passes straight to the next step (or announces the lock) with no swing or bounce.",
+  "usage": "Use it when steps must be completed in order and each one should feel like a threshold: workspace setup, KYC, safety briefings, course modules. Edit TASKS, call the Done button's logic from your own validation, and listen for `tg:unlock` and `tg:pass` (detail.step). Plain SVG; the loop runs only while the rotor moves and pauses offscreen or in a hidden tab."
+}

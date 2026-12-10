@@ -1,0 +1,17 @@
+{
+  "id": "cam-progress",
+  "title": "Cam Progress",
+  "section": "originals",
+  "order": 329,
+  "description": "An order tracker driven by a camshaft: five cams on one shaft, each a dwell–rise–dwell profile with a cycloidal rise (zero velocity and acceleration at both ends) phased 60° after the last, so turning the shaft lifts each step's follower and raises its flag in turn. Followers are masses on return springs with a one-sided contact, so if you fling the shaft or run every step at once, the cam out-decelerates the spring and the followers float off the nose and land with a bounce. Progress you can over-rev.",
+  "tags": ["original", "progress", "stepper", "order-tracking", "camshaft", "mechanism", "physics", "svg", "aria"],
+  "heavy": false,
+  "stageHeight": 640,
+  "props": [
+    { "name": "STEPS", "default": "placed → delivered", "desc": "One cam and follower per step; target(n) = 10 + 60·n degrees of shaft shows n steps done." },
+    { "name": "LIFT / RISE", "default": "24 / 40°", "desc": "Follower lift and the shaft angle each rise takes: a shorter rise is a steeper cam that floats sooner." },
+    { "name": "KS / PRE", "default": "260 / 5", "desc": "Return-spring rate and preload: weaker springs float at lower shaft speeds." }
+  ],
+  "a11y": "The machine is a focusable role=progressbar (\"Step 3 of 5: Shipped\") that also takes arrows and Home/End; back/advance/run-all are buttons, the ordered list mirrors the state in text and each step change is announced politely. Reduced motion jumps the shaft to the target with followers seated, no float.",
+  "usage": "Use it for multi-stage status that moves forward over time: order and delivery tracking, onboarding checklists, build or deploy pipelines. Set STEPS and their timestamps in the list, drive it with the buttons or by setting the shaft target, and listen for `cp:change` (detail.step). Plain SVG transforms; the loop runs only while the shaft or a follower moves and pauses offscreen or in a hidden tab."
+}

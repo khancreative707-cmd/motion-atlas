@@ -1,0 +1,31 @@
+.ma-breath-fog { --bf-ease: cubic-bezier(.23, 1, .32, 1); --bf-ink: #171714; container-type: inline-size; position: relative; min-height: 560px; height: 100%;
+  display: grid; place-items: center; padding: 60px clamp(12px, 4cqi, 48px) 40px; box-sizing: border-box; color: var(--ma-fg); font-family: var(--ma-font-sans); }
+.ma-breath-fog *, .ma-breath-fog *::before, .ma-breath-fog *::after { box-sizing: border-box; }
+.ma-breath-fog .bf-card { position: relative; width: min(100%, 900px); display: grid; grid-template-columns: 1fr minmax(0, 1.1fr); grid-template-areas: "copy pane" "cap cap";
+  gap: 10px clamp(18px, 4cqi, 44px); align-items: center; padding: clamp(18px, 4cqi, 40px) clamp(14px, 4cqi, 40px) clamp(14px, 2.6cqi, 22px);
+  border-radius: 24px; border: 1px solid var(--ma-border); background: var(--ma-surface); box-shadow: var(--ma-highlight), var(--ma-shadow-lg); }
+.ma-breath-fog .bf-copy { grid-area: copy; }
+.ma-breath-fog .bf-eyebrow { margin: 0 0 14px; font: 500 11px/1.4 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-breath-fog .bf-title { margin: 0; font-family: var(--ma-font-serif); font-weight: 560; font-variation-settings: 'opsz' 144; font-size: clamp(2.5rem, 1.2rem + 5cqi, 4.6rem); line-height: .92; letter-spacing: -.045em; }
+.ma-breath-fog .bf-title em { font-style: italic; font-weight: 460; }
+.ma-breath-fog .bf-sub { margin: 18px 0 0; max-width: 36ch; font-size: 14.5px; line-height: 1.55; color: var(--ma-fg-muted); }
+.ma-breath-fog .bf-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 22px; }
+.ma-breath-fog .bf-breathe { appearance: none; border: 0; height: 42px; padding: 0 18px; border-radius: 999px; background: var(--ma-signal); color: var(--bf-ink); font: 600 14px/1 var(--ma-font-sans); cursor: pointer; touch-action: none;
+  box-shadow: inset 0 1px 0 oklch(1 0 0 / .5), 0 10px 28px -12px oklch(0.94 0.2 125 / .6); transition: transform .14s var(--bf-ease); user-select: none; -webkit-user-select: none; }
+.ma-breath-fog .bf-breathe.is-on { transform: scale(.965); }
+.ma-breath-fog .bf-breathe:focus-visible, .ma-breath-fog .bf-pane:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 3px; }
+.ma-breath-fog .bf-pane { grid-area: pane; position: relative; width: 100%; aspect-ratio: 4 / 3.2; border-radius: 16px; overflow: hidden; background: #0f1012; touch-action: none; cursor: crosshair; outline: none; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+.ma-breath-fog .bf-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.ma-breath-fog .bf-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ma-breath-fog .bf-frame { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14), inset 0 0 0 7px rgba(23, 23, 20, .5), inset 0 0 0 8px rgba(255, 255, 255, .08); }
+.ma-breath-fog .bf-frame::after { content: ""; position: absolute; left: 50%; top: 7px; bottom: 7px; width: 6px; margin-left: -3px; background: rgba(23, 23, 20, .5); box-shadow: 1px 0 0 rgba(255, 255, 255, .08); }
+.ma-breath-fog .bf-caption { grid-area: cap; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; padding-top: 12px; border-top: 1px solid var(--ma-border); margin-top: 6px; }
+.ma-breath-fog .bf-cap { font-size: 13px; color: var(--ma-fg-muted); } .ma-breath-fog .bf-cap b { color: var(--ma-fg); font-weight: 600; } .ma-breath-fog .bf-cap i { font-family: var(--ma-font-serif); }
+.ma-breath-fog .bf-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; }
+@container (max-width: 620px) {
+  .ma-breath-fog .bf-card { grid-template-columns: 1fr; grid-template-areas: "copy" "pane" "cap"; }
+  .ma-breath-fog .bf-long, .ma-breath-fog .bf-keys { display: none; }
+  .ma-breath-fog .bf-sub { font-size: 13.5px; }
+}
+@media (prefers-reduced-motion: reduce) { .ma-breath-fog .bf-breathe { transition: none; } }
+html[data-motion="reduced"] .ma-breath-fog .bf-breathe { transition: none; }

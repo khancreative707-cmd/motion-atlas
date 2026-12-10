@@ -1,0 +1,17 @@
+{
+  "id": "ice-crack-confirm",
+  "title": "Ice-crack Confirm",
+  "section": "originals",
+  "order": 289,
+  "description": "A destructive action frozen under a sheet of ice. Holding loads the sheet at your finger: like a real impact on a brittle plate, radial cracks run out first (meandering random walks with branching spurs that arrest at different lengths), then circumferential cracks link them into rings as the stress keeps climbing, and the pane ticks every time a crack front jumps. Let go early and the stress relaxes and the cracks close (it refreezes). Hold to the end and the network becomes real shards that fly out spinning under gravity — and the thing underneath is done.",
+  "tags": ["original", "confirm", "destructive", "hold-to-confirm", "fracture", "ice", "canvas", "aria"],
+  "heavy": false,
+  "stageHeight": 560,
+  "props": [
+    { "name": "RATE / RELAX", "default": "0.4 / 0.42 per s", "desc": "How fast stress builds while held (≈2 s to shatter) and relaxes on release." },
+    { "name": "rings", "default": "4", "desc": "Circumferential crack rings; they appear from 46 % stress onward." },
+    { "name": "events", "default": "ic:confirm / ic:undo", "desc": "Dispatched on the pane when it shatters and when Undo refreezes it." }
+  ],
+  "a11y": "The ice is a focusable role=button: hold Space/Enter (or press and hold with pointer) to build stress; quarter-way progress, release/refreeze, the shatter and the undo are announced politely, and Undo is a real button that only becomes focusable once the ice has broken. Reduced motion keeps the cracks (they are the progress) but drops the shake and the flying shards; the ice simply disappears at full stress.",
+  "usage": "Use it for the irreversible ones: delete a project, close an account, wipe data. Listen for `ic:confirm` on the pane to run the action, and `ic:undo` if you offer a grace period. Every hold builds a new fracture pattern from where you pressed; the loop only runs while stress or shards exist and pauses offscreen and in hidden tabs."
+}

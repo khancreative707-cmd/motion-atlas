@@ -1,0 +1,32 @@
+.ma-smoke-type { --st-ease: cubic-bezier(.23, 1, .32, 1); --st-ink: #171714; --st-paper: #f2f1ea; container-type: inline-size; position: relative; min-height: 540px; height: 100%;
+  display: grid; place-items: center; padding: 60px clamp(12px, 4cqi, 48px) 40px; box-sizing: border-box; color: var(--ma-fg); font-family: var(--ma-font-sans); }
+.ma-smoke-type *, .ma-smoke-type *::before, .ma-smoke-type *::after { box-sizing: border-box; }
+.ma-smoke-type .st-card { position: relative; width: min(100%, 820px); padding: clamp(18px, 4cqi, 40px) clamp(14px, 4cqi, 40px) clamp(14px, 2.6cqi, 22px);
+  border-radius: 24px; border: 1px solid var(--ma-border); background: var(--ma-surface); box-shadow: var(--ma-highlight), var(--ma-shadow-lg); }
+.ma-smoke-type .st-eyebrow { margin: 0 0 12px; font: 500 11px/1.4 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-smoke-type .st-title { margin: 0; font-family: var(--ma-font-serif); font-weight: 560; font-variation-settings: 'opsz' 144; font-size: clamp(2.4rem, 1.2rem + 4.6cqi, 4.4rem); line-height: .92; letter-spacing: -.045em; }
+.ma-smoke-type .st-title em { font-style: italic; font-weight: 460; }
+.ma-smoke-type .st-sub { margin: 14px 0 0; max-width: 46ch; font-size: 14px; line-height: 1.55; color: var(--ma-fg-muted); }
+.ma-smoke-type .st-form { margin: clamp(16px, 3cqi, 26px) 0 0; }
+.ma-smoke-type .st-field { position: relative; height: 190px; border-radius: 16px; overflow: hidden; background: radial-gradient(120% 90% at 50% 110%, #2a2924, #141412 70%); border: 1px solid rgba(255, 255, 255, .08); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05); }
+.ma-smoke-type .st-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+.ma-smoke-type .st-input { position: absolute; left: 0; right: 0; bottom: 34px; height: 60px; width: 100%; padding: 0 clamp(16px, 4cqi, 30px); border: 0; outline: none; background: transparent;
+  font-family: var(--ma-font-serif); font-style: italic; font-weight: 480; font-size: clamp(26px, 5.4cqi, 40px); letter-spacing: -.01em; color: transparent; caret-color: #d0ff41; }
+.ma-smoke-type .st-input.is-plain { color: var(--st-paper); }
+.ma-smoke-type .st-input::placeholder { color: rgba(242, 241, 234, .26); }
+.ma-smoke-type .st-input::selection { background: rgba(208, 255, 65, .35); color: var(--st-paper); }
+.ma-smoke-type .st-field:focus-within { box-shadow: 0 0 0 2px var(--ma-border-focus); }
+.ma-smoke-type .st-ember { position: absolute; left: clamp(16px, 4cqi, 30px); right: clamp(16px, 4cqi, 30px); bottom: 30px; height: 1px; background: linear-gradient(90deg, rgba(242, 241, 234, .2), rgba(242, 241, 234, .05)); pointer-events: none; }
+.ma-smoke-type .st-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--ma-border); }
+.ma-smoke-type .st-cap { font-size: 13px; color: var(--ma-fg-muted); } .ma-smoke-type .st-cap b { color: var(--ma-fg); font-weight: 600; } .ma-smoke-type .st-cap i { font-family: var(--ma-font-serif); }
+.ma-smoke-type .st-send { appearance: none; border: 0; height: 40px; padding: 0 18px; border-radius: 999px; background: var(--ma-signal); color: var(--st-ink); font: 600 13.5px/1 var(--ma-font-sans); cursor: pointer; transition: transform .14s var(--st-ease); }
+.ma-smoke-type .st-send:active { transform: scale(.965); }
+.ma-smoke-type .st-send:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 3px; }
+.ma-smoke-type .st-sent { list-style: none; margin: 10px 0 0; padding: 0; display: flex; gap: 8px; flex-wrap: wrap; }
+.ma-smoke-type .st-sent li { font: 500 10.5px/1 var(--ma-font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ma-fg-subtle); padding: 6px 9px; border: 1px dashed var(--ma-border-strong); border-radius: 999px; }
+.ma-smoke-type .st-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; }
+@container (max-width: 560px) { .ma-smoke-type .st-long { display: none; } .ma-smoke-type .st-field { height: 170px; } }
+@media (prefers-reduced-motion: reduce) { .ma-smoke-type .st-send { transition: none; } }
+html[data-motion="reduced"] .ma-smoke-type .st-send { transition: none; }
+.ma-smoke-type .st-input::placeholder { transition: opacity .6s var(--st-ease); }
+.ma-smoke-type .st-field.is-smoking .st-input::placeholder { opacity: 0; transition-duration: .1s; }

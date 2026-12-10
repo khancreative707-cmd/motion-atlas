@@ -1,0 +1,17 @@
+{
+  "id": "breath-fog",
+  "title": "Breath Fog",
+  "section": "originals",
+  "order": 284,
+  "description": "A secret that only shows when you breathe on it. Holding exhales onto a cold window: condensation deposits as a plume that widens the longer you breathe, diffuses, and evaporates thinnest-first so the fog shrinks from its edges in. An old fingertip trace on the glass wets into a clear film instead of fogging, so the hidden recovery code appears as clean letters in the mist — and anything you write in the fog leaves fresh oil, so your note comes back on the next breath.",
+  "tags": ["original", "reveal", "secret", "spoiler", "condensation", "evaporation", "canvas", "photo", "aria"],
+  "heavy": false,
+  "stageHeight": 560,
+  "props": [
+    { "name": "CODE", "default": "ATLAS-0144", "desc": "The text pre-written on the glass as an oil trace." },
+    { "name": "GX", "default": "128 (96 on phones)", "desc": "Fog grid columns; the film is upscaled smoothly, so this mostly sets cost." },
+    { "name": "photo", "default": "night-sm.webp", "desc": "What's behind the window (resolved with import.meta.url)." }
+  ],
+  "a11y": "Hold to breathe is a real button that also works by holding Space/Enter (a keyboard click breathes for 1.4 s); the pane is focusable and takes Space too. When the code is legible in the fog a polite live region spells it out, and the caption shows it as text. Reduced motion fogs the pane at once and clears it in one step four seconds after you stop.",
+  "usage": "Use it for anything that deserves a small ritual to reveal: recovery codes, Wi-Fi passwords on a café page, spoilers, an easter egg on a portfolio. Change CODE and the photo; the code is always exposed to screen readers via the live region and caption. The simulation only runs while fog exists or you're breathing/writing, and pauses offscreen and in hidden tabs."
+}

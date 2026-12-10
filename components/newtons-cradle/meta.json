@@ -1,0 +1,17 @@
+{
+  "id": "newtons-cradle",
+  "title": "Newton's Cradle Inbox",
+  "section": "originals",
+  "order": 205,
+  "description": "An unread badge with momentum: every new message lifts the first ball of a Newton's cradle and lets it fall; the knock travels through the row in a chain of near-elastic collisions and the last ball — the one wearing the count — swings out with the new number. Grab any ball (or two) and the real thing happens: two out, two back. Badges blink; this one gets hit.",
+  "tags": ["original", "notification", "badge", "inbox", "count", "pendulum", "collision", "physics", "aria"],
+  "heavy": false,
+  "stageHeight": 600,
+  "props": [
+    { "name": "data-unread", "default": "2", "desc": "Initial unread count on `[data-nc-cradle]` (the list starts with that many rows)." },
+    { "name": "RESTITUTION / AIR", "default": "0.965 / 0.12", "desc": "Coefficient of restitution at each clack and air damping (1/s): lower restitution and the row shuffles to a stop sooner, like cheaper steel." },
+    { "name": "data-auto", "default": "true", "desc": "Demo only: a few messages arrive by themselves while the cradle is on screen." }
+  ],
+  "a11y": "The cradle is a focusable button group: Enter/Space lifts and drops the first ball (a ping), ←/→ pull the end balls; \"Mark all read\" is a button. Each arrival is announced in a polite live region (\"New from Ana: left a comment. 3 unread\"), and the count is also in the button label. Reduced motion keeps the balls still: the count ball nudges once and the number changes.",
+  "usage": "Use it as the unread indicator in a header, a support inbox, a chat or build-notification panel — anywhere arrivals deserve a little ceremony. Call `root.__nc.push({ from, text })` when something arrives and `root.__nc.clear()` when read; `nc:count` fires with detail.count. Five SVG balls on pendulums with sequential-impulse collisions; the loop stops the moment the row is at rest and pauses offscreen."
+}

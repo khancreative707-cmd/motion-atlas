@@ -1,0 +1,17 @@
+{
+  "id": "carbon-copy",
+  "title": "Carbon Copy",
+  "section": "originals",
+  "order": 241,
+  "description": "A two-part delivery note where your writing really goes through: every stroke and every typed field presses a pressure field into a carbon sheet, and carbon only sticks where that pressure beats the copy paper's tooth (a noise height map), so a quick light signature comes out grainy and a slow firm one comes out solid. Peel the corner and the original folds back over a moving crease, showing the black coated side of the carbon with your writing lifted out of it, mirrored.",
+  "tags": ["original", "form", "signature", "carbon", "paper", "page-curl", "canvas", "aria"],
+  "heavy": false,
+  "stageHeight": 600,
+  "props": [
+    { "name": "SPREAD", "default": "1.7", "desc": "How much wider and softer the carbon line is than the pen line." },
+    { "name": "tooth threshold", "default": "0.62 × tooth + 0.04", "desc": "In resolve(): how hard you must press before carbon sticks to the copy's paper grain." },
+    { "name": "--cc-copy / --cc-pen", "default": "#f1e9c9 / #1d2550", "desc": "Copy paper tint and ballpoint ink." }
+  ],
+  "a11y": "Fields are real inputs; the signature pad is focusable and Enter signs with the name typed above (scripted, still transferred through the carbon). The corner is a role=slider: Enter/End peels the original back, Home/Escape lays it down, and a polite live region announces both. Reduced motion: the fold jumps straight to its resting or peeled pose with no spring.",
+  "usage": "Use it where a signature or acknowledgement should leave the customer something: delivery receipts, rental handovers, waivers, a 'sign the guestbook, keep a copy' moment. Put your own fields in `.cc-form` (keep the copy sheet's markup in step so the carbon lands in the right place) and listen for `cc:peel` / `cc:flat` on the root. Transfer is computed only in the dirty rectangle under each stroke and the fold loop runs only while the corner moves, so it stays light on a low-end phone."
+}

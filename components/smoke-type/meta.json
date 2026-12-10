@@ -1,0 +1,17 @@
+{
+  "id": "smoke-type",
+  "title": "Smoke Type",
+  "section": "originals",
+  "order": 290,
+  "description": "A text field where the smoke writes your letters. Each keystroke lets a wisp out of the caret: tracer particles advected by a divergence-free curl-noise flow plus buoyancy, each carrying a target point sampled from its glyph and a spring that ramps in, so the smoke rises, curls and condenses into the letter, which sharpens out of a blur as the wisps arrive before they let go and drift off. Delete a letter (or send the wish) and the glyph goes back up in smoke.",
+  "tags": ["original", "input", "text-field", "typing", "smoke", "curl-noise", "particles", "canvas", "aria"],
+  "heavy": false,
+  "stageHeight": 560,
+  "props": [
+    { "name": "PER", "default": "22 (12 on phones)", "desc": "Wisps per typed letter." },
+    { "name": "MAXP", "default": "900 (420 on phones)", "desc": "Particle cap; the oldest wisp is recycled first." },
+    { "name": "maxlength", "default": "26", "desc": "Keep the value on one visible line; if it overflows, the field falls back to plain text." }
+  ],
+  "a11y": "The real <input> (with a proper label) holds the value, caret, selection, IME and paste; the canvas only draws it and is aria-hidden. Sending is a real form submit announced politely, and sent wishes are listed as text. Reduced motion skips the smoke entirely: letters appear immediately and deleting is instant.",
+  "usage": "Use it where typing should feel ceremonial: a wish or intention field, a guestbook line, a 'name your project' moment, a search on a fragrance or tea site. Handle the form's submit like any other. Particles only exist while you type or delete, then the loop sleeps; it pauses offscreen and in hidden tabs."
+}

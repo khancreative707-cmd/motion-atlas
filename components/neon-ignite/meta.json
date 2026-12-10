@@ -1,0 +1,17 @@
+{
+  "id": "neon-ignite",
+  "title": "Neon Ignite",
+  "section": "originals",
+  "order": 365,
+  "description": "A call-to-action that powers a neon sign. Hovering the button charges the transformer (RC ramp); every glass tube strikes on its own at a random striking voltage above its maintaining voltage, so letters catch one by one with stochastic dropouts while the gas is cold, then warm up from dim to full. Let go and the voltage sags through the unstable band: tubes stutter, re-strike, and buzz out with a phosphor afterglow. One tube is always a little tired. No loop runs once the sign is warm.",
+  "tags": ["original", "button", "cta", "hover", "neon", "light", "sign", "aria"],
+  "heavy": false,
+  "stageHeight": 560,
+  "props": [
+    { "name": "data-latch", "default": "false", "desc": "Start latched on (sign stays lit without hover)." },
+    { "name": "data-tired", "default": "6", "desc": "Index of the tired tube that flickers longer before it settles (-1 for none)." },
+    { "name": "VS / VM (script)", "default": "0.72–0.95 / 0.5", "desc": "Per-tube striking voltage range and the maintaining voltage below which a lit tube goes out." }
+  ],
+  "a11y": "The CTA is a real button (aria-pressed for the latched state); the sign is decorative text with an aria-label, the glow layers are aria-hidden. Keyboard focus powers the sign like hover does, and Enter/Space latches it; a polite live region says \"sign on\" / \"sign off\". Touch: tapping the button latches the sign on or off. Reduced motion: no flicker or striking, the sign fades on and off in 200 ms.",
+  "usage": "Use it on a restaurant or bar booking CTA, an 'open now' status, a late-night mode toggle, a launch countdown's final button, or any hero where the button deserves an event. Edit the letters in `.ni-sign` (each `.ni-l` is one tube) and listen for `ni:latch` (detail.on). Glow is pre-blurred layers whose opacity is the only thing animated, so it is cheap on phones, and the loop stops once every tube is warm or dark."
+}

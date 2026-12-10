@@ -1,0 +1,17 @@
+{
+  "id": "snow-globe",
+  "title": "Snow Globe Gallery",
+  "section": "originals",
+  "order": 288,
+  "description": "A gallery you reshuffle by shaking it. The globe follows your hand on a heavy spring, and every flake feels the opposite of the glass's acceleration, net gravity after buoyancy and Stokes drag toward a swirling, sloshing fluid. Flakes flutter down at terminal velocity and build a drift on the curved floor; a hard enough shake lifts the drift back up, and once most of the snow is in the air the postcard inside changes — you only ever see the swap through a blizzard.",
+  "tags": ["original", "gallery", "shuffle", "snow-globe", "particles", "fluid-drag", "photo", "aria"],
+  "heavy": false,
+  "stageHeight": 600,
+  "props": [
+    { "name": "PLACES", "default": "5 photos", "desc": "[asset key, caption] pairs shown inside the glass." },
+    { "name": "N", "default": "240 (130 on phones)", "desc": "Flake count." },
+    { "name": "swap threshold", "default": "55 % airborne", "desc": "How much of the snow must be in the air before the picture changes; gentle shakes only stir." }
+  ],
+  "a11y": "The globe is a focusable role=button: Space/Enter shakes it (← → nudge it), and the Shake button does the same; each new postcard is announced politely and the caption and label update with the place name. Reduced motion swaps the postcard instantly with the snow already settled and never moves the globe.",
+  "usage": "Use it where randomness is the feature: 'surprise me' galleries, random destination/recipe/quote pickers, a portfolio easter egg. Replace PLACES with your images (resolved with import.meta.url). The simulation runs only while snow is falling or the globe moves, then sleeps; offscreen and hidden tabs pause it."
+}

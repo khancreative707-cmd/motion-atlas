@@ -1,0 +1,55 @@
+<div class="ma-crank-scroll ma-scene">
+  <div class="ma-scene-meta tl"><span class="ma-label">Fig. 325<span class="cs-long"> — Crank scroll</span></span></div>
+  <div class="ma-scene-meta tr"><span class="ma-index" data-cs-meta>1 turn = 88 px</span></div>
+
+  <div class="cs-card">
+    <div class="cs-side">
+      <div class="cs-head">
+        <p class="cs-eyebrow">Release notes · v4.2</p>
+        <h3 class="cs-title">Read it <em>by the turn.</em></h3>
+      </div>
+      <div class="cs-mech">
+        <svg class="cs-svg" viewBox="0 0 170 330" aria-hidden="true">
+          <rect class="cs-plate" x="5" y="5" width="160" height="320" rx="22"/>
+          <g data-cs-layer></g>
+        </svg>
+        <span class="cs-hit" data-cs-crank role="slider" tabindex="0" aria-label="Crank: turn clockwise to scroll the notes" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="0% read"></span>
+      </div>
+      <div class="cs-progress">
+        <p class="cs-pct"><span data-cs-pct>00</span><small>% read</small></p>
+        <p class="cs-sec ma-index" data-cs-sec>1 of 5 · the short version</p>
+      </div>
+    </div>
+
+    <div class="cs-reader">
+      <span class="cs-spool cs-spool-top" aria-hidden="true"></span>
+      <div class="cs-window" data-cs-window tabindex="0" role="document" aria-label="Release notes, scroll with the crank, arrow keys or the wheel">
+        <article class="cs-paper" data-cs-paper>
+          <p class="cs-p-date">10.12.26 · build 4.2.0</p>
+          <h4 data-cs-h>The short version</h4>
+          <p>Sync is twice as fast on flaky networks, offline edits stop arguing with each other, and the editor finally remembers where you were. Nothing you rely on moved.</p>
+          <p>If you read nothing else: update, restart once, carry on.</p>
+          <h4 data-cs-h>Sync, rebuilt</h4>
+          <p>We replaced the polling loop with a single long-lived stream. On a train between towers, changes now arrive in one piece instead of five. Conflict resolution happens per paragraph, not per document, so two people fixing two typos no longer produce a third version.</p>
+          <figure class="cs-fig"><img data-cs-img alt="Brutalist building at blue hour" width="480" height="300" loading="lazy" decoding="async"><figcaption class="ma-index">fig. 2 · the new sync stream, artist's impression</figcaption></figure>
+          <h4 data-cs-h>The editor remembers</h4>
+          <p>Close a note mid-sentence and come back next week: the caret, the scroll position and the undo history are where you left them. Undo now survives restarts, up to two hundred steps.</p>
+          <p>Paste from a spreadsheet keeps the table. Paste from a website keeps the words and politely drops the fonts.</p>
+          <h4 data-cs-h>Smaller things</h4>
+          <p>Dark mode follows the sun if you ask it to. Exports name themselves after the note instead of "Untitled (14)". The search box ignores accents, so cafe finds café. Keyboard focus is always visible now; we're sorry it ever wasn't.</p>
+          <p>Notifications batch into a single digest at the hour you choose instead of arriving like popcorn.</p>
+          <h4 data-cs-h>Thanks</h4>
+          <p>To the 312 people who sent crash logs, and the one person who sent a hand-drawn diagram of the bug. It was correct. It is framed.</p>
+          <p class="cs-end">— end of roll —</p>
+        </article>
+      </div>
+      <span class="cs-spool cs-spool-bot" aria-hidden="true"></span>
+    </div>
+
+    <div class="cs-caption">
+      <span class="cs-cap"><b>Crank scroll</b> · <i>the roll gets faster as it gets fatter</i></span>
+      <span class="ma-label cs-keys">turn the crank · wheel · ↑ ↓</span>
+    </div>
+    <p class="cs-sr" aria-live="polite" data-cs-live></p>
+  </div>
+</div>

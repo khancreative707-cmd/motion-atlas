@@ -1,0 +1,17 @@
+{
+  "id": "zen-rake",
+  "title": "Zen Rake Signature",
+  "section": "originals",
+  "order": 283,
+  "description": "A signature pad that is a raked-sand garden. The sand is a heightfield lit from its own normals; your stroke drags a three-tine rake held square to its travel, each tine digging a groove and heaping the displaced sand into ridges either side (volume conserved), so the signature comes out as a ribbed calligraphic track. Afterwards the sand settles: any slope steeper than the angle of repose avalanches until it holds. 'Rake smooth' sweeps the garden back to its parallel lines and rings around the stones.",
+  "tags": ["original", "signature", "input", "drawing", "sand", "heightfield", "angle-of-repose", "canvas", "aria"],
+  "heavy": false,
+  "stageHeight": 580,
+  "props": [
+    { "name": "TINES", "default": "3", "desc": "Rake tines; 1 gives a single groove, 4–5 a wide ribbon." },
+    { "name": "REPOSE", "default": "0.34", "desc": "Angle-of-repose threshold (height per cell); lower = softer, faster-slumping grooves." },
+    { "name": "cs", "default": "2.6 px (2.2 on phones)", "desc": "Sand cell size; larger cells are cheaper on slow phones." }
+  ],
+  "a11y": "The tray is a focusable application region: arrow keys rake from a start point, Enter ends a stroke or (with nothing drawn) rakes a sample signature; strokes, smoothing and signing are announced politely, and Sign is a real button that stays disabled until there is a stroke. Reduced motion skips the avalanche animation and the sweep: grooves appear already settled and smoothing is instant.",
+  "usage": "Use it wherever a signature or a deliberate mark should feel considered: leases, waivers, guestbooks, a 'sign the wall' page. Listen for the `zk:sign` event on the tray (detail.path is an SVG path in a 1000×400 box) or read `data-signature`. The sand only simulates while you rake or it settles, then sleeps; it pauses offscreen and in hidden tabs."
+}

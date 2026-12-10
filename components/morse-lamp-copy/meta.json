@@ -1,0 +1,17 @@
+{
+  "id": "morse-lamp-copy",
+  "title": "Morse Lamp Copy",
+  "section": "originals",
+  "order": 369,
+  "description": "A copy button that answers by signal lamp. The value is copied instantly; then an Aldis-style lamp blinks the acknowledgement in Morse through a louvre shutter — seven slats on a shared linkage, each a damped spring with a little play, so the light opens as a ripple and the slats ring against their stops. A receiver on the other side reads the light itself (on-time > 2 units = dah, gaps split letters) and spells out what it saw. Hold the lamp to key your own message.",
+  "tags": ["original", "copy", "clipboard", "button", "feedback", "light", "morse", "aria"],
+  "heavy": false,
+  "stageHeight": 580,
+  "props": [
+    { "name": "data-msg", "default": "OK", "desc": "What the lamp signals after a copy (letters and digits; keep it short — 2–4 characters)." },
+    { "name": "data-unit", "default": "130", "desc": "Morse unit in ms. 130 ms keeps the flash rate under ~4 Hz on a small lens." },
+    { "name": "data-value", "default": "sk_live_…", "desc": "The value the Copy button puts on the clipboard." }
+  ],
+  "a11y": "Copy is a real button; the result (\"Copied\" and the received message) is announced in a polite live region, so the lamp is never the only feedback. The lamp is a focusable button: hold Space/Enter (or press and hold with mouse/touch) to key your own Morse, which the receiver decodes into text. Reduced motion: no flashing at all — the lamp glows steadily for a moment and the Morse tape and decoded message appear at once. The lens is kept small and the flash rate below 4 Hz.",
+  "usage": "Use it on API keys, invite links, coupon codes and wallet addresses, or anywhere 'Copied!' deserves a moment. Set data-value and data-msg, and listen for `mc:copied` and `mc:received` (detail.text). Slats are DOM elements scaled on one axis and the beam is a gradient whose opacity follows the shutter, so it's cheap; the loop runs only while the shutter moves."
+}

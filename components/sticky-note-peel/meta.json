@@ -1,0 +1,17 @@
+{
+  "id": "sticky-note-peel",
+  "title": "Sticky-note Peel",
+  "section": "originals",
+  "order": 247,
+  "description": "A to-do board where done means peeling the note off. Sticky notes are only glued along the top, so you peel from the bottom: the paper curls around a small radius at the fold and the free part rises toward you in perspective, showing its back as it turns over, with the fold following your finger on a lagging spring. At the glue band the paper stops and the adhesive stretches into thinning strands instead; pull past their limit and the note lets go and flutters off the board. Let go early and it re-sticks.",
+  "tags": ["original", "todo", "dismiss", "sticky-note", "peel", "paper", "canvas", "aria"],
+  "heavy": false,
+  "stageHeight": 560,
+  "props": [
+    { "name": "data-tone", "default": "lime / cream / ash", "desc": "Paper colour per `.sp-slot`." },
+    { "name": "SNAP", "default": "30", "desc": "How far (px) the adhesive stretches before the note lets go." },
+    { "name": "F", "default": "900", "desc": "Camera focal length for the lifted paper; smaller exaggerates the lift." }
+  ],
+  "a11y": "Each note is a focusable role=button labelled with its text; Enter, Space or Delete peels it off (also a tap), focus moves to the next note, 'Stick it back' restores the last one, and each change is announced politely. Reduced motion: the note follows the hand without spring and simply disappears when it lets go, no flutter.",
+  "usage": "Use it as the dismiss gesture for small, physical-feeling items: to-dos, reminders, notifications on a dashboard, feedback cards on a retro board. Put the text in `.sp-txt` / `.sp-meta` of each note, colour it with data-tone, and listen for `sp:done` (detail.text) on the root. Each note paints itself once to an offscreen canvas; only notes that are moving are redrawn and the loop sleeps when the board is still."
+}

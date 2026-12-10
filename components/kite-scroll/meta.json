@@ -1,0 +1,17 @@
+{
+  "id": "kite-scroll",
+  "title": "Kite Reading Progress",
+  "section": "originals",
+  "order": 406,
+  "description": "Reading progress as a kite on a line. Scrolling pays out (or reels in) line from a reel, so the kite climbs the sky as you read; it rides the wind window at an elevation set by wind speed, gusts arrive as Ornstein–Uhlenbeck noise, the line is a verlet chain that sags into a catenary and bows downwind, the tail streams behind, and a fast scroll is a tug that makes it surge.",
+  "tags": ["original", "scroll", "progress", "reading", "kite", "verlet", "wind", "canvas"],
+  "heavy": false,
+  "stageHeight": 600,
+  "props": [
+    { "name": "CHAPTERS", "default": "4", "desc": "Sections of the article; each becomes an altitude flag in the sky that scrolls to it." },
+    { "name": "WIND", "default": "1.0 ± OU gusts", "desc": "Mean wind; elevation θ = θ₀ + 0.55·tanh(w) rad (θ₀ 0.72 in a tall sky, 0.5 in a wide one)." },
+    { "name": "LINE", "default": "22 segments", "desc": "Verlet chain resolution of the kite line." }
+  ],
+  "a11y": "The article is a normal focusable scroll region (arrows, Page keys, Space); the sky is decorative except its chapter flags, which are buttons that scroll to their section. Chapter changes and progress are announced politely. Reduced motion keeps the kite steady at the altitude for the current progress, with a still line and no gusts.",
+  "usage": "Use it as the reading-progress indicator for long articles, docs or onboarding stories, in a sidebar or above the text on phones. Point it at your own scroll container and chapter headings. When the reader stops, the wind lulls and the kite settles so the loop sleeps; it pauses offscreen and caps canvas DPR at 1.5."
+}

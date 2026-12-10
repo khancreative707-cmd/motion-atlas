@@ -1,0 +1,17 @@
+{
+  "id": "plant-progress",
+  "title": "Phototropic Vine Progress",
+  "section": "originals",
+  "order": 408,
+  "description": "Onboarding progress grown as a vine. Each finished step adds stem length; the tip steers by phototropism toward the light (your pointer, or the window when you're away) with a capped curvature, gravitropism and a slow circumnutation wobble, and the tissue it leaves behind lignifies — so the finished vine is a record of where the light was while you worked. Leaves unfurl on underdamped springs at alternating nodes, tendrils coil, and the last step opens a flower.",
+  "tags": ["original", "progress", "onboarding", "checklist", "growth", "canvas", "plant"],
+  "heavy": false,
+  "stageHeight": 620,
+  "props": [
+    { "name": "STEPS", "default": "5", "desc": "Checklist items; each is an equal share of the stem." },
+    { "name": "KAPPA", "default": "0.03 rad/px", "desc": "Maximum curvature of the growing tip (how sharply it can turn toward the light)." },
+    { "name": "NODE", "default": "30 px", "desc": "Internode length: a leaf (or tendril) every node, alternating sides." }
+  ],
+  "a11y": "The checklist is real checkboxes with labels; the vine is decorative and progress is a real progressbar (aria-valuenow) whose changes are announced politely ('3 of 5 · two leaves unfurling'). The light follows a mouse, or a tap/drag in the pot on touch; without a pointer it comes from the window. Reduced motion grows the stem to the new length immediately with no unfurling.",
+  "usage": "Use it for onboarding checklists, profile completeness or a long multi-step setup where progress should feel cumulative and personal. Bind STEPS to your own tasks and call set(done) when they change; unchecking prunes the vine back. The loop runs only while the tip is growing or leaves are unfurling, pauses offscreen, and draws a few hundred segments on a DPR-capped canvas."
+}

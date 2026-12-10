@@ -1,0 +1,45 @@
+.ma-flag-banner { --fb-ease: cubic-bezier(.23, 1, .32, 1); --fb-ink: #171714; --fb-top: 190px; container-type: inline-size; position: relative; min-height: 600px; height: 100%;
+  display: grid; place-items: center; padding: 60px clamp(12px, 4cqi, 48px) 40px; box-sizing: border-box; color: var(--ma-fg); font-family: var(--ma-font-sans); }
+.ma-flag-banner *, .ma-flag-banner *::before, .ma-flag-banner *::after { box-sizing: border-box; }
+.ma-flag-banner .fb-card { position: relative; width: min(100%, 860px); padding: clamp(16px, 3.2cqi, 30px); border-radius: 24px; border: 1px solid var(--ma-border);
+  background: var(--ma-surface); box-shadow: var(--ma-highlight), var(--ma-shadow-lg); overflow: hidden; touch-action: pan-y; }
+.ma-flag-banner .fb-rod { position: absolute; z-index: 3; left: clamp(10px, 2.4cqi, 22px); right: clamp(10px, 2.4cqi, 22px); top: 22px; height: 4px; border-radius: 999px; background: var(--ma-fg);
+  box-shadow: 0 1px 0 rgba(255,255,255,.08), 0 3px 6px rgba(0,0,0,.2); will-change: transform; }
+.ma-flag-banner .fb-knob { position: absolute; top: 50%; width: 12px; height: 12px; margin-top: -6px; border-radius: 50%; background: var(--ma-fg); }
+.ma-flag-banner .fb-knob:first-child { left: -4px; } .ma-flag-banner .fb-knob:last-child { right: -4px; }
+.ma-flag-banner .fb-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 4; pointer-events: none; display: block; }
+.ma-flag-banner .fb-announce { position: absolute; z-index: 5; left: 0; right: 0; top: 24px; height: calc(var(--fb-top) - 40px); }
+.ma-flag-banner .fb-hit { position: absolute; inset: 0 clamp(16px, 3.2cqi, 30px); border-radius: 8px; }
+.ma-flag-banner .fb-hit:focus-visible { outline: 2px solid var(--ma-fg); outline-offset: 6px; }
+.ma-flag-banner.is-gone .fb-announce { display: none; }
+.ma-flag-banner .fb-page { padding-top: var(--fb-top); transition: padding-top .9s var(--fb-ease); }
+.ma-flag-banner.is-gone .fb-page { padding-top: 26px; }
+.ma-flag-banner .fb-nav { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--ma-border); }
+.ma-flag-banner .fb-logo { font: 600 17px/1 var(--ma-font-serif); letter-spacing: -.02em; display: inline-flex; align-items: center; gap: 4px; }
+.ma-flag-banner .fb-logo-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ma-signal); box-shadow: 0 0 0 1px color-mix(in oklab, var(--ma-fg) 25%, transparent); }
+.ma-flag-banner .fb-links { display: flex; gap: 18px; font: 500 11px/1 var(--ma-font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-flag-banner .fb-hero { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px; align-items: end; padding: 22px 0 18px; }
+.ma-flag-banner .fb-eyebrow { margin: 0 0 10px; font: 500 11px/1 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-flag-banner .fb-head { margin: 0; font-family: var(--ma-font-serif); font-weight: 560; font-variation-settings: 'opsz' 144; font-size: clamp(1.9rem, 1.1rem + 3.4cqi, 3.3rem); line-height: .96; letter-spacing: -.04em; }
+.ma-flag-banner .fb-head em { font-style: italic; font-weight: 440; color: var(--ma-fg-muted); }
+.ma-flag-banner .fb-photo { width: 100%; height: auto; aspect-ratio: 480 / 203; object-fit: cover; border-radius: 14px; border: 1px solid var(--ma-border); background: var(--ma-elevated); }
+.ma-flag-banner .fb-caption { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 14px; border-top: 1px solid var(--ma-border); flex-wrap: wrap; }
+.ma-flag-banner .fb-cap { font-size: 13px; color: var(--ma-fg-muted); } .ma-flag-banner .fb-cap b { color: var(--ma-fg); font-weight: 600; } .ma-flag-banner .fb-cap i { font-family: var(--ma-font-serif); }
+.ma-flag-banner .fb-actions { display: flex; gap: 8px; }
+.ma-flag-banner .fb-read, .ma-flag-banner .fb-toggle { appearance: none; display: inline-flex; align-items: center; min-height: 42px; padding: 0 16px; border-radius: 999px; font: 500 11px/1 var(--ma-font-mono);
+  letter-spacing: .12em; text-transform: uppercase; cursor: pointer; text-decoration: none; transition: transform .14s var(--fb-ease), border-color .25s var(--fb-ease); }
+.ma-flag-banner .fb-read { border: 1px solid var(--ma-border-strong); color: var(--ma-fg); background: transparent; }
+.ma-flag-banner .fb-toggle { border: 1px solid transparent; background: var(--ma-signal); color: var(--fb-ink); }
+.ma-flag-banner .fb-read:hover, .ma-flag-banner .fb-toggle:hover { transform: translateY(-1px); }
+.ma-flag-banner .fb-read:active, .ma-flag-banner .fb-toggle:active { transform: scale(.965); }
+.ma-flag-banner .fb-read:focus-visible, .ma-flag-banner .fb-toggle:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 2px; }
+.ma-flag-banner .fb-sr, .ma-flag-banner .fb-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; white-space: nowrap; }
+@container (max-width: 560px) {
+  .ma-flag-banner .fb-long { display: none; }
+  .ma-flag-banner .fb-hero { grid-template-columns: 1fr; }
+  .ma-flag-banner .fb-links span:not(:first-child) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .ma-flag-banner .fb-page { transition: none; } }
+html[data-motion="reduced"] .ma-flag-banner .fb-page { transition: none; }
+.ma-flag-banner .fb-rod { transition: opacity .5s var(--fb-ease); }
+.ma-flag-banner.is-gone .fb-rod { opacity: 0; transition-delay: .7s; }

@@ -1,0 +1,17 @@
+{
+  "id": "ratchet-volume",
+  "title": "Ratchet Volume",
+  "section": "originals",
+  "order": 322,
+  "description": "A volume control that is a ratchet wheel, a spring pawl and a wound clock spring. Turning clockwise winds the spring; the pawl tip is a damped mass that rides each sawtooth ramp, falls off the face and lands with a click, then the spring settles the wheel back onto that tooth. Turning back is blocked by contact, not by a rule. Hold the release lever and the spring unwinds the wheel through a fan governor until you let go; tap it and the pawl escapes exactly one tooth. Volume you can only raise on purpose.",
+  "tags": ["original", "volume", "slider", "ratchet", "pawl", "mechanism", "physics", "svg", "aria", "sound"],
+  "heavy": false,
+  "stageHeight": 600,
+  "props": [
+    { "name": "TEETH / MAXN", "default": "24 / 16", "desc": "Teeth on the wheel and how many of them are volume steps (the end pin sits after the last)." },
+    { "name": "K / GOV", "default": "7 / 5.5", "desc": "Clock-spring rate and the governor's drag: together they set how fast the volume runs down while the lever is held." },
+    { "name": "PK / PC", "default": "2600 / 26", "desc": "Pawl spring and damping: how hard and fast the pawl drops into each tooth (and how loud the click lands)." }
+  ],
+  "a11y": "The wheel is a focusable role=slider (0–16, \"muted\" at zero): Up/Right clicks one tooth up, Down/Left escapes one tooth, Home runs it down, End winds it to the stop; the release lever is a real button (hold Space/Enter or press-and-hold to run down, tap for one click). Changes are announced politely. Sound is off until the Sound switch is turned on. Reduced motion steps whole teeth with no spring, fall or flash.",
+  "usage": "Use it where a level should go up deliberately and come down fast: volume, alert severity, brightness, intensity of a workout plan. Listen for `rv:change` (detail.volume 0–1, detail.clicks) on the root. Plain SVG transforms; the loop runs only while the wheel or pawl moves and pauses offscreen or in a hidden tab, and the AudioContext exists only after the Sound switch is pressed."
+}

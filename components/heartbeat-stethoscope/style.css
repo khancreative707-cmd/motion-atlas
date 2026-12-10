@@ -1,0 +1,43 @@
+.ma-heartbeat-stethoscope { --hs-ease: cubic-bezier(.23, 1, .32, 1); --hs-ink: #171714; container-type: inline-size; position: relative; min-height: 640px; height: 100%;
+  display: grid; place-items: center; padding: 60px clamp(12px, 4cqi, 48px) 40px; box-sizing: border-box; color: var(--ma-fg); font-family: var(--ma-font-sans); }
+.ma-heartbeat-stethoscope *, .ma-heartbeat-stethoscope *::before, .ma-heartbeat-stethoscope *::after { box-sizing: border-box; }
+.ma-heartbeat-stethoscope .hs-card { position: relative; width: min(100%, 860px); padding: clamp(16px, 3.2cqi, 30px); border-radius: 24px; border: 1px solid var(--ma-border); background: var(--ma-surface); box-shadow: var(--ma-highlight), var(--ma-shadow-lg); }
+.ma-heartbeat-stethoscope .hs-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; margin-bottom: 16px; }
+.ma-heartbeat-stethoscope .hs-eyebrow { margin: 0 0 10px; font: 500 11px/1 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-heartbeat-stethoscope .hs-title { margin: 0; font-family: var(--ma-font-serif); font-weight: 560; font-variation-settings: 'opsz' 144; font-size: clamp(1.8rem, 1.1rem + 2.8cqi, 2.8rem); line-height: .98; letter-spacing: -.035em; }
+.ma-heartbeat-stethoscope .hs-title em { font-style: italic; font-weight: 440; color: var(--ma-fg-muted); }
+.ma-heartbeat-stethoscope .hs-hang { appearance: none; flex: none; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--ma-border-strong); background: transparent; color: var(--ma-fg);
+  font: 500 11px/1 var(--ma-font-mono); letter-spacing: .12em; text-transform: uppercase; cursor: pointer; transition: transform .14s var(--hs-ease), border-color .2s; }
+.ma-heartbeat-stethoscope .hs-hang:hover { border-color: var(--ma-fg-muted); } .ma-heartbeat-stethoscope .hs-hang:active { transform: scale(.965); }
+.ma-heartbeat-stethoscope .hs-hang:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 2px; }
+.ma-heartbeat-stethoscope .hs-stage { position: relative; padding-right: 64px; touch-action: none; user-select: none; -webkit-user-select: none; }
+.ma-heartbeat-stethoscope .hs-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.ma-heartbeat-stethoscope .hs-tile { appearance: none; position: relative; display: grid; align-content: space-between; gap: 18px; min-height: 124px; padding: 16px; border-radius: 16px; text-align: left;
+  border: 1px solid var(--ma-border); background: var(--ma-elevated); color: var(--ma-fg); font: inherit; cursor: grab; overflow: hidden;
+  transition: border-color .3s var(--hs-ease), transform .12s var(--hs-ease); }
+.ma-heartbeat-stethoscope .hs-tile:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 2px; }
+.ma-heartbeat-stethoscope .hs-tile.is-on { border-color: var(--ma-fg-muted); }
+.ma-heartbeat-stethoscope .hs-tile .hs-name { font: 600 15px/1.1 var(--ma-font-sans); }
+.ma-heartbeat-stethoscope .hs-tile .hs-metric { font: 500 11px/1.3 var(--ma-font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-heartbeat-stethoscope .hs-tile .hs-state { justify-self: start; display: inline-flex; align-items: center; gap: 7px; font: 500 10px/1 var(--ma-font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ma-fg-muted); }
+.ma-heartbeat-stethoscope .hs-tile .hs-state::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #35c26e; }
+.ma-heartbeat-stethoscope .hs-tile[data-rhythm="racing"] .hs-state::before { background: #e0b23a; }
+.ma-heartbeat-stethoscope .hs-tile[data-rhythm="irregular"] .hs-state::before { background: #e5484d; }
+.ma-heartbeat-stethoscope .hs-canvas { position: absolute; inset: -30px -10px -10px -10px; width: calc(100% + 20px); height: calc(100% + 40px); pointer-events: none; display: block; z-index: 3; }
+.ma-heartbeat-stethoscope .hs-monitor { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 14px; margin-top: 14px; padding: 10px 14px; border-radius: 14px;
+  background: #0f0f0d; border: 1px solid var(--ma-border); color: #f2f1ea; }
+.ma-heartbeat-stethoscope .hs-trace { width: 100%; height: 64px; display: block; }
+.ma-heartbeat-stethoscope .hs-vitals { display: grid; justify-items: end; gap: 4px; min-width: 76px; }
+.ma-heartbeat-stethoscope .hs-vitals .ma-label { color: rgba(242,241,234,.55); }
+.ma-heartbeat-stethoscope .hs-bpm { font: 500 30px/1 var(--ma-font-mono); color: #d0ff41; font-variant-numeric: tabular-nums; }
+.ma-heartbeat-stethoscope .hs-caption { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--ma-border); flex-wrap: wrap; }
+.ma-heartbeat-stethoscope .hs-cap { font-size: 13px; color: var(--ma-fg-muted); } .ma-heartbeat-stethoscope .hs-cap b { color: var(--ma-fg); font-weight: 600; } .ma-heartbeat-stethoscope .hs-cap i { font-family: var(--ma-font-serif); }
+.ma-heartbeat-stethoscope .hs-keys { color: var(--ma-fg-subtle); }
+.ma-heartbeat-stethoscope .hs-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; white-space: nowrap; }
+@container (max-width: 560px) {
+  .ma-heartbeat-stethoscope .hs-long, .ma-heartbeat-stethoscope .hs-keys { display: none; }
+  .ma-heartbeat-stethoscope .hs-head { flex-direction: column; align-items: flex-start; }
+  .ma-heartbeat-stethoscope .hs-stage { padding-right: 0; padding-bottom: 64px; }
+  .ma-heartbeat-stethoscope .hs-tile { min-height: 112px; padding: 13px; }
+}
+@media (prefers-reduced-motion: reduce) { .ma-heartbeat-stethoscope .hs-tile { transition: none; } }

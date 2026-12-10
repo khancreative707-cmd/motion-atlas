@@ -1,0 +1,40 @@
+.ma-plant-progress { --pp-ease: cubic-bezier(.23, 1, .32, 1); --pp-ink: #171714; container-type: inline-size; position: relative; min-height: 620px; height: 100%;
+  display: grid; place-items: center; padding: 60px clamp(12px, 4cqi, 48px) 40px; box-sizing: border-box; color: var(--ma-fg); font-family: var(--ma-font-sans); }
+.ma-plant-progress *, .ma-plant-progress *::before, .ma-plant-progress *::after { box-sizing: border-box; }
+.ma-plant-progress .pp-card { position: relative; width: min(100%, 880px); padding: clamp(16px, 3.2cqi, 30px); border-radius: 24px; border: 1px solid var(--ma-border);
+  background: var(--ma-surface); box-shadow: var(--ma-highlight), var(--ma-shadow-lg); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(16px, 3cqi, 30px); }
+.ma-plant-progress .pp-eyebrow { margin: 4px 0 10px; font: 500 11px/1 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-plant-progress .pp-title { margin: 0 0 18px; font-family: var(--ma-font-serif); font-weight: 560; font-variation-settings: 'opsz' 144; font-size: clamp(1.8rem, 1.1rem + 2.6cqi, 2.7rem); line-height: .98; letter-spacing: -.035em; }
+.ma-plant-progress .pp-title em { font-style: italic; font-weight: 440; color: var(--ma-fg-muted); }
+.ma-plant-progress .pp-bar { height: 4px; border-radius: 999px; background: var(--ma-border); overflow: hidden; margin-bottom: 16px; }
+.ma-plant-progress .pp-fill { display: block; height: 100%; width: 100%; background: var(--ma-fg); transform-origin: 0 50%; transform: scaleX(.2); transition: transform .8s var(--pp-ease); }
+.ma-plant-progress .pp-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.ma-plant-progress .pp-item { position: relative; display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; align-items: center; gap: 12px; min-height: 48px; padding: 8px 14px; border-radius: 12px;
+  border: 1px solid var(--ma-border); background: var(--ma-elevated); cursor: pointer; transition: border-color .25s var(--pp-ease), transform .14s var(--pp-ease); -webkit-tap-highlight-color: transparent; }
+.ma-plant-progress .pp-item:hover { border-color: var(--ma-fg-muted); }
+.ma-plant-progress .pp-item:active { transform: scale(.985); }
+.ma-plant-progress .pp-item input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.ma-plant-progress .pp-box { width: 20px; height: 20px; border-radius: 6px; border: 1.5px solid var(--ma-border-strong); display: grid; place-items: center; transition: background-color .25s var(--pp-ease), border-color .25s var(--pp-ease); }
+.ma-plant-progress .pp-box::after { content: ""; width: 9px; height: 5px; border-left: 2px solid var(--pp-ink); border-bottom: 2px solid var(--pp-ink); transform: translateY(-1px) rotate(-45deg) scale(0); transition: transform .3s var(--pp-ease); }
+.ma-plant-progress .pp-item input:checked + .pp-box { background: var(--ma-signal); border-color: transparent; }
+.ma-plant-progress .pp-item input:checked + .pp-box::after { transform: translateY(-1px) rotate(-45deg) scale(1); }
+.ma-plant-progress .pp-item input:focus-visible + .pp-box { outline: 2px solid var(--ma-border-focus); outline-offset: 3px; }
+.ma-plant-progress .pp-txt { font-size: 14px; color: var(--ma-fg); transition: color .25s; }
+.ma-plant-progress .pp-item input:checked ~ .pp-txt { color: var(--ma-fg-muted); text-decoration: line-through; text-decoration-color: var(--ma-fg-subtle); }
+.ma-plant-progress .pp-meta { font: 500 11px/1 var(--ma-font-mono); letter-spacing: .08em; color: var(--ma-fg-subtle); }
+.ma-plant-progress .pp-pot { position: relative; min-height: 430px; border-radius: 16px; overflow: hidden; border: 1px solid var(--ma-border); background: var(--ma-canvas); touch-action: pan-y; cursor: crosshair; }
+.ma-plant-progress .pp-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 1; }
+.ma-plant-progress .pp-window { position: absolute; right: 16px; top: 16px; width: 54px; height: 70px; border-radius: 27px 27px 4px 4px; border: 1px solid var(--ma-border-strong);
+  background: linear-gradient(180deg, color-mix(in oklab, var(--ma-signal) 28%, transparent), transparent); }
+.ma-plant-progress .pp-hint { position: absolute; z-index: 2; left: 14px; bottom: 12px; color: var(--ma-fg-subtle); pointer-events: none; }
+.ma-plant-progress .pp-caption { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-top: 12px; border-top: 1px solid var(--ma-border); flex-wrap: wrap; }
+.ma-plant-progress .pp-cap { font-size: 13px; color: var(--ma-fg-muted); } .ma-plant-progress .pp-cap b { color: var(--ma-fg); font-weight: 600; } .ma-plant-progress .pp-cap i { font-family: var(--ma-font-serif); }
+.ma-plant-progress .pp-keys { color: var(--ma-fg-subtle); }
+.ma-plant-progress .pp-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; white-space: nowrap; }
+@container (max-width: 620px) {
+  .ma-plant-progress .pp-card { grid-template-columns: minmax(0, 1fr); }
+  .ma-plant-progress .pp-long, .ma-plant-progress .pp-keys { display: none; }
+  .ma-plant-progress .pp-pot { order: -1; min-height: 330px; }
+}
+@media (prefers-reduced-motion: reduce) { .ma-plant-progress .pp-fill, .ma-plant-progress .pp-box, .ma-plant-progress .pp-box::after { transition: none; } }
+html[data-motion="reduced"] .ma-plant-progress .pp-fill { transition: none; }

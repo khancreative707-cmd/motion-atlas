@@ -1,0 +1,16 @@
+{
+  "id": "flip-book",
+  "title": "Flip-book",
+  "section": "originals",
+  "order": 243,
+  "description": "Scroll is your thumb on the corner of a flip-book: the scroll position says how many pages should have gone and the thumb lets them go one at a time, faster the further behind it is. Each page is a hinge under gravity (θ'' = −g·cos θ − drag): it springs off the stack, slows through upright, drops onto the other side and bounces, its free edge curling back with the air; pages are perspective-projected strips with the drawing on the front and its print-through on the back. Slow scrolling reads frame by frame, a flick plays the film.",
+  "tags": ["original", "scroll", "flip-book", "animation", "page-curl", "paper", "canvas", "onboarding"],
+  "heavy": false,
+  "stageHeight": 540,
+  "props": [
+    { "name": "N", "default": "40", "desc": "Pages (frames). drawFrame(ctx, i) paints page i; swap it for your own sequence." },
+    { "name": "G / W0 / CURL", "default": "90 / 17 / 0.055", "desc": "Gravity on a page, its release speed off the thumb, and how much the free edge lags per rad/s." }
+  ],
+  "a11y": "The book is a focusable scroll region: wheel, swipe, arrow keys (one page), Enter riffles to the end or back; Riffle/Rewind buttons glide the scroll; a polite live region announces the end and the cover. Reduced motion: pages land instantly on the page the scroll asks for, no flipping.",
+  "usage": "Use it for scroll-driven explainers where the user controls the pace: onboarding (‘how it works in 40 frames’), product reveals, a loading story, a portfolio sketchbook. Replace drawFrame() with your frames (or draw images into the page canvas), keep the inner `.fb-scroll` as the scroller, and size `.fb-track` for how much scroll a riffle takes. Only the pages in flight are re-projected and frames are rendered on demand into a 14-page cache."
+}

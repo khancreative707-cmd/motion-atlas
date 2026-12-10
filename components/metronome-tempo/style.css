@@ -1,0 +1,72 @@
+.ma-metronome-tempo { --mt-ease: cubic-bezier(.23, 1, .32, 1); --mt-ink: #171714; --mt-paper: #f3efe2; container-type: inline-size; position: relative; min-height: 620px; height: 100%;
+  display: grid; place-items: center; padding: 60px clamp(12px, 4cqi, 48px) 40px; box-sizing: border-box; color: var(--ma-fg); font-family: var(--ma-font-sans); }
+.ma-metronome-tempo *, .ma-metronome-tempo *::before, .ma-metronome-tempo *::after { box-sizing: border-box; }
+.ma-metronome-tempo .mt-card { position: relative; width: min(100%, 820px); display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1fr); gap: clamp(18px, 4cqi, 44px); align-items: center;
+  padding: clamp(16px, 3.4cqi, 34px); border-radius: 24px; border: 1px solid var(--ma-border); background: var(--ma-surface); box-shadow: var(--ma-highlight), var(--ma-shadow-lg); }
+
+/* ---------- metronome ---------- */
+.ma-metronome-tempo .mt-stage { position: relative; display: grid; place-items: center; padding: 6px 0 0;
+  background: radial-gradient(60% 50% at 50% 92%, color-mix(in oklab, var(--ma-fg) 7%, transparent), transparent 70%); border-radius: 18px; }
+.ma-metronome-tempo .mt-svg { display: block; width: min(100%, 380px); height: auto; overflow: visible; touch-action: none; cursor: ns-resize; outline: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.ma-metronome-tempo .mt-svg.is-drag { cursor: grabbing; }
+.ma-metronome-tempo.is-kbd .mt-svg:focus .mt-casebody { stroke: var(--ma-border-focus); stroke-width: 2.5; }
+.ma-metronome-tempo .mt-casebody { stroke: oklch(1 0 0 / .08); stroke-width: 1; }
+.ma-metronome-tempo .mt-sheen { fill: oklch(1 0 0 / .06); }
+.ma-metronome-tempo .mt-front { stroke: oklch(0 0 0 / .45); stroke-width: 1; }
+.ma-metronome-tempo .mt-base { fill: #121210; }
+.ma-metronome-tempo .mt-tick { stroke: var(--mt-ink); stroke-width: .9; }
+.ma-metronome-tempo .mt-tick.is-major { stroke-width: 1.3; }
+.ma-metronome-tempo .mt-scale text { font-family: var(--ma-font-mono); font-size: 8px; fill: var(--mt-ink); letter-spacing: .02em; }
+.ma-metronome-tempo .mt-scale text.mt-it { font-family: var(--ma-font-serif); font-style: italic; font-size: 8.5px; fill: #6f6d64; letter-spacing: 0; }
+.ma-metronome-tempo .mt-scale .mt-cur { fill: var(--ma-signal); }
+.ma-metronome-tempo .mt-rod { fill: #b9b5a6; stroke: #4a4943; stroke-width: .6; }
+.ma-metronome-tempo .mt-wbody { fill: #23221f; stroke: oklch(1 0 0 / .16); stroke-width: .8; }
+.ma-metronome-tempo .mt-windex { fill: var(--ma-signal); stroke: var(--mt-ink); stroke-width: .6; }
+.ma-metronome-tempo .mt-wscrew { fill: #5c5a52; }
+.ma-metronome-tempo .mt-pivot { fill: #2b2a26; stroke: #77746a; stroke-width: 1.4; }
+.ma-metronome-tempo .mt-lamp { fill: #35352f; transition: fill .3s var(--mt-ease); }
+.ma-metronome-tempo .mt-lamp.is-on { fill: var(--ma-signal); transition: none; }
+.ma-metronome-tempo .mt-weight { cursor: grab; }
+
+/* ---------- side ---------- */
+.ma-metronome-tempo .mt-eyebrow { margin: 0 0 10px; font: 500 11px/1 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-metronome-tempo .mt-big { margin: 0; font-family: var(--ma-font-serif); font-weight: 560; font-variation-settings: 'opsz' 144; font-size: clamp(4rem, 2.4rem + 8cqi, 7rem); line-height: .85; letter-spacing: -.05em; }
+.ma-metronome-tempo .mt-big span { font-variant-numeric: tabular-nums lining-nums; }
+.ma-metronome-tempo .mt-big small { font: 500 .13em/1 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ma-fg-subtle); margin-left: .5em; vertical-align: .3em; }
+.ma-metronome-tempo .mt-name { margin: 10px 0 0; display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; }
+.ma-metronome-tempo .mt-name em { font-family: var(--ma-font-serif); font-style: italic; font-weight: 480; font-size: clamp(1.5rem, 1.1rem + 1.6cqi, 2.1rem); letter-spacing: -.02em; }
+.ma-metronome-tempo .mt-gloss { font: 500 11px/1.2 var(--ma-font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-metronome-tempo .mt-beats { list-style: none; display: flex; gap: 8px; margin: 22px 0 0; padding: 0; }
+.ma-metronome-tempo .mt-beats li { flex: 1; max-width: 64px; height: 10px; border-radius: 999px; background: color-mix(in oklab, var(--ma-fg) 10%, transparent); transition: background-color .45s var(--mt-ease), transform .45s var(--mt-ease); }
+.ma-metronome-tempo .mt-beats li:first-child { height: 10px; box-shadow: inset 0 0 0 1px var(--ma-border-strong); }
+.ma-metronome-tempo .mt-beats li.is-on { background: var(--ma-fg); transition: none; transform: scaleY(1.35); }
+.ma-metronome-tempo .mt-beats li.is-on.is-accent { background: var(--ma-signal); }
+.ma-metronome-tempo .mt-actions { display: flex; gap: 8px; align-items: center; margin-top: 24px; flex-wrap: wrap; }
+.ma-metronome-tempo .mt-play { appearance: none; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; border: 0; background: var(--ma-signal); color: var(--mt-ink);
+  box-shadow: 0 8px 18px -10px oklch(0 0 0 / .6), inset 0 1px 0 oklch(1 0 0 / .5); transition: transform .14s var(--mt-ease); }
+.ma-metronome-tempo .mt-play:active, .ma-metronome-tempo .mt-tap:active { transform: scale(.965); }
+.ma-metronome-tempo .mt-play .mt-i-pause { display: none; }
+.ma-metronome-tempo .mt-play[aria-pressed="true"] .mt-i-pause { display: inline; } .ma-metronome-tempo .mt-play[aria-pressed="true"] .mt-i-play { display: none; }
+.ma-metronome-tempo .mt-tap { appearance: none; height: 46px; padding: 0 20px; border-radius: 999px; border: 1px solid var(--ma-border-strong); background: var(--ma-elevated); color: var(--ma-fg); cursor: pointer;
+  font: 500 11.5px/1 var(--ma-font-mono); letter-spacing: .1em; text-transform: uppercase; transition: transform .14s var(--mt-ease), background-color .2s; }
+.ma-metronome-tempo .mt-tap.is-hit { background: color-mix(in oklab, var(--ma-fg) 12%, var(--ma-elevated)); }
+.ma-metronome-tempo .mt-sound { appearance: none; display: inline-flex; align-items: center; gap: 7px; height: 46px; border: 0; background: transparent; color: var(--ma-fg-muted); border-radius: 999px; padding: 0 10px;
+  font: 500 10.5px/1 var(--ma-font-mono); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
+.ma-metronome-tempo .mt-sound:hover { color: var(--ma-fg); }
+.ma-metronome-tempo .mt-sound-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ma-fg-subtle); }
+.ma-metronome-tempo .mt-sound[aria-pressed="true"] { color: var(--ma-fg); } .ma-metronome-tempo .mt-sound[aria-pressed="true"] .mt-sound-dot { background: var(--ma-signal); }
+.ma-metronome-tempo button:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 2px; }
+.ma-metronome-tempo .mt-caption { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--ma-border); }
+.ma-metronome-tempo .mt-cap { font: 500 12.5px/1.3 var(--ma-font-sans); color: var(--ma-fg-subtle); }
+.ma-metronome-tempo .mt-cap b { font-weight: 600; color: var(--ma-fg); }
+.ma-metronome-tempo .mt-cap i { font-family: var(--ma-font-serif); font-size: 13.5px; color: var(--ma-fg-muted); }
+.ma-metronome-tempo .mt-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
+
+@container (max-width: 600px) {
+  .ma-metronome-tempo .mt-card { grid-template-columns: 1fr; }
+  .ma-metronome-tempo .mt-long, .ma-metronome-tempo .mt-keys { display: none; }
+  .ma-metronome-tempo .mt-svg { width: min(78%, 280px); }
+  .ma-metronome-tempo .mt-big { font-size: 4.6rem; }
+}
+@media (prefers-reduced-motion: reduce) { .ma-metronome-tempo .mt-beats li, .ma-metronome-tempo .mt-lamp { transition: none; } }
+html[data-motion="reduced"] .ma-metronome-tempo .mt-beats li, html[data-motion="reduced"] .ma-metronome-tempo .mt-lamp { transition: none; }

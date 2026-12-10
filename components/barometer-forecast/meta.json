@@ -1,0 +1,17 @@
+{
+  "id": "barometer-forecast",
+  "title": "Barometer Theme",
+  "section": "originals",
+  "order": 206,
+  "description": "A theme switch read off an aneroid barometer: pick Rain, Change or Fair and the pressure drifts there like weather does, while the needle follows the way real ones do — stick-slip, in little jerks, held back by pivot friction, often stopping a few hectopascals short until you tap the glass and it jumps true. The brass set-hand remembers where you were, so the dial also says rising or falling. The page dims for rain and brightens for fair.",
+  "tags": ["original", "theme", "toggle", "dark-mode", "gauge", "friction", "stick-slip", "dial", "aria"],
+  "heavy": false,
+  "stageHeight": 620,
+  "props": [
+    { "name": "data-pressure", "default": "1031", "desc": "Initial pressure (hPa, 950–1060) on `[data-bf-baro]`; the theme follows the zone it falls in." },
+    { "name": "STATIC / KINETIC", "default": "3.2 / 1.6", "desc": "Pivot friction in hPa-equivalents: how far the true pressure must pull before the needle breaks free, and the drag once it moves. 0 / 0 is a frictionless (boring) gauge." },
+    { "name": "DRIFT", "default": "1.1 s", "desc": "Time constant of the pressure drifting to a new forecast." }
+  ],
+  "a11y": "The dial is a focusable role=slider (950–1060 hPa, spoken as \"1031 hectopascals, fair, paper theme\"): ←/→ ±1 hPa, Shift ±10, PageUp/PageDown jump a zone, Enter or Space taps the glass. Rain/Change/Fair are a radiogroup. Theme changes are announced politely. Reduced motion removes the drift, stick-slip, the tap jump and the glass shake: the needle sits on the value and the theme cross-fades.",
+  "usage": "Use it as the appearance setting of an editorial site, a weather or sailing app, or anywhere a theme toggle deserves a story: map your themes to zones (stormy/rain → ink, change → dusk, fair → paper by default) and listen for `bf:theme` (detail.theme, detail.pressure). In this demo the theme is applied to the preview window only; in a product, set your `data-theme` from the event. Static SVG face; one loop while the needle moves, asleep when stuck or settled."
+}

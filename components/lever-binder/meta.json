@@ -1,0 +1,17 @@
+{
+  "id": "lever-binder",
+  "title": "Lever Binder",
+  "section": "originals",
+  "order": 326,
+  "description": "A document pack held in a lever-arch file. The lever is an over-centre toggle in a double-well potential (U = A·φ²(1−φ)²), so a half lift falls back shut and a committed one snaps open, and a cam swings the rings' moving halves apart in their own plane. Closed, a page is pinned by its punched holes: tug it and it only stretches a few px and rattles the rings. Open, a page comes off as a free rigid body dragged by the point you grabbed (r × F torque), so it swings round your finger; drop it on the binder to file it, or in the tray to pull it. Editing a collection with a physical safety catch.",
+  "tags": ["original", "documents", "collection", "lock", "binder", "mechanism", "drag-and-drop", "physics", "aria"],
+  "heavy": false,
+  "stageHeight": 680,
+  "props": [
+    { "name": "DOCS", "default": "6 sheets, 4 filed", "desc": "Pages with title and kind (letter, doc, table, sig, img); the first four start in the binder." },
+    { "name": "A", "default": "60", "desc": "Height of the toggle's over-centre hill: how decisively the lever snaps open or shut." },
+    { "name": "TS", "default": "0.46", "desc": "Scale of loose sheets in the tray (they lie further from the camera)." }
+  ],
+  "a11y": "Everything on the desk has a list twin: \"in the binder\" and \"loose\" lists with pull/file buttons that are disabled (and say why when tried) while the rings are closed; the lever is a role=switch button (\"Lift lever\" / \"Close rings\"). Filing, pulling, refusals and ring state are announced politely. Reduced motion snaps the lever and pages straight to their places with no swing or rattle.",
+  "usage": "Use it where a set of attachments should be editable only on purpose: proposal or contract packs, application documents, a portfolio sent to a client, compliance folders. Edit DOCS, listen for `lb:change` (detail.pages, ids in order) and `lb:send`. The desk is one 480×360 world scaled to fit (DOM pages + two SVG layers); the loop runs only while the lever or a page moves and pauses offscreen or in a hidden tab."
+}

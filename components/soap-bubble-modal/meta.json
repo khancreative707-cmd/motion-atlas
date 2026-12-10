@@ -1,0 +1,17 @@
+{
+  "id": "soap-bubble-modal",
+  "title": "Soap-bubble Modal",
+  "section": "originals",
+  "order": 281,
+  "description": "A dialog that is a soap bubble: it is blown out of the button that opened it, its outline rings in real Rayleigh shape modes (low modes wobble slowly, high ones shiver), dragging stretches it toward your finger, and the film colour is computed thin-film interference — thickness drains under gravity, swirls, and thins to black at the cap the longer it stays open. Dismiss it and it pops from where you touched: the hole races across, the film retracts behind a bright rim and flings droplets.",
+  "tags": ["original", "modal", "dialog", "overlay", "soap-film", "thin-film-interference", "rayleigh-modes", "canvas", "aria"],
+  "heavy": false,
+  "stageHeight": 560,
+  "props": [
+    { "name": "GW", "default": "104 (72 on phones)", "desc": "Film field resolution, upscaled by the browser; lower for cheaper frames." },
+    { "name": "MODES", "default": "[2,3,4,5,6]", "desc": "Rayleigh shape modes in the outline; drop 5 and 6 for a calmer bubble." },
+    { "name": "pop duration", "default": "0.3 s", "desc": "Time for the hole to cross the film (real bubbles pop in ~1 ms; slowed so you can see it)." }
+  ],
+  "a11y": "A real role=dialog aria-modal labelled by its title: opening moves focus to 'Got it', Tab is trapped between the two buttons, Esc or a click on the scrim pops it, and focus returns to the opener; a polite live region says it opened and popped. Reduced motion opens it already full-size with no wobble, keeps a still film, and closes without the pop.",
+  "usage": "Use it for light, skippable dialogs: what's-new notes, tips, a one-time announcement — anything that shouldn't feel heavy. Put your content in `.sb-content` (keep it short; it sits in the inscribed square) and hook your own logic to the 'Got it' / 'Later' buttons. The loop sleeps when the bubble is closed, drops to 30 fps when it is only swirling, and pauses offscreen and in hidden tabs."
+}

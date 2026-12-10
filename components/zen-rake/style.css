@@ -1,0 +1,31 @@
+.ma-zen-rake { --zk-ease: cubic-bezier(.23, 1, .32, 1); --zk-ink: #171714; container-type: inline-size; position: relative; min-height: 560px; height: 100%;
+  display: grid; place-items: center; padding: 60px clamp(12px, 4cqi, 48px) 40px; box-sizing: border-box; color: var(--ma-fg); font-family: var(--ma-font-sans); }
+.ma-zen-rake *, .ma-zen-rake *::before, .ma-zen-rake *::after { box-sizing: border-box; }
+.ma-zen-rake .zk-card { position: relative; width: min(100%, 880px); padding: clamp(18px, 4cqi, 40px) clamp(14px, 4cqi, 40px) clamp(14px, 2.6cqi, 22px);
+  border-radius: 24px; border: 1px solid var(--ma-border); background: var(--ma-surface); box-shadow: var(--ma-highlight), var(--ma-shadow-lg); }
+.ma-zen-rake .zk-head { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 14px; margin-bottom: clamp(14px, 3cqi, 26px); }
+.ma-zen-rake .zk-eyebrow { white-space: nowrap; margin: 0 0 12px; font: 500 11px/1 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-zen-rake .zk-title { margin: 0; font-family: var(--ma-font-serif); font-weight: 560; font-variation-settings: 'opsz' 144; font-size: clamp(2.3rem, 1.2rem + 4.4cqi, 4.2rem); line-height: .92; letter-spacing: -.045em; }
+.ma-zen-rake .zk-title em { font-style: italic; font-weight: 460; }
+.ma-zen-rake .zk-note { margin: 0; padding: 6px 10px; border-radius: 999px; border: 1px solid var(--ma-border-strong); white-space: nowrap; transition: background-color .3s var(--zk-ease), color .3s var(--zk-ease); }
+.ma-zen-rake.is-signed .zk-note { background: var(--ma-signal); color: var(--zk-ink); border-color: transparent; }
+.ma-zen-rake .zk-tray { position: relative; width: 100%; aspect-ratio: 2.5 / 1; border-radius: 16px; overflow: hidden; touch-action: none; cursor: none; outline: none;
+  background: #e6dfcd; box-shadow: inset 0 0 0 1px rgba(23, 23, 20, .18), inset 0 10px 24px -12px rgba(23, 23, 20, .45), 0 0 0 6px color-mix(in oklab, var(--ma-fg) 6%, transparent); -webkit-tap-highlight-color: transparent; }
+.ma-zen-rake .zk-tray:focus-visible { box-shadow: inset 0 0 0 1px rgba(23, 23, 20, .18), 0 0 0 3px var(--ma-border-focus); }
+.ma-zen-rake .zk-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ma-zen-rake .zk-line { position: absolute; left: 6%; right: 38%; bottom: 20%; height: 1px; background: rgba(23, 23, 20, .28); pointer-events: none; }
+.ma-zen-rake .zk-line b { position: absolute; left: -2px; bottom: 4px; font: 500 14px/1 var(--ma-font-mono); color: rgba(23, 23, 20, .5); }
+.ma-zen-rake .zk-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--ma-border); }
+.ma-zen-rake .zk-cap { font-size: 13px; color: var(--ma-fg-muted); } .ma-zen-rake .zk-cap b { color: var(--ma-fg); font-weight: 600; } .ma-zen-rake .zk-cap i { font-family: var(--ma-font-serif); }
+.ma-zen-rake .zk-actions { display: flex; gap: 8px; }
+.ma-zen-rake .zk-clear, .ma-zen-rake .zk-sign { appearance: none; height: 40px; padding: 0 17px; border-radius: 999px; font: 600 13.5px/1 var(--ma-font-sans); cursor: pointer; transition: transform .14s var(--zk-ease), opacity .2s var(--zk-ease); }
+.ma-zen-rake .zk-clear { border: 1px solid var(--ma-border-strong); background: transparent; color: var(--ma-fg); }
+.ma-zen-rake .zk-sign { border: 0; background: var(--ma-signal); color: var(--zk-ink); box-shadow: inset 0 1px 0 oklch(1 0 0 / .5), 0 10px 28px -12px oklch(0.94 0.2 125 / .6); }
+.ma-zen-rake .zk-sign:disabled { opacity: .38; cursor: not-allowed; box-shadow: none; }
+.ma-zen-rake .zk-clear:active, .ma-zen-rake .zk-sign:not(:disabled):active { transform: scale(.965); }
+.ma-zen-rake .zk-clear:focus-visible, .ma-zen-rake .zk-sign:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 3px; }
+.ma-zen-rake .zk-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; }
+@container (max-width: 620px) { .ma-zen-rake .zk-tray { aspect-ratio: 1.45 / 1; } .ma-zen-rake .zk-long { display: none; } .ma-zen-rake .zk-line { right: 22%; } }
+@media (pointer: coarse) { .ma-zen-rake .zk-tray { cursor: crosshair; } }
+@media (prefers-reduced-motion: reduce) { .ma-zen-rake .zk-note { transition: none; } }
+html[data-motion="reduced"] .ma-zen-rake .zk-note { transition: none; }

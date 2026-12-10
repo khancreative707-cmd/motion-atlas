@@ -1,0 +1,35 @@
+.ma-ferrofluid-cursor { --ff-ease: cubic-bezier(.23, 1, .32, 1); --ff-ink: #171714; --ff-paper: #f6f4ef; container-type: inline-size; position: relative; min-height: 540px; height: 100%;
+  display: grid; place-items: center; padding: 60px clamp(12px, 4cqi, 48px) 40px; box-sizing: border-box; color: var(--ma-fg); font-family: var(--ma-font-sans); }
+.ma-ferrofluid-cursor *, .ma-ferrofluid-cursor *::before, .ma-ferrofluid-cursor *::after { box-sizing: border-box; }
+.ma-ferrofluid-cursor .ff-card { position: relative; width: min(100%, 900px); display: grid; grid-template-columns: 1fr minmax(0, 1.05fr); grid-template-areas: "copy dish" "cap cap";
+  gap: 8px clamp(16px, 4cqi, 44px); align-items: center; padding: clamp(18px, 4cqi, 44px) clamp(16px, 4cqi, 44px) clamp(14px, 2.6cqi, 22px);
+  border-radius: 24px; border: 1px solid var(--ma-border); background: var(--ma-surface); box-shadow: var(--ma-highlight), var(--ma-shadow-lg); }
+.ma-ferrofluid-cursor .ff-copy { grid-area: copy; }
+.ma-ferrofluid-cursor .ff-eyebrow { margin: 0 0 14px; font: 500 11px/1 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-ferrofluid-cursor .ff-title { margin: 0; font-family: var(--ma-font-serif); font-weight: 560; font-variation-settings: 'opsz' 144; font-size: clamp(2.5rem, 1.2rem + 5cqi, 4.6rem); line-height: .92; letter-spacing: -.045em; }
+.ma-ferrofluid-cursor .ff-title em { font-style: italic; font-weight: 460; }
+.ma-ferrofluid-cursor .ff-sub { margin: 18px 0 0; max-width: 34ch; font-size: 14.5px; line-height: 1.55; color: var(--ma-fg-muted); }
+.ma-ferrofluid-cursor .ff-state { display: inline-block; margin: 18px 0 0; padding: 6px 10px; border-radius: 999px; border: 1px solid var(--ma-border-strong); color: var(--ma-fg-muted); transition: background-color .3s var(--ff-ease), color .3s var(--ff-ease), border-color .3s var(--ff-ease); }
+.ma-ferrofluid-cursor.is-joined .ff-state { background: var(--ma-signal); color: var(--ff-ink); border-color: transparent; }
+
+.ma-ferrofluid-cursor .ff-dish { grid-area: dish; position: relative; width: 100%; max-width: 440px; aspect-ratio: 1; justify-self: center; touch-action: none; cursor: none; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+.ma-ferrofluid-cursor .ff-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ma-ferrofluid-cursor .ff-cta { position: absolute; left: 0; top: 0; width: 96px; height: 96px; margin: -48px 0 0 -48px; border-radius: 50%; border: 0; padding: 0; background: transparent; cursor: none;
+  display: grid; place-items: center; color: var(--ff-paper); will-change: transform; -webkit-tap-highlight-color: transparent; }
+.ma-ferrofluid-cursor .ff-cta:focus-visible { outline: 2px solid var(--ma-signal); outline-offset: 10px; }
+.ma-ferrofluid-cursor .ff-cta-label { font: 600 11px/1 var(--ma-font-mono); letter-spacing: .16em; text-transform: uppercase; padding: 6px 9px; border-radius: 999px; transition: background-color .3s var(--ff-ease), color .3s var(--ff-ease); white-space: nowrap; }
+.ma-ferrofluid-cursor.is-joined .ff-cta-label { background: var(--ma-signal); color: var(--ff-ink); }
+.ma-ferrofluid-cursor .ff-cta:active .ff-cta-label { transform: scale(.965); }
+
+.ma-ferrofluid-cursor .ff-caption { grid-area: cap; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; padding-top: 12px; border-top: 1px solid var(--ma-border); margin-top: 6px; }
+.ma-ferrofluid-cursor .ff-cap { font-size: 13px; color: var(--ma-fg-muted); } .ma-ferrofluid-cursor .ff-cap b { color: var(--ma-fg); font-weight: 600; } .ma-ferrofluid-cursor .ff-cap i { font-family: var(--ma-font-serif); }
+.ma-ferrofluid-cursor .ff-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; }
+@container (max-width: 620px) {
+  .ma-ferrofluid-cursor .ff-card { grid-template-columns: 1fr; grid-template-areas: "copy" "dish" "cap"; }
+  .ma-ferrofluid-cursor .ff-dish { max-width: 340px; }
+  .ma-ferrofluid-cursor .ff-long, .ma-ferrofluid-cursor .ff-keys { display: none; }
+  .ma-ferrofluid-cursor .ff-sub { font-size: 13.5px; }
+}
+@media (pointer: coarse) { .ma-ferrofluid-cursor .ff-dish, .ma-ferrofluid-cursor .ff-cta { cursor: pointer; } }
+@media (prefers-reduced-motion: reduce) { .ma-ferrofluid-cursor .ff-state, .ma-ferrofluid-cursor .ff-cta-label { transition: none; } }
+html[data-motion="reduced"] .ma-ferrofluid-cursor .ff-state, html[data-motion="reduced"] .ma-ferrofluid-cursor .ff-cta-label { transition: none; }

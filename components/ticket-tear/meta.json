@@ -1,0 +1,39 @@
+{
+  "id": "ticket-tear",
+  "title": "Ticket Tear",
+  "section": "originals",
+  "order": 240,
+  "description": "A check-in you do with your hands: the stub hangs on a real perforation, punched holes joined by paper bridges of uneven strength. Pull it and the torn flap lifts about the tear tip on an elastic, lagging angle, creased over the paper beneath; the tear runs as far as your pull can feed it, a hole at a time, so a slow pull ticks and a yank rips. When the last bridge goes the stub falls away as a sheet of paper, fluttering under drag and lift.",
+  "tags": [
+    "original",
+    "ticket",
+    "check-in",
+    "tear",
+    "perforation",
+    "paper",
+    "flutter",
+    "canvas",
+    "aria"
+  ],
+  "heavy": false,
+  "stageHeight": 520,
+  "props": [
+    {
+      "name": "data-no",
+      "default": "0193",
+      "desc": "Ticket number on `[data-tt-ticket]`; seeds the fibre pattern, bridge strengths and barcode, and increments on each reprint."
+    },
+    {
+      "name": "HS / HR / NR",
+      "default": "9 / 1.7 / 10",
+      "desc": "Hole pitch, hole radius and end-notch radius of the perforation (px)."
+    },
+    {
+      "name": "KAPPA",
+      "default": "1.5",
+      "desc": "Tear length per px of pull; lower makes the paper feel tougher."
+    }
+  ],
+  "a11y": "The stub is a focusable role=slider (0–100 % torn): ↓/→ tears one hole, PageDown four, Enter/Space/End tears it off; a polite live region announces the check-in time and the reprint. Reduced motion: the stub follows the hand with no spring and simply fades away instead of fluttering.",
+  "usage": "Use it as the moment of commitment in a ticketing, event or redemption flow: check in at the door, redeem a voucher, use a one-time pass. Drop the markup in, put your show details in `.tt-main-in`, and listen for `tt:checkin` on the root (detail.no is the ticket number). The stub is a canvas pre-rendered once per layout; each frame is two drawImage calls while it bends, and the loop sleeps when nothing moves, offscreen or in a hidden tab. Sound is off until the switch is turned on."
+}

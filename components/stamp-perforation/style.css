@@ -1,0 +1,69 @@
+.ma-stamp-perforation { --sf-ease: cubic-bezier(.23, 1, .32, 1); --sf-ink: #171714; --sf-paper: #f7f4ea; --sf-p: 12px; --sf-mask: radial-gradient(circle at 6px 6px, transparent 2.6px, #000 3px) -6px -6px / 12px 12px, linear-gradient(#000, #000) center / calc(100% - 12px) calc(100% - 12px) no-repeat;
+  container-type: inline-size; position: relative; min-height: 580px; height: 100%; display: grid; place-items: center;
+  padding: 64px clamp(14px, 4cqi, 48px) 44px; box-sizing: border-box; color: var(--ma-fg); font-family: var(--ma-font-sans); }
+.ma-stamp-perforation *, .ma-stamp-perforation *::before, .ma-stamp-perforation *::after { box-sizing: border-box; }
+.ma-stamp-perforation .sf-card { position: relative; width: min(100%, 860px); padding: clamp(20px, 4cqi, 40px) clamp(14px, 4cqi, 40px) clamp(16px, 3cqi, 24px);
+  border-radius: 24px; border: 1px solid var(--ma-border); background: var(--ma-surface); box-shadow: var(--ma-highlight), var(--ma-shadow-lg); }
+.ma-stamp-perforation .sf-eyebrow { margin: 0 0 10px; font: 500 11px/1 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-stamp-perforation .sf-title { margin: 0 0 clamp(18px, 3cqi, 26px); font-family: var(--ma-font-serif); font-weight: 560; font-variation-settings: 'opsz' 144; font-size: clamp(1.9rem, 1.1rem + 3.2cqi, 3.1rem); line-height: .98; letter-spacing: -.035em; }
+.ma-stamp-perforation .sf-title em { font-style: italic; font-weight: 440; color: var(--ma-fg-muted); }
+.ma-stamp-perforation .sf-layout { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(16px, 3cqi, 30px); align-items: center; }
+
+/* the sheet: paper with the perforation holes; stamps sit on it */
+.ma-stamp-perforation .sf-sheet { position: relative; padding: 18px 18px 30px; background: var(--sf-paper); border-radius: 3px; perspective: 700px;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, .25), 0 18px 34px -18px rgba(0, 0, 0, .6); }
+html[data-theme="light"] .ma-stamp-perforation .sf-sheet { box-shadow: 0 0 0 1px rgba(23, 23, 20, .08), 0 18px 34px -18px rgba(60, 50, 20, .35); }
+.ma-stamp-perforation .sf-grid { background: radial-gradient(circle at 6px 6px, var(--ma-surface) 2.7px, transparent 3.1px) -6px -6px / 12px 12px; position: relative; display: grid; grid-template-columns: repeat(3, var(--sf-w, 96px)); grid-auto-rows: var(--sf-h, 120px); transform-style: preserve-3d; }
+.ma-stamp-perforation .sf-hole { position: relative; touch-action: none; }
+.ma-stamp-perforation .sf-hole::before { content: ""; position: absolute; inset: 0; background: color-mix(in oklab, var(--sf-paper) 88%, #000); opacity: 0; border-radius: 1px;
+  -webkit-mask: var(--sf-mask); mask: var(--sf-mask); -webkit-mask-composite: source-over; mask-composite: add; }
+.ma-stamp-perforation .sf-hole.is-empty::before { opacity: 1; background: var(--ma-surface); box-shadow: inset 0 2px 6px rgba(0, 0, 0, .4); }
+.ma-stamp-perforation .sf-stamp { position: absolute; inset: 0; padding: 9px; background: var(--sf-paper); color: var(--sf-ink); cursor: grab; outline: none; touch-action: none; will-change: transform;
+  -webkit-mask: var(--sf-mask); mask: var(--sf-mask); -webkit-mask-composite: source-over; mask-composite: add; transform-origin: 50% 50%;
+  user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.ma-stamp-perforation .sf-stamp.is-drag { cursor: grabbing; }
+.ma-stamp-perforation .sf-stamp:focus-visible .sf-in { outline: 2px solid var(--ma-border-focus); outline-offset: 2px; }
+.ma-stamp-perforation .sf-in { position: relative; display: block; width: 100%; height: 100%; border: 1px solid rgba(23, 23, 20, .18); background: #2b2d27; overflow: hidden; }
+.ma-stamp-perforation .sf-in img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(.85); pointer-events: none; }
+.ma-stamp-perforation .sf-val { position: absolute; left: 6px; top: 6px; padding: 3px 5px 2px; border-radius: 2px; background: var(--ma-signal); color: var(--sf-ink); font: 700 10px/1 var(--ma-font-mono); letter-spacing: .04em; }
+.ma-stamp-perforation .sf-name { position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 7px 6px; font: italic 500 12.5px/1 var(--ma-font-serif); color: #f6f4ef;
+  background: linear-gradient(transparent, rgba(0, 0, 0, .55)); }
+.ma-stamp-perforation .sf-shine { position: absolute; inset: 0; pointer-events: none; opacity: 0; mix-blend-mode: soft-light; }
+.ma-stamp-perforation .sf-shadow { position: absolute; inset: 4px; background: rgba(0, 0, 0, .55); filter: blur(8px); opacity: 0; pointer-events: none; z-index: -1; }
+.ma-stamp-perforation .sf-selvage { position: absolute; left: 18px; bottom: 9px; color: rgba(23, 23, 20, .5); font-size: 9px; }
+.ma-stamp-perforation .sf-fly { position: fixed; left: 0; top: 0; z-index: 60; pointer-events: none; }
+
+/* the postcard */
+.ma-stamp-perforation .sf-postcard { position: relative; display: grid; grid-template-columns: 1fr auto; gap: 16px; min-height: 230px; padding: 18px 18px 20px 22px; border-radius: 6px;
+  background: linear-gradient(170deg, #f4efe2, #e9e2d0); color: var(--sf-ink); box-shadow: 0 1px 1px rgba(0, 0, 0, .2), 0 18px 34px -18px rgba(0, 0, 0, .55); rotate: 1.2deg; }
+.ma-stamp-perforation .sf-pc-left { display: flex; flex-direction: column; justify-content: flex-end; min-width: 0; border-right: 1px solid rgba(23, 23, 20, .18); padding-right: 16px; }
+.ma-stamp-perforation .sf-pc-l { color: rgba(23, 23, 20, .55); }
+.ma-stamp-perforation .sf-pc-title { margin: 6px 0 14px; font: italic 500 clamp(20px, 3.4cqi, 28px)/1 var(--ma-font-serif); letter-spacing: -.02em; }
+.ma-stamp-perforation .sf-pc-lines { display: grid; gap: 12px; }
+.ma-stamp-perforation .sf-pc-lines i { display: block; height: 1px; background: rgba(23, 23, 20, .22); }
+.ma-stamp-perforation .sf-pc-box { position: relative; width: var(--sf-bw, 84px); height: var(--sf-bh, 100px); border: 1.5px dashed rgba(23, 23, 20, .3); border-radius: 2px; display: grid; place-items: center; text-align: center;
+  font: 600 8.5px/1.3 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: rgba(23, 23, 20, .45); }
+.ma-stamp-perforation .sf-pc-box .sf-stamp { cursor: default; padding: 6px; }
+.ma-stamp-perforation .sf-pc-box .sf-name { font-size: 10px; padding: 10px 5px 4px; }
+
+.ma-stamp-perforation .sf-caption { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--ma-border); }
+.ma-stamp-perforation .sf-cap { font: 500 12.5px/1.3 var(--ma-font-sans); color: var(--ma-fg-subtle); }
+.ma-stamp-perforation .sf-cap b { font-weight: 600; color: var(--ma-fg); }
+.ma-stamp-perforation .sf-cap i { font-family: var(--ma-font-serif); font-size: 13.5px; color: var(--ma-fg-muted); }
+.ma-stamp-perforation .sf-actions { display: flex; align-items: center; gap: 12px; }
+.ma-stamp-perforation .sf-keys { white-space: nowrap; }
+.ma-stamp-perforation .sf-btn { appearance: none; border: 1px solid var(--ma-border-strong); background: transparent; color: var(--ma-fg); border-radius: 999px; padding: 7px 12px; white-space: nowrap;
+  font: 500 11px/1 var(--ma-font-mono); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; transition: background-color .2s var(--sf-ease), transform .14s var(--sf-ease); }
+.ma-stamp-perforation .sf-btn:hover { background: color-mix(in oklab, var(--ma-fg) 7%, transparent); }
+.ma-stamp-perforation .sf-btn:active { transform: scale(.965); }
+.ma-stamp-perforation .sf-btn:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 2px; }
+.ma-stamp-perforation .sf-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
+@container (max-width: 640px) {
+  .ma-stamp-perforation .sf-long, .ma-stamp-perforation .sf-keys { display: none; }
+  .ma-stamp-perforation .sf-layout { grid-template-columns: 1fr; justify-items: center; }
+  .ma-stamp-perforation .sf-postcard { width: 100%; min-height: 150px; }
+  .ma-stamp-perforation .sf-sheet { padding: 12px 12px 24px; }
+  .ma-stamp-perforation .sf-selvage { left: 12px; bottom: 7px; }
+}
+@media (prefers-reduced-motion: reduce) { .ma-stamp-perforation .sf-hole::before, .ma-stamp-perforation .sf-btn { transition: none; } }
+html[data-motion="reduced"] .ma-stamp-perforation .sf-hole::before { transition: none; }

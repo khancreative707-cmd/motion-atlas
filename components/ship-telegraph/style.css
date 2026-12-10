@@ -1,0 +1,77 @@
+.ma-ship-telegraph { --st-ease: cubic-bezier(.23, 1, .32, 1); --st-ink: #171714; --st-paper: #f3efe2; container-type: inline-size; position: relative; min-height: 600px; height: 100%;
+  display: grid; place-items: center; padding: 60px clamp(12px, 4cqi, 48px) 40px; box-sizing: border-box; color: var(--ma-fg); font-family: var(--ma-font-sans); }
+.ma-ship-telegraph *, .ma-ship-telegraph *::before, .ma-ship-telegraph *::after { box-sizing: border-box; }
+
+.ma-ship-telegraph .st-card { position: relative; width: min(100%, 900px); display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(18px, 4cqi, 40px); align-items: center;
+  padding: clamp(16px, 3.4cqi, 34px); border-radius: 24px; border: 1px solid var(--ma-border); background: var(--ma-surface); box-shadow: var(--ma-highlight), var(--ma-shadow-lg); }
+
+/* ---------- the telegraph ---------- */
+.ma-ship-telegraph .st-dialwrap { position: relative; }
+.ma-ship-telegraph .st-dial { display: block; width: 100%; height: auto; overflow: visible; touch-action: none; cursor: grab; outline: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+  filter: drop-shadow(0 22px 26px oklch(0 0 0 / .35)); }
+.ma-ship-telegraph .st-dial.is-drag { cursor: grabbing; }
+.ma-ship-telegraph.is-kbd .st-dial:focus .st-bezel { stroke: var(--ma-border-focus); stroke-width: 2; }
+.ma-ship-telegraph .st-bezel { stroke: oklch(1 0 0 / .1); stroke-width: 1; }
+.ma-ship-telegraph .st-plate { fill: #1d1d1a; }
+.ma-ship-telegraph .st-sector { fill: var(--st-ink); }
+.ma-ship-telegraph .st-sector.is-on { fill: var(--ma-signal); }
+.ma-ship-telegraph .st-hair { stroke: var(--st-ink); stroke-width: 1; opacity: .55; }
+.ma-ship-telegraph .st-dial text { font-family: var(--ma-font-mono); fill: var(--st-ink); }
+.ma-ship-telegraph .st-olbl { font-size: 13px; font-weight: 600; letter-spacing: .14em; transition: fill .25s var(--st-ease); }
+.ma-ship-telegraph .st-olbl.is-stop { font-size: 15px; letter-spacing: .2em; }
+.ma-ship-telegraph .st-rlbl { font-size: 8.5px; opacity: .6; letter-spacing: .04em; }
+.ma-ship-telegraph .st-dial .st-side-lbl { font-family: var(--ma-font-serif); font-style: italic; font-weight: 560; font-size: 15px; letter-spacing: -.01em; }
+.ma-ship-telegraph .st-dial .st-plate-lbl { fill: #8d8a80; font-size: 8px; letter-spacing: .22em; }
+.ma-ship-telegraph .st-band-ahead { fill: var(--ma-signal); } .ma-ship-telegraph .st-band-astern { fill: var(--st-ink); }
+.ma-ship-telegraph .st-answer path { fill: var(--st-ink); }
+.ma-ship-telegraph .st-arm { fill: #2a2925; stroke: oklch(1 0 0 / .12); stroke-width: .8; }
+.ma-ship-telegraph .st-grip { fill: var(--ma-signal); stroke: var(--st-ink); stroke-width: 1.2; }
+.ma-ship-telegraph .st-grip-hl { fill: oklch(1 0 0 / .55); }
+.ma-ship-telegraph .st-hub { fill: #23231f; stroke: oklch(1 0 0 / .14); stroke-width: 1; }
+.ma-ship-telegraph .st-hub-in { fill: #4a4943; }
+.ma-ship-telegraph .st-bell-body { fill: #8d8a80; } .ma-ship-telegraph .st-bell-clap { fill: #8d8a80; }
+.ma-ship-telegraph .st-bell.is-ringing .st-bell-body { fill: var(--ma-signal); }
+.ma-ship-telegraph .st-ring { fill: none; stroke: var(--ma-signal); stroke-width: 1.5; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.ma-ship-telegraph .st-bell.is-ringing .st-ring { animation: ma-ship-telegraph-ring .7s cubic-bezier(.2, .7, .3, 1) both; }
+.ma-ship-telegraph .st-bell.is-ringing .st-ring2 { animation-delay: .32s; }
+@keyframes ma-ship-telegraph-ring { 0% { opacity: .9; transform: scale(.8); } 100% { opacity: 0; transform: scale(2.6); } }
+
+/* ---------- side ---------- */
+.ma-ship-telegraph .st-eyebrow { margin: 0 0 12px; font: 500 11px/1 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-ship-telegraph .st-title { margin: 0; font-family: var(--ma-font-serif); font-weight: 560; font-variation-settings: 'opsz' 144; font-size: clamp(2.1rem, 1.2rem + 3.6cqi, 3.5rem); line-height: .95; letter-spacing: -.04em; }
+.ma-ship-telegraph .st-title em { font-style: italic; font-weight: 440; color: var(--ma-fg-muted); letter-spacing: -.02em; }
+.ma-ship-telegraph .st-status { display: flex; align-items: center; gap: 8px; margin: 14px 0 18px; font: 500 11px/1.2 var(--ma-font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ma-fg-muted); }
+.ma-ship-telegraph .st-dot { width: 7px; height: 7px; border-radius: 50%; background: #3dd97c; box-shadow: 0 0 0 3px color-mix(in oklab, #3dd97c 22%, transparent); transition: background-color .25s; }
+.ma-ship-telegraph.is-waiting .st-dot { background: var(--ma-signal); animation: ma-ship-telegraph-blink .5s steps(2, jump-none) infinite; }
+@keyframes ma-ship-telegraph-blink { 50% { opacity: .25; } }
+.ma-ship-telegraph .st-reel { position: relative; height: 76px; border-radius: 12px; overflow: hidden; background: #151513; border: 1px solid var(--ma-border);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); }
+.ma-ship-telegraph .st-strip { position: absolute; left: 0; top: 0; bottom: 0; display: flex; will-change: transform; }
+.ma-ship-telegraph .st-frame { flex: none; width: 92px; height: 100%; padding: 13px 3px; position: relative;
+  background: radial-gradient(circle at 50% 5px, #0c0c0b 2.2px, transparent 2.6px) 0 0 / 11.5px 100% repeat-x, radial-gradient(circle at 50% calc(100% - 5px), #0c0c0b 2.2px, transparent 2.6px) 0 0 / 11.5px 100% repeat-x, #2a2925; }
+.ma-ship-telegraph .st-frame i { display: block; height: 100%; border-radius: 2px; background-size: cover; background-position: center; filter: saturate(.85); }
+.ma-ship-telegraph .st-gate { position: absolute; left: 50%; top: 6px; bottom: 6px; width: 2px; margin-left: -1px; background: var(--ma-signal); border-radius: 2px; box-shadow: 0 0 0 1px oklch(0 0 0 / .5); }
+.ma-ship-telegraph .st-tc { display: flex; align-items: baseline; gap: 10px; margin-top: 12px; }
+.ma-ship-telegraph .st-tc b { font: 500 clamp(1.05rem, .8rem + 1cqi, 1.35rem)/1 var(--ma-font-mono); letter-spacing: .02em; font-variant-numeric: tabular-nums; color: var(--ma-fg); }
+.ma-ship-telegraph .st-tc .ma-label:last-child { margin-left: auto; font-variant-numeric: tabular-nums; }
+.ma-ship-telegraph .st-row { display: flex; align-items: center; justify-content: space-between; margin-top: 16px; }
+.ma-ship-telegraph .st-sound { appearance: none; display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--ma-border-strong); background: transparent; color: var(--ma-fg-muted); border-radius: 999px; padding: 8px 12px;
+  font: 500 10.5px/1 var(--ma-font-mono); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; transition: background-color .2s var(--st-ease), color .2s; }
+.ma-ship-telegraph .st-sound:hover { background: color-mix(in oklab, var(--ma-fg) 7%, transparent); color: var(--ma-fg); }
+.ma-ship-telegraph .st-sound:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 2px; }
+.ma-ship-telegraph .st-sound-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ma-fg-subtle); }
+.ma-ship-telegraph .st-sound[aria-pressed="true"] { color: var(--ma-fg); } .ma-ship-telegraph .st-sound[aria-pressed="true"] .st-sound-dot { background: var(--ma-signal); }
+.ma-ship-telegraph .st-caption { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--ma-border); }
+.ma-ship-telegraph .st-cap { font: 500 12.5px/1.35 var(--ma-font-sans); color: var(--ma-fg-subtle); }
+.ma-ship-telegraph .st-cap b { font-weight: 600; color: var(--ma-fg); }
+.ma-ship-telegraph .st-cap i { font-family: var(--ma-font-serif); font-size: 13.5px; color: var(--ma-fg-muted); }
+.ma-ship-telegraph .st-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
+
+@container (max-width: 640px) {
+  .ma-ship-telegraph .st-card { grid-template-columns: 1fr; }
+  .ma-ship-telegraph .st-long { display: none; }
+  .ma-ship-telegraph .st-title { font-size: 2.3rem; }
+  .ma-ship-telegraph .st-dialwrap { margin-top: 6px; }
+}
+@media (prefers-reduced-motion: reduce) { .ma-ship-telegraph .st-bell.is-ringing .st-ring, .ma-ship-telegraph.is-waiting .st-dot { animation: none; } }
+html[data-motion="reduced"] .ma-ship-telegraph .st-bell.is-ringing .st-ring, html[data-motion="reduced"] .ma-ship-telegraph.is-waiting .st-dot { animation: none; }

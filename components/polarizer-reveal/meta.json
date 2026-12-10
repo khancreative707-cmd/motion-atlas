@@ -1,0 +1,17 @@
+{
+  "id": "polarizer-reveal",
+  "title": "Polarizer Reveal",
+  "section": "originals",
+  "order": 366,
+  "description": "A secret code printed in invisible half-wave ink on a card that glows with polarized light. To the naked eye it isn't there. Slide the polarizing filter over it and turn it: the card follows Malus's law (cos²θ) while the ink, which rotates polarization, follows the Jones-matrix result cos²θ − cos2θ·sin²(δ/2) per colour channel — so the code fades in dark-on-light at one angle, light-on-dark at the other, vanishes at 45°, and carries the faint violet tint of a retarder tuned for green. Shoulder-surfing-proof by optics.",
+  "tags": ["original", "reveal", "secret", "password", "spoiler", "light", "polarization", "canvas", "aria"],
+  "heavy": false,
+  "stageHeight": 580,
+  "props": [
+    { "name": "data-secret", "default": "K7Q4-9XRM-2D", "desc": "The code printed in the invisible ink (drawn on canvas; never shown in the DOM until revealed)." },
+    { "name": "data-angle", "default": "45", "desc": "Starting filter angle in degrees (45 = perfectly hidden)." },
+    { "name": "FRICTION (script)", "default": "3.2 /s", "desc": "How quickly a flicked filter ring coasts to rest." }
+  ],
+  "a11y": "The filter is a focusable role=slider over its angle (aria-valuetext like \"30°, code readable\"): ←/→ turn it 5° (Shift 15°), Home sets 0°, and focusing it parks the filter over the code. When the code reaches readable contrast it is put into a polite live region and the copy button is enabled; it stays out of the DOM otherwise. Mouse/touch: drag the glass to move it, drag the knurled tab (or the rim) to turn it; the wheel turns it too. Reduced motion: no coasting, the ring turns in steps.",
+  "usage": "Use it for recovery codes, gift-card PINs, API keys or spoilers that should only be read on purpose, or as a 'show password' that's more deliberate than an eye icon. Set data-secret, style the card underneath however you like (the effect is a multiply layer only inside the glass), and listen for `pr:reveal` / `pr:hide`. The per-frame work is a few clipped fills on one small canvas, and it only runs while the filter moves."
+}

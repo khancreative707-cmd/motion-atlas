@@ -1,0 +1,17 @@
+{
+  "id": "vu-meter",
+  "title": "VU Meter",
+  "section": "originals",
+  "order": 200,
+  "description": "A mic-check that reads like a studio desk: a real VU needle with standard ballistics (a damped second-order movement that rises in ~300 ms and overshoots a hair), a voltage-true scale where 0 VU sits at 71% of the swing, a mechanical pin it bangs against when you're too hot, and a peak lamp that catches what the needle is too slow for. Tap the glass and the needle jiggles on its spring. Level meters are always bars; this one has mass.",
+  "tags": ["original", "audio", "meter", "gauge", "level", "mic", "ballistics", "spring", "aria"],
+  "heavy": false,
+  "stageHeight": 600,
+  "props": [
+    { "name": "data-source", "default": "voice", "desc": "Demo programme on `[data-vu-meter]`: voice, drums or room. In a product, call `root.__vu.feed(level)` each frame with your own RMS (linear, 1 = 0 VU) from an AnalyserNode." },
+    { "name": "WN / ZETA", "default": "13 / 0.8", "desc": "Natural frequency (rad/s) and damping of the movement: the IEC VU spec is roughly these, ~300 ms to 0 VU with ~1% overshoot." },
+    { "name": "data-gain", "default": "0", "desc": "Initial input gain in dB (−12 to +12) on the gain slider." }
+  ],
+  "a11y": "Play/pause is a toggle button, the programme picker a radiogroup, gain a native range input (arrows ±1 dB) with spoken dB; Space or Enter on the focused meter knocks it. A polite live region announces level changes in words (too quiet, sitting pretty, too hot) only after they hold for over a second. Reduced motion does not autoplay and swaps the ballistics for a calm averaged reading with no overshoot or pin bounce.",
+  "usage": "Use it for a pre-call mic check, a voice-memo or podcast recorder, a karaoke or dictation input: anywhere a person needs to set a gain and trust it. Feed it your own level with `root.__vu.feed()` from a Web Audio AnalyserNode (no mic is requested by the demo), read the state from the `vu:level` event (detail.vu, detail.state). The face is static SVG; only the needle, its shadow and the lamp move, and the loop sleeps once the needle rests."
+}

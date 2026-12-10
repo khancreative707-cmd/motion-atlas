@@ -1,0 +1,16 @@
+{
+  "id": "crank-scroll",
+  "title": "Crank Scroll",
+  "section": "originals",
+  "order": 325,
+  "description": "A reading panel wound like a paper roll: a hand crank turns the take-up spool, and because the spool fattens with every layer (r² = r₀² + k·s, so r grows as an Archimedean spiral), the same turn scrolls more text the further you read while the unread spool visibly thins. The crank is a flywheel with friction that coasts and knocks against the paper's end tab; wheel, touch-drag and keys all turn the same crank. Progress you can see as a quantity of paper.",
+  "tags": ["original", "scroll", "reader", "crank", "mechanism", "progress", "physics", "svg", "aria"],
+  "heavy": false,
+  "stageHeight": 640,
+  "props": [
+    { "name": "R0 / RFULL", "default": "14 / 40 px per radian", "desc": "Take-up radius empty and full: one turn moves 2π·r px, so 88 px at the start and ~250 px at the end." },
+    { "name": "content", "default": "release notes", "desc": "Anything inside `.cs-paper`; headings with data-cs-h become the section readout." }
+  ],
+  "a11y": "The paper window is a focusable document region and the crank a role=slider (\"34% read\"); arrows scroll 48 px, PageUp/PageDown/Space a window, Home/End the ends, from either. Section changes are announced politely; the mouse wheel scrolls the roll and hands back to the page at either end. Reduced motion jumps straight to the target with no coasting.",
+  "usage": "Use it for long-form that benefits from a sense of quantity: release notes, terms, a recipe, a letter, an onboarding story. Put your content in `.cs-paper` and mark headings with data-cs-h; R0/RFULL set how much a turn scrolls. Measured with a ResizeObserver so it adapts to content and width; the loop runs only while the crank moves and pauses offscreen or in a hidden tab."
+}

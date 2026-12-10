@@ -1,0 +1,17 @@
+{
+  "id": "candle-wind",
+  "title": "Candle Wind Loader",
+  "section": "originals",
+  "order": 285,
+  "description": "A loader that is a candle burning down with the progress. The flame is a verlet chain rooted at the wick with buoyancy on every node, so its lean is honestly atan(wind/buoyancy): come close and it leans away from you, sweep past fast and your velocity becomes a gust that makes it gutter. An Ornstein–Uhlenbeck process flickers its length and brightness, and that light warms the card. Cancel (or Dismiss when done) blows it out: a gust stretches and starves the flame, the wick ember fades and a curling smoke wisp rises.",
+  "tags": ["original", "loader", "progress", "candle", "flame", "verlet", "wind", "canvas", "aria"],
+  "heavy": false,
+  "stageHeight": 580,
+  "props": [
+    { "name": "N", "default": "10", "desc": "Flame chain nodes; more = smoother bends." },
+    { "name": "burn time", "default": "14 s", "desc": "Demo export duration; drive `progress` (0–1) from your real job instead." },
+    { "name": "BUOY", "default": "1500", "desc": "Buoyancy per node; lower = a lazier, more easily bent flame." }
+  ],
+  "a11y": "Progress is a role=progressbar with value text (\"42 percent, burning\") and quarter milestones announced politely; Start/Relight and Cancel/Dismiss are real buttons with honest disabled states. The candle is focusable and ← → blow on it. Reduced motion shows a still flame, advances progress in 10 % steps, and puts the candle out instantly.",
+  "usage": "Use it for waits that can be cancelled: exports, uploads, renders, long imports. Set `progress` from your job and call the cancel path when the user aborts or the job ends. The flame loop only runs while lit and visible (hidden tabs pause it) and stops completely once the smoke has cleared."
+}

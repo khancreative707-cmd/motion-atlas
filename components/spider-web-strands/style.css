@@ -1,0 +1,49 @@
+.ma-spider-web-strands { --sw-ease: cubic-bezier(.23, 1, .32, 1); --sw-ink: #171714; container-type: inline-size; position: relative; min-height: 600px; height: 100%;
+  display: grid; place-items: center; padding: 60px clamp(12px, 4cqi, 48px) 40px; box-sizing: border-box; color: var(--ma-fg); font-family: var(--ma-font-sans); }
+.ma-spider-web-strands *, .ma-spider-web-strands *::before, .ma-spider-web-strands *::after { box-sizing: border-box; }
+.ma-spider-web-strands .sw-card { position: relative; width: min(100%, 880px); padding: clamp(16px, 3.2cqi, 30px); border-radius: 24px; border: 1px solid var(--ma-border);
+  background: var(--ma-surface); box-shadow: var(--ma-highlight), var(--ma-shadow-lg); display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(16px, 3cqi, 30px); }
+.ma-spider-web-strands .sw-web { position: relative; aspect-ratio: 1 / 1; border-radius: 16px; overflow: hidden; border: 1px solid var(--ma-border);
+  background: radial-gradient(80% 70% at 50% 45%, color-mix(in oklab, var(--ma-fg) 5%, transparent), transparent 70%), var(--ma-canvas);
+  touch-action: none; cursor: grab; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+.ma-spider-web-strands .sw-web.is-grab { cursor: grabbing; }
+.ma-spider-web-strands .sw-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ma-spider-web-strands .sw-hint { position: absolute; left: 14px; bottom: 11px; color: var(--ma-fg-subtle); pointer-events: none; }
+.ma-spider-web-strands .sw-side { display: flex; flex-direction: column; min-width: 0; }
+.ma-spider-web-strands .sw-eyebrow { margin: 4px 0 10px; font: 500 11px/1 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-spider-web-strands .sw-title { margin: 0 0 16px; font-family: var(--ma-font-serif); font-weight: 560; font-variation-settings: 'opsz' 144; font-size: clamp(1.8rem, 1.1rem + 2.6cqi, 2.7rem); line-height: .98; letter-spacing: -.035em; }
+.ma-spider-web-strands .sw-title em { font-style: italic; font-weight: 440; color: var(--ma-fg-muted); }
+.ma-spider-web-strands .sw-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.ma-spider-web-strands .sw-item { appearance: none; width: 100%; display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; align-items: center; gap: 12px; min-height: 48px; padding: 8px 14px;
+  border-radius: 12px; border: 1px solid var(--ma-border); background: var(--ma-elevated); color: var(--ma-fg); text-align: left; cursor: pointer; font: inherit;
+  transition: border-color .25s var(--sw-ease), transform .3s var(--sw-ease), background-color .25s var(--sw-ease); animation: ma-spider-web-strands-in .5s var(--sw-ease); }
+.ma-spider-web-strands .sw-item:hover, .ma-spider-web-strands .sw-item:focus-visible { border-color: var(--ma-fg-muted); transform: translateX(2px); }
+.ma-spider-web-strands .sw-item:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 2px; }
+.ma-spider-web-strands .sw-item:active { transform: scale(.98); }
+.ma-spider-web-strands .sw-b { width: 8px; height: 8px; border-radius: 50%; background: var(--ma-signal); box-shadow: 0 0 0 1px color-mix(in oklab, var(--ma-fg) 25%, transparent); }
+.ma-spider-web-strands .sw-item.is-wrapping .sw-b { background: transparent; box-shadow: 0 0 0 1px var(--ma-fg-subtle); }
+.ma-spider-web-strands .sw-txt { min-width: 0; font-size: 13.5px; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ma-fg-muted); }
+.ma-spider-web-strands .sw-txt b { color: var(--ma-fg); font-weight: 600; }
+.ma-spider-web-strands .sw-t { font: 500 11px/1 var(--ma-font-mono); letter-spacing: .08em; color: var(--ma-fg-subtle); }
+.ma-spider-web-strands .sw-empty { margin: 0; padding: 14px; border-radius: 12px; border: 1px dashed var(--ma-border-strong); color: var(--ma-fg-subtle); font: italic 400 15px/1.4 var(--ma-font-serif); }
+.ma-spider-web-strands .sw-empty[hidden] { display: none; }
+.ma-spider-web-strands .sw-foot { margin-top: auto; padding-top: 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.ma-spider-web-strands .sw-ping { appearance: none; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px 0 14px; border-radius: 999px; border: 1px solid transparent;
+  background: var(--ma-signal); color: var(--sw-ink); font: 500 11px/1 var(--ma-font-mono); letter-spacing: .12em; text-transform: uppercase; cursor: pointer; transition: transform .14s var(--sw-ease); }
+.ma-spider-web-strands .sw-ping:hover { transform: translateY(-1px); } .ma-spider-web-strands .sw-ping:active { transform: scale(.965); }
+.ma-spider-web-strands .sw-ping:focus-visible { outline: 2px solid var(--ma-fg); outline-offset: 2px; }
+.ma-spider-web-strands .sw-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--sw-ink); }
+.ma-spider-web-strands .sw-keys { color: var(--ma-fg-subtle); }
+.ma-spider-web-strands .sw-caption { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-top: 12px; border-top: 1px solid var(--ma-border); flex-wrap: wrap; }
+.ma-spider-web-strands .sw-cap { font-size: 13px; color: var(--ma-fg-muted); } .ma-spider-web-strands .sw-cap b { color: var(--ma-fg); font-weight: 600; }
+.ma-spider-web-strands .sw-cap i { font-family: var(--ma-font-serif); }
+.ma-spider-web-strands .sw-meta { color: var(--ma-fg-subtle); }
+.ma-spider-web-strands .sw-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; white-space: nowrap; }
+@keyframes ma-spider-web-strands-in { from { opacity: 0; transform: translateY(-6px); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+@container (max-width: 620px) {
+  .ma-spider-web-strands .sw-card { grid-template-columns: 1fr; }
+  .ma-spider-web-strands .sw-long, .ma-spider-web-strands .sw-keys { display: none; }
+  .ma-spider-web-strands .sw-web { aspect-ratio: 1 / .86; }
+}
+@media (prefers-reduced-motion: reduce) { .ma-spider-web-strands .sw-item { animation: none; transition: none; } }
+html[data-motion="reduced"] .ma-spider-web-strands .sw-item { animation: none; transition: none; }

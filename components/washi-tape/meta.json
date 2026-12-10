@@ -1,0 +1,16 @@
+{
+  "id": "washi-tape",
+  "title": "Washi Tape",
+  "section": "originals",
+  "order": 248,
+  "description": "Save to board as taping a photo down. Pull tape off a roll lying on the desk: the strip leaves the roll on the tangent toward your finger, the roll spins by exactly the length unwound and coasts on its axle after, and the held end floats off the board so its shadow falls away. Let go and it tears with a serrated edge and lays itself down from the far end back to the tear, each station settling on a damped spring so it ripples flat. It is translucent, so crossings show through; a strip across the photo's edge pins it, and two pins far enough apart save it.",
+  "tags": ["original", "save", "pin", "tape", "paper", "translucent", "canvas", "moodboard", "aria"],
+  "heavy": false,
+  "stageHeight": 600,
+  "props": [
+    { "name": "TONES", "default": "lime / cream / mist", "desc": "Tape colours, cycled per strip, each with its own printed washi pattern." },
+    { "name": "ZMAX / NS", "default": "22 / 14", "desc": "How high the held end floats, and how many stations lay down in the settle ripple." }
+  ],
+  "a11y": "The roll is a real button: Enter/Space (or a tap) lays a strip across the next untaped corner of the photo; 'Peel tape off' clears it; pin progress is shown as text ('loose', '1 of 2', 'pinned') and announced politely. Reduced motion: strips stick at once with no float, ripple or roll spin.",
+  "usage": "Use it for a tactile 'save' or 'pin' on moodboards, scrapbooks, inspiration walls, or attaching a reference image to a brief. Swap the photo, listen for `wt:pinned` on the root, and change the pin rule in evaluate() (e.g. one strip is enough). Stuck strips live on a static canvas redrawn only when one is added; the live canvas only draws while you pull, a strip settles, or the roll coasts. The photo is loaded with new URL(..., import.meta.url)."
+}

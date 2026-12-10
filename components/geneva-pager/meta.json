@@ -1,0 +1,17 @@
+{
+  "id": "geneva-pager",
+  "title": "Geneva Pager",
+  "section": "originals",
+  "order": 321,
+  "description": "A carousel driven by a real Geneva drive: crank continuously and the pin catches a slot for 108° of each turn, indexing the Maltese wheel (and the photo strip) exactly one page with the mechanism's own soft start and mid-index peak, then the locking disc holds it dead still for the rest of the turn. The crank is a flywheel whose felt inertia rises while the pin is in a slot; fling it and pages tick past one per revolution; let go mid-index and it rolls on to the nearer page. Pagination that literally can't stop between pages.",
+  "tags": ["original", "carousel", "pager", "geneva-drive", "mechanism", "intermittent-motion", "physics", "svg", "aria"],
+  "heavy": false,
+  "stageHeight": 620,
+  "props": [
+    { "name": "N", "default": "5", "desc": "Slots on the Geneva wheel = pages; the pin radius follows as a = C·sin(π/N) so the pin enters each slot tangentially." },
+    { "name": "PAGES", "default": "dunes … stars", "desc": "Image (from /assets/img), title and one-liner per page." },
+    { "name": "friction / servo", "default": "2.2 viscous, 0.6 Coulomb / k 34", "desc": "How long a flung crank coasts, and how briskly the turn/back buttons run the crank one revolution." }
+  ],
+  "a11y": "The crank is a focusable role=slider (\"Page 2 of 5, Forest\"): arrows/PageUp/PageDown turn one page, Home/End jump to the ends; back/turn buttons do the same, each page change is announced politely and hidden slides carry aria-hidden. Reduced motion jumps straight to the target page and a hand-crank left mid-index completes instantly; no coasting, blur or hints.",
+  "usage": "Use it for any stepped carousel where one page per gesture matters: onboarding tours, product galleries, recipe steps, story chapters. Set N and PAGES (images resolve from /assets/img via import.meta.url) and listen for `gp:change` (detail.page) on the root. The wheel and locking disc are computed SVG paths, the strip is one transformed flex row; the loop runs only while the crank moves and pauses offscreen or in a hidden tab."
+}

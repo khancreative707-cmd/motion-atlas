@@ -1,0 +1,17 @@
+{
+  "id": "oscilloscope-signature",
+  "title": "Oscilloscope Signature",
+  "section": "originals",
+  "order": 368,
+  "description": "A signature pad that is an XY oscilloscope. Your strokes become two voltages, X(t) and Y(t), replayed at the speed you wrote them; the electron beam is brightest where it moves slowest (energy per unit length ∝ 1/v), blanked between strokes except for a faint retrace, and the lime phosphor decays exponentially with a persistence you choose. The two channel traces sit under the screen with a running playhead. When it's quiet the beam parks and the tube cools; the loop stops.",
+  "tags": ["original", "signature", "input", "form", "draw", "canvas", "crt", "phosphor", "aria"],
+  "heavy": true,
+  "stageHeight": 620,
+  "props": [
+    { "name": "data-persist", "default": "med", "desc": "Phosphor persistence: short (τ 0.07 s), med (0.22 s), long (0.9 s)." },
+    { "name": "data-period", "default": "1.6", "desc": "Seconds per replay of the whole signature (your writing speed is kept, time-scaled to fit)." },
+    { "name": "os:sign", "default": "event", "desc": "Fires on Sign with detail.svg (a path d in a 0–1000 box), detail.points and detail.typed." }
+  ],
+  "a11y": "Drawing is pointer/touch only, so a real text field is offered as an equal alternative ('or type your name'), which the scope writes in a script face; Clear and Sign are buttons, Sign is disabled until there is a signature. The screen is a role=img whose label says whether it holds a drawn or typed signature, and a polite live region confirms signing. Reduced motion: no replay or decay — the signature is drawn once as a still trace.",
+  "usage": "Use it for e-sign steps, delivery confirmation, guestbooks, consent forms or a playful 'sign the wall' page. Listen for `os:sign` and store detail.svg; set data-persist and data-period to taste. Strokes are kept as timed points, the phosphor is one canvas faded with destination-out, and the beam only runs for a few replays after each change before it parks."
+}

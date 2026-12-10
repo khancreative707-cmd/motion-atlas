@@ -1,0 +1,17 @@
+{
+  "id": "knife-fan-menu",
+  "title": "Knife Fan Menu",
+  "section": "originals",
+  "order": 327,
+  "description": "A photo-edit menu folded into a pocket knife. Every tool turns on one pivot against the knife's backspring cam (τ = −K·sin 2θ), so it is stable folded or fully open with a hill at 90°. Fanning is your thumb holding each tool on a soft spring; pick one and it is pushed over the hill, snaps open and clacks on its stop while the rest are let go and snap shut one layer after another. Drag a tool yourself: let go before halfway and it folds, after and it opens, and the open tool is the edit applied to the photo.",
+  "tags": ["original", "menu", "context-menu", "photo-editor", "pocket-knife", "mechanism", "physics", "svg", "aria"],
+  "heavy": false,
+  "stageHeight": 700,
+  "props": [
+    { "name": "TOOLS", "default": "trim, crop, adjust, uncork RAW, smooth", "desc": "Each tool's id, label, one-liner, fan angle (°) and shape/effect key." },
+    { "name": "K / DAMP", "default": "38 / 5", "desc": "Backspring strength on the cam and pivot friction: how violently tools snap open and shut." },
+    { "name": "HAND / HAND_D", "default": "110 / 16", "desc": "The thumb spring that holds the fan open." }
+  ],
+  "a11y": "The knife has a full twin: a \"Fan the tools\" button (aria-expanded, controls the menu) and a role=menu of menuitemradio buttons (arrows/Home/End move, Escape closes the fan, aria-checked marks the open tool); choosing announces the edit politely. Reduced motion skips the springs: tools appear fanned, open or folded instantly and the photo effect still applies.",
+  "usage": "Use it as a compact action menu with a strong one-thing-at-a-time model: photo or video quick edits, text transforms, a tools palette on mobile. Edit TOOLS (and their SHAPES), listen for `kf:select` (detail.id, label) on the root; the root's data-fx attribute carries the open tool for CSS. One SVG in a 520×320 world scaled to fit; the loop runs only while a tool moves and pauses offscreen or in a hidden tab."
+}

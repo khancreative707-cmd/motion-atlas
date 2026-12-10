@@ -1,0 +1,17 @@
+{
+  "id": "lighthouse-search",
+  "title": "Lighthouse Search",
+  "section": "originals",
+  "order": 362,
+  "description": "A search field with a lighthouse in it. The list sits in the dark; a rotating lens throws a beam (Gaussian angular profile, 1/r falloff) across it and rows are lit only by how much of that beam reaches them. Type and the lamp abandons its rotation, scans the list top to bottom on a heavy spring, and every match it passes charges like a phosphor and fades slowly; then it settles on the best match and tracks your arrow keys. Search that feels like looking for something.",
+  "tags": ["original", "search", "filter", "list", "light", "canvas", "listbox", "keyboard", "aria"],
+  "heavy": false,
+  "stageHeight": 600,
+  "props": [
+    { "name": "data-period", "default": "9", "desc": "Seconds per idle rotation of the lens." },
+    { "name": "rows", "default": "li.lh-row[data-k]", "desc": "Any list: each row's text (plus its data-k keywords) is what the query matches." },
+    { "name": "SIGMA (script)", "default": "6.5°", "desc": "Beam half-width. Narrow beams feel like a searchlight, wide ones like a lantern." }
+  ],
+  "a11y": "The input is a real combobox (role=combobox, aria-expanded, aria-controls) over a role=listbox; ↑/↓ move between matches with aria-activedescendant, Enter picks, Escape clears; a polite live region reports the match count and the row the beam is on. Matches are always marked (underline) even before the beam reaches them, so light is never the only signal. Rows are clickable and the beam follows the pointer over the list. Reduced motion: no rotation and no scan, the beam points straight at the selected match.",
+  "usage": "Use it for a docs/command search, a file finder, a store locator or any filter over a short list where finding should feel rewarding. Replace the rows (keep `.lh-row` with `.lh-t` title text, optional data-k keywords) and listen for `lh:pick` (detail.id, detail.title). The lamp position comes from `.lh-lamp` in the SVG, so the lighthouse can move anywhere. The idle rotation parks after 12 s without interaction and everything pauses offscreen."
+}

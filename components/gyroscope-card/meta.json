@@ -1,0 +1,17 @@
+{
+  "id": "gyroscope-card",
+  "title": "Gyroscope Card",
+  "section": "originals",
+  "order": 207,
+  "description": "A pinned card with a flywheel in its back: unpinned, it leans toward your cursor like any tilt card; pin it and the rotor spins up, and now a push sends it sideways — it precesses at right angles to the shove, swirls in a slow cone with a fine nutation buzz, and refuses to simply tip. Unpin and you can watch it get wobblier as the rotor coasts down. Real gyroscopic coupling, not a hover effect.",
+  "tags": ["original", "card", "pin", "tilt", "gyroscope", "precession", "3d", "physics", "aria"],
+  "heavy": false,
+  "stageHeight": 620,
+  "props": [
+    { "name": "data-pinned", "default": "true", "desc": "Start pinned (rotor at speed) on `[data-gc-card]`." },
+    { "name": "H_MAX / K", "default": "34 / 34", "desc": "Rotor angular momentum at full speed and the gimbal's restoring stiffness. Precession runs at ≈ K/H, nutation at ≈ H/I: raise H and the card gets steadier and buzzier." },
+    { "name": "SPIN_UP / SPIN_DOWN", "default": "1.4 s / 6 s", "desc": "Motor spin-up time and bearing coast-down time." }
+  ],
+  "a11y": "The card is focusable: arrow keys give it a push in that direction (you'll see where a pinned one actually goes), and Pin/Unpin is a real toggle button with its state in aria-pressed; pin state and steadiness are announced politely. Reduced motion removes tilt, precession and the spinning rotor: pinning shows as a still badge and the rotor's rim fills in.",
+  "usage": "Use it for pinned or featured items — a pinned note, a sticky pricing plan, a 'locked' dashboard tile — where being pinned should feel like being steady. Toggle with the button or `root.__gc.pin(bool)`; `gc:pin` fires with detail.pinned. The equations are the linearised gyroscope (I·α'' + H·β' = τα − Kα − Cα', I·β'' − H·α' = τβ − Kβ − Cβ'); the rotor hands off to a CSS animation when steady, so a pinned, still card costs no JavaScript frames."
+}

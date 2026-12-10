@@ -1,0 +1,17 @@
+{
+  "id": "magic-lantern",
+  "title": "Magic Lantern",
+  "section": "originals",
+  "order": 367,
+  "description": "A slide carousel that is projected, not swiped. Changing slides pushes the glass carrier across the gate on a weighted spring, so the old picture slides off past the black mount while the next slides in; the operator then pulls focus — an underdamped hunt through sharp and back, with focus breathing — and the oil lamp flickers (Ornstein–Uhlenbeck flame noise with occasional gutters) before it steadies and the loop stops. A focus ring lets you rack it yourself.",
+  "tags": ["original", "carousel", "slides", "gallery", "projector", "light", "focus", "aria"],
+  "heavy": false,
+  "stageHeight": 600,
+  "props": [
+    { "name": "slides", "default": ".ml-slide figure", "desc": "Each slide is an <img> in the carrier strip plus a data-title/data-note pair; any number works." },
+    { "name": "data-hunt", "default": "0.42", "desc": "Damping ratio of the focus pull. Lower hunts longer (older operator), 1 lands dead sharp." },
+    { "name": "MAX_BLUR (script)", "default": "14 px", "desc": "Blur at full defocus; scaled down on narrow screens." }
+  ],
+  "a11y": "The projector is a role=region carousel with aria-roledescription; slides are role=group \"3 of 5\" with real alt text and only the current one is exposed. Prev/Next are buttons, ←/→ change slides when the screen is focused, the focus ring is a role=slider (↑/↓ or drag), and a polite live region announces each slide's title. Touch: swipe the screen horizontally. Reduced motion: slides swap with a short cross-fade, no flicker and no focus hunt.",
+  "usage": "Use it for case-study and portfolio carousels, onboarding stories, event recaps or a 'then and now' archive — anywhere a slideshow should feel like an evening, not an app. Put slides in `.ml-strip` (img + data-title + data-note) and listen for `ml:change` (detail.index). Only transform, opacity and one blur filter animate, and only during a change; the lamp settles and the loop stops after ~3 s."
+}

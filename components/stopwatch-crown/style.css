@@ -1,0 +1,78 @@
+.ma-stopwatch-crown { --sw-ease: cubic-bezier(.23, 1, .32, 1); --sw-ink: #171714; container-type: inline-size; position: relative; min-height: 620px; height: 100%;
+  display: grid; place-items: center; padding: 60px clamp(12px, 4cqi, 48px) 40px; box-sizing: border-box; color: var(--ma-fg); font-family: var(--ma-font-sans); }
+.ma-stopwatch-crown *, .ma-stopwatch-crown *::before, .ma-stopwatch-crown *::after { box-sizing: border-box; }
+.ma-stopwatch-crown .sw-card { position: relative; width: min(100%, 900px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(20px, 4.4cqi, 48px); align-items: center;
+  padding: clamp(18px, 3.6cqi, 36px); border-radius: 24px; border: 1px solid var(--ma-border); background: var(--ma-surface); box-shadow: var(--ma-highlight), var(--ma-shadow-lg); }
+
+/* ---------- the watch ---------- */
+.ma-stopwatch-crown .sw-watch { position: relative; width: 100%; max-width: 360px; aspect-ratio: 1; justify-self: center; margin-top: 26px; border-radius: 50%; outline: none;
+  filter: drop-shadow(0 26px 30px oklch(0 0 0 / .45)); -webkit-tap-highlight-color: transparent; }
+.ma-stopwatch-crown.is-kbd .sw-watch:focus { box-shadow: 0 0 0 3px var(--ma-surface), 0 0 0 5px var(--ma-border-focus); }
+.ma-stopwatch-crown .sw-svg { position: relative; display: block; width: 100%; height: 100%; overflow: visible; z-index: 1; }
+.ma-stopwatch-crown .sw-crystal { position: absolute; inset: 7%; border-radius: 50%; pointer-events: none; z-index: 2;
+  background: radial-gradient(55% 35% at 33% 18%, oklch(1 0 0 / .3), oklch(1 0 0 / 0) 70%), radial-gradient(120% 120% at 50% 50%, transparent 66%, oklch(0 0 0 / .25)); }
+.ma-stopwatch-crown .sw-push { position: absolute; z-index: 0; appearance: none; border: 0; padding: 0; cursor: pointer; background: none; -webkit-tap-highlight-color: transparent; }
+.ma-stopwatch-crown .sw-push i { display: block; width: 100%; height: 100%; border-radius: 6px; background: linear-gradient(90deg, #2a2925, #77746a 40%, #3a3934 70%, #1d1d1a);
+  box-shadow: inset 0 1px 0 oklch(1 0 0 / .2), 0 2px 4px oklch(0 0 0 / .5); transform: translateY(var(--sw-d, 0px)); transition: transform .32s cubic-bezier(.3, 1.6, .5, 1); }
+.ma-stopwatch-crown .sw-push.is-down i { --sw-d: 7px; transition: transform .07s ease-out; }
+.ma-stopwatch-crown .sw-crown { left: 50%; top: -9%; width: 15%; height: 15%; margin-left: -7.5%; }
+.ma-stopwatch-crown .sw-crown i { border-radius: 8px 8px 4px 4px; background: repeating-linear-gradient(90deg, #4a4943 0 2px, #8d8a80 2px 4px, #2a2925 4px 6px); }
+.ma-stopwatch-crown .sw-crown::after { content: ""; position: absolute; left: 50%; top: -22%; width: 44%; height: 26%; margin-left: -22%; border-radius: 50% 50% 0 0; border: 3px solid #77746a; border-bottom: 0; }
+.ma-stopwatch-crown .sw-split, .ma-stopwatch-crown .sw-reset { top: 6%; width: 9%; height: 12%; }
+.ma-stopwatch-crown .sw-split { right: 13%; transform: rotate(40deg); }
+.ma-stopwatch-crown .sw-reset { left: 13%; transform: rotate(-40deg); }
+.ma-stopwatch-crown .sw-split i { background: linear-gradient(90deg, #6b7d18, var(--ma-signal) 45%, #8fb81c); }
+.ma-stopwatch-crown .sw-push:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 2px; border-radius: 6px; }
+.ma-stopwatch-crown .sw-tick { stroke: var(--sw-ink); stroke-width: .6; }
+.ma-stopwatch-crown .sw-tick.is-5 { stroke-width: 1.5; }
+.ma-stopwatch-crown .sw-num { font-family: var(--ma-font-mono); font-size: 9px; font-weight: 600; fill: var(--sw-ink); }
+.ma-stopwatch-crown .sw-subnum { font-family: var(--ma-font-mono); font-size: 5.4px; font-weight: 600; fill: var(--sw-ink); }
+.ma-stopwatch-crown .sw-brand { font-family: var(--ma-font-serif); font-style: italic; font-weight: 560; font-size: 13px; fill: var(--sw-ink); }
+.ma-stopwatch-crown .sw-small { font-family: var(--ma-font-mono); font-size: 4.6px; letter-spacing: .3em; fill: #6f6d64; }
+.ma-stopwatch-crown .sw-sec-hand path, .ma-stopwatch-crown .sw-sec-hand circle { fill: var(--sw-ink); }
+.ma-stopwatch-crown .sw-sec-tip { fill: var(--ma-signal); stroke: var(--sw-ink); stroke-width: .6; }
+.ma-stopwatch-crown .sw-split-hand path { fill: none; stroke: #8a877b; stroke-width: 1; }
+.ma-stopwatch-crown.is-split .sw-split-hand path { fill: var(--ma-signal); stroke: var(--sw-ink); stroke-width: .7; }
+.ma-stopwatch-crown .sw-sub-hand path, .ma-stopwatch-crown .sw-sub-hand circle { fill: var(--sw-ink); }
+.ma-stopwatch-crown .sw-cap { fill: #c9c6bb; }
+
+/* ---------- side ---------- */
+.ma-stopwatch-crown .sw-eyebrow { margin: 0 0 12px; font: 500 11px/1 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-stopwatch-crown .sw-big { margin: 0; font-family: var(--ma-font-serif); font-weight: 560; font-variation-settings: 'opsz' 144; font-size: clamp(3.4rem, 2rem + 5.6cqi, 5.6rem); line-height: .88; letter-spacing: -.04em; font-variant-numeric: tabular-nums lining-nums; }
+.ma-stopwatch-crown .sw-big small { font-size: .5em; color: var(--ma-fg-subtle); letter-spacing: -.02em; }
+.ma-stopwatch-crown .sw-state { margin: 10px 0 0; }
+.ma-stopwatch-crown .sw-state em { font-family: var(--ma-font-serif); font-style: italic; font-weight: 460; font-size: 1.3rem; color: var(--ma-fg-muted); }
+.ma-stopwatch-crown .sw-laps { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 0; min-height: 128px; align-content: start; }
+.ma-stopwatch-crown .sw-laps li { display: grid; grid-template-columns: 3.2em 1fr auto; gap: 8px; align-items: baseline; padding: 7px 2px; border-bottom: 1px dotted var(--ma-border-strong);
+  font: 500 12px/1 var(--ma-font-mono); color: var(--ma-fg-muted); font-variant-numeric: tabular-nums; animation: ma-stopwatch-crown-in .46s var(--sw-ease) both; }
+.ma-stopwatch-crown .sw-laps li b { color: var(--ma-fg); font-weight: 600; }
+.ma-stopwatch-crown .sw-laps li span:last-child { color: var(--ma-fg-subtle); }
+.ma-stopwatch-crown .sw-laps li.is-best b { background: var(--ma-signal); color: var(--sw-ink); padding: 2px 5px; border-radius: 4px; }
+.ma-stopwatch-crown .sw-laps li.sw-empty { color: var(--ma-fg-subtle); border-bottom: 0; grid-template-columns: 1fr; font-family: var(--ma-font-serif); font-style: italic; font-size: 14px; animation: none; }
+@keyframes ma-stopwatch-crown-in { from { opacity: 0; transform: translateY(10px); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+.ma-stopwatch-crown .sw-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 18px; }
+.ma-stopwatch-crown .sw-btn { appearance: none; height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--ma-border-strong); background: transparent; color: var(--ma-fg); cursor: pointer;
+  font: 500 11px/1 var(--ma-font-mono); letter-spacing: .1em; text-transform: uppercase; transition: transform .14s var(--sw-ease), background-color .2s; }
+.ma-stopwatch-crown .sw-btn:hover { background: color-mix(in oklab, var(--ma-fg) 7%, transparent); }
+.ma-stopwatch-crown .sw-btn-main { background: var(--ma-signal); border-color: var(--ma-signal); color: var(--sw-ink); min-width: 78px; }
+.ma-stopwatch-crown .sw-btn-main:hover { background: var(--ma-signal); }
+.ma-stopwatch-crown .sw-btn:active { transform: scale(.965); }
+.ma-stopwatch-crown .sw-sound { appearance: none; display: inline-flex; align-items: center; gap: 7px; height: 40px; border: 0; background: transparent; color: var(--ma-fg-muted); padding: 0 6px; cursor: pointer;
+  font: 500 10.5px/1 var(--ma-font-mono); letter-spacing: .08em; text-transform: uppercase; }
+.ma-stopwatch-crown .sw-sound-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ma-fg-subtle); }
+.ma-stopwatch-crown .sw-sound[aria-pressed="true"] { color: var(--ma-fg); } .ma-stopwatch-crown .sw-sound[aria-pressed="true"] .sw-sound-dot { background: var(--ma-signal); }
+.ma-stopwatch-crown .sw-btn:focus-visible, .ma-stopwatch-crown .sw-sound:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 2px; }
+.ma-stopwatch-crown .sw-caption { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--ma-border); }
+.ma-stopwatch-crown .sw-cap { font: 500 12.5px/1.3 var(--ma-font-sans); color: var(--ma-fg-subtle); }
+.ma-stopwatch-crown .sw-cap b { font-weight: 600; color: var(--ma-fg); }
+.ma-stopwatch-crown .sw-cap i { font-family: var(--ma-font-serif); font-size: 13.5px; color: var(--ma-fg-muted); }
+.ma-stopwatch-crown .sw-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
+@container (max-width: 640px) {
+  .ma-stopwatch-crown .sw-card { grid-template-columns: 1fr; }
+  .ma-stopwatch-crown .sw-long, .ma-stopwatch-crown .sw-keys { display: none; }
+  .ma-stopwatch-crown .sw-watch { max-width: 280px; }
+  .ma-stopwatch-crown .sw-big { font-size: 4rem; }
+  .ma-stopwatch-crown .sw-laps { min-height: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .ma-stopwatch-crown .sw-push i, .ma-stopwatch-crown .sw-laps li { transition: none; animation: none; } }
+html[data-motion="reduced"] .ma-stopwatch-crown .sw-push i, html[data-motion="reduced"] .ma-stopwatch-crown .sw-laps li { transition: none; animation: none; }

@@ -1,0 +1,17 @@
+{
+  "id": "odometer-roll",
+  "title": "Odometer Roll",
+  "section": "originals",
+  "order": 210,
+  "description": "A number input geared like a real mechanical odometer: six printed drums on one shaft, the lime tenths drum turning continuously, and every higher drum moved only by its transfer pinion during the last tenth of the drum below — so 0999.9 → 1000.0 is three wheels rolling over together in one tidy cascade, never a flicker of digits. Grab any drum and roll it (the hundreds drum moves hundreds), flick and the shaft coasts; Trip reset snaps every wheel forward to zero on its heart cam.",
+  "tags": ["original", "counter", "number", "input", "odometer", "gearing", "3d", "inertia", "aria"],
+  "heavy": false,
+  "stageHeight": 580,
+  "props": [
+    { "name": "data-value", "default": "1284.6", "desc": "Initial reading on `[data-od-meter]` (0–99 999.9)." },
+    { "name": "data-unit", "default": "km", "desc": "Unit label under the window." },
+    { "name": "CARRY", "default": "0.1", "desc": "Fraction of the lower drum's turn during which the pinion carries into the next drum (real odometers: about a tenth)." }
+  ],
+  "a11y": "The window is a focusable role=spinbutton (aria-valuenow with one decimal, spoken with the unit): ↑/↓ ±0.1, Shift ±1, PageUp/PageDown ±10, Home zero. Log buttons are plain buttons; the settled reading is announced politely. Reduced motion removes drum inertia and the rolling: digits change in place.",
+  "usage": "Use it for totals that grow — distance logged, money raised, signatures, downloads — or as a satisfying number input. Call `root.__od.add(n)` to roll on, `root.__od.set(v)`, and listen for `od:change` (detail.value) once the drums settle. Drums are CSS 3D cylinders (60 spans, transform-only per frame); the loop runs only while a drum moves."
+}

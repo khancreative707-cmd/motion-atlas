@@ -1,0 +1,17 @@
+{
+  "id": "library-card",
+  "title": "Library Card",
+  "section": "originals",
+  "order": 245,
+  "description": "A loan flow on a real book card: pulling it from its manila pocket is stick-slip friction (your finger drags it through a skin spring, the pocket holds until the pull beats static friction, then it slides and catches again), and clear of the pocket it lifts off. Stamping drops a rubber stamper on a spring: impact speed sets the ink pressure, a rocking tilt prints one side heavier, ink only takes where pressure beats the card's paper tooth, and a hard hit bounces and kisses the card again a hair to the side.",
+  "tags": ["original", "history", "stamp", "loan", "friction", "paper", "ink", "canvas", "aria"],
+  "heavy": false,
+  "stageHeight": 600,
+  "props": [
+    { "name": "HISTORY", "default": "6 past loans", "desc": "Earlier stamps (date text, borrower) printed on the card at mount." },
+    { "name": "MS / MK", "default": "1.2 / 0.85", "desc": "Static and kinetic pocket friction; a bigger gap stutters more." },
+    { "name": "ROWS", "default": "11", "desc": "Rows on the card; Renew is disabled when it is full." }
+  ],
+  "a11y": "The card is a focusable role=slider (0–100 % out of the pocket): ↑/↓ pull or push a sixth, End pulls it out, Home tucks it back, Enter pulls it out or stamps once out; Stamp/Renew and Tuck back are real buttons and each stamp's due date is announced politely. Reduced motion: no stamper flight or bounce, the impression appears at once and the card moves straight to where it is put.",
+  "usage": "Use it wherever a history of dated actions is the point: loans and returns, subscription renewals, visit logs, a 'last checked in' audit trail. Edit HISTORY and the card head, listen for `lc:stamp` (detail.due) on the root, and set the loan period in doStamp(). Impressions are computed only inside the stamp's own bounding box, and the loop sleeps once the card, lift and stamper are still."
+}

@@ -1,0 +1,17 @@
+{
+  "id": "prism-headline",
+  "title": "Prism Headline",
+  "section": "originals",
+  "order": 360,
+  "description": "A hero headline that is lit, not animated: a collimated lamp shines into a glass prism and every ray is traced through it with Snell's law, a wavelength-dependent index (Cauchy, n = A + B/λ²), Fresnel losses and total internal reflection, so white light fans into a real spectrum that falls across the words. Move the lamp and the rainbow walks; turn the prism and it can vanish into TIR. Words only glow where light actually lands.",
+  "tags": ["original", "headline", "hero", "light", "optics", "canvas", "refraction", "spectrum", "aria"],
+  "heavy": true,
+  "stageHeight": 580,
+  "props": [
+    { "name": "data-glass", "default": "atlas", "desc": "crown (real BK7: barely splits) · flint (dense flint) · atlas (a glass with 8× the dispersion, for headlines)." },
+    { "name": "words", "default": "span.ph-w", "desc": "Wrap each word of the headline in .ph-w; the readout reports which word the spectrum is on and in which wavelength." },
+    { "name": "BANDS (script)", "default": "20", "desc": "Wavelength samples from 405 to 690 nm. Fewer is cheaper; 12 still looks continuous." }
+  ],
+  "a11y": "The headline is real, selectable HTML text; both canvases and the lamp glyph are aria-hidden decoration. The bench is focusable: ←/→ turn the prism (Shift for 10°), ↑/↓ swing the lamp around it, Enter re-aims at the headline, and a polite live region says which word the light is on and its wavelength. The lamp handle drags with touch or mouse; a tap anywhere moves the lamp there. Reduced motion: no intro sweep and no hover-follow, the lamp jumps on tap or key and the spectrum is drawn once per change.",
+  "usage": "Use it for a launch or landing hero, a photography or optics brand, a pricing page headline that wants one moment of wonder, or as an easter-egg cover on a colour/theming tool. Put your words in `.ph-knock h3` as `.ph-w` spans and pick a glass with data-glass. The light layer is drawn into a low-res canvas and shown only through the glyphs with a multiply knockout, so the text stays crisp, selectable and accessible. Rendering runs only while the lamp or prism is settling and pauses offscreen."
+}

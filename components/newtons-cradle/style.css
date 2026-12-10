@@ -1,0 +1,61 @@
+.ma-newtons-cradle { --nc-ease: cubic-bezier(.23, 1, .32, 1); --nc-ink: #171714; container-type: inline-size; position: relative; min-height: 600px; height: 100%;
+  display: grid; place-items: center; padding: 60px clamp(12px, 4cqi, 48px) 40px; box-sizing: border-box; color: var(--ma-fg); font-family: var(--ma-font-sans); }
+.ma-newtons-cradle *, .ma-newtons-cradle *::before, .ma-newtons-cradle *::after { box-sizing: border-box; }
+.ma-newtons-cradle .nc-card { position: relative; width: min(100%, 900px); display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(18px, 4cqi, 44px); align-items: center;
+  padding: clamp(16px, 3.4cqi, 34px); border-radius: 24px; border: 1px solid var(--ma-border); background: var(--ma-surface); box-shadow: var(--ma-highlight), var(--ma-shadow-lg); }
+.ma-newtons-cradle .nc-rig { position: relative; border-radius: 18px; background: radial-gradient(80% 70% at 50% 85%, color-mix(in oklab, var(--ma-fg) 6%, transparent), transparent 70%); }
+.ma-newtons-cradle .nc-svg { display: block; width: 100%; height: auto; overflow: visible; touch-action: none; cursor: grab; outline: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.ma-newtons-cradle .nc-svg.is-drag { cursor: grabbing; }
+.ma-newtons-cradle.is-kbd .nc-svg:focus .nc-bar { stroke: var(--ma-border-focus); stroke-width: 2; }
+.ma-newtons-cradle .nc-bar, .ma-newtons-cradle .nc-post { fill: #2a2925; stroke: oklch(1 0 0 / .1); stroke-width: 1; }
+.ma-newtons-cradle .nc-base { fill: #1b1a17; stroke: oklch(1 0 0 / .08); }
+.ma-newtons-cradle .nc-base-top { fill: #34332e; }
+.ma-newtons-cradle .nc-strings line { stroke: color-mix(in oklab, var(--ma-fg) 50%, transparent); stroke-width: .8; }
+.ma-newtons-cradle .nc-shadow { fill: oklch(0 0 0 / .45); }
+.ma-newtons-cradle .nc-hl { fill: oklch(1 0 0 / .85); }
+.ma-newtons-cradle .nc-count-ring { fill: none; stroke: var(--ma-signal); stroke-width: 3; }
+.ma-newtons-cradle .nc-count-txt { font: 600 15px var(--ma-font-mono); fill: var(--nc-ink); }
+.ma-newtons-cradle .nc-count-bg { fill: var(--ma-signal); }
+
+.ma-newtons-cradle .nc-eyebrow { margin: 0 0 10px; font: 500 11px/1 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-newtons-cradle .nc-big { margin: 0; font-family: var(--ma-font-serif); font-weight: 560; font-variation-settings: 'opsz' 144; font-size: clamp(3rem, 1.8rem + 5cqi, 5rem); line-height: .9; letter-spacing: -.05em; }
+.ma-newtons-cradle .nc-big span { font-variant-numeric: tabular-nums lining-nums; display: inline-block; }
+.ma-newtons-cradle .nc-big span.is-bump { animation: ma-newtons-cradle-bump .5s var(--nc-ease); }
+@keyframes ma-newtons-cradle-bump { 0% { transform: translateY(-8px); opacity: .3; filter: blur(4px); } 100% { transform: none; opacity: 1; filter: none; } }
+.ma-newtons-cradle .nc-big em { font-style: italic; font-weight: 440; font-size: .36em; letter-spacing: -.01em; color: var(--ma-fg-muted); }
+.ma-newtons-cradle .nc-list { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 6px; min-height: 150px; align-content: start; }
+.ma-newtons-cradle .nc-list li { display: grid; grid-template-columns: 28px 1fr auto; gap: 10px; align-items: center; padding: 8px 10px; border-radius: 12px; border: 1px solid var(--ma-border); background: var(--ma-elevated);
+  transition: opacity .4s var(--nc-ease), border-color .4s; }
+.ma-newtons-cradle .nc-list li.is-new { animation: ma-newtons-cradle-in .46s var(--nc-ease) both; }
+@keyframes ma-newtons-cradle-in { from { opacity: 0; transform: translateY(14px); filter: blur(9px); } to { opacity: 1; transform: none; filter: none; } }
+.ma-newtons-cradle .nc-list li.is-read { opacity: .5; }
+.ma-newtons-cradle .nc-av { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font: 600 11px/1 var(--ma-font-mono); background: color-mix(in oklab, var(--ma-fg) 12%, transparent); color: var(--ma-fg); }
+.ma-newtons-cradle li:not(.is-read) .nc-av { background: var(--ma-signal); color: var(--nc-ink); }
+.ma-newtons-cradle .nc-msg { min-width: 0; font: 500 13px/1.25 var(--ma-font-sans); color: var(--ma-fg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ma-newtons-cradle .nc-msg b { font-weight: 600; } .ma-newtons-cradle .nc-msg span { color: var(--ma-fg-muted); }
+.ma-newtons-cradle .nc-t { font: 500 10.5px/1 var(--ma-font-mono); color: var(--ma-fg-subtle); letter-spacing: .06em; }
+.ma-newtons-cradle .nc-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 18px; }
+.ma-newtons-cradle .nc-btn { appearance: none; height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--ma-border-strong); background: transparent; color: var(--ma-fg); cursor: pointer;
+  font: 500 11px/1 var(--ma-font-mono); letter-spacing: .1em; text-transform: uppercase; transition: transform .14s var(--nc-ease), background-color .2s; }
+.ma-newtons-cradle .nc-btn:hover { background: color-mix(in oklab, var(--ma-fg) 7%, transparent); }
+.ma-newtons-cradle .nc-btn-main { background: var(--ma-signal); border-color: var(--ma-signal); color: var(--nc-ink); }
+.ma-newtons-cradle .nc-btn-main:hover { background: var(--ma-signal); }
+.ma-newtons-cradle .nc-btn:active { transform: scale(.965); }
+.ma-newtons-cradle .nc-sound { appearance: none; display: inline-flex; align-items: center; gap: 7px; height: 40px; border: 0; background: transparent; color: var(--ma-fg-muted); padding: 0 8px; cursor: pointer;
+  font: 500 10.5px/1 var(--ma-font-mono); letter-spacing: .08em; text-transform: uppercase; }
+.ma-newtons-cradle .nc-sound-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ma-fg-subtle); }
+.ma-newtons-cradle .nc-sound[aria-pressed="true"] { color: var(--ma-fg); } .ma-newtons-cradle .nc-sound[aria-pressed="true"] .nc-sound-dot { background: var(--ma-signal); }
+.ma-newtons-cradle button:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 2px; }
+.ma-newtons-cradle .nc-caption { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--ma-border); }
+.ma-newtons-cradle .nc-cap { font: 500 12.5px/1.3 var(--ma-font-sans); color: var(--ma-fg-subtle); }
+.ma-newtons-cradle .nc-cap b { font-weight: 600; color: var(--ma-fg); }
+.ma-newtons-cradle .nc-cap i { font-family: var(--ma-font-serif); font-size: 13.5px; color: var(--ma-fg-muted); }
+.ma-newtons-cradle .nc-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
+@container (max-width: 640px) {
+  .ma-newtons-cradle .nc-card { grid-template-columns: 1fr; }
+  .ma-newtons-cradle .nc-long { display: none; }
+  .ma-newtons-cradle .nc-big { font-size: 3.4rem; }
+  .ma-newtons-cradle .nc-list { min-height: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .ma-newtons-cradle .nc-list li.is-new, .ma-newtons-cradle .nc-big span.is-bump { animation: none; } }
+html[data-motion="reduced"] .ma-newtons-cradle .nc-list li.is-new, html[data-motion="reduced"] .ma-newtons-cradle .nc-big span.is-bump { animation: none; }
