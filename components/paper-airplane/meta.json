@@ -1,0 +1,16 @@
+{
+  "id": "paper-airplane",
+  "title": "Paper Airplane Send",
+  "section": "originals",
+  "order": 35,
+  "description": "A Send button that folds your message into a paper plane and throws it. The flight is a real glider: the Lanchester phugoid equations (speed trades for height, the nose rises and drops in long swoops), guided to land in the Outbox. Every send is a different throw, and the outbox keeps the planes it has delivered.",
+  "tags": ["original", "button", "send", "feedback", "canvas", "physics", "glider", "form", "aria"],
+  "heavy": false,
+  "stageHeight": 640,
+  "props": [
+    { "name": "pa:sent", "default": "event", "desc": "Fired on `.ma-paper-airplane` with `detail: { text, count }` the moment the plane lands in the outbox." },
+    { "name": "data-pa-field", "default": "textarea", "desc": "The real `<textarea>` carrying the message; the plane is only the animation of delivering it." }
+  ],
+  "a11y": "A real textarea and a real submit button; the status line is aria-live (\"Folding\", \"In flight\", \"Delivered\"). The button is disabled while the plane is airborne and when the field is empty. Reduced motion skips the fold and flight: the plane appears in the outbox at once.",
+  "usage": "Use it on contact forms, feedback boxes and comment composers. Listen for `pa:sent` to post the message; the flight is the optimistic-UI moment, about 1.8 s. One DPR-1.5 canvas draws the plane, the path trace and the outbox stack, and it only runs during a flight."
+}

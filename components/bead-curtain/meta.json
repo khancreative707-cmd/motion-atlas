@@ -1,0 +1,16 @@
+{
+  "id": "bead-curtain",
+  "title": "Bead Curtain Menu",
+  "section": "originals",
+  "order": 34,
+  "description": "A navigation menu that is a doorway curtain. Each item hangs on its own strand of beads (verlet chain with distance constraints and gravity); your pointer or finger sweeps through and the strands part, swing and clatter back, the bead you pick swings hardest and the room behind changes. Navigation you can walk through.",
+  "tags": ["original", "navigation", "menu", "canvas", "verlet", "physics", "touch", "aria"],
+  "heavy": false,
+  "stageHeight": 640,
+  "props": [
+    { "name": "data-bc-item", "default": "button", "desc": "Each strand's pendant is a real `button[data-bc-item]` with `data-room` and `data-title`; add or remove buttons to change strand count." },
+    { "name": "bc:select", "default": "event", "desc": "Fired on `.ma-bead-curtain` with `detail: { room, index }` when a pendant is chosen." }
+  ],
+  "a11y": "Pendants are real buttons laid over the canvas, in tab order with aria-current on the chosen room; arrow keys move between strands (and give that strand a nudge). The canvas is decorative. Reduced motion draws the strands hanging still and only the chosen pendant swings once, gently.",
+  "usage": "Use it for a portfolio, shop or event site whose top-level sections deserve a physical doorway. Listen for `bc:select` to route. Verlet chains (10 to 15 beads x 6 strands) run on one DPR-1.5 canvas that sleeps when the curtain is at rest and pauses offscreen."
+}

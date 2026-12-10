@@ -112,3 +112,12 @@ Item: punch-card (Original 33) — chad particles into a tray, tape patch, hex m
 ## Cycle 21 — HARDEN (10:35 IST)
 Item: ran leak-test over all 115 components (clean); fixed pressed-chip text invisibility (dark text on fg fill) in sand-timer and the drain-starvation bug above. Files: components/sand-timer/*.
 Run end 10:50 IST: 115 tests, site test, leak-test green; deployed sand-timer, punch-card.
+
+## Cycle 22 — INVENT (10:50 IST)
+Item: bead-curtain (Original 34) — verlet bead-strand nav. Probe: sweep parts strands, they settle back within 3.5 s, click swaps room, arrows move focus. Fixed: loop never slept while pointer rested (idle draft removed, pointer only pushes while moving); pendants narrower at 360px.
+
+## Cycle 23 — INVENT (11:10 IST)
+Item: paper-airplane (Original 35) — phugoid glider Send. Probe: fold → flight → delivered, pa:sent fires, second send works, button disabled in flight; light/mobile checked.
+
+## Cycle 24 — HARDEN (11:20 IST)
+Item: tools/pw-env.mjs — leak-test, probe, peek, thumbs failed with "Executable doesn't exist" in a fresh sandbox; they now set the browsers/libs path themselves. Files: tools/pw-env.mjs, leak-test/probe/peek/thumbs.mjs.

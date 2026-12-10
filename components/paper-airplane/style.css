@@ -1,0 +1,26 @@
+.ma-paper-airplane { --pa-ease: cubic-bezier(.23, 1, .32, 1);
+  container-type: inline-size; position: relative; min-height: 640px; height: 100%; display: grid; place-items: center; align-content: center; gap: 14px;
+  padding: 64px clamp(14px, 4cqi, 48px) 44px; box-sizing: border-box; color: var(--ma-fg); font-family: var(--ma-font-sans); }
+.ma-paper-airplane *, .ma-paper-airplane *::before, .ma-paper-airplane *::after { box-sizing: border-box; }
+.ma-paper-airplane .pa-stage { position: relative; width: min(100%, 520px); display: grid; gap: 150px; }
+.ma-paper-airplane .pa-outbox { justify-self: end; width: 150px; height: 74px; border-radius: 14px; border: 1px solid var(--ma-border); background: var(--ma-surface); box-shadow: var(--ma-highlight); padding: 10px 12px; position: relative; }
+.ma-paper-airplane .pa-outbox .pa-slot { position: absolute; left: 12px; right: 12px; bottom: 12px; height: 3px; border-radius: 2px; background: var(--ma-border-strong); }
+.ma-paper-airplane .pa-outbox.is-in { animation: ma-paper-airplane-bump .5s var(--pa-ease); }
+@keyframes ma-paper-airplane-bump { 0% { transform: translateY(0); } 25% { transform: translateY(4px) rotate(.6deg); } 100% { transform: none; } }
+.ma-paper-airplane .pa-card { position: relative; padding: 16px; border-radius: 24px; border: 1px solid var(--ma-border); background: var(--ma-surface); box-shadow: var(--ma-highlight), var(--ma-shadow-lg); transition: opacity .3s var(--pa-ease), transform .5s var(--pa-ease); transform-origin: 90% 100%; }
+.ma-paper-airplane .pa-card.is-folding { transform: scale(.94) translateY(8px); }
+.ma-paper-airplane .pa-card.is-folding .pa-field { opacity: .25; }
+.ma-paper-airplane .pa-head { display: block; margin-bottom: 8px; }
+.ma-paper-airplane .pa-field { width: 100%; resize: none; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--ma-border); background: var(--ma-canvas); color: var(--ma-fg); font-family: var(--ma-font-serif); font-size: clamp(1rem, .9rem + 1.5cqi, 1.25rem); line-height: 1.35; transition: opacity .4s; }
+.ma-paper-airplane .pa-field:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 2px; }
+.ma-paper-airplane .pa-row { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; gap: 12px; }
+.ma-paper-airplane .pa-send { appearance: none; border: 0; cursor: pointer; display: inline-flex; gap: 8px; align-items: center; padding: 12px 18px; border-radius: 999px; background: #d0ff41; color: #131311; font: 600 12px/1 var(--ma-font-mono); letter-spacing: .1em; text-transform: uppercase; transition: transform .2s var(--pa-ease), opacity .2s; }
+.ma-paper-airplane .pa-send:active:not(:disabled) { transform: scale(.96); }
+.ma-paper-airplane .pa-send:disabled { opacity: .35; cursor: default; }
+.ma-paper-airplane .pa-send:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 3px; }
+.ma-paper-airplane .pa-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; }
+.ma-paper-airplane .pa-caption { width: min(100%, 520px); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.ma-paper-airplane .pa-cap { font-size: 13px; color: var(--ma-fg-muted); } .ma-paper-airplane .pa-cap b { color: var(--ma-fg); font-weight: 500; } .ma-paper-airplane .pa-cap i { font-family: var(--ma-font-serif); }
+@media (prefers-reduced-motion: reduce) { .ma-paper-airplane .pa-outbox.is-in { animation: none; } .ma-paper-airplane .pa-card { transition: none; } }
+:root[data-motion="reduced"] .ma-paper-airplane .pa-outbox.is-in { animation: none; }
+@container (max-width: 520px) { .ma-paper-airplane .pa-long { display: none; } .ma-paper-airplane { padding-top: 56px; } .ma-paper-airplane .pa-stage { gap: 120px; } }

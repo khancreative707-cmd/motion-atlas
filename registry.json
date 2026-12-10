@@ -147,6 +147,43 @@
   "thumb": "thumbs/aurora-shader.jpg"
  },
  {
+  "id": "bead-curtain",
+  "title": "Bead Curtain Menu",
+  "section": "originals",
+  "description": "A navigation menu that is a doorway curtain. Each item hangs on its own strand of beads (verlet chain with distance constraints and gravity); your pointer or finger sweeps through and the strands part, swing and clatter back, the bead you pick swings hardest and the room behind changes. Navigation you can walk through.",
+  "tags": [
+   "original",
+   "navigation",
+   "menu",
+   "canvas",
+   "verlet",
+   "physics",
+   "touch",
+   "aria"
+  ],
+  "heavy": false,
+  "stageHeight": 640,
+  "props": [
+   {
+    "name": "data-bc-item",
+    "default": "button",
+    "desc": "Each strand's pendant is a real `button[data-bc-item]` with `data-room` and `data-title`; add or remove buttons to change strand count."
+   },
+   {
+    "name": "bc:select",
+    "default": "event",
+    "desc": "Fired on `.ma-bead-curtain` with `detail: { room, index }` when a pendant is chosen."
+   }
+  ],
+  "a11y": "Pendants are real buttons laid over the canvas, in tab order with aria-current on the chosen room; arrow keys move between strands (and give that strand a nudge). The canvas is decorative. Reduced motion draws the strands hanging still and only the chosen pendant swings once, gently.",
+  "usage": "Use it for a portfolio, shop or event site whose top-level sections deserve a physical doorway. Listen for `bc:select` to route. Verlet chains (10 to 15 beads x 6 strands) run on one DPR-1.5 canvas that sleeps when the curtain is at rest and pauses offscreen.",
+  "order": 34,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/bead-curtain.jpg"
+ },
+ {
   "id": "before-after",
   "title": "Before / After Slider",
   "section": "data",
@@ -2395,6 +2432,44 @@
   "react": true,
   "usesCore": true,
   "thumb": "thumbs/page-loaders.jpg"
+ },
+ {
+  "id": "paper-airplane",
+  "title": "Paper Airplane Send",
+  "section": "originals",
+  "description": "A Send button that folds your message into a paper plane and throws it. The flight is a real glider: the Lanchester phugoid equations (speed trades for height, the nose rises and drops in long swoops), guided to land in the Outbox. Every send is a different throw, and the outbox keeps the planes it has delivered.",
+  "tags": [
+   "original",
+   "button",
+   "send",
+   "feedback",
+   "canvas",
+   "physics",
+   "glider",
+   "form",
+   "aria"
+  ],
+  "heavy": false,
+  "stageHeight": 640,
+  "props": [
+   {
+    "name": "pa:sent",
+    "default": "event",
+    "desc": "Fired on `.ma-paper-airplane` with `detail: { text, count }` the moment the plane lands in the outbox."
+   },
+   {
+    "name": "data-pa-field",
+    "default": "textarea",
+    "desc": "The real `<textarea>` carrying the message; the plane is only the animation of delivering it."
+   }
+  ],
+  "a11y": "A real textarea and a real submit button; the status line is aria-live (\"Folding\", \"In flight\", \"Delivered\"). The button is disabled while the plane is airborne and when the field is empty. Reduced motion skips the fold and flight: the plane appears in the outbox at once.",
+  "usage": "Use it on contact forms, feedback boxes and comment composers. Listen for `pa:sent` to post the message; the flight is the optimistic-UI moment, about 1.8 s. One DPR-1.5 canvas draws the plane, the path trace and the outbox stack, and it only runs during a flight.",
+  "order": 35,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/paper-airplane.jpg"
  },
  {
   "id": "parallax-layers",

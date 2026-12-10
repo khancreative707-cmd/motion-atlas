@@ -1,6 +1,6 @@
 // node tools/leak-test.mjs [ids...] -- mounts each component, runs its cleanup, then reports listeners left on window/document
 // and requestAnimationFrame / setInterval loops still alive. Exit 1 on any leak.
-import { chromium } from "playwright"; import http from "node:http"; import fs from "node:fs"; import path from "node:path";
+import "./pw-env.mjs"; import { chromium } from "playwright"; import http from "node:http"; import fs from "node:fs"; import path from "node:path";
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const types = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".json": "application/json", ".woff2": "font/woff2", ".webp": "image/webp" };
 const server = http.createServer((req, res) => { const p = decodeURIComponent(new URL(req.url, "http://x").pathname); const f = path.join(root, p); if (!fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); return res.end(); } res.writeHead(200, { "content-type": types[path.extname(f)] || "text/plain" }); fs.createReadStream(f).pipe(res); }).listen(0);
