@@ -162,6 +162,7 @@ export default function mount(root) {
   /* timers: one rAF loop that pauses while expanded, swiping, hidden or offscreen */
   const frame = (now) => {
     const dt = Math.min(100, now - last); last = now;
+    if (!visible) { raf = 0; return; }   // offscreen: sleep entirely; the observer below wakes the loop
     const paused = expanded() || document.hidden || !visible;
     toasts.forEach((t) => {
       if (!Number.isFinite(t.remaining)) return;
@@ -174,7 +175,7 @@ export default function mount(root) {
   };
   function ensureLoop() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }
 
-  const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; });
+  const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) ensureLoop(); });
   io.observe(host);
 
   on(list, "pointerenter", (e) => { if (e.pointerType !== "touch") { hovered = true; layout(); } });

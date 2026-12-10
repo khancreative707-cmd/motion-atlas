@@ -145,3 +145,6 @@ Item: hanging-mobile (Original 40) — torque-balanced Calder mobile nav. Fixed 
 Item: lava-lamp Start button did nothing (heat stayed 0%): setTarget() inside the tick called kick(), which reset the frame clock so dt was always 0, and the tick also double-scheduled rAF. Added a ticking guard + never-double-schedule, and the loop now sleeps when cold and settled (no idle frames on a phone). Same guard in cassette-rewind. Files: components/lava-lamp/script.js, cassette-rewind/script.js. Note: ~37 components share the `kick(){last=0}` pattern; only lava-lamp calls it from inside its own tick.
 
 Run end 15:40 IST: 122 tests, site test green, pushed. DEPLOY BLOCKED again: Vercel 429 api-upload-free, reset epoch 1796982930 (~Fri 11 Dec 09:50 UTC ≈ 15:20 IST). tuning-fork, lava-lamp, cassette-rewind, hanging-mobile not live. Do not retry deploys before then (each failed attempt wastes nothing but time).
+
+## Cycle 32 — HARDEN (16:20 IST)
+Item: new tools/offscreen-test.mjs (counts rAF frames while a component is scrolled out of view). Swept all 122: toasts ran its rAF loop at ~60 fps offscreen; it now sleeps when offscreen and the IntersectionObserver wakes it. Remaining small offscreen loops (counters, loaders, origami-menu, scramble-text, 15-37 frames/1.2s) are one-shot/settling demos, left alone.
