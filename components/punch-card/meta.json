@@ -1,0 +1,16 @@
+{
+  "id": "punch-card",
+  "title": "Punch-card Settings",
+  "section": "originals",
+  "order": 33,
+  "description": "Settings switches as holes in a punched card. Turning one on punches a real chad out of the paper: it pops, tumbles on its own flip axis, falls through the gravity of the screen and lands in a tray where the pile builds, the card thumps back on its edge. Turning it off patches the hole with tape. The tray is a receipt of every decision you made, and the binary row at the foot is the actual value.",
+  "tags": ["original", "toggle", "switch", "settings", "canvas", "particles", "gravity", "binary", "aria"],
+  "heavy": false,
+  "stageHeight": 680,
+  "props": [
+    { "name": "data-pc-hole", "default": "row", "desc": "Each switch is a `button[role=switch]` carrying `data-pc-hole` and `data-key`; add rows by adding buttons." },
+    { "name": "pc:change", "default": "event", "desc": "Fired on `.ma-punch-card` with `detail: { key, on, mask, hex }` whenever a hole is punched or patched." }
+  ],
+  "a11y": "Every hole is a real button with role=switch and aria-checked, so Space and Enter toggle it and screen readers announce on/off; the binary row is a plain text status. Reduced motion drops the card thump and flying chads: the chad lands in the tray instantly and the patch just appears.",
+  "usage": "Use it for a preferences or feature-flag panel where each choice deserves weight: telemetry, auto-publish, beta channels. Listen for `pc:change` to persist the mask. Particles live on one DPR-1.5 canvas that sleeps once every chad is at rest and pauses offscreen; the tray keeps at most 80 chads."
+}

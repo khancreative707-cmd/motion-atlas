@@ -102,3 +102,12 @@ Item: film-gate (Original 31) — film strip flywheel scrubber with pawl catch. 
 Item: new tools/leak-test.mjs (listeners left on window/document, rAF and intervals alive after cleanup, every component) and tools/probe.mjs (generic harness interaction probe).
 
 Run end: 113 tests, site test, leak-test 113/113 green. Deployed wax-seal, film-gate.
+
+## Cycle 19 — INVENT (10:05 IST)
+Item: sand-timer (Original 32) — hourglass cooldown with heightfield sand, flip returns time. Probe: run→done→Resend flips→runs again; found+fixed residual wall sand never draining (drain now falls back to any column) and "Ready" label not updating. Light + mobile screenshots checked.
+
+## Cycle 20 — INVENT (10:25 IST)
+Item: punch-card (Original 33) — chad particles into a tray, tape patch, hex mask. Probe: click/Space toggle, mask 0x2C, off → 0x08, no console errors; chads redirected to spread across tray.
+
+## Cycle 21 — HARDEN (10:35 IST)
+Item: ran leak-test over all 115 components (clean); fixed pressed-chip text invisibility (dark text on fg fill) in sand-timer and the drain-starvation bug above. Files: components/sand-timer/*.

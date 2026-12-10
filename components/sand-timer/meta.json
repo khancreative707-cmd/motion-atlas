@@ -1,0 +1,16 @@
+{
+  "id": "sand-timer",
+  "title": "Sand Timer Cooldown",
+  "section": "originals",
+  "order": 32,
+  "description": "A cooldown that is an hourglass: sand is two angle-of-repose heightfields on a real glass profile, grains leave the funnel one by one and land on a growing cone that avalanches into the bowl, so the time left is something you can see and weigh. Flip it and the glass rolls on a spring, the sand falls back onto the other funnel, and elapsed time is given back. No progress bar ever felt this inevitable.",
+  "tags": ["original", "timer", "cooldown", "loader", "canvas", "sand", "granular", "otp", "aria"],
+  "heavy": false,
+  "stageHeight": 620,
+  "props": [
+    { "name": "data-seconds", "default": "30", "desc": "How long a full glass takes to run, on `.ma-sand-timer`." },
+    { "name": "st:done / st:flip / st:resend", "default": "events", "desc": "Fired on the host when the top bulb empties, when the glass is turned, and when Resend is pressed after the run." }
+  ],
+  "a11y": "The glass is a real button: Enter or Space turns it. Time left is plain text that updates every second; only the end of the run and a turn of the glass are announced. Duration chips are a pressed-state button group. Reduced motion replaces falling grains with two flat sand levels that drop and rise in steps, and a flip swaps instantly.",
+  "usage": "Use it for any wait that should feel physical: an OTP resend cooldown, a rate limit, a focus break, a refund window. `Resend code` unlocks only when the glass is empty; turning the glass early hands the time back. The canvas is capped at DPR 1.5, runs only while sand moves and pauses offscreen or on a hidden tab."
+}
