@@ -1,0 +1,17 @@
+{
+  "id": "film-gate",
+  "title": "Film Gate Scrubber",
+  "section": "originals",
+  "order": 31,
+  "description": "A scrubber that is a strip of 35 mm film threaded through a projector gate: the reel is a flywheel that coasts on friction, frames smear and skew with speed like a shutter you can see, a spring pawl catches the nearest frame in the gate with a small overshoot and the projected picture above weaves, flickers and reseats with it. You scrub by feel, not by thumbnails.",
+  "tags": ["original", "scrubber", "timeline", "gallery", "video", "film", "inertia", "detent", "aria"],
+  "heavy": false,
+  "stageHeight": 560,
+  "props": [
+    { "name": "data-frames", "default": "comma list", "desc": "Frame names, on `.ma-film-gate`, in the order of the `.fg-frame` children." },
+    { "name": "PITCH", "default": "132", "desc": "Pixels per frame on the strip (sprocket pitch)." },
+    { "name": "fg:change", "default": "event", "desc": "Fires on the host when a different frame lands in the gate (detail.index, detail.name)." }
+  ],
+  "a11y": "The reel is a role=slider with spoken valuetext (\"frame 4 of 11, Forest\"): arrows step a frame, Shift+arrows five, Home/End the ends. Landing on a frame is announced politely, after the strip settles. Reduced motion removes inertia, smear, weave and flicker: the strip steps straight to the nearest frame.",
+  "usage": "Drop it in as a chapter, gallery or video-frame picker: put your thumbnails in `.fg-frame` children and the big picture follows the frame in the gate (full-size src derived from the thumbnail by removing `-sm`, or set data-full on a frame). Read the value from aria-valuenow or `fg:change`. Only the strip moves, with transform and one blur; the loop stops when it is caught."
+}

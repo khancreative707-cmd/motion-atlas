@@ -89,3 +89,16 @@ Item: tools/test.sh and site-test.sh failed with "Executable doesn't exist" when
 
 ## Merge note (08:32 IST, foreground)
 Merged 6 Originals built in parallel lab copies (all passed test.sh + interaction probes): combination-dial 24, thermometer-progress 25, typewriter-carriage 26, seismograph-activity 27, pendulum-scheduler 28, pulley-elevator 29. NEXT FREE ORIGINALS ORDER IS 30. Include them in this run's commit/deploy.
+
+Run end 09:00 IST: deployed 111 components (+tape-measure, rotary-dial, 6 merged).
+
+## Cycle 16 — INVENT (08:55 IST)
+Item: wax-seal (Original 30) — hold-to-confirm, ring-of-springs wax pool, die stamp. Files: components/wax-seal/*. Probe: cancel, hold-seal, break, keyboard Space-seal all pass; screenshots checked.
+
+## Cycle 17 — INVENT (09:10 IST)
+Item: film-gate (Original 31) — film strip flywheel scrubber with pawl catch. Files: components/film-gate/*. Probe: fling coasts to frame 4, Home/End/clamp ok; fixed caption clipping under sprocket holes.
+
+## Cycle 18 — HARDEN (09:20 IST)
+Item: new tools/leak-test.mjs (listeners left on window/document, rAF and intervals alive after cleanup, every component) and tools/probe.mjs (generic harness interaction probe).
+
+Run end: 113 tests, site test, leak-test 113/113 green. Deployed wax-seal, film-gate.

@@ -1202,6 +1202,49 @@
   "thumb": "thumbs/file-upload.jpg"
  },
  {
+  "id": "film-gate",
+  "title": "Film Gate Scrubber",
+  "section": "originals",
+  "description": "A scrubber that is a strip of 35 mm film threaded through a projector gate: the reel is a flywheel that coasts on friction, frames smear and skew with speed like a shutter you can see, a spring pawl catches the nearest frame in the gate with a small overshoot and the projected picture above weaves, flickers and reseats with it. You scrub by feel, not by thumbnails.",
+  "tags": [
+   "original",
+   "scrubber",
+   "timeline",
+   "gallery",
+   "video",
+   "film",
+   "inertia",
+   "detent",
+   "aria"
+  ],
+  "heavy": false,
+  "stageHeight": 560,
+  "props": [
+   {
+    "name": "data-frames",
+    "default": "comma list",
+    "desc": "Frame names, on `.ma-film-gate`, in the order of the `.fg-frame` children."
+   },
+   {
+    "name": "PITCH",
+    "default": "132",
+    "desc": "Pixels per frame on the strip (sprocket pitch)."
+   },
+   {
+    "name": "fg:change",
+    "default": "event",
+    "desc": "Fires on the host when a different frame lands in the gate (detail.index, detail.name)."
+   }
+  ],
+  "a11y": "The reel is a role=slider with spoken valuetext (\"frame 4 of 11, Forest\"): arrows step a frame, Shift+arrows five, Home/End the ends. Landing on a frame is announced politely, after the strip settles. Reduced motion removes inertia, smear, weave and flicker: the strip steps straight to the nearest frame.",
+  "usage": "Drop it in as a chapter, gallery or video-frame picker: put your thumbnails in `.fg-frame` children and the big picture follows the frame in the gate (full-size src derived from the thumbnail by removing `-sm`, or set data-full on a frame). Read the value from aria-valuenow or `fg:change`. Only the strip moves, with transform and one blur; the loop stops when it is caught.",
+  "order": 31,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": null
+ },
+ {
   "id": "film-grain",
   "title": "Film Grain",
   "section": "effects",
@@ -4239,6 +4282,49 @@
   "react": true,
   "usesCore": true,
   "thumb": "thumbs/wave-dividers.jpg"
+ },
+ {
+  "id": "wax-seal",
+  "title": "Wax Seal Confirm",
+  "section": "originals",
+  "description": "A hold-to-confirm that is a stick of sealing wax: holding pours a molten blob whose rim is a ring of coupled springs, so it wobbles, lobes and creeps outward as it pools; let go early and it cools and pulls back, hold to the end and a brass die comes down, squashes the pool flat with a ridged rim and leaves a mirror-embossed monogram. Irreversible actions finally feel irreversible.",
+  "tags": [
+   "original",
+   "confirm",
+   "hold",
+   "button",
+   "canvas",
+   "wax",
+   "ring",
+   "spring",
+   "aria"
+  ],
+  "heavy": false,
+  "stageHeight": 600,
+  "props": [
+   {
+    "name": "HOLD_MS",
+    "default": "1100",
+    "desc": "How long the wax must pour before the die falls."
+   },
+   {
+    "name": "data-monogram",
+    "default": "M",
+    "desc": "Letter pressed into the seal, on `.ma-wax-seal`."
+   },
+   {
+    "name": "ws:sealed / ws:cancel",
+    "default": "events",
+    "desc": "Fired on the host when the seal lands or when a pour is abandoned."
+   }
+  ],
+  "a11y": "The hit target is a real button: hold Space or Enter for the pour, release early to cancel (announced politely), hold to the end to seal. Pointer and touch use pointer capture so sliding off does not cancel. Reduced motion swaps the pour for a flat disc that fills with the hold and a still impressed seal, no wobble.",
+  "usage": "Use it for irreversible commits: sending money, publishing, deleting a workspace. Listen for the `ws:sealed` event (or call onSealed in React) to run the real action; `Break seal` resets it. The canvas is capped at DPR 1.5, only runs while the wax is moving and pauses offscreen.",
+  "order": 30,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": null
  },
  {
   "id": "zipper-reveal",

@@ -1,0 +1,17 @@
+{
+  "id": "wax-seal",
+  "title": "Wax Seal Confirm",
+  "section": "originals",
+  "order": 30,
+  "description": "A hold-to-confirm that is a stick of sealing wax: holding pours a molten blob whose rim is a ring of coupled springs, so it wobbles, lobes and creeps outward as it pools; let go early and it cools and pulls back, hold to the end and a brass die comes down, squashes the pool flat with a ridged rim and leaves a mirror-embossed monogram. Irreversible actions finally feel irreversible.",
+  "tags": ["original", "confirm", "hold", "button", "canvas", "wax", "ring", "spring", "aria"],
+  "heavy": false,
+  "stageHeight": 600,
+  "props": [
+    { "name": "HOLD_MS", "default": "1100", "desc": "How long the wax must pour before the die falls." },
+    { "name": "data-monogram", "default": "M", "desc": "Letter pressed into the seal, on `.ma-wax-seal`." },
+    { "name": "ws:sealed / ws:cancel", "default": "events", "desc": "Fired on the host when the seal lands or when a pour is abandoned." }
+  ],
+  "a11y": "The hit target is a real button: hold Space or Enter for the pour, release early to cancel (announced politely), hold to the end to seal. Pointer and touch use pointer capture so sliding off does not cancel. Reduced motion swaps the pour for a flat disc that fills with the hold and a still impressed seal, no wobble.",
+  "usage": "Use it for irreversible commits: sending money, publishing, deleting a workspace. Listen for the `ws:sealed` event (or call onSealed in React) to run the real action; `Break seal` resets it. The canvas is capped at DPR 1.5, only runs while the wax is moving and pauses offscreen."
+}
