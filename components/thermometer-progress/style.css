@@ -1,0 +1,62 @@
+.ma-thermometer-progress { --tp-ease: cubic-bezier(.23, 1, .32, 1); --tp-ink: #171714; container-type: inline-size; position: relative; min-height: 560px; height: 100%;
+  display: grid; place-items: center; padding: 64px clamp(14px, 4cqi, 48px) 40px; box-sizing: border-box; color: var(--ma-fg); font-family: var(--ma-font-sans); }
+.ma-thermometer-progress *, .ma-thermometer-progress *::before, .ma-thermometer-progress *::after { box-sizing: border-box; }
+
+.ma-thermometer-progress .tp-card { position: relative; width: min(100%, 780px); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(12px, 4cqi, 48px); align-items: center;
+  padding: clamp(18px, 4cqi, 44px) clamp(16px, 4cqi, 44px) clamp(16px, 3cqi, 30px); border-radius: 24px; border: 1px solid var(--ma-border); background: var(--ma-surface); box-shadow: var(--ma-highlight), var(--ma-shadow-lg); }
+
+.ma-thermometer-progress .tp-copy { min-width: 0; display: flex; flex-direction: column; }
+.ma-thermometer-progress .tp-eyebrow { margin: 0 0 14px; font: 500 11px/1.3 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-thermometer-progress .tp-title { margin: 0; font-family: var(--ma-font-serif); font-weight: 560; font-variation-settings: 'opsz' 144; line-height: .92; letter-spacing: -.04em; }
+.ma-thermometer-progress .tp-amount { display: block; font-size: clamp(2.3rem, 1rem + 6.4cqi, 5.2rem); font-variant-numeric: tabular-nums lining-nums; white-space: nowrap; }
+.ma-thermometer-progress .tp-title em { display: block; margin-top: 8px; font-style: italic; font-weight: 440; font-size: clamp(1.05rem, .7rem + 1.8cqi, 1.7rem); letter-spacing: -.02em; color: var(--ma-fg-muted); }
+.ma-thermometer-progress .tp-stats { display: flex; align-items: center; gap: 12px; margin: clamp(18px, 3.4cqi, 30px) 0 0; padding: 12px 0; border-top: 1px solid var(--ma-border); border-bottom: 1px solid var(--ma-border); }
+.ma-thermometer-progress .tp-pct { font: 500 13px/1 var(--ma-font-mono); letter-spacing: .06em; font-variant-numeric: tabular-nums; }
+.ma-thermometer-progress .tp-state { margin-left: auto; font: italic 500 14px/1 var(--ma-font-serif); color: var(--ma-fg-muted); white-space: nowrap; }
+.ma-thermometer-progress.is-goal .tp-state { font: 500 10.5px/1 var(--ma-font-mono); font-style: normal; letter-spacing: .1em; text-transform: uppercase; padding: 5px 8px; border-radius: 999px; background: var(--ma-signal); color: var(--tp-ink); }
+.ma-thermometer-progress .tp-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.ma-thermometer-progress .tp-btn { appearance: none; display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--ma-border-strong); background: transparent; color: var(--ma-fg); border-radius: 999px; padding: 11px 15px; white-space: nowrap;
+  font: 500 11px/1 var(--ma-font-mono); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
+  transition: background-color .2s var(--tp-ease), transform .14s var(--tp-ease), box-shadow .3s var(--tp-ease); }
+.ma-thermometer-progress .tp-btn:hover { background: color-mix(in oklab, var(--ma-fg) 7%, transparent); }
+.ma-thermometer-progress .tp-btn:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 2px; }
+.ma-thermometer-progress .tp-heat { background: var(--ma-signal); border-color: var(--ma-signal); color: var(--tp-ink); touch-action: none; }
+.ma-thermometer-progress .tp-heat:hover { background: color-mix(in oklab, var(--ma-signal) 88%, #fff); }
+.ma-thermometer-progress .tp-heat-dot { flex-shrink: 0; width: 7px; height: 7px; border-radius: 50%; background: var(--tp-ink); opacity: .35; transition: opacity .2s var(--tp-ease), transform .2s var(--tp-ease); }
+.ma-thermometer-progress .tp-heat.is-held { transform: scale(.965); box-shadow: 0 0 0 6px color-mix(in oklab, var(--ma-signal) 22%, transparent); }
+.ma-thermometer-progress .tp-heat.is-held .tp-heat-dot { opacity: 1; transform: scale(1.3); }
+.ma-thermometer-progress .tp-caption { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 20px; }
+.ma-thermometer-progress .tp-cap { font: 500 12.5px/1.3 var(--ma-font-sans); color: var(--ma-fg-subtle); }
+.ma-thermometer-progress .tp-cap b { font-weight: 600; color: var(--ma-fg); }
+.ma-thermometer-progress .tp-cap i { font-family: var(--ma-font-serif); font-size: 13.5px; color: var(--ma-fg-muted); }
+
+/* the instrument */
+.ma-thermometer-progress .tp-instrument { position: relative; display: flex; align-items: stretch; height: 420px; }
+.ma-thermometer-progress .tp-scale { position: relative; width: 54px; }
+.ma-thermometer-progress .tp-scale span { position: absolute; right: 6px; transform: translateY(-50%); font: 500 10.5px/1 var(--ma-font-mono); letter-spacing: .04em; color: var(--ma-fg-subtle); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ma-thermometer-progress .tp-scale span.is-goal { color: var(--ma-fg); }
+.ma-thermometer-progress .tp-scale span.is-goal::after { content: ""; display: inline-block; width: 6px; height: 6px; margin-left: 5px; border-radius: 50%; background: var(--ma-signal); vertical-align: 1px; }
+.ma-thermometer-progress .tp-tube { position: relative; width: 132px; height: 100%; cursor: ns-resize; touch-action: none; outline: none; border-radius: 16px; -webkit-tap-highlight-color: transparent; }
+.ma-thermometer-progress .tp-tube:focus-visible { outline: 1.5px solid var(--ma-border-focus); outline-offset: -1px; }
+.ma-thermometer-progress .tp-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ma-thermometer-progress .tp-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
+
+@container (max-width: 560px) {
+  .ma-thermometer-progress .tp-long, .ma-thermometer-progress .tp-keys { display: none; }
+  .ma-thermometer-progress .tp-card { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "eye eye" "title title" "stats stats" "inst act" "inst cap"; column-gap: 14px; row-gap: 0; align-items: start; }
+  .ma-thermometer-progress .tp-copy { display: contents; }
+  .ma-thermometer-progress .tp-eyebrow { grid-area: eye; }
+  .ma-thermometer-progress .tp-title { grid-area: title; }
+  .ma-thermometer-progress .tp-stats { grid-area: stats; margin: 18px 0 16px; }
+  .ma-thermometer-progress .tp-instrument { grid-area: inst; height: 300px; margin-left: -8px; }
+  .ma-thermometer-progress .tp-actions { grid-area: act; flex-direction: column; align-items: stretch; margin-top: 46px; }
+  .ma-thermometer-progress .tp-caption { grid-area: cap; align-self: end; margin: 0 0 22px; }
+  .ma-thermometer-progress .tp-tube { width: 84px; }
+  .ma-thermometer-progress .tp-scale { width: 36px; }
+  .ma-thermometer-progress .tp-amount { font-size: clamp(2.3rem, 14cqi, 3.2rem); }
+  .ma-thermometer-progress .tp-actions, .ma-thermometer-progress .tp-caption { min-width: 0; }
+  .ma-thermometer-progress .tp-btn { justify-content: center; padding: 11px 10px; white-space: normal; text-align: center; line-height: 1.25; font-size: 10.5px; letter-spacing: .06em; }
+}
+
+@media (prefers-reduced-motion: reduce) { .ma-thermometer-progress .tp-btn, .ma-thermometer-progress .tp-heat-dot { transition: none; } }
+html[data-motion="reduced"] .ma-thermometer-progress .tp-btn, html[data-motion="reduced"] .ma-thermometer-progress .tp-heat-dot { transition: none; }

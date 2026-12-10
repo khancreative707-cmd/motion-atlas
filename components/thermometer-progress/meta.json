@@ -1,0 +1,18 @@
+{
+  "id": "thermometer-progress",
+  "title": "Thermometer Progress",
+  "section": "originals",
+  "order": 25,
+  "description": "A progress meter that is an actual liquid-in-glass thermometer: the value is heat, and the liquid answers through thermal lag, so a burst of progress runs a touch hot and settles back while a drop cools down slowly. The alcohol's concave meniscus flattens as it climbs and deepens as it falls, the bulb glows while heat pours in, and a glint runs up the glass when you hit the goal. Progress you can feel the temperature of.",
+  "tags": ["original", "progress", "meter", "goal", "fundraising", "upload", "thermal-lag", "liquid", "canvas", "aria"],
+  "heavy": false,
+  "stageHeight": 560,
+  "props": [
+    { "name": "data-value", "default": "0.642", "desc": "Starting progress on `[data-tp]`, 0–1.1 (the scale runs 10% past the goal)." },
+    { "name": "data-goal / data-currency / data-locale", "default": "100000 / ₹ / en-IN", "desc": "Goal amount and how money is written; labels use the locale's compact notation (₹25K … ₹1L)." },
+    { "name": "data-liquid", "default": "alcohol", "desc": "`alcohol` (lime, concave meniscus) or `mercury` (silver, convex dome)." },
+    { "name": "TAU_HEAT / TAU_COOL / ZETA_UP", "default": "0.1 / 1.3 / 0.45", "desc": "Thermal lag warming and cooling (s) and how much the column overshoots on the way up." }
+  ],
+  "a11y": "The thermometer is a focusable vertical role=slider (0–110 % of the goal) with money in its valuetext: ↑/↓ step 1%, Shift or PageUp/PageDown 10%, Home empty, End the goal; drag or tap the tube to set it. 'Hold to donate' works with pointer hold or a held Space/Enter. Each quarter of the goal and the release of a hold are announced politely. Reduced motion removes the lag, overshoot, glow and glint: the liquid sits exactly at the value.",
+  "usage": "Use it wherever progress has a goal and a little warmth helps: fundraisers, savings pots, pledge drives, upload or sync progress, streaks. Set `data-goal`, `data-value`, `data-currency`, then push live values with `root.querySelector('.ma-thermometer-progress').dispatchEvent(new CustomEvent('tp:set', { detail: { value: 0.8 } }))`; listen for `tp:change` (detail.value, detail.amount) and `tp:goal`. The number shown is always the true value; only the liquid lags, which is what makes it read as heat."
+}

@@ -1,0 +1,69 @@
+.ma-seismograph-activity { --sg-ease: cubic-bezier(.23, 1, .32, 1); --sg-ink: #171714; container-type: inline-size; position: relative; min-height: 600px; height: 100%;
+  display: grid; place-items: center; padding: 64px clamp(12px, 4cqi, 48px) 44px; box-sizing: border-box; color: var(--ma-fg); font-family: var(--ma-font-sans); }
+.ma-seismograph-activity *, .ma-seismograph-activity *::before, .ma-seismograph-activity *::after { box-sizing: border-box; }
+.ma-seismograph-activity .ma-scene-meta.tr { gap: 8px; }
+.ma-seismograph-activity .sg-dot { width: 7px; height: 7px; border-radius: 50%; background: #35c26e; box-shadow: 0 0 0 3px color-mix(in oklab, #35c26e 22%, transparent); animation: ma-seismograph-activity-pulse 2s ease-in-out infinite; }
+@keyframes ma-seismograph-activity-pulse { 50% { box-shadow: 0 0 0 6px color-mix(in oklab, #35c26e 0%, transparent); } }
+
+.ma-seismograph-activity .sg-card { position: relative; width: min(100%, 780px); padding: clamp(18px, 3.6cqi, 36px) clamp(14px, 3.6cqi, 36px) clamp(16px, 3cqi, 24px);
+  border-radius: 24px; border: 1px solid var(--ma-border); background: var(--ma-surface); box-shadow: var(--ma-highlight), var(--ma-shadow-lg); will-change: transform; }
+.ma-seismograph-activity .sg-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 18px; margin-bottom: clamp(14px, 2.6cqi, 22px); }
+.ma-seismograph-activity .sg-eyebrow { margin: 0 0 10px; font: 500 11px/1 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-seismograph-activity .sg-big { margin: 0; font-family: var(--ma-font-serif); font-weight: 560; font-variation-settings: 'opsz' 144; font-size: clamp(2.3rem, 1.3rem + 4.4cqi, 4.2rem); line-height: .9; letter-spacing: -.04em; white-space: nowrap; }
+.ma-seismograph-activity .sg-big em { font-style: italic; font-weight: 440; color: var(--ma-fg-muted); }
+.ma-seismograph-activity .sg-big.is-loud em { display: inline-block; line-height: .86; color: var(--sg-ink); background: var(--ma-signal); padding: .02em .14em .1em .1em; border-radius: 8px; font-style: italic; }
+.ma-seismograph-activity .sg-stats { margin: 0; display: grid; gap: 6px; min-width: 210px; }
+.ma-seismograph-activity .sg-stats div { display: flex; align-items: baseline; gap: 8px; font: 500 11px/1.2 var(--ma-font-mono); letter-spacing: .08em; text-transform: uppercase; }
+.ma-seismograph-activity .sg-stats dt { color: var(--ma-fg-subtle); white-space: nowrap; }
+.ma-seismograph-activity .sg-stats div::after { content: ""; order: 1; flex: 1; border-bottom: 1px dotted var(--ma-border-strong); transform: translateY(-3px); }
+.ma-seismograph-activity .sg-stats dd { order: 2; margin: 0; color: var(--ma-fg); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* the drum */
+.ma-seismograph-activity .sg-drum { position: relative; height: 250px; border-radius: 16px; overflow: hidden; background: #e9e3d2; touch-action: pan-y; cursor: crosshair; outline: none;
+  box-shadow: 0 0 0 1px oklch(0 0 0 / .25), 0 16px 40px -18px oklch(0 0 0 / .65); -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+.ma-seismograph-activity .sg-drum:focus-visible { box-shadow: 0 0 0 2px var(--ma-canvas), 0 0 0 4px var(--ma-border-focus); }
+.ma-seismograph-activity .sg-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ma-seismograph-activity .sg-tip { position: absolute; top: 12px; left: 0; display: grid; gap: 3px; padding: 7px 9px; border-radius: 10px; pointer-events: none; white-space: nowrap;
+  background: var(--sg-ink); color: #f2f1ea; font: 500 10.5px/1.1 var(--ma-font-mono); letter-spacing: .05em; box-shadow: 0 8px 20px -8px oklch(0 0 0 / .6); will-change: transform; }
+.ma-seismograph-activity .sg-tip b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.ma-seismograph-activity .sg-tip span { color: #b3b0a4; }
+.ma-seismograph-activity .sg-tip.is-spike span { color: var(--sg-ink); background: var(--ma-signal); padding: 1px 4px; border-radius: 3px; justify-self: start; }
+.ma-seismograph-activity .sg-tip[hidden] { display: none; }
+
+/* the table it stands on */
+.ma-seismograph-activity .sg-table { appearance: none; position: relative; display: flex; align-items: center; justify-content: center; width: 100%; height: 64px; margin-top: 12px; padding: 0 16px;
+  border-radius: 12px; border: 1px solid var(--ma-border); background: var(--ma-elevated); color: var(--ma-fg); cursor: pointer; overflow: hidden; isolation: isolate;
+  transition: transform .14s var(--sg-ease), background-color .2s var(--sg-ease); -webkit-tap-highlight-color: transparent; }
+.ma-seismograph-activity .sg-table:hover { background: color-mix(in oklab, var(--ma-fg) 5%, var(--ma-elevated)); }
+.ma-seismograph-activity .sg-table:active { transform: scale(.985); }
+.ma-seismograph-activity .sg-table:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 2px; }
+.ma-seismograph-activity .sg-grain { position: absolute; inset: 0; z-index: -1; opacity: .5;
+  background: repeating-linear-gradient(90deg, transparent 0 22px, color-mix(in oklab, var(--ma-fg) 5%, transparent) 22px 23px, transparent 23px 61px, color-mix(in oklab, var(--ma-fg) 4%, transparent) 61px 62px); }
+.ma-seismograph-activity .sg-table-label { display: flex; align-items: baseline; gap: 12px; }
+.ma-seismograph-activity .sg-table-label i { font: italic 500 19px/1 var(--ma-font-serif); font-variation-settings: 'opsz' 144; letter-spacing: -.01em; }
+.ma-seismograph-activity .sg-ring { position: absolute; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; border: 1.5px solid var(--ma-fg); pointer-events: none; z-index: -1;
+  animation: ma-seismograph-activity-ring .7s cubic-bezier(.2, .8, .3, 1) forwards; }
+.ma-seismograph-activity .sg-ring::after { content: ""; position: absolute; inset: 5px; border-radius: 50%; background: var(--ma-signal); }
+@keyframes ma-seismograph-activity-ring { from { transform: scale(.4); opacity: 1; } to { transform: scale(5); opacity: 0; } }
+
+.ma-seismograph-activity .sg-caption { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--ma-border); }
+.ma-seismograph-activity .sg-cap { font: 500 12.5px/1.3 var(--ma-font-sans); color: var(--ma-fg-subtle); }
+.ma-seismograph-activity .sg-cap b { font-weight: 600; color: var(--ma-fg); }
+.ma-seismograph-activity .sg-cap i { font-family: var(--ma-font-serif); font-size: 13.5px; color: var(--ma-fg-muted); }
+.ma-seismograph-activity .sg-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
+
+@container (max-width: 600px) {
+  .ma-seismograph-activity .sg-long, .ma-seismograph-activity .sg-keys { display: none; }
+  .ma-seismograph-activity .sg-head { flex-direction: column; align-items: stretch; }
+  .ma-seismograph-activity .sg-stats { min-width: 0; }
+  .ma-seismograph-activity .sg-drum { height: 210px; }
+  .ma-seismograph-activity .sg-big { font-size: 2.6rem; }
+  .ma-seismograph-activity .sg-table-label { flex-direction: column; align-items: center; gap: 6px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ma-seismograph-activity .sg-dot, .ma-seismograph-activity .sg-ring { animation: none; }
+  .ma-seismograph-activity .sg-ring { display: none; }
+}
+html[data-motion="reduced"] .ma-seismograph-activity .sg-dot { animation: none; }
+html[data-motion="reduced"] .ma-seismograph-activity .sg-ring { display: none; }

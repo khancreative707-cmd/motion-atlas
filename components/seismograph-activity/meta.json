@@ -1,0 +1,17 @@
+{
+  "id": "seismograph-activity",
+  "title": "Seismograph Activity",
+  "section": "originals",
+  "order": 27,
+  "description": "A server heartbeat drawn the way the earth's is: a pen on a swinging arm, a damped 7 Hz mass on a spring, writes on a paper drum that turns under it. Quiet traffic is a hum; a knock on the table (or your own push(value)) arrives as a sharp P-wave and a ringing S-wave coda, the ink thins where the pen races, time lines crowd toward the drum's curved edges and a clock relay ticks the trace every ten seconds. Why it's new: activity you feel in your peripheral vision, not another bar chart.",
+  "tags": ["original", "data", "monitor", "uptime", "canvas", "spring", "seismograph", "realtime", "aria"],
+  "heavy": true,
+  "stageHeight": 600,
+  "props": [
+    { "name": "push(value)", "default": "—", "desc": "Feed an event, 0–1: `el.seismograph.push(0.6)` or `el.dispatchEvent(new CustomEvent('sg:push', { detail: { value: 0.6 } }))` on `.ma-seismograph-activity`. ≥ 0.3 gets a lime flag and is announced." },
+    { "name": "data-traffic", "default": "on", "desc": "Simulated small requests every few seconds for the demo. Set \"off\" and drive it only from your own data." },
+    { "name": "data-uptime", "default": "99.98", "desc": "The uptime figure shown in the stats column." }
+  ],
+  "a11y": "The drum is a focusable role=slider: arrow keys (Shift for 5 s), PageUp/PageDown, Home/End read back through the last ~18 s and the valuetext speaks the timestamp and amplitude; Escape leaves. The table is a real button (Enter/Space knock). Spikes of 0.3 or more are announced politely, throttled. Reduced motion advances the drum once a second with no continuous scroll or pen swing, but still records every event; the live dot stops pulsing.",
+  "usage": "Use it as a status or heartbeat panel for a server, a queue, a websocket or an IoT device. Call push(value) with a normalised load (0–1) for each request burst, error or deploy; listen to `sg:event` (detail.value, detail.time) if you log them elsewhere. Rename the eyebrow and stats to your service; the canvas caps DPR at 1.5, paints at ~30 fps on touch phones and stops entirely offscreen or in a hidden tab, then catches the paper up on return."
+}

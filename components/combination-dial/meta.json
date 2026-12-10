@@ -1,0 +1,17 @@
+{
+  "id": "combination-dial",
+  "title": "Combination Dial",
+  "section": "originals",
+  "order": 24,
+  "description": "A PIN input that is an actual safe dial: spin the knurled wheel and it coasts on bearing friction while a notch per number ratchets it and seats it dead on a digit; digits register the way real safes read them, where you reverse direction, right–left–right. Get it right and the bolts slide back and the door swings on its hinge; get it wrong and it's a dull thunk and a shake. Unlocking finally takes a wrist, not a keyboard.",
+  "tags": ["original", "input", "pin", "unlock", "dial", "rotary", "inertia", "detent", "canvas", "aria"],
+  "heavy": false,
+  "stageHeight": 600,
+  "props": [
+    { "name": "data-combo", "default": "24-8-31", "desc": "The three numbers on `[data-cd-safe]`, entered right–left–right (in a real product, compare server-side via the `cd:digit` events instead of shipping the answer)." },
+    { "name": "data-numbers", "default": "40", "desc": "Numbers on the dial (10–100). 40 is padlock-sized and friendly to thumbs; 100 is a proper safe." },
+    { "name": "FRICTION / DETENT_K", "default": "1.5 / 520", "desc": "How long a flick coasts and how hard each notch pulls the dial onto a number." }
+  ],
+  "a11y": "The dial is a focusable role=slider whose value is the number under the index, with a spoken hint (\"24, first number, turn right\"): ←/→ (↑/↓) turn one number, Shift five, PageUp/PageDown ten, Enter or Space registers the current number, Escape clears; each registered digit, the unlock and a wrong try are announced in a polite live region. Reduced motion removes momentum, detent wobble, the door swing and the shake: the dial snaps to numbers and the door simply fades away.",
+  "usage": "Use it where unlocking should feel deliberate: a private note, a vault of API keys, a hidden admin panel, a kids' 'parents only' gate, a playful 2FA step. Set `data-combo` and `data-numbers`, put your secret in `.cd-vault`, and listen for `cd:digit` (detail.index, detail.value), `cd:unlock`, `cd:fail` and `cd:lock` on the root. The face is painted once to a canvas and rotated with a transform, and the loop only runs while the dial is moving."
+}

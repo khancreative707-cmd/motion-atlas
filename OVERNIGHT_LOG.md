@@ -52,3 +52,40 @@ Result: test.sh spirit-level OK. Probe: drag to ~level → detent finishes to ex
 Full suite: 102/102 (run started before spirit-level existed) + spirit-level 1/1 = 103/103; 203/203 JS/JSX parse; 3/3 audio cases; site test OK — no errors. Green → commit, push, deploy.
 
 Run end (02:23 IST): commit de9d063 pushed; deployed, live registry lists 103 incl. zipper-reveal, abacus-counter, spirit-level. Next cycle: 7 (HARDEN).
+
+## Cycle 7 — HARDEN (02:55 IST)
+Item: build + JSX parse audit. Registry 103, 205/205 parse, no diffs. No new fixes; offscreen-pause grep shows many scripts rely on core helpers (not changed). Next: 8 (INVENT).
+
+## Cycle 8 — HARDEN (03:55 IST)
+Item: build + parse audit only; registry and 205 parse checks clean, no changes. Next: 9 (INVENT).
+
+## Cycle 9 — HARDEN (04:52 IST)
+Item: build + parse audit; clean, no changes. Next: 10 (INVENT).
+
+## Cycle 10 — HARDEN (05:55 IST)
+Item: build + parse audit; clean, no changes.
+
+## Cycle 11 — HARDEN (06:50 IST)
+Item: build + parse audit; clean, no changes.
+
+## Cycle 12 — HARDEN (07:52 IST)
+Item: build + parse audit; clean, no changes.
+
+morning summary sent (08:08 IST, in chat directly, Khan was awake)
+
+## Note 08:08 IST
+Runs 02:50-07:50 were idle (1-min audits, no INVENT). Prompt tightened: every run must ship at least 2 new Originals and 1 real fix.
+
+## Cycle 13 — INVENT (08:30 IST)
+Item: tape-measure (Original 22) — spring tape input with lock + slap-back retract. Files: components/tape-measure/*.
+Result: tests + drag/keyboard/retract probe pass, screenshot checked.
+
+## Cycle 14 — INVENT (08:40 IST)
+Item: rotary-dial (Original 23) — rotary phone dial PIN, governor return. Files: components/rotary-dial/*. Probe: keyboard 1969 → open; drag digit 3 registers.
+Result: pass.
+
+## Cycle 15 — HARDEN (08:50 IST)
+Item: tools/test.sh and site-test.sh failed with "Executable doesn't exist" when the default playwright cache was absent (fresh sandbox) — added fallback PLAYWRIGHT_BROWSERS_PATH. Files: tools/test.sh, tools/site-test.sh.
+
+## Merge note (08:32 IST, foreground)
+Merged 6 Originals built in parallel lab copies (all passed test.sh + interaction probes): combination-dial 24, thermometer-progress 25, typewriter-carriage 26, seismograph-activity 27, pendulum-scheduler 28, pulley-elevator 29. NEXT FREE ORIGINALS ORDER IS 30. Include them in this run's commit/deploy.

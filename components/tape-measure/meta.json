@@ -1,0 +1,17 @@
+{
+  "id": "tape-measure",
+  "title": "Tape Measure Input",
+  "section": "originals",
+  "order": 22,
+  "description": "A numeric range input built as a real steel tape: grab the hook and haul blade out of a spring-loaded case. The blade drags with a little lag, the hook rattles on its rivets, and the case lock bites on release so the value stays where you left it. Press the lock and the spring wins: the blade accelerates home and the hook slaps the case, bouncing twice before it settles. Measurements feel like measurements.",
+  "tags": ["original", "input", "range", "slider", "measure", "spring", "inertia", "aria"],
+  "heavy": false,
+  "stageHeight": 520,
+  "props": [
+    { "name": "data-max", "default": "100", "desc": "Maximum length in cm on `[data-tm-root]` (blade length)." },
+    { "name": "data-value", "default": "64", "desc": "Initial length in cm; the blade starts drawn out to it." },
+    { "name": "RETRACT_ACCEL", "default": "9000", "desc": "Spring pull in cm/s² when the lock is released; higher slaps harder." }
+  ],
+  "a11y": "The blade hook is a role=slider (0 to max cm) with spoken valuetext (\"64 centimetres\"): arrows step 1 cm, Shift+arrows 10 cm, PageUp/PageDown 5 cm, Home/End the bounds. Escape or the Retract button lets the spring pull the blade home. Reduced motion removes the lag, the rattle and the bounce: the blade just moves to the value.",
+  "usage": "Use it wherever a number is a physical length: shelf, curtain, frame or desk configurators, size pickers, crop widths. Read the value from aria-valuenow or the `tm:change` event (detail.cm). The loop only runs while the blade moves, and pauses offscreen and on hidden tabs."
+}

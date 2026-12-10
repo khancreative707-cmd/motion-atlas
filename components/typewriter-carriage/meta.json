@@ -1,0 +1,17 @@
+{
+  "id": "typewriter-carriage",
+  "title": "Typewriter Carriage",
+  "section": "originals",
+  "order": 26,
+  "description": "A message field that is a typewriter: the strike point stays put while the carriage slides, every key swings a typebar out of the basket and leaves a glyph with its own baseline error, tilt and ink density, the margin bell rings near the line end, Enter throws the return lever and ratchets the paper up, and Backspace backs up and x-strikes. Why it's new: the field is the machine, not a skin on one, and it still hands your form a plain string.",
+  "tags": ["original", "input", "textarea", "form", "typewriter", "spring", "escapement", "sound", "aria"],
+  "heavy": false,
+  "stageHeight": 600,
+  "props": [
+    { "name": "data-cols", "default": "42", "desc": "Characters per line before the margin. Words wrap like a typist would (the carriage returns for you); the bell rings 7 characters early." },
+    { "name": "data-intro", "default": "dear atlas,⏎", "desc": "A salutation the machine types itself on first view. It is a real prefill (part of the value); set data-intro=\"\" for an empty sheet." },
+    { "name": "maxlength / name", "default": "600 / message", "desc": "Set on the inner <textarea>, which is the real form control and the value your form submits." }
+  ],
+  "a11y": "A real, labelled <textarea> receives focus (click the paper, or Tab), so typing, IME, paste, autocorrect, selection and screen-reader review all work natively; the carriage follows the caret. A polite live region announces the margin bell, an empty send and a sent letter; the counter is linked with aria-describedby. Sound is opt-in through a role=switch. Reduced motion keeps the typed texture but drops the carriage glide, typebar swing, strike and x-strike animations.",
+  "usage": "Use it as the message field of a contact form, a note composer or a guestbook, anywhere a little ceremony makes people write something worth reading. It is a normal form control: read the value from the textarea, listen for `tc:input` (detail.value on every change) and `tc:submit` (the sheet ejects and a fresh one feeds in). Change the column count with data-cols; the paper, margin bell and wrapping follow."
+}

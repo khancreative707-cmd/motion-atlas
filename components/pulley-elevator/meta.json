@@ -1,0 +1,41 @@
+{
+  "id": "pulley-elevator",
+  "title": "Pulley Elevator",
+  "section": "originals",
+  "order": 29,
+  "description": "A section navigator built as a hand-hauled freight lift: pull the rope down and the cage rises past labelled floors while the counterweight drops on the other fall; the hand rope is a verlet chain paid out by the sheave, so it sags when you give it slack and swings when you let go. The cage overshoots, comes back, and the floor's brake pawl bites on the slow pass with a clunk that jolts the cage and sets the ropes humming, then the scissor gate concertinas open on the section. Navigation with weight, momentum and a little ceremony on arrival.",
+  "tags": [
+    "original",
+    "navigation",
+    "sections",
+    "stepper",
+    "elevator",
+    "pulley",
+    "verlet",
+    "rope",
+    "physics",
+    "svg",
+    "aria"
+  ],
+  "heavy": false,
+  "stageHeight": 720,
+  "props": [
+    {
+      "name": ".pe-room[data-floor]",
+      "default": "1–5",
+      "desc": "One article per section, numbered from the ground floor up; only the floor the cage stands on is shown (the others stay `hidden`). Floor buttons (`[data-go]`) carry the names the lift announces."
+    },
+    {
+      "name": "VMAX / CATCH",
+      "default": "280 / 120",
+      "desc": "Winch speed for the buttons and the speed below which the brake pawl can bite (svg px/s): a lower CATCH means more overshoot before it catches."
+    },
+    {
+      "name": "N / G",
+      "default": "16 / 1100",
+      "desc": "Hand-rope verlet nodes and gravity: more nodes make a smoother sag, more gravity a heavier, quicker swing."
+    }
+  ],
+  "a11y": "The hand rope is a focusable role=slider over the floors (\"Floor 3, work\"): Up/Down (or Right/Left, PageUp/PageDown) ride one floor, Home/End go to the lobby and the roof; the floor labels and the up/down buttons are real buttons with aria-current on the floor you're on, and a polite live region says where the cage is going and announces arrival with the gate open. Reduced motion drops the trip: the cage, counterweight and rope land straight on the floor, no overshoot, no clunk, no swing, and the section appears without the blur-in.",
+  "usage": "Use it as a stepper or section nav for a long page, an onboarding flow or a multi-step form: put one `.pe-room` per section (or treat the `pe:floor` event, detail.floor and detail.name, as your router) and label the floors in `.pe-floors`. Everything is one SVG plus a few buttons; the loop runs only while the cage, gate or rope is still moving, and pauses offscreen or in a hidden tab."
+}

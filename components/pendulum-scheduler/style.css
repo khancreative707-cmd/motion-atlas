@@ -1,0 +1,105 @@
+.ma-pendulum-scheduler { --ps-ease: cubic-bezier(.23, 1, .32, 1); --ps-ink: #171714; container-type: inline-size; position: relative; min-height: 620px; height: 100%;
+  display: grid; place-items: center; padding: 60px clamp(14px, 4cqi, 48px) 40px; box-sizing: border-box; color: var(--ma-fg); font-family: var(--ma-font-sans); }
+.ma-pendulum-scheduler *, .ma-pendulum-scheduler *::before, .ma-pendulum-scheduler *::after { box-sizing: border-box; }
+
+.ma-pendulum-scheduler .ps-card { position: relative; width: min(100%, 820px); display: grid; column-gap: clamp(20px, 5cqi, 56px); row-gap: 0;
+  grid-template-columns: minmax(0, 1fr) clamp(218px, 30cqi, 262px);
+  grid-template-areas: "head clock" "read clock" "strip clock" "act clock" "cap cap";
+  grid-template-rows: auto auto auto 1fr auto;
+  padding: clamp(18px, 4cqi, 44px) clamp(16px, 4cqi, 44px) clamp(16px, 3cqi, 24px);
+  border-radius: 24px; border: 1px solid var(--ma-border); background: var(--ma-surface); box-shadow: var(--ma-highlight), var(--ma-shadow-lg); }
+
+.ma-pendulum-scheduler .ps-head { grid-area: head; }
+.ma-pendulum-scheduler .ps-eyebrow { margin: 0 0 12px; font: 500 11px/1 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-pendulum-scheduler .ps-title { margin: 0; font-family: var(--ma-font-serif); font-weight: 560; font-variation-settings: 'opsz' 144; font-size: clamp(2rem, 1.1rem + 3.4cqi, 3.2rem); line-height: .95; letter-spacing: -.035em; text-wrap: balance; }
+.ma-pendulum-scheduler .ps-title em { font-style: italic; font-weight: 440; color: var(--ma-fg-muted); }
+
+.ma-pendulum-scheduler .ps-readout { grid-area: read; margin-top: clamp(18px, 3cqi, 30px); padding-top: 16px; border-top: 1px solid var(--ma-border); }
+.ma-pendulum-scheduler .ps-day { margin: 0 0 6px; white-space: nowrap; }
+.ma-pendulum-scheduler .ps-time { margin: 0; display: flex; align-items: baseline; gap: .3em; font-family: var(--ma-font-mono); font-weight: 500; font-size: clamp(2.8rem, 1.6rem + 4.6cqi, 4.4rem); line-height: 1; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+.ma-pendulum-scheduler .ps-time span { display: inline-block; transform-origin: 50% 70%; }
+.ma-pendulum-scheduler .ps-time small { font-size: .3em; letter-spacing: .08em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-pendulum-scheduler.is-flip .ps-time span { animation: ma-pendulum-scheduler-flip .26s var(--ps-ease); }
+@keyframes ma-pendulum-scheduler-flip { from { transform: translateY(-.08em); opacity: .35; filter: blur(2px); } to { transform: none; opacity: 1; filter: none; } }
+
+/* the day strip: 08:00 → 20:00 in quarters */
+.ma-pendulum-scheduler .ps-day-strip { grid-area: strip; margin-top: 20px; }
+.ma-pendulum-scheduler .ps-strip { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 2px; height: 30px; }
+.ma-pendulum-scheduler .ps-strip i { border-radius: 3px; background: color-mix(in oklab, var(--ma-fg) 9%, transparent); transition: background-color .25s var(--ps-ease), transform .25s var(--ps-ease); }
+.ma-pendulum-scheduler .ps-strip i.is-hour { box-shadow: inset 1px 0 0 color-mix(in oklab, var(--ma-fg) 22%, transparent); }
+.ma-pendulum-scheduler .ps-strip i.is-busy { background: repeating-linear-gradient(135deg, color-mix(in oklab, var(--ma-fg) 26%, transparent) 0 1.5px, transparent 1.5px 4px); }
+.ma-pendulum-scheduler .ps-strip i.is-pick { background: var(--ma-signal); transform: scaleY(1.18); box-shadow: 0 0 0 1px color-mix(in oklab, var(--ps-ink) 30%, transparent); }
+.ma-pendulum-scheduler .ps-scale { display: flex; justify-content: space-between; margin-top: 8px; font-size: 10px; }
+.ma-pendulum-scheduler .ps-legend { display: flex; align-items: center; gap: 6px; margin: 12px 0 0; font-size: 10px; }
+.ma-pendulum-scheduler .ps-key { display: inline-block; width: 10px; height: 10px; border-radius: 2px; background: color-mix(in oklab, var(--ma-fg) 12%, transparent); }
+.ma-pendulum-scheduler .ps-key + .ps-key, .ma-pendulum-scheduler .ps-legend .ps-key:not(:first-child) { margin-left: 8px; }
+.ma-pendulum-scheduler .ps-key-busy { background: repeating-linear-gradient(135deg, color-mix(in oklab, var(--ma-fg) 40%, transparent) 0 1.5px, transparent 1.5px 4px); }
+.ma-pendulum-scheduler .ps-key-pick { background: var(--ma-signal); }
+
+.ma-pendulum-scheduler .ps-actions { grid-area: act; align-self: end; display: flex; gap: 8px; flex-wrap: wrap; margin-top: 22px; }
+.ma-pendulum-scheduler .ps-actions button { appearance: none; border-radius: 999px; padding: 11px 15px; cursor: pointer; white-space: nowrap; font: 500 11.5px/1 var(--ma-font-mono); letter-spacing: .08em; text-transform: uppercase;
+  transition: transform .14s var(--ps-ease), background-color .2s var(--ps-ease); -webkit-tap-highlight-color: transparent; }
+.ma-pendulum-scheduler .ps-step { border: 1px solid var(--ma-border-strong); background: transparent; color: var(--ma-fg); }
+.ma-pendulum-scheduler .ps-step:hover { background: color-mix(in oklab, var(--ma-fg) 7%, transparent); }
+.ma-pendulum-scheduler .ps-hold { margin-left: auto; border: 1px solid transparent; background: var(--ma-signal); color: var(--ps-ink); font-weight: 600; }
+.ma-pendulum-scheduler .ps-actions button:active { transform: scale(.965); }
+.ma-pendulum-scheduler .ps-actions button:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 2px; }
+.ma-pendulum-scheduler.is-held .ps-hold { background: var(--ps-ink); color: var(--ma-signal); border-color: color-mix(in oklab, var(--ma-signal) 50%, transparent); }
+
+/* the regulator clock */
+.ma-pendulum-scheduler .ps-clock { grid-area: clock; position: relative; align-self: center; width: 100%; aspect-ratio: 260 / 452; outline: none; border-radius: 24px; }
+.ma-pendulum-scheduler .ps-clock:focus-visible { box-shadow: 0 0 0 2px var(--ma-surface), 0 0 0 4px var(--ma-border-focus); }
+.ma-pendulum-scheduler .ps-svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.ma-pendulum-scheduler .ps-case { fill: var(--ma-elevated); stroke: var(--ma-border-strong); stroke-width: 1; filter: drop-shadow(0 18px 24px oklch(0 0 0 / .22)); }
+.ma-pendulum-scheduler .ps-bezel { fill: none; stroke: var(--ma-border-strong); stroke-width: 1; }
+.ma-pendulum-scheduler .ps-face { fill: var(--ma-surface); stroke: var(--ma-border); stroke-width: 1; }
+.ma-pendulum-scheduler .ps-ticks line { stroke: var(--ma-fg-subtle); stroke-width: .8; opacity: .55; }
+.ma-pendulum-scheduler .ps-ticks line.is-f { stroke-width: 1.2; opacity: .8; }
+.ma-pendulum-scheduler .ps-ticks line.is-q { stroke: var(--ma-fg); stroke-width: 2.2; opacity: 1; }
+.ma-pendulum-scheduler .ps-nums text { fill: var(--ma-fg); font-family: var(--ma-font-serif); font-variation-settings: 'opsz' 144; font-weight: 560; font-size: 19px; text-anchor: middle; dominant-baseline: central; }
+.ma-pendulum-scheduler .ps-slot { fill: none; stroke: var(--ma-signal); stroke-width: 5; stroke-linecap: round; }
+.ma-pendulum-scheduler .ps-hand-h line { stroke: var(--ma-fg); stroke-width: 5.5; stroke-linecap: round; }
+.ma-pendulum-scheduler .ps-hand-m line { stroke: var(--ma-fg); stroke-width: 2.6; stroke-linecap: round; }
+.ma-pendulum-scheduler .ps-cap { fill: var(--ma-signal); stroke: var(--ps-ink); stroke-width: 1.5; }
+.ma-pendulum-scheduler .ps-window { fill: color-mix(in oklab, var(--ma-canvas) 70%, transparent); stroke: var(--ma-border); stroke-width: 1; }
+.ma-pendulum-scheduler .ps-beat line { stroke: var(--ma-fg-subtle); stroke-width: 1; opacity: .6; }
+.ma-pendulum-scheduler .ps-beat line.is-lock { stroke: var(--ma-fg); opacity: 1; stroke-width: 1.6; }
+.ma-pendulum-scheduler .ps-wheel-teeth { fill: color-mix(in oklab, var(--ma-fg) 6%, transparent); stroke: var(--ma-fg-muted); stroke-width: .9; stroke-linejoin: round; }
+.ma-pendulum-scheduler .ps-wheel-hub { fill: none; stroke: var(--ma-fg-muted); stroke-width: 1; }
+.ma-pendulum-scheduler .ps-wheel-spoke { stroke: var(--ma-fg-muted); stroke-width: 1.4; }
+.ma-pendulum-scheduler .ps-anchor { fill: none; stroke: var(--ma-fg); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.ma-pendulum-scheduler .ps-rod { stroke: var(--ma-fg); stroke-width: 2; }
+.ma-pendulum-scheduler .ps-nut { fill: var(--ma-fg-muted); }
+.ma-pendulum-scheduler .ps-bob { fill: var(--ma-signal); stroke: var(--ps-ink); stroke-width: 1.5; filter: drop-shadow(0 6px 8px oklch(0 0 0 / .3)); }
+.ma-pendulum-scheduler .ps-bob-ring { fill: none; stroke: var(--ps-ink); stroke-width: 1; opacity: .4; }
+.ma-pendulum-scheduler .ps-halo { fill: none; stroke: var(--ma-signal); stroke-width: 1.5; transform-box: fill-box; transform-origin: center; opacity: 0; animation: ma-pendulum-scheduler-halo 2.4s var(--ps-ease) 1s 5 both; }
+.ma-pendulum-scheduler.is-touched .ps-halo { animation: none; opacity: 0; }
+@keyframes ma-pendulum-scheduler-halo { 0% { transform: scale(1); opacity: .9; } 70%, 100% { transform: scale(1.9); opacity: 0; } }
+.ma-pendulum-scheduler .ps-pivot { fill: var(--ma-fg); }
+.ma-pendulum-scheduler .ps-grab { position: absolute; left: 13%; top: 47.8%; width: 74%; height: 48.6%; border-radius: 16px; cursor: grab; touch-action: none; -webkit-tap-highlight-color: transparent; }
+.ma-pendulum-scheduler.is-drag .ps-grab { cursor: grabbing; }
+
+.ma-pendulum-scheduler .ps-caption { grid-area: cap; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--ma-border); }
+.ma-pendulum-scheduler .ps-cap { font: 500 12.5px/1.3 var(--ma-font-sans); color: var(--ma-fg-subtle); }
+.ma-pendulum-scheduler .ps-cap b { font-weight: 600; color: var(--ma-fg); }
+.ma-pendulum-scheduler .ps-cap i { font-family: var(--ma-font-serif); font-size: 13.5px; color: var(--ma-fg-muted); }
+.ma-pendulum-scheduler .ps-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
+
+@container (max-width: 600px) {
+  .ma-pendulum-scheduler .ps-card { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "clock" "read" "strip" "act" "cap"; grid-template-rows: none; }
+  .ma-pendulum-scheduler .ps-clock { width: min(76%, 236px); justify-self: center; margin-top: 22px; }
+  .ma-pendulum-scheduler .ps-title { font-size: 2.05rem; }
+  .ma-pendulum-scheduler .ps-long, .ma-pendulum-scheduler .ps-keys { display: none; }
+  .ma-pendulum-scheduler .ps-readout { display: flex; justify-content: space-between; align-items: baseline; }
+  .ma-pendulum-scheduler .ps-time { font-size: 2.9rem; }
+  .ma-pendulum-scheduler .ps-hold { flex: 1 0 100%; margin-left: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ma-pendulum-scheduler .ps-halo { animation: none; opacity: 0; }
+  .ma-pendulum-scheduler.is-flip .ps-time span { animation: none; }
+  .ma-pendulum-scheduler .ps-strip i, .ma-pendulum-scheduler .ps-actions button { transition: none; }
+}
+html[data-motion="reduced"] .ma-pendulum-scheduler .ps-halo { animation: none; opacity: 0; }
+html[data-motion="reduced"] .ma-pendulum-scheduler.is-flip .ps-time span { animation: none; }
+html[data-motion="reduced"] .ma-pendulum-scheduler .ps-strip i, html[data-motion="reduced"] .ma-pendulum-scheduler .ps-actions button { transition: none; }

@@ -585,6 +585,50 @@
   "thumb": "thumbs/color-system.jpg"
  },
  {
+  "id": "combination-dial",
+  "title": "Combination Dial",
+  "section": "originals",
+  "description": "A PIN input that is an actual safe dial: spin the knurled wheel and it coasts on bearing friction while a notch per number ratchets it and seats it dead on a digit; digits register the way real safes read them, where you reverse direction, right–left–right. Get it right and the bolts slide back and the door swings on its hinge; get it wrong and it's a dull thunk and a shake. Unlocking finally takes a wrist, not a keyboard.",
+  "tags": [
+   "original",
+   "input",
+   "pin",
+   "unlock",
+   "dial",
+   "rotary",
+   "inertia",
+   "detent",
+   "canvas",
+   "aria"
+  ],
+  "heavy": false,
+  "stageHeight": 600,
+  "props": [
+   {
+    "name": "data-combo",
+    "default": "24-8-31",
+    "desc": "The three numbers on `[data-cd-safe]`, entered right–left–right (in a real product, compare server-side via the `cd:digit` events instead of shipping the answer)."
+   },
+   {
+    "name": "data-numbers",
+    "default": "40",
+    "desc": "Numbers on the dial (10–100). 40 is padlock-sized and friendly to thumbs; 100 is a proper safe."
+   },
+   {
+    "name": "FRICTION / DETENT_K",
+    "default": "1.5 / 520",
+    "desc": "How long a flick coasts and how hard each notch pulls the dial onto a number."
+   }
+  ],
+  "a11y": "The dial is a focusable role=slider whose value is the number under the index, with a spoken hint (\"24, first number, turn right\"): ←/→ (↑/↓) turn one number, Shift five, PageUp/PageDown ten, Enter or Space registers the current number, Escape clears; each registered digit, the unlock and a wrong try are announced in a polite live region. Reduced motion removes momentum, detent wobble, the door swing and the shake: the dial snaps to numbers and the door simply fades away.",
+  "usage": "Use it where unlocking should feel deliberate: a private note, a vault of API keys, a hidden admin panel, a kids' 'parents only' gate, a playful 2FA step. Set `data-combo` and `data-numbers`, put your secret in `.cd-vault`, and listen for `cd:digit` (detail.index, detail.value), `cd:unlock`, `cd:fail` and `cd:lock` on the root. The face is painted once to a canvas and rotated with a transform, and the loop only runs while the dial is moving.",
+  "order": 24,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/combination-dial.jpg"
+ },
+ {
   "id": "command-palette",
   "title": "Command Palette",
   "section": "navigation",
@@ -2419,6 +2463,54 @@
   "thumb": "thumbs/path-morph.jpg"
  },
  {
+  "id": "pendulum-scheduler",
+  "title": "Pendulum Scheduler",
+  "section": "originals",
+  "description": "A meeting-time picker run by a regulator clock: drag the bob and let go, and a real damped pendulum (θ'' = −g/L·sin θ − γθ') swings; each time its anchor clears the pallet, the escapement releases one tooth and the hands jump a 15-minute slot, skipping taken ones. A big swing buys a few hours, a flick buys a quarter, and the clock stops itself when the swing can no longer escape. Nobody has ever picked a time by spending momentum before.",
+  "tags": [
+   "original",
+   "time-picker",
+   "scheduler",
+   "booking",
+   "pendulum",
+   "escapement",
+   "physics",
+   "svg",
+   "aria"
+  ],
+  "heavy": false,
+  "stageHeight": 640,
+  "props": [
+   {
+    "name": "data-value",
+    "default": "10:30",
+    "desc": "Starting time on `.ps-clock` (24h, snapped to the 15-minute grid; a taken slot moves to the next open one)."
+   },
+   {
+    "name": "data-start / data-slots",
+    "default": "08:00 / 48",
+    "desc": "First bookable quarter and how many quarters the day has; the escapement wraps from the last back to the first."
+   },
+   {
+    "name": "data-booked",
+    "default": "08:00 08:15 09:30 …",
+    "desc": "Space-separated taken quarters (24h). They show hatched on the day strip and both the escapement and the arrow keys skip them."
+   },
+   {
+    "name": "W2 / DAMP / LOCK / LOSS",
+    "default": "(2π/1s)² / 0.5 / 2° / 0.95",
+    "desc": "Pendulum stiffness (period), air damping, how far the pallet must clear to release a tooth, and the energy kept per release: together they set how many quarters a swing is worth (24° ≈ 14)."
+   }
+  ],
+  "a11y": "The clock is a focusable role=slider over the open quarters with a spoken valuetext (\"10:45 am tomorrow\"): arrows step one open slot either way, PageUp/PageDown an hour, Home/End the first and last, Enter holds the time; −15/+15 buttons do the same for pointer users, and the chosen time is announced politely once the escapement locks. Reduced motion runs the same pendulum off-screen and shows only the result: no swing, the hands jump straight to their slot.",
+  "usage": "Use it wherever a booking picks a time on a fixed grid: calls, demos, salon chairs, pickup windows. Set the day with `data-start`, `data-slots`, `data-booked` and `data-value` on `.ps-clock`, then listen for `ps:change` (detail.time \"HH:MM\", detail.minutes, detail.slot) when the clock comes to rest and `ps:hold` when the time is held. It is plain SVG transforms (no canvas, no images), the loop runs only while the pendulum, hands or wheel are moving and pauses offscreen or in a hidden tab.",
+  "order": 28,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/pendulum-scheduler.jpg"
+ },
+ {
   "id": "pill-tabs",
   "title": "Sliding Tabs & Segmented Control",
   "section": "navigation",
@@ -2485,6 +2577,51 @@
   "react": true,
   "usesCore": true,
   "thumb": "thumbs/pull-to-refresh.jpg"
+ },
+ {
+  "id": "pulley-elevator",
+  "title": "Pulley Elevator",
+  "section": "originals",
+  "description": "A section navigator built as a hand-hauled freight lift: pull the rope down and the cage rises past labelled floors while the counterweight drops on the other fall; the hand rope is a verlet chain paid out by the sheave, so it sags when you give it slack and swings when you let go. The cage overshoots, comes back, and the floor's brake pawl bites on the slow pass with a clunk that jolts the cage and sets the ropes humming, then the scissor gate concertinas open on the section. Navigation with weight, momentum and a little ceremony on arrival.",
+  "tags": [
+   "original",
+   "navigation",
+   "sections",
+   "stepper",
+   "elevator",
+   "pulley",
+   "verlet",
+   "rope",
+   "physics",
+   "svg",
+   "aria"
+  ],
+  "heavy": false,
+  "stageHeight": 720,
+  "props": [
+   {
+    "name": ".pe-room[data-floor]",
+    "default": "1–5",
+    "desc": "One article per section, numbered from the ground floor up; only the floor the cage stands on is shown (the others stay `hidden`). Floor buttons (`[data-go]`) carry the names the lift announces."
+   },
+   {
+    "name": "VMAX / CATCH",
+    "default": "280 / 120",
+    "desc": "Winch speed for the buttons and the speed below which the brake pawl can bite (svg px/s): a lower CATCH means more overshoot before it catches."
+   },
+   {
+    "name": "N / G",
+    "default": "16 / 1100",
+    "desc": "Hand-rope verlet nodes and gravity: more nodes make a smoother sag, more gravity a heavier, quicker swing."
+   }
+  ],
+  "a11y": "The hand rope is a focusable role=slider over the floors (\"Floor 3, work\"): Up/Down (or Right/Left, PageUp/PageDown) ride one floor, Home/End go to the lobby and the roof; the floor labels and the up/down buttons are real buttons with aria-current on the floor you're on, and a polite live region says where the cage is going and announces arrival with the gate open. Reduced motion drops the trip: the cage, counterweight and rope land straight on the floor, no overshoot, no clunk, no swing, and the section appears without the blur-in.",
+  "usage": "Use it as a stepper or section nav for a long page, an onboarding flow or a multi-step form: put one `.pe-room` per section (or treat the `pe:floor` event, detail.floor and detail.name, as your router) and label the floors in `.pe-floors`. Everything is one SVG plus a few buttons; the loop runs only while the cage, gate or rope is still moving, and pauses offscreen or in a hidden tab.",
+  "order": 29,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/pulley-elevator.jpg"
  },
  {
   "id": "radius-shadows",
@@ -2643,6 +2780,48 @@
   "thumb": "thumbs/reduced-motion.jpg"
  },
  {
+  "id": "rotary-dial",
+  "title": "Rotary Dial PIN",
+  "section": "originals",
+  "description": "A passcode entry that is a 1960s rotary telephone dial. Put a finger in a hole and haul it clockwise to the finger stop: the plate follows your hand but never past the stop. Let go and a governor spring drives it home at a fixed, unhurried speed, and the digit registers as it arrives. Slow on purpose, so a PIN feels like a small ceremony and shoulder-surfing gets harder.",
+  "tags": [
+   "original",
+   "pin",
+   "passcode",
+   "auth",
+   "dial",
+   "angular",
+   "governor",
+   "aria"
+  ],
+  "heavy": false,
+  "stageHeight": 600,
+  "props": [
+   {
+    "name": "data-pin",
+    "default": "1969",
+    "desc": "The correct PIN (demo only, compare server-side in real life) on `[data-rd-root]`."
+   },
+   {
+    "name": "data-length",
+    "default": "4",
+    "desc": "Number of digits before the dial judges the entry."
+   },
+   {
+    "name": "RETURN_SPEED",
+    "default": "240",
+    "desc": "Governor speed of the plate returning, in degrees per second."
+   }
+  ],
+  "a11y": "The dial is a role=group with the label \"Rotary dial\"; pressing 0 to 9 on the keyboard dials that digit with the full animation, Backspace removes the last digit and Escape clears. Entry progress is a polite live region (\"3 of 4 digits\"), and success or a wrong PIN is announced. Reduced motion skips the sweep: digits register instantly and the plate stays still.",
+  "usage": "Use it for PIN, door-code or gate-code entry in places where ceremony beats speed (vault, parental lock, release confirmation). Listen for `rd:entry` (detail.pin, detail.ok) on the root. Fixed return speed means every PIN costs the same time to type, whatever the digits. Loop runs only while the plate moves and pauses offscreen and on hidden tabs.",
+  "order": 23,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/rotary-dial.jpg"
+ },
+ {
   "id": "scramble-text",
   "title": "Scramble / Decrypt Text",
   "section": "text",
@@ -2753,6 +2932,49 @@
   "react": true,
   "usesCore": false,
   "thumb": "thumbs/scroll-scrub.jpg"
+ },
+ {
+  "id": "seismograph-activity",
+  "title": "Seismograph Activity",
+  "section": "originals",
+  "description": "A server heartbeat drawn the way the earth's is: a pen on a swinging arm, a damped 7 Hz mass on a spring, writes on a paper drum that turns under it. Quiet traffic is a hum; a knock on the table (or your own push(value)) arrives as a sharp P-wave and a ringing S-wave coda, the ink thins where the pen races, time lines crowd toward the drum's curved edges and a clock relay ticks the trace every ten seconds. Why it's new: activity you feel in your peripheral vision, not another bar chart.",
+  "tags": [
+   "original",
+   "data",
+   "monitor",
+   "uptime",
+   "canvas",
+   "spring",
+   "seismograph",
+   "realtime",
+   "aria"
+  ],
+  "heavy": true,
+  "stageHeight": 600,
+  "props": [
+   {
+    "name": "push(value)",
+    "default": "—",
+    "desc": "Feed an event, 0–1: `el.seismograph.push(0.6)` or `el.dispatchEvent(new CustomEvent('sg:push', { detail: { value: 0.6 } }))` on `.ma-seismograph-activity`. ≥ 0.3 gets a lime flag and is announced."
+   },
+   {
+    "name": "data-traffic",
+    "default": "on",
+    "desc": "Simulated small requests every few seconds for the demo. Set \"off\" and drive it only from your own data."
+   },
+   {
+    "name": "data-uptime",
+    "default": "99.98",
+    "desc": "The uptime figure shown in the stats column."
+   }
+  ],
+  "a11y": "The drum is a focusable role=slider: arrow keys (Shift for 5 s), PageUp/PageDown, Home/End read back through the last ~18 s and the valuetext speaks the timestamp and amplitude; Escape leaves. The table is a real button (Enter/Space knock). Spikes of 0.3 or more are announced politely, throttled. Reduced motion advances the drum once a second with no continuous scroll or pen swing, but still records every event; the live dot stops pulsing.",
+  "usage": "Use it as a status or heartbeat panel for a server, a queue, a websocket or an IoT device. Call push(value) with a normalised load (0–1) for each request burst, error or deploy; listen to `sg:event` (detail.value, detail.time) if you log them elsewhere. Rename the eyebrow and stats to your service; the canvas caps DPR at 1.5, paints at ~30 fps on touch phones and stops entirely offscreen or in a hidden tab, then catches the paper up on return.",
+  "order": 27,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/seismograph-activity.jpg"
  },
  {
   "id": "shutter-scroll",
@@ -3339,6 +3561,48 @@
   "thumb": "thumbs/tag-input.jpg"
  },
  {
+  "id": "tape-measure",
+  "title": "Tape Measure Input",
+  "section": "originals",
+  "description": "A numeric range input built as a real steel tape: grab the hook and haul blade out of a spring-loaded case. The blade drags with a little lag, the hook rattles on its rivets, and the case lock bites on release so the value stays where you left it. Press the lock and the spring wins: the blade accelerates home and the hook slaps the case, bouncing twice before it settles. Measurements feel like measurements.",
+  "tags": [
+   "original",
+   "input",
+   "range",
+   "slider",
+   "measure",
+   "spring",
+   "inertia",
+   "aria"
+  ],
+  "heavy": false,
+  "stageHeight": 520,
+  "props": [
+   {
+    "name": "data-max",
+    "default": "100",
+    "desc": "Maximum length in cm on `[data-tm-root]` (blade length)."
+   },
+   {
+    "name": "data-value",
+    "default": "64",
+    "desc": "Initial length in cm; the blade starts drawn out to it."
+   },
+   {
+    "name": "RETRACT_ACCEL",
+    "default": "9000",
+    "desc": "Spring pull in cm/s² when the lock is released; higher slaps harder."
+   }
+  ],
+  "a11y": "The blade hook is a role=slider (0 to max cm) with spoken valuetext (\"64 centimetres\"): arrows step 1 cm, Shift+arrows 10 cm, PageUp/PageDown 5 cm, Home/End the bounds. Escape or the Retract button lets the spring pull the blade home. Reduced motion removes the lag, the rattle and the bounce: the blade just moves to the value.",
+  "usage": "Use it wherever a number is a physical length: shelf, curtain, frame or desk configurators, size pickers, crop widths. Read the value from aria-valuenow or the `tm:change` event (detail.cm). The loop only runs while the blade moves, and pauses offscreen and on hidden tabs.",
+  "order": 22,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/tape-measure.jpg"
+ },
+ {
   "id": "tension-slider",
   "title": "Rubber-band Slider",
   "section": "originals",
@@ -3380,6 +3644,55 @@
   "react": true,
   "usesCore": true,
   "thumb": "thumbs/tension-slider.jpg"
+ },
+ {
+  "id": "thermometer-progress",
+  "title": "Thermometer Progress",
+  "section": "originals",
+  "description": "A progress meter that is an actual liquid-in-glass thermometer: the value is heat, and the liquid answers through thermal lag, so a burst of progress runs a touch hot and settles back while a drop cools down slowly. The alcohol's concave meniscus flattens as it climbs and deepens as it falls, the bulb glows while heat pours in, and a glint runs up the glass when you hit the goal. Progress you can feel the temperature of.",
+  "tags": [
+   "original",
+   "progress",
+   "meter",
+   "goal",
+   "fundraising",
+   "upload",
+   "thermal-lag",
+   "liquid",
+   "canvas",
+   "aria"
+  ],
+  "heavy": false,
+  "stageHeight": 560,
+  "props": [
+   {
+    "name": "data-value",
+    "default": "0.642",
+    "desc": "Starting progress on `[data-tp]`, 0–1.1 (the scale runs 10% past the goal)."
+   },
+   {
+    "name": "data-goal / data-currency / data-locale",
+    "default": "100000 / ₹ / en-IN",
+    "desc": "Goal amount and how money is written; labels use the locale's compact notation (₹25K … ₹1L)."
+   },
+   {
+    "name": "data-liquid",
+    "default": "alcohol",
+    "desc": "`alcohol` (lime, concave meniscus) or `mercury` (silver, convex dome)."
+   },
+   {
+    "name": "TAU_HEAT / TAU_COOL / ZETA_UP",
+    "default": "0.1 / 1.3 / 0.45",
+    "desc": "Thermal lag warming and cooling (s) and how much the column overshoots on the way up."
+   }
+  ],
+  "a11y": "The thermometer is a focusable vertical role=slider (0–110 % of the goal) with money in its valuetext: ↑/↓ step 1%, Shift or PageUp/PageDown 10%, Home empty, End the goal; drag or tap the tube to set it. 'Hold to donate' works with pointer hold or a held Space/Enter. Each quarter of the goal and the release of a hold are announced politely. Reduced motion removes the lag, overshoot, glow and glint: the liquid sits exactly at the value.",
+  "usage": "Use it wherever progress has a goal and a little warmth helps: fundraisers, savings pots, pledge drives, upload or sync progress, streaks. Set `data-goal`, `data-value`, `data-currency`, then push live values with `root.querySelector('.ma-thermometer-progress').dispatchEvent(new CustomEvent('tp:set', { detail: { value: 0.8 } }))`; listen for `tp:change` (detail.value, detail.amount) and `tp:goal`. The number shown is always the true value; only the liquid lags, which is what makes it read as heat.",
+  "order": 25,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/thermometer-progress.jpg"
  },
  {
   "id": "thread-stitch",
@@ -3702,6 +4015,49 @@
   "react": true,
   "usesCore": true,
   "thumb": "thumbs/type-scale.jpg"
+ },
+ {
+  "id": "typewriter-carriage",
+  "title": "Typewriter Carriage",
+  "section": "originals",
+  "description": "A message field that is a typewriter: the strike point stays put while the carriage slides, every key swings a typebar out of the basket and leaves a glyph with its own baseline error, tilt and ink density, the margin bell rings near the line end, Enter throws the return lever and ratchets the paper up, and Backspace backs up and x-strikes. Why it's new: the field is the machine, not a skin on one, and it still hands your form a plain string.",
+  "tags": [
+   "original",
+   "input",
+   "textarea",
+   "form",
+   "typewriter",
+   "spring",
+   "escapement",
+   "sound",
+   "aria"
+  ],
+  "heavy": false,
+  "stageHeight": 600,
+  "props": [
+   {
+    "name": "data-cols",
+    "default": "42",
+    "desc": "Characters per line before the margin. Words wrap like a typist would (the carriage returns for you); the bell rings 7 characters early."
+   },
+   {
+    "name": "data-intro",
+    "default": "dear atlas,⏎",
+    "desc": "A salutation the machine types itself on first view. It is a real prefill (part of the value); set data-intro=\"\" for an empty sheet."
+   },
+   {
+    "name": "maxlength / name",
+    "default": "600 / message",
+    "desc": "Set on the inner <textarea>, which is the real form control and the value your form submits."
+   }
+  ],
+  "a11y": "A real, labelled <textarea> receives focus (click the paper, or Tab), so typing, IME, paste, autocorrect, selection and screen-reader review all work natively; the carriage follows the caret. A polite live region announces the margin bell, an empty send and a sent letter; the counter is linked with aria-describedby. Sound is opt-in through a role=switch. Reduced motion keeps the typed texture but drops the carriage glide, typebar swing, strike and x-strike animations.",
+  "usage": "Use it as the message field of a contact form, a note composer or a guestbook, anywhere a little ceremony makes people write something worth reading. It is a normal form control: read the value from the textarea, listen for `tc:input` (detail.value on every change) and `tc:submit` (the sheet ejects and a fresh one feeds in). Change the column count with data-cols; the paper, margin bell and wrapping follow.",
+  "order": 26,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/typewriter-carriage.jpg"
  },
  {
   "id": "ui-sounds",

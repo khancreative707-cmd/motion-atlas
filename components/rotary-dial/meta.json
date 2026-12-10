@@ -1,0 +1,17 @@
+{
+  "id": "rotary-dial",
+  "title": "Rotary Dial PIN",
+  "section": "originals",
+  "order": 23,
+  "description": "A passcode entry that is a 1960s rotary telephone dial. Put a finger in a hole and haul it clockwise to the finger stop: the plate follows your hand but never past the stop. Let go and a governor spring drives it home at a fixed, unhurried speed, and the digit registers as it arrives. Slow on purpose, so a PIN feels like a small ceremony and shoulder-surfing gets harder.",
+  "tags": ["original", "pin", "passcode", "auth", "dial", "angular", "governor", "aria"],
+  "heavy": false,
+  "stageHeight": 600,
+  "props": [
+    { "name": "data-pin", "default": "1969", "desc": "The correct PIN (demo only, compare server-side in real life) on `[data-rd-root]`." },
+    { "name": "data-length", "default": "4", "desc": "Number of digits before the dial judges the entry." },
+    { "name": "RETURN_SPEED", "default": "240", "desc": "Governor speed of the plate returning, in degrees per second." }
+  ],
+  "a11y": "The dial is a role=group with the label \"Rotary dial\"; pressing 0 to 9 on the keyboard dials that digit with the full animation, Backspace removes the last digit and Escape clears. Entry progress is a polite live region (\"3 of 4 digits\"), and success or a wrong PIN is announced. Reduced motion skips the sweep: digits register instantly and the plate stays still.",
+  "usage": "Use it for PIN, door-code or gate-code entry in places where ceremony beats speed (vault, parental lock, release confirmation). Listen for `rd:entry` (detail.pin, detail.ok) on the root. Fixed return speed means every PIN costs the same time to type, whatever the digits. Loop runs only while the plate moves and pauses offscreen and on hidden tabs."
+}

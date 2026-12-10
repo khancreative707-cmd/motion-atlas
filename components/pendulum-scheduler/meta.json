@@ -1,0 +1,18 @@
+{
+  "id": "pendulum-scheduler",
+  "title": "Pendulum Scheduler",
+  "section": "originals",
+  "order": 28,
+  "description": "A meeting-time picker run by a regulator clock: drag the bob and let go, and a real damped pendulum (θ'' = −g/L·sin θ − γθ') swings; each time its anchor clears the pallet, the escapement releases one tooth and the hands jump a 15-minute slot, skipping taken ones. A big swing buys a few hours, a flick buys a quarter, and the clock stops itself when the swing can no longer escape. Nobody has ever picked a time by spending momentum before.",
+  "tags": ["original", "time-picker", "scheduler", "booking", "pendulum", "escapement", "physics", "svg", "aria"],
+  "heavy": false,
+  "stageHeight": 640,
+  "props": [
+    { "name": "data-value", "default": "10:30", "desc": "Starting time on `.ps-clock` (24h, snapped to the 15-minute grid; a taken slot moves to the next open one)." },
+    { "name": "data-start / data-slots", "default": "08:00 / 48", "desc": "First bookable quarter and how many quarters the day has; the escapement wraps from the last back to the first." },
+    { "name": "data-booked", "default": "08:00 08:15 09:30 …", "desc": "Space-separated taken quarters (24h). They show hatched on the day strip and both the escapement and the arrow keys skip them." },
+    { "name": "W2 / DAMP / LOCK / LOSS", "default": "(2π/1s)² / 0.5 / 2° / 0.95", "desc": "Pendulum stiffness (period), air damping, how far the pallet must clear to release a tooth, and the energy kept per release: together they set how many quarters a swing is worth (24° ≈ 14)." }
+  ],
+  "a11y": "The clock is a focusable role=slider over the open quarters with a spoken valuetext (\"10:45 am tomorrow\"): arrows step one open slot either way, PageUp/PageDown an hour, Home/End the first and last, Enter holds the time; −15/+15 buttons do the same for pointer users, and the chosen time is announced politely once the escapement locks. Reduced motion runs the same pendulum off-screen and shows only the result: no swing, the hands jump straight to their slot.",
+  "usage": "Use it wherever a booking picks a time on a fixed grid: calls, demos, salon chairs, pickup windows. Set the day with `data-start`, `data-slots`, `data-booked` and `data-value` on `.ps-clock`, then listen for `ps:change` (detail.time \"HH:MM\", detail.minutes, detail.slot) when the clock comes to rest and `ps:hold` when the time is held. It is plain SVG transforms (no canvas, no images), the loop runs only while the pendulum, hands or wheel are moving and pauses offscreen or in a hidden tab."
+}

@@ -1,0 +1,130 @@
+.ma-typewriter-carriage { --tc-ease: cubic-bezier(.23, 1, .32, 1); --tc-ink: #1c1b18; --tc-paper: #f7f4ea; --tc-body: #1b1b18; --tc-strike: 128px;
+  container-type: inline-size; position: relative; min-height: 600px; height: 100%; display: grid; place-items: center;
+  padding: 64px clamp(12px, 4cqi, 48px) 44px; box-sizing: border-box; color: var(--ma-fg); font-family: var(--ma-font-sans); }
+.ma-typewriter-carriage *, .ma-typewriter-carriage *::before, .ma-typewriter-carriage *::after { box-sizing: border-box; }
+
+.ma-typewriter-carriage .tc-card { position: relative; width: min(100%, 760px); margin: 0; padding: clamp(18px, 3.6cqi, 36px) clamp(14px, 3.6cqi, 36px) clamp(16px, 3cqi, 24px);
+  border-radius: 24px; border: 1px solid var(--ma-border); background: var(--ma-surface); box-shadow: var(--ma-highlight), var(--ma-shadow-lg); }
+.ma-typewriter-carriage .tc-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; margin-bottom: clamp(14px, 2.6cqi, 22px); }
+.ma-typewriter-carriage .tc-eyebrow { margin: 0 0 10px; font: 500 11px/1 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-typewriter-carriage .tc-big { margin: 0; font-family: var(--ma-font-serif); font-weight: 560; font-variation-settings: 'opsz' 144; font-size: clamp(2.3rem, 1.3rem + 4.4cqi, 4.2rem); line-height: .9; letter-spacing: -.04em; }
+.ma-typewriter-carriage .tc-big em { font-style: italic; font-weight: 440; color: var(--ma-fg-muted); }
+
+.ma-typewriter-carriage .tc-sound { appearance: none; display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--ma-border-strong); background: transparent; color: var(--ma-fg);
+  border-radius: 999px; padding: 8px 13px; white-space: nowrap; font: 500 11px/1 var(--ma-font-mono); letter-spacing: .08em; text-transform: uppercase; cursor: pointer;
+  transition: background-color .2s var(--tc-ease), transform .14s var(--tc-ease); -webkit-tap-highlight-color: transparent; }
+.ma-typewriter-carriage .tc-sound:hover { background: color-mix(in oklab, var(--ma-fg) 7%, transparent); }
+.ma-typewriter-carriage .tc-sound:active { transform: scale(.965); }
+.ma-typewriter-carriage .tc-sound-dot { width: 7px; height: 7px; border-radius: 50%; border: 1px solid var(--ma-fg-subtle); }
+.ma-typewriter-carriage .tc-sound[aria-checked="true"] .tc-sound-dot { background: var(--ma-signal); border-color: color-mix(in oklab, var(--tc-ink) 40%, transparent); }
+.ma-typewriter-carriage button:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 2px; }
+
+/* ---------- the machine window ---------- */
+.ma-typewriter-carriage .tc-window { position: relative; height: 252px; border-radius: 16px; overflow: hidden; isolation: isolate; cursor: text;
+  background: radial-gradient(120% 90% at 50% 0%, #2a2a25, var(--tc-body) 60%, #121210); -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none;
+  box-shadow: inset 0 1px 0 oklch(1 0 0 / .06), inset 0 0 0 1px oklch(1 0 0 / .04), inset 0 18px 30px -18px oklch(0 0 0 / .8); }
+.ma-typewriter-carriage .tc-window.is-focus { box-shadow: inset 0 1px 0 oklch(1 0 0 / .06), inset 0 0 0 1px color-mix(in oklab, var(--ma-signal) 55%, transparent), inset 0 18px 30px -18px oklch(0 0 0 / .8); }
+
+.ma-typewriter-carriage .tc-carriage { position: absolute; left: 0; top: 0; height: 100%; will-change: transform; z-index: 1; }
+.ma-typewriter-carriage .tc-paper { position: absolute; left: 64px; top: 0; min-height: 900px; border-radius: 2px 2px 0 0; will-change: transform;
+  background: linear-gradient(90deg, oklch(0 0 0 / .045), transparent 7%, transparent 93%, oklch(0 0 0 / .045)), var(--ma-noise), var(--tc-paper);
+  box-shadow: 0 0 0 1px oklch(0 0 0 / .08), 0 10px 30px -10px oklch(0 0 0 / .7); }
+.ma-typewriter-carriage .tc-lines, .ma-typewriter-carriage .tc-ghosts { position: absolute; left: 2.25em; top: 1.5em; font: 480 16px/1.7 "JetBrains Mono", var(--ma-font-mono); color: var(--tc-ink); }
+.ma-typewriter-carriage .tc-ghosts { right: auto; bottom: auto; }
+.ma-typewriter-carriage .tc-line { height: 1.7em; white-space: pre; }
+.ma-typewriter-carriage .tc-line span { display: inline-block; width: 1ch; text-align: center; opacity: var(--o); transform: translateY(var(--dy)) rotate(var(--r)); }
+.ma-typewriter-carriage .tc-line span.is-uneven { color: transparent; -webkit-background-clip: text; background-clip: text;
+  background-image: linear-gradient(var(--g), var(--tc-ink) 38%, color-mix(in srgb, var(--tc-ink) 42%, transparent)); }
+.ma-typewriter-carriage .tc-line span.is-heavy { text-shadow: 0 0 .4px var(--tc-ink); }
+.ma-typewriter-carriage .tc-line span.is-fresh { animation: ma-typewriter-carriage-strike .22s cubic-bezier(.2, .9, .3, 1) both; }
+@keyframes ma-typewriter-carriage-strike {
+  0% { opacity: 0; transform: translateY(calc(var(--dy) - 1px)) rotate(var(--r)) scale(1.18); filter: blur(.8px); }
+  35% { opacity: 1; filter: blur(.3px); }
+  100% { opacity: var(--o); transform: translateY(var(--dy)) rotate(var(--r)) scale(1); filter: none; }
+}
+.ma-typewriter-carriage .tc-ghost { position: absolute; width: 1ch; text-align: center; line-height: 1.7; opacity: .78; animation: ma-typewriter-carriage-ghost .9s ease-in .32s forwards; }
+.ma-typewriter-carriage .tc-ghost::after { content: "x"; position: absolute; left: 0; right: 0; top: 0; color: var(--tc-ink); transform: translate(.04em, .02em) rotate(-3deg);
+  animation: ma-typewriter-carriage-xstrike .16s cubic-bezier(.2, .9, .3, 1) both; }
+@keyframes ma-typewriter-carriage-xstrike { from { opacity: 0; transform: scale(1.25) rotate(-3deg); } to { opacity: 1; transform: translate(.04em, .02em) rotate(-3deg); } }
+@keyframes ma-typewriter-carriage-ghost { to { opacity: 0; filter: blur(1.2px); } }
+.ma-typewriter-carriage .tc-hint { position: absolute; left: 2.25em; top: 1.5em; margin: 0; font: italic 400 15px/1.7 var(--ma-font-serif); color: oklch(0.35 0.01 90 / .55); white-space: nowrap; transition: opacity .3s var(--tc-ease); }
+.ma-typewriter-carriage .tc-hint[hidden] { display: block; opacity: 0; }
+
+/* the platen roller rides with the carriage */
+.ma-typewriter-carriage .tc-platen { position: absolute; left: 0; right: 0; top: calc(var(--tc-strike) + 18px); height: 44px; border-radius: 10px; z-index: 2;
+  background:
+    repeating-linear-gradient(180deg, oklch(1 0 0 / .045) 0 1px, transparent 1px 5px),
+    linear-gradient(180deg, #3a3a35 0%, #1a1a17 22%, #0e0e0c 55%, #23231f 82%, #0b0b0a 100%);
+  box-shadow: 0 -6px 14px -6px oklch(0 0 0 / .6), inset 0 1px 0 oklch(1 0 0 / .12); }
+.ma-typewriter-carriage .tc-knob { position: absolute; top: -6px; width: 34px; height: 56px; border-radius: 12px;
+  background: repeating-linear-gradient(90deg, #3d3d38 0 2px, #1d1d1a 2px 4px), #2a2a26; box-shadow: inset 0 1px 0 oklch(1 0 0 / .14), 0 4px 10px oklch(0 0 0 / .5); }
+.ma-typewriter-carriage .tc-knob-l { left: 0; } .ma-typewriter-carriage .tc-knob-r { right: 0; }
+.ma-typewriter-carriage .tc-lever { position: absolute; left: 10px; top: calc(var(--tc-strike) - 46px); width: 14px; height: 72px; z-index: 3; transform-origin: 50% 90%; cursor: pointer; will-change: transform; }
+.ma-typewriter-carriage .tc-lever::before { content: ""; position: absolute; left: 5px; top: 8px; bottom: 6px; width: 4px; border-radius: 3px; background: linear-gradient(90deg, #8d8c84, #e7e5dc 45%, #77766f); }
+.ma-typewriter-carriage .tc-lever i { position: absolute; left: -4px; top: 0; width: 22px; height: 14px; border-radius: 7px; background: var(--ma-signal); box-shadow: inset 0 -2px 0 oklch(0 0 0 / .2), 0 2px 6px oklch(0 0 0 / .45); }
+
+.ma-typewriter-carriage .tc-deck { position: absolute; left: 0; right: 0; top: calc(var(--tc-strike) + 60px); bottom: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(180deg, #0d0d0b, #1a1a17 40%, #141412); box-shadow: 0 -1px 0 oklch(1 0 0 / .05); }
+/* typebar basket and the one active bar */
+.ma-typewriter-carriage .tc-fan { position: absolute; left: 50%; bottom: 0; width: 240px; height: 120px; transform: translateX(-50%); z-index: 2; overflow: visible; }
+.ma-typewriter-carriage .tc-fan line { stroke: #6d6c65; stroke-width: 1.4; stroke-linecap: round; opacity: .55; }
+.ma-typewriter-carriage .tc-fan line.is-hot { stroke: var(--ma-signal); opacity: 1; }
+.ma-typewriter-carriage .tc-bar { position: absolute; left: 50%; bottom: 6px; width: 3px; margin-left: -1.5px; height: calc(100% - var(--tc-strike) - 6px); z-index: 4; transform-origin: 50% 100%;
+  border-radius: 2px; background: linear-gradient(90deg, #6e6d66, #d8d6cc 50%, #6e6d66); opacity: 0; pointer-events: none; will-change: transform; }
+.ma-typewriter-carriage .tc-bar b { position: absolute; left: 50%; top: -3px; width: 9px; height: 12px; margin-left: -4.5px; border-radius: 2px; background: linear-gradient(180deg, #e9e7de, #8a8982); }
+
+.ma-typewriter-carriage .tc-guide { position: absolute; left: 50%; top: var(--tc-strike); width: 64px; height: 30px; margin: 4px 0 0 -32px; z-index: 3; pointer-events: none; }
+.ma-typewriter-carriage .tc-tab { position: absolute; top: 6px; width: 20px; height: 14px; background: linear-gradient(180deg, #d9d7ce, #8f8e86); border-radius: 2px 2px 4px 4px; box-shadow: 0 2px 4px oklch(0 0 0 / .35); }
+.ma-typewriter-carriage .tc-tab-l { left: 0; clip-path: polygon(0 0, 100% 0, 100% 100%, 30% 100%); }
+.ma-typewriter-carriage .tc-tab-r { right: 0; clip-path: polygon(0 0, 100% 0, 70% 100%, 0 100%); }
+.ma-typewriter-carriage .tc-ribbon { position: absolute; left: 18px; right: 18px; top: 8px; height: 12px; border-radius: 1px; background: linear-gradient(180deg, #1a1a17 0 50%, #7b2a22 50% 100%); opacity: .92; transform-origin: 50% 100%; }
+.ma-typewriter-carriage .tc-point { position: absolute; left: 50%; top: 22px; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: #8f8e86; transition: background-color .2s var(--tc-ease); }
+.ma-typewriter-carriage .tc-window.is-focus .tc-point { background: var(--ma-signal); }
+
+.ma-typewriter-carriage .tc-bell { position: absolute; right: 14px; top: 12px; z-index: 3; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
+  color: #b9b7ad; background: #23231f; border: 1px solid oklch(1 0 0 / .1); box-shadow: 0 4px 10px oklch(0 0 0 / .35); transform-origin: 50% 20%; }
+.ma-typewriter-carriage .tc-bell.is-ring { color: var(--tc-ink); background: var(--ma-signal); animation: ma-typewriter-carriage-ring .7s cubic-bezier(.3, .7, .4, 1); }
+@keyframes ma-typewriter-carriage-ring { 0% { transform: rotate(0); } 15% { transform: rotate(16deg); } 35% { transform: rotate(-12deg); } 55% { transform: rotate(7deg); } 75% { transform: rotate(-3deg); } 100% { transform: rotate(0); } }
+
+/* the real field: invisible, focus target, the value you submit */
+.ma-typewriter-carriage .tc-input { position: absolute; left: 0; top: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; resize: none; opacity: 0; pointer-events: none;
+  font-size: 16px; color: transparent; background: transparent; caret-color: transparent; z-index: 0; }
+
+.ma-typewriter-carriage .tc-controls { display: flex; align-items: center; gap: 12px; margin-top: 14px; }
+.ma-typewriter-carriage .tc-return { appearance: none; display: inline-flex; align-items: center; gap: 7px; height: 38px; padding: 0 14px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--ma-border-strong); background: transparent; color: var(--ma-fg); font: 500 11px/1 var(--ma-font-mono); letter-spacing: .08em; text-transform: uppercase;
+  transition: background-color .2s var(--tc-ease), transform .14s var(--tc-ease); -webkit-tap-highlight-color: transparent; }
+.ma-typewriter-carriage .tc-return span { font-size: 14px; letter-spacing: 0; }
+.ma-typewriter-carriage .tc-return:hover { background: color-mix(in oklab, var(--ma-fg) 7%, transparent); }
+.ma-typewriter-carriage .tc-return:active, .ma-typewriter-carriage .tc-send:active { transform: scale(.965); }
+.ma-typewriter-carriage .tc-count { flex: 1; min-width: 0; font: 500 11px/1.2 var(--ma-font-mono); letter-spacing: .06em; color: var(--ma-fg-subtle); font-variant-numeric: tabular-nums; text-transform: uppercase; }
+.ma-typewriter-carriage .tc-count.is-sent { color: var(--ma-fg); }
+.ma-typewriter-carriage .tc-send { appearance: none; height: 40px; padding: 0 18px; border: 0; border-radius: 999px; cursor: pointer; white-space: nowrap; font: 600 14px/1 var(--ma-font-sans); color: #171714; background: var(--ma-signal);
+  box-shadow: inset 0 1px 0 oklch(1 0 0 / .5), inset 0 -1px 0 oklch(0 0 0 / .12), 0 1px 2px oklch(0 0 0 / .25); transition: transform .14s var(--tc-ease); -webkit-tap-highlight-color: transparent; }
+
+.ma-typewriter-carriage .tc-caption { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--ma-border); }
+.ma-typewriter-carriage .tc-cap { font: 500 12.5px/1.3 var(--ma-font-sans); color: var(--ma-fg-subtle); }
+.ma-typewriter-carriage .tc-cap b { font-weight: 600; color: var(--ma-fg); }
+.ma-typewriter-carriage .tc-cap i { font-family: var(--ma-font-serif); font-size: 13.5px; color: var(--ma-fg-muted); }
+.ma-typewriter-carriage .tc-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
+.ma-typewriter-carriage .tc-window.is-shake { animation: ma-typewriter-carriage-shake .36s cubic-bezier(.3, .7, .4, 1); }
+@keyframes ma-typewriter-carriage-shake { 20% { transform: translateX(-5px); } 45% { transform: translateX(4px); } 70% { transform: translateX(-2px); } 100% { transform: none; } }
+
+@container (max-width: 560px) {
+  .ma-typewriter-carriage { --tc-strike: 112px; }
+  .ma-typewriter-carriage .tc-long, .ma-typewriter-carriage .tc-keys { display: none; }
+  .ma-typewriter-carriage .tc-window { height: 224px; }
+  .ma-typewriter-carriage .tc-lines, .ma-typewriter-carriage .tc-ghosts { font-size: 14px; }
+  .ma-typewriter-carriage .tc-fan { width: 200px; height: 100px; }
+  .ma-typewriter-carriage .tc-big { font-size: 2.5rem; }
+  .ma-typewriter-carriage .tc-count { font-size: 10px; letter-spacing: .04em; }
+  .ma-typewriter-carriage .tc-send { padding: 0 14px; font-size: 13px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ma-typewriter-carriage .tc-line span.is-fresh, .ma-typewriter-carriage .tc-bell.is-ring, .ma-typewriter-carriage .tc-window.is-shake { animation: none; }
+  .ma-typewriter-carriage .tc-ghost, .ma-typewriter-carriage .tc-ghost::after { animation: none; }
+}
+html[data-motion="reduced"] .ma-typewriter-carriage .tc-line span.is-fresh, html[data-motion="reduced"] .ma-typewriter-carriage .tc-bell.is-ring,
+html[data-motion="reduced"] .ma-typewriter-carriage .tc-window.is-shake, html[data-motion="reduced"] .ma-typewriter-carriage .tc-ghost,
+html[data-motion="reduced"] .ma-typewriter-carriage .tc-ghost::after { animation: none; }

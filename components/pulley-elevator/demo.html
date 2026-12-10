@@ -1,0 +1,89 @@
+<div class="ma-pulley-elevator ma-scene">
+  <div class="ma-scene-meta tl"><span class="ma-label">Fig. 29<span class="pe-long"> — Pulley elevator</span></span></div>
+  <div class="ma-scene-meta tr"><span class="ma-index" data-pe-readout>floor 01 · lobby</span></div>
+
+  <div class="pe-card">
+    <div class="pe-rooms">
+      <div class="pe-top">
+        <p class="pe-eyebrow"><span data-pe-eyebrow>Floor 01 / 05</span> <span class="pe-state" data-pe-state>gate open</span></p>
+        <svg class="pe-dial" viewBox="0 0 96 54" aria-hidden="true">
+          <path class="pe-dial-arc" d="M10 48 A38 38 0 0 1 86 48"/>
+          <g class="pe-dial-ticks" data-pe-dialticks></g>
+          <line class="pe-needle" x1="48" y1="48" x2="48" y2="16"/>
+          <circle class="pe-dial-hub" cx="48" cy="48" r="3.5"/>
+        </svg>
+      </div>
+      <article class="pe-room" data-floor="1">
+        <h3 class="pe-title">Start at the <em>bottom.</em></h3>
+        <p class="pe-body">A long page, delivered by freight. Pull the rope to haul the cage up a floor, or press a button and let the winch do it.</p>
+        <figure class="pe-fig"><img src="/assets/img/concrete-sm.webp" alt="Brutalist concrete building at blue hour" width="480" height="300" loading="lazy" decoding="async"><figcaption class="ma-label">lobby · concrete, blue hour</figcaption></figure>
+      </article>
+      <article class="pe-room" data-floor="2" hidden>
+        <h3 class="pe-title">How it's made, <em>slowly.</em></h3>
+        <p class="pe-body">Sketch, prototype, ship, regret, ship again. Five rooms of process, one rope to move between them.</p>
+        <figure class="pe-fig"><img src="/assets/img/hall-sm.webp" alt="Figure in a vast concrete hall under a shaft of light" width="480" height="300" loading="lazy" decoding="async"><figcaption class="ma-label">process · the long hall</figcaption></figure>
+      </article>
+      <article class="pe-room" data-floor="3" hidden>
+        <h3 class="pe-title">Selected work, <em>crated.</em></h3>
+        <p class="pe-body">Twelve builds, each shipped in a wooden box with too much straw. Open the gate, mind the splinters.</p>
+        <figure class="pe-fig"><img src="/assets/img/glass-sm.webp" alt="Frosted glass panels with warm light behind" width="480" height="300" loading="lazy" decoding="async"><figcaption class="ma-label">work · frosted glass</figcaption></figure>
+      </article>
+      <article class="pe-room" data-floor="4" hidden>
+        <h3 class="pe-title">Prices, <em>by weight.</em></h3>
+        <p class="pe-body">Three plans and a counterweight that keeps them honest. Heavier projects ride slower, never cheaper.</p>
+        <figure class="pe-fig"><img src="/assets/img/chrome-sm.webp" alt="Liquid chrome swirl on black" width="480" height="300" loading="lazy" decoding="async"><figcaption class="ma-label">pricing · polished</figcaption></figure>
+      </article>
+      <article class="pe-room" data-floor="5" hidden>
+        <h3 class="pe-title">Contact, <em>with a view.</em></h3>
+        <p class="pe-body">You made it to the roof. Say hello; the cage will wait, it has nowhere else to be.</p>
+        <figure class="pe-fig"><img src="/assets/img/stars-sm.webp" alt="Milky way over a dark ridge" width="480" height="300" loading="lazy" decoding="async"><figcaption class="ma-label">roof · the milky way</figcaption></figure>
+      </article>
+      <div class="pe-controls">
+        <button type="button" class="pe-call" data-pe-down aria-label="Down one floor">↓ down</button>
+        <button type="button" class="pe-call is-up" data-pe-up aria-label="Up one floor">up ↑</button>
+      </div>
+    </div>
+
+    <div class="pe-shaft">
+      <svg class="pe-svg" viewBox="0 0 320 470" aria-hidden="true">
+        <g class="pe-landings" data-pe-landings></g>
+        <line class="pe-wall" x1="108" y1="8" x2="108" y2="460"/>
+        <line class="pe-wall" x1="224" y1="8" x2="224" y2="460"/>
+        <line class="pe-rail" x1="114" y1="8" x2="114" y2="460"/>
+        <line class="pe-rail" x1="219" y1="8" x2="219" y2="460"/>
+        <rect class="pe-pit" x="108" y="446" width="116" height="14"/>
+        <path class="pe-rope pe-rope-cage" d="M158 26 L158 376"/>
+        <path class="pe-rope pe-rope-cw" d="M210 26 L210 60"/>
+        <g class="pe-cw"><rect x="203" y="60" width="14" height="52" rx="2"/><line x1="203" y1="73" x2="217" y2="73"/><line x1="203" y1="86" x2="217" y2="86"/><line x1="203" y1="99" x2="217" y2="99"/></g>
+        <g class="pe-cage">
+          <rect class="pe-cage-back" x="116" y="376" width="84" height="70" rx="3"/>
+          <line class="pe-cage-beam" x1="114" y1="376" x2="202" y2="376"/>
+          <path class="pe-cage-hook" d="M158 376 L158 368"/>
+          <text class="pe-cage-no" x="158" y="417" data-pe-cageno>01</text>
+          <circle class="pe-lamp" cx="190" cy="384" r="3"/>
+          <line class="pe-cage-sill" x1="114" y1="446" x2="202" y2="446"/>
+          <path class="pe-gate" d="M0 0"/>
+        </g>
+        <path class="pe-belt" d="M184 0 L282 12 M184 52 L282 40"/>
+        <g class="pe-sheave"><circle cx="184" cy="26" r="26"/><circle class="pe-hub" cx="184" cy="26" r="4"/><path class="pe-spokes" d="M184 4 L184 48 M162 26 L206 26 M168.4 10.4 L199.6 41.6 M168.4 41.6 L199.6 10.4"/></g>
+        <g class="pe-wheel"><circle cx="282" cy="26" r="14"/><path class="pe-spokes" d="M282 14 L282 38 M270 26 L294 26"/><circle class="pe-hub" cx="282" cy="26" r="2.5"/></g>
+        <path class="pe-rope pe-rope-hand" d="M296 26 L296 92"/>
+        <g class="pe-grip"><line x1="296" y1="92" x2="296" y2="100"/><rect x="290" y="98" width="12" height="30" rx="6"/></g>
+      </svg>
+      <div class="pe-floors" data-pe-floors role="group" aria-label="Floors">
+        <button type="button" data-go="5"><b>05</b> roof</button>
+        <button type="button" data-go="4"><b>04</b> pricing</button>
+        <button type="button" data-go="3"><b>03</b> work</button>
+        <button type="button" data-go="2"><b>02</b> process</button>
+        <button type="button" data-go="1"><b>01</b> lobby</button>
+      </div>
+      <span class="pe-haul" data-pe-haul role="slider" tabindex="0" aria-label="Hand rope, pick a section" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1" aria-valuetext="Floor 1, lobby"></span>
+    </div>
+
+    <div class="pe-caption">
+      <span class="pe-cap"><b>Freight</b> · <i>sections, delivered by hand</i></span>
+      <span class="ma-label pe-keys">pull the rope · ↑ ↓</span>
+    </div>
+    <p class="pe-sr" aria-live="polite" data-pe-live></p>
+  </div>
+</div>

@@ -1,0 +1,118 @@
+.ma-combination-dial { --cd-ease: cubic-bezier(.23, 1, .32, 1); --cd-ink: #171714; --cd-paper: #f6f4ef; container-type: inline-size; position: relative; min-height: 580px; height: 100%;
+  display: grid; place-items: center; padding: 64px clamp(14px, 4cqi, 48px) 40px; box-sizing: border-box; color: var(--ma-fg); font-family: var(--ma-font-sans); }
+.ma-combination-dial *, .ma-combination-dial *::before, .ma-combination-dial *::after { box-sizing: border-box; }
+
+.ma-combination-dial .cd-card { position: relative; width: min(100%, 860px); display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: clamp(18px, 4cqi, 44px); align-items: center;
+  padding: clamp(16px, 3.4cqi, 34px); border-radius: 24px; border: 1px solid var(--ma-border); background: var(--ma-surface); box-shadow: var(--ma-highlight), var(--ma-shadow-lg); }
+
+/* ---------- the safe ---------- */
+.ma-combination-dial .cd-safe { position: relative; aspect-ratio: 1 / 1; width: 100%; max-width: 420px; justify-self: center; padding: 14px; border-radius: 20px; perspective: 1100px;
+  background: linear-gradient(160deg, color-mix(in oklab, var(--ma-fg) 9%, var(--ma-elevated)), var(--ma-elevated) 60%);
+  border: 1px solid var(--ma-border-strong); box-shadow: inset 0 1px 0 color-mix(in oklab, var(--ma-fg) 10%, transparent), 0 26px 50px -30px oklch(0 0 0 / .7); }
+.ma-combination-dial .cd-vault { position: absolute; inset: 14px; border-radius: 12px; overflow: hidden; display: grid; place-items: center; padding: 10% 7% 10% 21%;
+  background: radial-gradient(120% 90% at 50% 0%, color-mix(in oklab, var(--ma-fg) 6%, var(--ma-canvas)), var(--ma-canvas));
+  box-shadow: inset 0 10px 26px oklch(0 0 0 / .55), inset 0 0 0 1px var(--ma-border); }
+.ma-combination-dial .cd-note { width: 100%; padding: clamp(14px, 6%, 22px); border-radius: 10px; background: var(--cd-paper); color: var(--cd-ink); transform: rotate(-2deg) translateY(10px); opacity: .0;
+  box-shadow: 0 14px 24px -14px oklch(0 0 0 / .8); transition: transform .9s var(--cd-ease) .45s, opacity .5s var(--cd-ease) .45s; }
+.ma-combination-dial.is-open .cd-note { transform: rotate(-2deg); opacity: 1; }
+.ma-combination-dial .cd-note-label { color: #6f6d64; font-size: 10px; }
+.ma-combination-dial .cd-note-body { margin: 10px 0 8px; font-family: var(--ma-font-serif); font-variation-settings: 'opsz' 144; font-weight: 520; font-size: clamp(1.05rem, .7rem + 2.2cqi, 1.5rem); line-height: 1.08; letter-spacing: -.02em; }
+.ma-combination-dial .cd-hl { background: var(--ma-signal); color: var(--cd-ink); padding: 0 .14em; border-radius: 3px; font-style: italic; }
+.ma-combination-dial .cd-note-sig { font: italic 500 12px/1 var(--ma-font-serif); color: #6f6d64; }
+
+.ma-combination-dial .cd-door { position: absolute; inset: 14px; border-radius: 12px; transform-origin: 0 50%; transform-style: preserve-3d; will-change: transform;
+  background: linear-gradient(150deg, color-mix(in oklab, var(--ma-fg) 7%, var(--ma-surface)), var(--ma-surface) 55%, color-mix(in oklab, #000 8%, var(--ma-surface)));
+  border: 1px solid var(--ma-border-strong);
+  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--ma-fg) 14%, transparent), inset 0 0 0 7px color-mix(in oklab, var(--ma-fg) 3%, transparent), 0 2px 0 oklch(0 0 0 / .25);
+  transition: transform 1.15s cubic-bezier(.45, 0, .2, 1) .42s, box-shadow 1.15s var(--cd-ease) .42s; }
+.ma-combination-dial.is-open .cd-door { transform: rotateY(-74deg); box-shadow: inset 0 1px 0 color-mix(in oklab, var(--ma-fg) 14%, transparent), -30px 20px 50px -20px oklch(0 0 0 / .6); }
+.ma-combination-dial.is-thunk .cd-door { animation: ma-combination-dial-thunk .46s cubic-bezier(.3, .7, .4, 1); }
+@keyframes ma-combination-dial-thunk { 0% { transform: translate(0, 0); } 14% { transform: translate(-6px, 1px); } 32% { transform: translate(5px, 1px); } 50% { transform: translate(-3px, 0); } 68% { transform: translate(1.5px, 0); } 100% { transform: translate(0, 0); } }
+
+.ma-combination-dial .cd-rivet { position: absolute; width: 7px; height: 7px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, color-mix(in oklab, var(--ma-fg) 40%, transparent), color-mix(in oklab, var(--ma-fg) 8%, transparent) 70%);
+  box-shadow: 0 1px 1px oklch(0 0 0 / .4); }
+.ma-combination-dial .r1 { top: 12px; left: 12px; } .ma-combination-dial .r2 { top: 12px; right: 12px; } .ma-combination-dial .r3 { bottom: 12px; left: 12px; } .ma-combination-dial .r4 { bottom: 12px; right: 12px; }
+.ma-combination-dial .cd-hinge { position: absolute; left: -9px; width: 8px; height: 18%; border-radius: 4px 0 0 4px; background: linear-gradient(90deg, color-mix(in oklab, var(--ma-fg) 22%, var(--ma-elevated)), var(--ma-elevated)); border: 1px solid var(--ma-border-strong); border-right: 0; }
+.ma-combination-dial .h1 { top: 16%; } .ma-combination-dial .h2 { bottom: 16%; }
+
+/* bolts: live in the door, poke out of its free edge into the frame */
+.ma-combination-dial .cd-bolts { position: absolute; right: -12px; top: 18%; bottom: 18%; width: 30px; display: flex; flex-direction: column; justify-content: space-between; pointer-events: none; }
+.ma-combination-dial .cd-bolts i { display: block; height: 12px; border-radius: 3px; transform: translateX(0); will-change: transform;
+  background: linear-gradient(180deg, color-mix(in oklab, var(--ma-fg) 55%, var(--ma-elevated)), color-mix(in oklab, var(--ma-fg) 20%, var(--ma-elevated)));
+  box-shadow: 0 1px 0 oklch(0 0 0 / .35); transition: transform .38s cubic-bezier(.6, 0, .2, 1); }
+.ma-combination-dial .cd-bolts i:nth-child(2) { transition-delay: .04s; } .ma-combination-dial .cd-bolts i:nth-child(3) { transition-delay: .08s; }
+.ma-combination-dial.is-open .cd-bolts i { transform: translateX(-20px); }
+
+.ma-combination-dial .cd-postit { position: absolute; left: 7%; bottom: 7%; display: grid; gap: 1px; padding: 7px 9px 8px; transform: rotate(-5deg); background: var(--ma-signal); color: var(--cd-ink);
+  font: italic 560 12px/1.15 var(--ma-font-serif); box-shadow: 0 6px 10px -6px oklch(0 0 0 / .6); border-radius: 2px 2px 8px 2px; }
+
+.ma-combination-dial .cd-index { position: absolute; left: 50%; top: calc(50% - var(--cd-d) / 2 - 22px); width: 0; height: 0; margin-left: -7px; border: 7px solid transparent; border-top: 11px solid var(--ma-signal);
+  filter: drop-shadow(0 1px 0 oklch(0 0 0 / .45)); will-change: transform; }
+
+/* the dial itself */
+.ma-combination-dial .cd-door { --cd-d: min(68%, 268px); }
+.ma-combination-dial .cd-dial { position: absolute; left: 50%; top: 50%; width: var(--cd-d); aspect-ratio: 1; margin: calc(var(--cd-d) / -2) 0 0 calc(var(--cd-d) / -2); border-radius: 50%;
+  cursor: grab; touch-action: none; outline: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+  box-shadow: 0 18px 30px -14px oklch(0 0 0 / .8), 0 3px 6px oklch(0 0 0 / .35); }
+.ma-combination-dial .cd-dial::before { content: ""; position: absolute; inset: -9px; z-index: -1; border-radius: 50%;
+  background: conic-gradient(from 210deg, color-mix(in oklab, var(--ma-fg) 26%, var(--ma-elevated)), var(--ma-elevated) 30%, color-mix(in oklab, var(--ma-fg) 16%, var(--ma-elevated)) 55%, var(--ma-elevated) 80%, color-mix(in oklab, var(--ma-fg) 26%, var(--ma-elevated)));
+  box-shadow: inset 0 1px 2px oklch(0 0 0 / .45), 0 0 0 1px var(--ma-border-strong); }
+.ma-combination-dial .cd-dial.is-drag { cursor: grabbing; }
+.ma-combination-dial .cd-dial:focus-visible { box-shadow: 0 0 0 3px var(--ma-surface), 0 0 0 5px var(--ma-border-focus), 0 18px 30px -14px oklch(0 0 0 / .8); }
+.ma-combination-dial .cd-face { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; will-change: transform; }
+.ma-combination-dial .cd-sheen { position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(60% 45% at 34% 22%, oklch(1 0 0 / .18), oklch(1 0 0 / 0) 70%),
+    conic-gradient(from 300deg, oklch(1 0 0 / 0), oklch(1 0 0 / .1) 8%, oklch(1 0 0 / 0) 18%, oklch(1 0 0 / 0) 48%, oklch(1 0 0 / .06) 56%, oklch(1 0 0 / 0) 66%);
+  box-shadow: inset 0 2px 1px oklch(1 0 0 / .14), inset 0 -3px 6px oklch(0 0 0 / .5); }
+.ma-combination-dial.is-open .cd-dial { cursor: default; }
+
+/* ---------- the side panel ---------- */
+.ma-combination-dial .cd-side { min-width: 0; display: flex; flex-direction: column; }
+.ma-combination-dial .cd-eyebrow { margin: 0 0 12px; font: 500 11px/1 var(--ma-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ma-fg-subtle); }
+.ma-combination-dial .cd-title { margin: 0; font-family: var(--ma-font-serif); font-weight: 560; font-variation-settings: 'opsz' 144; font-size: clamp(2rem, 1.1rem + 3.6cqi, 3.5rem); line-height: .92; letter-spacing: -.04em; }
+.ma-combination-dial .cd-title em { font-style: italic; font-weight: 440; color: var(--ma-fg-muted); }
+.ma-combination-dial .cd-now { display: flex; align-items: baseline; gap: 10px; margin: clamp(16px, 3cqi, 26px) 0 12px; }
+.ma-combination-dial .cd-num { font: 500 30px/1 var(--ma-font-mono); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.ma-combination-dial .cd-dir { margin-left: auto; font: italic 500 14px/1 var(--ma-font-serif); color: var(--ma-fg-muted); }
+.ma-combination-dial .cd-slots { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.ma-combination-dial .cd-slots li { display: flex; justify-content: space-between; align-items: baseline; padding: 11px 12px 10px; border-radius: 12px; border: 1px solid var(--ma-border);
+  background: var(--ma-elevated); transition: background-color .25s var(--cd-ease), border-color .25s var(--cd-ease), transform .25s var(--cd-ease); }
+.ma-combination-dial .cd-slots li b { font: 560 26px/1 var(--ma-font-serif); font-variation-settings: 'opsz' 144; letter-spacing: -.03em; font-variant-numeric: tabular-nums lining-nums; color: var(--ma-fg-subtle); }
+.ma-combination-dial .cd-slots li.is-next { border-color: var(--ma-border-strong); }
+.ma-combination-dial .cd-slots li.is-set b { color: var(--ma-fg); }
+.ma-combination-dial .cd-slots li.is-set { transform: translateY(-2px); }
+.ma-combination-dial.is-open .cd-slots li { background: var(--ma-signal); border-color: var(--ma-signal); }
+.ma-combination-dial.is-open .cd-slots li b, .ma-combination-dial.is-open .cd-slots li .ma-label { color: var(--cd-ink); }
+.ma-combination-dial.is-wrong .cd-slots li.is-set { border-color: var(--ma-danger); }
+.ma-combination-dial .cd-actions { display: flex; gap: 8px; margin-top: 14px; }
+.ma-combination-dial .cd-btn { appearance: none; border: 1px solid var(--ma-border-strong); background: transparent; color: var(--ma-fg); border-radius: 999px; padding: 10px 15px; white-space: nowrap;
+  font: 500 11px/1 var(--ma-font-mono); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; transition: background-color .2s var(--cd-ease), transform .14s var(--cd-ease); }
+.ma-combination-dial .cd-btn:hover { background: color-mix(in oklab, var(--ma-fg) 7%, transparent); }
+.ma-combination-dial .cd-btn:active { transform: scale(.965); }
+.ma-combination-dial .cd-btn:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 2px; }
+.ma-combination-dial .cd-btn-main { background: var(--ma-signal); border-color: var(--ma-signal); color: var(--cd-ink); }
+.ma-combination-dial .cd-btn-main:hover { background: color-mix(in oklab, var(--ma-signal) 88%, #fff); }
+.ma-combination-dial .cd-caption { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--ma-border); }
+.ma-combination-dial .cd-cap { font: 500 12.5px/1.3 var(--ma-font-sans); color: var(--ma-fg-subtle); }
+.ma-combination-dial .cd-cap b { font-weight: 600; color: var(--ma-fg); }
+.ma-combination-dial .cd-cap i { font-family: var(--ma-font-serif); font-size: 13.5px; color: var(--ma-fg-muted); }
+.ma-combination-dial .cd-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
+
+@container (max-width: 640px) {
+  .ma-combination-dial .cd-card { grid-template-columns: 1fr; }
+  .ma-combination-dial .cd-safe { max-width: 340px; }
+  .ma-combination-dial .cd-long, .ma-combination-dial .cd-keys { display: none; }
+  .ma-combination-dial .cd-title { font-size: 2.2rem; }
+}
+@container (max-width: 420px) {
+  .ma-combination-dial .cd-postit { left: -12px; bottom: -12px; padding: 5px 7px 6px; font-size: 10.5px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ma-combination-dial .cd-door, .ma-combination-dial .cd-bolts i, .ma-combination-dial .cd-note, .ma-combination-dial .cd-slots li { transition: none; }
+  .ma-combination-dial.is-open .cd-door { transform: none; opacity: 0; visibility: hidden; }
+  .ma-combination-dial.is-thunk .cd-door { animation: none; }
+}
+html[data-motion="reduced"] .ma-combination-dial .cd-door, html[data-motion="reduced"] .ma-combination-dial .cd-bolts i, html[data-motion="reduced"] .ma-combination-dial .cd-note, html[data-motion="reduced"] .ma-combination-dial .cd-slots li { transition: none; }
+html[data-motion="reduced"] .ma-combination-dial.is-open .cd-door { transform: none; opacity: 0; visibility: hidden; }
+html[data-motion="reduced"] .ma-combination-dial.is-thunk .cd-door { animation: none; }
