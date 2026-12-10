@@ -87,17 +87,21 @@ export default function mount(root) {
   };
 
   const tick = (now) => {
-    raf = 0;
-    if (!visible) return;
+    raf = 0; ticking = true;
+    if (!visible) { ticking = false; return; }
     const dt = Math.min(0.05, (now - (last || now)) / 1000); last = now; acc += dt;
     let n = 0;
     while (acc >= STEP && n++ < 4) { physics(STEP); acc -= STEP; }
     if (acc > STEP) acc = 0;
     if (running) { setTarget(target + dt * 9, true); if (target >= 100) { running = false; run.textContent = "Restart"; } }
     field(); ui();
-    raf = requestAnimationFrame(tick);   // the lamp is always lazily alive while visible: wax drifts even at rest
+    // sleep when the lamp is cold and the wax has settled: no idle frames burning an old phone's battery
+    const moving = b.some((q) => Math.abs(q.vy) > 0.03 || Math.abs(q.vx) > 0.03);
+    ticking = false;
+    if (!raf && (running || heat > 0.5 || target !== heat || moving)) raf = requestAnimationFrame(tick);   // setTarget() may have kicked already: never double-schedule
   };
-  const kick = () => { if (!raf && visible) { last = 0; raf = requestAnimationFrame(tick); } };
+  let ticking = false;
+  const kick = () => { if (!raf && visible && !ticking) { last = 0; raf = requestAnimationFrame(tick); } };   // inside a tick the loop reschedules itself and must keep its clock
 
   /* reduced motion: no loop at all — a static field per value */
   const still = () => { field(); ui(); };

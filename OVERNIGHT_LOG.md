@@ -134,3 +134,12 @@ Item: lava-lamp (Original 38) — metaball progress. First version pinned all bl
 ## Cycle 28 — HARDEN (13:15 IST)
 Item: tuning-fork gradient id made unique per mount (duplicate SVG ids break fills when one copy is hidden). leak-test clean on both new components.
 Run end 13:55 IST: 120 tests, site test green, pushed commit; DEPLOY BLOCKED: Vercel 429 api-upload-free (5000/day), retry after reset (epoch 1796976541735). tuning-fork + lava-lamp not live yet.
+
+## Cycle 29 — INVENT (15:05 IST)
+Item: cassette-rewind (Original 39) — conserved-tape reels, motor inertia, odometer. Probe: play/FF/rew/stop/keys/drag all move the tape, reel radii swap, no console errors.
+
+## Cycle 30 — INVENT (15:20 IST)
+Item: hanging-mobile (Original 40) — torque-balanced Calder mobile nav. Fixed in-flight: tilt far too large (added root lever), pendants overlapping at 360px (round initials), svg viewBox misaligned strings.
+
+## Cycle 31 — HARDEN (15:30 IST)
+Item: lava-lamp Start button did nothing (heat stayed 0%): setTarget() inside the tick called kick(), which reset the frame clock so dt was always 0, and the tick also double-scheduled rAF. Added a ticking guard + never-double-schedule, and the loop now sleeps when cold and settled (no idle frames on a phone). Same guard in cassette-rewind. Files: components/lava-lamp/script.js, cassette-rewind/script.js. Note: ~37 components share the `kick(){last=0}` pattern; only lava-lamp calls it from inside its own tick.

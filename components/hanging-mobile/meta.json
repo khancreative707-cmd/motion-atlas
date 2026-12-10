@@ -1,0 +1,17 @@
+{
+  "id": "hanging-mobile",
+  "title": "Hanging Mobile Nav",
+  "section": "originals",
+  "order": 40,
+  "description": "A Calder mobile as navigation: five destinations hang from three counterbalanced rods. Every rod tilts by real torque (heavier side down), so choosing a section makes it heavier and the whole mobile re-balances: the rods settle through a damped spring, pendants swing on their strings, and a sweep of the pointer sets it turning.",
+  "tags": ["original", "navigation", "menu", "torque", "balance", "spring", "svg", "aria"],
+  "heavy": false,
+  "stageHeight": 600,
+  "props": [
+    { "name": "ITEMS", "default": "5 rooms", "desc": "Leaves of the mobile tree; weight 1 each, 2.6 when selected." },
+    { "name": "TREE", "default": "3 rods", "desc": "Nested rods {a, b}: each side is a leaf or another rod; the pivot is placed from the base weights." },
+    { "name": "K / C", "default": "26 / 3.2", "desc": "Rod stiffness and damping of the settle." }
+  ],
+  "a11y": "Destinations are real buttons in a role=group labelled 'Rooms', in reading order, with aria-current on the selected one; arrows move focus, Enter/Space selects. The mobile moves only decoratively: the selected room's title and blurb are announced politely. Reduced motion draws the balanced-at-rest pose for the selection with no swinging.",
+  "usage": "Use it for portfolio, studio or gallery navigation with 4–7 sections where choosing should feel like a physical event. Swap the leaf list for your routes and call select(id) from your router. The loop sleeps when everything has come to rest, pauses offscreen, and is a handful of transforms so it is easy on slow phones."
+}

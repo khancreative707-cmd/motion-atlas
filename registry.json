@@ -478,6 +478,49 @@
   "thumb": "thumbs/buttons.jpg"
  },
  {
+  "id": "cassette-rewind",
+  "title": "Cassette Rewind Timeline",
+  "section": "originals",
+  "description": "A media timeline that is a cassette: the tape is conserved, so the supply reel shrinks and the take-up reel swells as you play, and because the tape moves at constant linear speed the small reel spins faster. Rewind and fast-forward wind up through motor inertia with a whine of flutter, and the counter is a mechanical odometer that rolls backwards.",
+  "tags": [
+   "original",
+   "timeline",
+   "scrubber",
+   "audio",
+   "media",
+   "svg",
+   "conserved-area",
+   "inertia",
+   "aria"
+  ],
+  "heavy": false,
+  "stageHeight": 560,
+  "props": [
+   {
+    "name": "DURATION",
+    "default": "214",
+    "desc": "Track length in seconds; reel radii follow tape position."
+   },
+   {
+    "name": "FF",
+    "default": "16",
+    "desc": "Fast-forward / rewind speed multiple at full motor speed."
+   },
+   {
+    "name": "MARKS",
+    "default": "[0, 52, 101, 158]",
+    "desc": "Chapter start times; the counter ticks as the tape passes them."
+   }
+  ],
+  "a11y": "The tape is a role=slider (0–duration seconds) with spoken valuetext (\"1 minute 12 seconds of 3:34\"); ←/→ move 5 s, PageUp/PageDown 30 s, Home/End the ends, Space toggles play. Rewind / Play / Fast-forward / Stop are real buttons with aria-pressed. Reduced motion jumps instead of winding and does not spin the reels.",
+  "usage": "Use it for podcast, voice-memo and audio-note players where the metaphor earns its place: the reels show at a glance how much is left, and the wind-up inertia makes seeking feel like handling a thing. Wire position/onSeek to a real <audio> element; the demo simulates time. The loop pauses offscreen and in hidden tabs.",
+  "order": 39,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/cassette-rewind.jpg"
+ },
+ {
   "id": "checkbox-radio",
   "title": "Checkboxes & Radio Cards",
   "section": "inputs",
@@ -1681,6 +1724,48 @@
   "react": true,
   "usesCore": true,
   "thumb": "thumbs/gravity-well.jpg"
+ },
+ {
+  "id": "hanging-mobile",
+  "title": "Hanging Mobile Nav",
+  "section": "originals",
+  "description": "A Calder mobile as navigation: five destinations hang from three counterbalanced rods. Every rod tilts by real torque (heavier side down), so choosing a section makes it heavier and the whole mobile re-balances: the rods settle through a damped spring, pendants swing on their strings, and a sweep of the pointer sets it turning.",
+  "tags": [
+   "original",
+   "navigation",
+   "menu",
+   "torque",
+   "balance",
+   "spring",
+   "svg",
+   "aria"
+  ],
+  "heavy": false,
+  "stageHeight": 600,
+  "props": [
+   {
+    "name": "ITEMS",
+    "default": "5 rooms",
+    "desc": "Leaves of the mobile tree; weight 1 each, 2.6 when selected."
+   },
+   {
+    "name": "TREE",
+    "default": "3 rods",
+    "desc": "Nested rods {a, b}: each side is a leaf or another rod; the pivot is placed from the base weights."
+   },
+   {
+    "name": "K / C",
+    "default": "26 / 3.2",
+    "desc": "Rod stiffness and damping of the settle."
+   }
+  ],
+  "a11y": "Destinations are real buttons in a role=group labelled 'Rooms', in reading order, with aria-current on the selected one; arrows move focus, Enter/Space selects. The mobile moves only decoratively: the selected room's title and blurb are announced politely. Reduced motion draws the balanced-at-rest pose for the selection with no swinging.",
+  "usage": "Use it for portfolio, studio or gallery navigation with 4–7 sections where choosing should feel like a physical event. Swap the leaf list for your routes and call select(id) from your router. The loop sleeps when everything has come to rest, pauses offscreen, and is a handful of transforms so it is easy on slow phones.",
+  "order": 40,
+  "script": true,
+  "react": true,
+  "usesCore": true,
+  "thumb": "thumbs/hanging-mobile.jpg"
  },
  {
   "id": "holo-card",
