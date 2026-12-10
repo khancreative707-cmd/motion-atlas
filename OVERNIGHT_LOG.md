@@ -121,3 +121,6 @@ Item: paper-airplane (Original 35) — phugoid glider Send. Probe: fold → flig
 
 ## Cycle 24 — HARDEN (11:20 IST)
 Item: tools/pw-env.mjs — leak-test, probe, peek, thumbs failed with "Executable doesn't exist" in a fresh sandbox; they now set the browsers/libs path themselves. Files: tools/pw-env.mjs, leak-test/probe/peek/thumbs.mjs.
+
+## Cycle 25 — INVENT (12:05 IST)
+Item: venetian-blind (Original 36) — spring-chain slat gallery. Probe: arrow, cord drag, dot click all change picture, wave visible mid-turn, no console errors.

@@ -1,0 +1,25 @@
+.ma-venetian-blind { --vb-ease: cubic-bezier(.23, 1, .32, 1);
+  container-type: inline-size; position: relative; min-height: 640px; height: 100%; display: grid; place-items: center; align-content: center; gap: 16px;
+  padding: 64px clamp(14px, 4cqi, 48px) 40px; box-sizing: border-box; color: var(--ma-fg); font-family: var(--ma-font-sans); }
+.ma-venetian-blind *, .ma-venetian-blind *::before, .ma-venetian-blind *::after { box-sizing: border-box; }
+.ma-venetian-blind .vb-wrap { position: relative; width: min(100%, 560px); padding-right: 34px; }
+.ma-venetian-blind .vb-window { position: relative; aspect-ratio: 4 / 3; border-radius: 24px; border: 1px solid var(--ma-border); background: var(--ma-canvas); box-shadow: var(--ma-highlight), var(--ma-shadow-lg); overflow: hidden; perspective: 900px; touch-action: pan-x; cursor: grab; }
+.ma-venetian-blind .vb-window:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 3px; }
+.ma-venetian-blind .vb-window.is-drag { cursor: grabbing; }
+.ma-venetian-blind .vb-slats { position: absolute; inset: 0; }
+.ma-venetian-blind .vb-slat { position: absolute; left: 0; right: 0; transform-style: preserve-3d; will-change: transform; }
+.ma-venetian-blind .vb-face { position: absolute; inset: -0.5px 0; backface-visibility: hidden; background-repeat: no-repeat; background-color: #1b1b17; }
+.ma-venetian-blind .vb-face.b { transform: rotateX(180deg); }
+.ma-venetian-blind .vb-face::after { content: ""; position: absolute; inset: 0; background: #000; opacity: var(--vb-shade, 0); }
+.ma-venetian-blind .vb-cord { appearance: none; border: 0; background: none; cursor: grab; position: absolute; right: 8px; top: 18px; width: 28px; height: 70%; padding: 0; touch-action: none; }
+.ma-venetian-blind .vb-cord i { position: absolute; left: 50%; top: 0; bottom: 18px; width: 1.5px; background: var(--ma-border-strong); transform: translateX(-50%); transform-origin: top; }
+.ma-venetian-blind .vb-cord b { position: absolute; left: 50%; bottom: 0; width: 14px; height: 22px; border-radius: 7px 7px 10px 10px; background: #d0ff41; transform: translateX(-50%); box-shadow: 0 2px 0 rgba(0,0,0,.25); }
+.ma-venetian-blind .vb-cord:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 2px; border-radius: 8px; }
+.ma-venetian-blind .vb-row { width: min(100%, 560px); display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.ma-venetian-blind .vb-dots { display: flex; gap: 6px; }
+.ma-venetian-blind .vb-dot { appearance: none; cursor: pointer; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--ma-border); background: var(--ma-surface); color: var(--ma-fg-muted); font: 500 11px/1 var(--ma-font-mono); transition: background .2s, transform .2s var(--vb-ease); }
+.ma-venetian-blind .vb-dot:active { transform: scale(.94); }
+.ma-venetian-blind .vb-dot[aria-pressed="true"] { background: #d0ff41; color: #131311; border-color: transparent; }
+.ma-venetian-blind .vb-dot:focus-visible { outline: 2px solid var(--ma-border-focus); outline-offset: 2px; }
+.ma-venetian-blind .vb-cap { margin: 0; font-size: 13px; color: var(--ma-fg-muted); } .ma-venetian-blind .vb-cap b { color: var(--ma-fg); font-weight: 500; } .ma-venetian-blind .vb-cap i { font-family: var(--ma-font-serif); }
+@container (max-width: 520px) { .ma-venetian-blind .vb-long { display: none; } .ma-venetian-blind { padding-top: 56px; } .ma-venetian-blind .vb-wrap { padding-right: 30px; } }

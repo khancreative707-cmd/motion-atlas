@@ -1,0 +1,16 @@
+{
+  "id": "venetian-blind",
+  "title": "Venetian Blind Gallery",
+  "section": "originals",
+  "order": 36,
+  "description": "A gallery that changes pictures the way a window blind does: 16 slats, each a two-sided card, hang on a cord. Pull the cord and the top slat turns first; every slat below chases the one above it on a spring, so the turn travels down the blind as a wave and the slats overshoot and settle. Edge-on slats go dark, the way real louvres do.",
+  "tags": ["original", "gallery", "carousel", "3d", "spring", "physics", "keyboard", "aria"],
+  "heavy": false,
+  "stageHeight": 640,
+  "props": [
+    { "name": "vb:change", "default": "event", "desc": "Fired on `.ma-venetian-blind` with `detail: { index, title }` when a new picture is chosen." },
+    { "name": "data-vb-slats", "default": "16", "desc": "Number of slats on the host element; more slats means a finer wave." }
+  ],
+  "a11y": "The cord is a button; Arrow Left/Right or Up/Down on the window and the numbered buttons pick pictures. The current title is announced through an aria-live caption. Reduced motion swaps pictures with a short fade and no turning.",
+  "usage": "Use it for hero galleries, case-study switchers and onboarding steps where the change itself should feel like an object. Pure DOM and CSS 3D, one rAF loop that sleeps when the blind is still or offscreen; 16 elements, cheap on a low-end phone."
+}
