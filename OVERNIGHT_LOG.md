@@ -111,3 +111,4 @@ Item: punch-card (Original 33) — chad particles into a tray, tape patch, hex m
 
 ## Cycle 21 — HARDEN (10:35 IST)
 Item: ran leak-test over all 115 components (clean); fixed pressed-chip text invisibility (dark text on fg fill) in sand-timer and the drain-starvation bug above. Files: components/sand-timer/*.
+Run end 10:50 IST: 115 tests, site test, leak-test green; deployed sand-timer, punch-card.
